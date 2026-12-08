@@ -16,6 +16,11 @@ export interface FeedItem {
   psc?: string;
   size: SizeHint;
   sizeWhy?: string;
+  source: Source;
+  /** "stated" = the notice or source gives a value; "typical" = median of past awards in this NAICS. */
+  value?: { amount: number; low?: number; high?: number; basis: "stated" | "typical"; note: string };
+  /** Leads from web research are unverified until checked on the buyer's site. */
+  lead?: "lead" | "supplier_program";
   solNumber?: string;
   posted?: string;
   deadline?: string;
@@ -94,7 +99,29 @@ export function sizeOf(n: Pick<SamNotice, "title" | "solicitationNumber">): { si
   return { size: "unknown" };
 }
 
-export const SIZE_LABEL: Record<SizeHint, string> = { small: "Likely small", large: "Likely large", unknown: "Size unknown" };
+export const SIZE_LABEL: Record<SizeHint, string> = { small: "Quote request (RFQ)", large: "Proposal / bid (RFP, IFB, IDIQ)", unknown: "Method not stated" };
+
+export type Source = "federal" | "defense" | "state" | "local" | "commercial";
+export const SOURCES: [Source, string][] = [
+  ["federal", "Federal civilian"],
+  ["defense", "Defense"],
+  ["state", "State"],
+  ["local", "City & local"],
+  ["commercial", "Commercial"],
+];
+
+export type ValueBand = "u250" | "u1m" | "u10m" | "o10m" | "none";
+export const VALUE_BANDS: [ValueBand, string][] = [
+  ["u250", "Under $250K"],
+  ["u1m", "$250K–$1M"],
+  ["u10m", "$1M–$10M"],
+  ["o10m", "$10M+"],
+  ["none", "No value data"],
+];
+export function bandOf(amount?: number): ValueBand {
+  if (amount === undefined) return "none";
+  return amount < 250_000 ? "u250" : amount < 1_000_000 ? "u1m" : amount < 10_000_000 ? "u10m" : "o10m";
+}
 
 export interface FeedQuery {
   q: string;
@@ -104,12 +131,13 @@ export interface FeedQuery {
   types: string[];
   cat?: string;
   kind?: "product" | "service";
-  size?: SizeHint;
+  value?: ValueBand;
+  src: Source[];
   setaside: boolean;
   level?: "civil" | "defense";
   agency?: string;
   mine: boolean;
-  sort: "posted" | "due";
+  sort: "posted" | "due" | "value";
   page: number;
 }
 
@@ -119,7 +147,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 export function parseQuery(sp: Params): FeedQuery {
   const posted = Number(one(sp.posted));
   const kind = one(sp.kind);
-  const size = one(sp.size);
+  const value = one(sp.value);
   const level = one(sp.level);
   return {
     q: one(sp.q).slice(0, 200),
@@ -129,17 +157,18 @@ export function parseQuery(sp: Params): FeedQuery {
     types: one(sp.type).split(",").filter((t) => (GROUPS as readonly string[]).includes(t)),
     cat: SECTORS[one(sp.cat)] ? one(sp.cat) : undefined,
     kind: kind === "product" || kind === "service" ? kind : undefined,
-    size: size === "small" || size === "large" || size === "unknown" ? size : undefined,
+    value: VALUE_BANDS.some(([k]) => k === value) ? (value as ValueBand) : undefined,
+    src: one(sp.src).split(",").filter((x): x is Source => SOURCES.some(([k]) => k === x)),
     setaside: one(sp.setaside) === "1",
     level: level === "civil" || level === "defense" ? level : undefined,
     agency: one(sp.agency) || undefined,
     mine: one(sp.mine) === "1",
-    sort: one(sp.sort) === "due" ? "due" : "posted",
+    sort: one(sp.sort) === "due" ? "due" : one(sp.sort) === "value" ? "value" : "posted",
     page: Math.max(1, Math.floor(Number(one(sp.page)) || 1)),
   };
 }
 
-type Facet = "type" | "cat" | "kind" | "size" | "agency";
+type Facet = "type" | "cat" | "kind" | "value" | "agency" | "src";
 
 /** Does the row pass every filter (except the facet being counted, if given)? */
 export function passes(i: FeedItem, f: FeedQuery, now: number, except?: Facet): boolean {
@@ -147,6 +176,7 @@ export function passes(i: FeedItem, f: FeedQuery, now: number, except?: Facet): 
   if (f.open && !i.open) return false;
   if (f.setaside && !i.setAside) return false;
   if (f.level && (f.level === "defense") !== i.defense) return false;
+  if (except !== "src" && f.src.length && !f.src.includes(i.source)) return false;
   if (f.posted) {
     const cutoff = new Date(now - (f.posted - 1) * 86_400_000).toISOString().slice(0, 10);
     if (!i.posted || i.posted.slice(0, 10) < cutoff) return false;
@@ -162,7 +192,7 @@ export function passes(i: FeedItem, f: FeedQuery, now: number, except?: Facet): 
   if (except !== "type" && f.types.length && !f.types.includes(i.group)) return false;
   if (except !== "cat" && f.cat && i.sector !== f.cat) return false;
   if (except !== "kind" && f.kind && i.kind !== f.kind) return false;
-  if (except !== "size" && f.size && i.size !== f.size) return false;
+  if (except !== "value" && f.value && bandOf(i.value?.amount) !== f.value) return false;
   if (except !== "agency" && f.agency && i.agency !== f.agency) return false;
   if (f.q) {
     const hay = `${i.title} ${i.agency} ${i.office ?? ""} ${i.naics ?? ""} ${i.psc ?? ""} ${i.place ?? ""} ${i.solNumber ?? ""}`.toLowerCase();
@@ -176,7 +206,8 @@ export interface Facets {
   type: Record<string, number>;
   cat: Record<string, number>;
   kind: Record<string, number>;
-  size: Record<string, number>;
+  value: Record<string, number>;
+  src: Record<string, number>;
   agency: [string, number][];
 }
 
@@ -195,12 +226,14 @@ export function facetCounts(items: FeedItem[], f: FeedQuery, now: number): Facet
     type: count("type", (i) => i.group),
     cat: count("cat", (i) => i.sector ?? "none"),
     kind: count("kind", (i) => i.kind ?? "none"),
-    size: count("size", (i) => i.size),
+    value: count("value", (i) => bandOf(i.value?.amount)),
+    src: count("src", (i) => i.source),
     agency,
   };
 }
 
-export function sortItems(list: FeedItem[], sort: "posted" | "due") {
+export function sortItems(list: FeedItem[], sort: "posted" | "due" | "value") {
+  if (sort === "value") return list.sort((a, b) => (b.value?.amount ?? -1) - (a.value?.amount ?? -1));
   if (sort === "due") return list.sort((a, b) => (a.deadline ? new Date(a.deadline).getTime() : Infinity) - (b.deadline ? new Date(b.deadline).getTime() : Infinity));
   return list.sort((a, b) => (b.posted ?? "").localeCompare(a.posted ?? ""));
 }

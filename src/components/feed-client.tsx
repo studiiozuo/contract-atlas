@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import type { AwardRecord } from "@/lib/types";
-import { GROUPS, SECTORS, SIZE_LABEL, type Facets, type FeedItem, type FeedQuery } from "@/lib/feed-view";
+import { GROUPS, SECTORS, SIZE_LABEL, SOURCES, VALUE_BANDS, type Facets, type FeedItem, type FeedQuery } from "@/lib/feed-view";
 import { Badge, Btn, Card, Empty, inputCls, cn } from "./ui";
 import { api } from "./client-utils";
 import { ago, date, daysUntil, money } from "@/lib/format";
@@ -15,6 +15,7 @@ export function FeedClient(props: {
   items: FeedItem[];
   shown: number;
   totalStored: number;
+  leadsTotal: number;
   matches: number;
   page: number;
   pages: number;
@@ -65,6 +66,13 @@ export function FeedClient(props: {
     set({ type: [...cur].join(",") || undefined });
   };
 
+  const toggleSrc = (x: string) => {
+    const cur = new Set<string>(f.src);
+    if (cur.has(x)) cur.delete(x);
+    else cur.add(x);
+    set({ src: [...cur].join(",") || undefined });
+  };
+
   const active: [string, () => void][] = [];
   if (f.q) active.push([`“${f.q}”`, () => { setQ(""); set({ q: undefined }); }]);
   if (f.posted) active.push([f.posted === 1 ? "Posted today" : `Posted in last ${f.posted} days`, () => set({ posted: undefined })]);
@@ -72,12 +80,25 @@ export function FeedClient(props: {
   if (f.types.length) active.push([f.types.join(" / "), () => set({ type: undefined })]);
   if (f.cat) active.push([SECTORS[f.cat], () => set({ cat: undefined })]);
   if (f.kind) active.push([f.kind === "product" ? "Products" : "Services", () => set({ kind: undefined })]);
-  if (f.size) active.push([SIZE_LABEL[f.size], () => set({ size: undefined })]);
+  if (f.value) active.push([VALUE_BANDS.find(([k]) => k === f.value)![1], () => set({ value: undefined })]);
+  if (f.src.length) active.push([f.src.map((x) => SOURCES.find(([k]) => k === x)![1]).join(" / "), () => set({ src: undefined })]);
   if (f.agency) active.push([f.agency, () => set({ agency: undefined })]);
   if (f.level) active.push([f.level === "defense" ? "Defense" : "Civilian", () => set({ level: undefined })]);
   if (f.open) active.push(["Open for bids", () => set({ open: undefined })]);
   if (f.setaside) active.push(["Set-aside", () => set({ setaside: undefined })]);
   if (f.mine) active.push(["Matches my profile", () => set({ mine: undefined })]);
+
+  async function findLeads() {
+    setBusy("leads");
+    setMsg("Researching state, city and commercial buyers… this takes 1–3 minutes.");
+    const scouts = ["state-scout", "municipal-scout", "corporate-scout"];
+    const results = await Promise.allSettled(scouts.map((agentId) => api<{ run: { status: string; output?: { added?: number } } }>("/api/agents/run", "POST", { agentId, task: "scan" })));
+    const added = results.reduce((t, r) => t + (r.status === "fulfilled" ? r.value.run.output?.added ?? 0 : 0), 0);
+    const failed = results.filter((r) => r.status === "rejected" || r.value.run.status !== "succeeded").length;
+    setMsg(`Found ${added} new lead${added === 1 ? "" : "s"}${failed ? ` · ${failed} scout${failed === 1 ? "" : "s"} failed (see AI Agent Center)` : ""}`);
+    setBusy("");
+    router.refresh();
+  }
 
   async function refresh() {
     setBusy("refresh");
@@ -142,9 +163,10 @@ export function FeedClient(props: {
             </label>
             <label className="flex items-center gap-1"><input type="checkbox" checked={f.open} onChange={(e) => set({ open: e.target.checked ? "1" : undefined })} /> Open for bids</label>
             <label className="flex items-center gap-1"><input type="checkbox" checked={f.setaside} onChange={(e) => set({ setaside: e.target.checked ? "1" : undefined })} /> Small-business set-aside</label>
-            <select value={f.sort} onChange={(e) => set({ sort: e.target.value === "due" ? "due" : undefined })} className={cn(inputCls, "ml-auto w-auto")} aria-label="Sort">
+            <select value={f.sort} onChange={(e) => set({ sort: e.target.value === "posted" ? undefined : e.target.value })} className={cn(inputCls, "ml-auto w-auto")} aria-label="Sort">
               <option value="posted">Newest first</option>
               <option value="due">Deadline soonest</option>
+              <option value="value">Largest value</option>
             </select>
           </div>
 
@@ -166,10 +188,25 @@ export function FeedClient(props: {
             </select>
           </Row>
 
-          <Row label="Size" hint="SAM.gov rarely lists a dollar value. This reads the buying method: a request for quotation is usually a smaller, simplified purchase; an RFP, sealed bid or IDIQ is usually larger. A hint, not an estimate.">
-            {(["small", "large", "unknown"] as const).map((k) => (
-              <button key={k} onClick={() => set({ size: f.size === k ? undefined : k })} className={chip(f.size === k)}>
-                {SIZE_LABEL[k]} <span className="opacity-70">{n(facets.size[k])}</span>
+          <Row label="Source" hint="Federal notices come straight from SAM.gov. State, city & local and commercial items come from the research scouts (AI Agent Center) and are unverified leads until you confirm them on the buyer's site.">
+            {SOURCES.map(([k, label]) => (
+              <button key={k} onClick={() => toggleSrc(k)} className={chip(f.src.includes(k))}>
+                {label} <span className="opacity-70">{n(facets.src[k])}</span>
+              </button>
+            ))}
+          </Row>
+
+          {props.leadsTotal === 0 && (
+            <div className="ml-20 flex flex-wrap items-center gap-2 rounded border border-dashed border-line px-2 py-1.5 text-[11.5px] text-muted">
+              No state, city or commercial leads yet. SAM.gov only covers the federal government; these come from the research scouts, which run on a schedule.
+              <Btn onClick={findLeads} disabled={busy === "leads"} title="Runs the State, Municipal and Corporate scouts now (uses Anthropic credits)">{busy === "leads" ? "Researching…" : "Find leads now"}</Btn>
+            </div>
+          )}
+
+          <Row label="Value" hint="A stated value where the notice gives one; otherwise the typical federal award in the same NAICS category over the last 12 months (USAspending). A guide to scale, not the value of the notice.">
+            {VALUE_BANDS.map(([k, label]) => (
+              <button key={k} onClick={() => set({ value: f.value === k ? undefined : k })} className={chip(f.value === k)}>
+                {label} <span className="opacity-70">{n(facets.value[k])}</span>
               </button>
             ))}
           </Row>
@@ -243,38 +280,66 @@ export function FeedClient(props: {
           </Empty>
         ) : (
           <ul className={cn("space-y-1.5", pending && "opacity-60")}>
+            <li className="hidden grid-cols-[minmax(0,1fr)_140px_120px_130px] gap-x-4 px-4 text-[10.5px] font-medium uppercase tracking-wide text-muted md:grid">
+              <span>Opportunity</span>
+              <span title="Stated value, or the typical past award in the same category">Value</span>
+              <span>Deadline</span>
+              <span />
+            </li>
             {items.map((i) => {
               const d = daysUntil(i.deadline);
               const isTracked = i.tracked || trackedNow[i.id];
               return (
-                <li key={i.id} className="rounded-md border border-line bg-panel px-3 py-2">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0 flex-1">
-                      <a href={i.url} target="_blank" rel="noreferrer" className="font-medium hover:text-accent">{i.title}</a>
-                      <div className="text-[11.5px] text-muted">
-                        {i.agency}{i.office ? ` · ${i.office}` : ""}{i.place ? ` · ${i.place}` : ""}
-                      </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px]">
-                        <Badge tone={i.group === "Solicitation" ? "accent" : "neutral"}>{i.group}</Badge>
-                        {i.open ? <Badge tone="pos">open</Badge> : <Badge>not open</Badge>}
-                        {i.size !== "unknown" && <Badge tone={i.size === "small" ? "neutral" : "accent"} title={i.sizeWhy}>{SIZE_LABEL[i.size]}</Badge>}
-                        {i.setAside && <Badge tone="warn">{i.setAside}</Badge>}
-                        {i.sector && <span className="text-muted">{SECTORS[i.sector]}</span>}
-                        {i.kind && <span className="text-muted">· {i.kind}</span>}
-                        {i.naics && <span className="text-muted">· NAICS {i.naics}</span>}
-                        {i.match.length > 0 && <Badge tone="pos">fits: {i.match.join(", ")}</Badge>}
-                        {i.restricted && <Badge tone="neg">restricted: no AI</Badge>}
-                      </div>
+                <li key={i.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 rounded-md border border-line bg-panel px-4 py-3 md:grid-cols-[minmax(0,1fr)_140px_120px_130px]">
+                  <div className="min-w-0">
+                    <a href={i.url} target={i.url.startsWith("/") ? undefined : "_blank"} rel="noreferrer" className="text-[14.5px] font-semibold leading-snug hover:text-accent">{i.title}</a>
+                    <div className="mt-0.5 text-[12.5px] text-fg/80">
+                      {i.agency}{i.office ? ` · ${i.office}` : ""}
                     </div>
-                    <div className="flex flex-col items-end gap-1 text-[11.5px]">
-                      <span className="whitespace-nowrap text-muted">posted {date(i.posted)}</span>
-                      {i.deadline && <span suppressHydrationWarning className={cn("whitespace-nowrap", d !== null && d <= 7 && d >= 0 && "text-warn")}>due {date(i.deadline)}{d !== null && d >= 0 ? ` · ${d}d` : ""}</span>}
-                      {isTracked ? (
-                        <Link href={`/opportunities/${i.oppId}`} className="text-accent hover:underline">Open in Atlas →</Link>
-                      ) : (
-                        <Btn onClick={() => track(i)} disabled={busy === i.id}>{busy === i.id ? "Adding…" : "Track & score"}</Btn>
-                      )}
+                    <div className="mt-0.5 text-[11.5px] text-muted">
+                      {[SOURCES.find(([k]) => k === i.source)?.[1], i.group, i.sector ? SECTORS[i.sector] : undefined, i.kind, i.place].filter(Boolean).join(" · ")}
                     </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px]">
+                      {i.lead === "lead" && <Badge tone="warn" title="Found by web research. Confirm on the buyer's site before acting.">Unverified lead</Badge>}
+                      {i.lead === "supplier_program" && <Badge title="A registration program, not an open contract">Supplier program</Badge>}
+                      {i.setAside && <Badge tone="warn">{i.setAside.replace(/\s*\(FAR[^)]*\)/, "")}</Badge>}
+                      {i.match.length > 0 && <Badge tone="pos">Fits you: {i.match.join(", ")}</Badge>}
+                      {i.restricted && <Badge tone="neg">Restricted: no AI</Badge>}
+                    </div>
+                  </div>
+
+                  <div className="text-right md:text-left" title={i.value?.note}>
+                    <div className="text-[10.5px] uppercase tracking-wide text-muted">{i.value?.basis === "typical" ? "Typical award" : "Value"}</div>
+                    {i.value ? (
+                      <>
+                        <div className="text-lg font-semibold leading-tight">{i.value.basis === "typical" ? "≈ " : ""}{money(i.value.amount, true)}</div>
+                        {i.value.low !== undefined && i.value.high !== undefined && <div className="text-[11px] text-muted">{money(i.value.low, true)}–{money(i.value.high, true)}</div>}
+                      </>
+                    ) : (
+                      <div className="text-sm text-muted">Not published</div>
+                    )}
+                    {i.size !== "unknown" && <div className="mt-0.5 text-[10.5px] text-muted" title={i.sizeWhy}>{SIZE_LABEL[i.size]}</div>}
+                  </div>
+
+                  <div className="col-span-2 flex items-baseline gap-3 md:col-span-1 md:block">
+                    <div className="text-[10.5px] uppercase tracking-wide text-muted">Due</div>
+                    {i.deadline ? (
+                      <div suppressHydrationWarning>
+                        <div className={cn("font-semibold", d !== null && d >= 0 && d <= 7 ? "text-warn" : "")}>{date(i.deadline)}</div>
+                        <div className="text-[11px] text-muted">{d === null ? "" : d < 0 ? "passed" : d === 0 ? "today" : `${d} day${d === 1 ? "" : "s"} left`}</div>
+                      </div>
+                    ) : (
+                      <div className="text-sm text-muted">No date</div>
+                    )}
+                    <div className="text-[11px] text-muted md:mt-1">{d !== null && d < 0 ? "Closed" : i.lead ? "Check source" : i.open ? "Open for bids" : i.group === "Pre-solicitation" || i.group === "Sources sought" ? "Not yet open" : "Status not stated"} · posted {date(i.posted)}</div>
+                  </div>
+
+                  <div className="col-span-2 flex items-center justify-end md:col-span-1 md:items-start">
+                    {isTracked ? (
+                      <Link href={`/opportunities/${i.oppId}`} className="rounded border border-accent/50 px-3 py-1.5 text-xs text-accent hover:bg-accent/10">Open in Atlas →</Link>
+                    ) : (
+                      <Btn variant="primary" onClick={() => track(i)} disabled={busy === i.id}>{busy === i.id ? "Adding…" : "Track & score"}</Btn>
+                    )}
                   </div>
                 </li>
               );
