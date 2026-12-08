@@ -2,7 +2,8 @@ import "server-only";
 import { z } from "zod";
 import { db } from "../../db";
 import type { BuyerType, Opportunity, VerificationClass } from "../../types";
-import { searchSam, normalizeSamNotice, isDefense } from "../../sources/sam";
+import { searchSam, normalizeSamNotice, isDefense, type SamNotice } from "../../sources/sam";
+import { getSamFeed, profileMatch } from "../../sources/feed";
 import { screenRestricted } from "../../sources/restricted";
 import { defaultFinancialInputs } from "../../engine/financial";
 import { structured, webResearch, GUARDRAILS } from "../../ai/claude";
@@ -75,12 +76,34 @@ async function samScan(ctx: AgentContext, queries: SamQuery[], daysBack: number,
   return { ...stats, found };
 }
 
+/** Import notices from the shared SAM.gov feed (no extra SAM.gov requests) that pass `keep`. */
+async function importFromFeed(ctx: AgentContext, keep: (n: SamNotice, o: Opportunity) => boolean) {
+  const feed = await getSamFeed();
+  if (feed.error && !feed.notices.length) throw new Error(`SAM.gov feed unavailable: ${feed.error}`);
+  if (feed.error) ctx.log("warn", `SAM.gov refresh failed (${feed.error}); using the copy from ${feed.fetchedAt}.`);
+  ctx.log("info", `Shared SAM.gov feed: ${feed.notices.length} notices fetched ${feed.fetchedAt ?? "never"}.`);
+  const stats = { fetched: feed.notices.length, new: 0, updated: 0, kept: 0 };
+  for (const n of feed.notices) {
+    const opp = normalizeSamNotice(n, ctx.run.agentId);
+    if (!keep(n, opp)) continue;
+    stats.kept++;
+    const r = await mergeImported(ctx, opp);
+    if (r === "new") {
+      stats.new++;
+      if (opp.verificationClass === "verified_open")
+        await addFinding(ctx, { kind: "opportunity", title: opp.title, detail: `${opp.buyer} · deadline ${opp.deadline ?? "n/a"}${opp.setAside ? ` · set-aside ${opp.setAside}` : ""}`, opportunityId: opp.id, sources: [{ label: "SAM.gov", url: opp.sourceUrl }] });
+    } else if (r === "updated") stats.updated++;
+  }
+  return stats;
+}
+
 const federalScan: Handler = async (input, ctx) => {
   const { profile } = await profileSummary();
   const naics = (input.naics as string[] | undefined) ?? profile.naicsCodes;
-  if (!naics.length) ctx.log("warn", "No NAICS codes on the company profile; scanning without a NAICS filter (results will be broad).");
+  if (!naics.length && !profile.capabilities.length) throw new Error("Add NAICS codes or capabilities to your profile so the scout knows what to import. Everything posted is still visible in the Live Feed.");
   const exclude = profile.preferences.excludeKeywords.map((k) => k.toLowerCase());
-  const { found: _found, ...stats } = await samScan(ctx, (naics.length ? naics.slice(0, 8) : [undefined]).map((n) => ({ naics: n })), Number(input.daysBack ?? 3), (o) => !exclude.some((k) => o.title.toLowerCase().includes(k)));
+  const stats = await importFromFeed(ctx, (n, o) => o.status !== "closed" && !isDefense(n.fullParentPathName ?? "") && profileMatch(n, naics, profile.capabilities).length > 0 && !exclude.some((k) => o.title.toLowerCase().includes(k)));
+  ctx.log("info", `Imported ${stats.kept} notices matching your NAICS codes or capabilities (${stats.new} new).`);
   return { output: stats };
 };
 
@@ -103,10 +126,12 @@ const federalKeywordSearch: Handler = async (input, ctx) => {
 
 // Commercial, non-sensitive categories prioritised for defense buyers.
 const DEFENSE_COMMERCIAL_NAICS = ["315250", "323111", "561210", "541519", "541512", "493110", "484110", "611430", "236220", "424120", "322220", "561720"];
-const defenseScan: Handler = async (input, ctx) => {
+const defenseScan: Handler = async (_input, ctx) => {
   const { profile } = await profileSummary();
-  const naics = [...new Set([...profile.naicsCodes, ...DEFENSE_COMMERCIAL_NAICS])].slice(0, 12);
-  const { found: _found, ...stats } = await samScan(ctx, naics.map((n) => ({ naics: n })), Number(input.daysBack ?? 3), (o) => isDefense(`${o.buyer} ${o.subAgency ?? ""}`));
+  const naics = [...new Set([...profile.naicsCodes, ...DEFENSE_COMMERCIAL_NAICS])];
+  const exclude = profile.preferences.excludeKeywords.map((k) => k.toLowerCase());
+  const stats = await importFromFeed(ctx, (n, o) => o.status !== "closed" && isDefense(n.fullParentPathName ?? "") && profileMatch(n, naics, profile.capabilities).length > 0 && !exclude.some((k) => o.title.toLowerCase().includes(k)));
+  ctx.log("info", `Imported ${stats.kept} defense notices in commercial categories or matching your profile (${stats.new} new).`);
   return { output: stats };
 };
 

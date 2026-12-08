@@ -1,0 +1,206 @@
+// Turning stored SAM.gov notices into Live Feed rows, and filtering them by the URL's search parameters.
+// Pure functions: used by the feed page on the server, so only one page of rows reaches the browser.
+import type { SamNotice } from "./sources/sam";
+
+export interface FeedItem {
+  id: string;
+  oppId: string;
+  title: string;
+  agency: string;
+  office?: string;
+  group: string;
+  setAside?: string;
+  naics?: string;
+  sector?: string;
+  kind?: "product" | "service";
+  psc?: string;
+  size: SizeHint;
+  sizeWhy?: string;
+  solNumber?: string;
+  posted?: string;
+  deadline?: string;
+  open: boolean;
+  defense: boolean;
+  restricted: boolean;
+  place?: string;
+  url: string;
+  match: string[];
+  tracked: boolean;
+}
+
+export type SizeHint = "small" | "large" | "unknown";
+
+export const GROUPS = ["Solicitation", "Pre-solicitation", "Sources sought", "Special notice"] as const;
+const GROUP_RE: [RegExp, string][] = [
+  [/combined|^solicitation/i, "Solicitation"],
+  [/presol/i, "Pre-solicitation"],
+  [/sources sought|rfi/i, "Sources sought"],
+  [/special/i, "Special notice"],
+];
+export const groupOf = (n: Pick<SamNotice, "type" | "baseType">) => GROUP_RE.find(([re]) => re.test(n.type ?? n.baseType ?? ""))?.[1] ?? n.type ?? "Notice";
+
+/** NAICS sectors (first two digits), in plain words. */
+export const SECTORS: Record<string, string> = {
+  "11": "Agriculture & forestry",
+  "21": "Mining & oil/gas",
+  "22": "Utilities",
+  "23": "Construction",
+  "31": "Manufacturing",
+  "42": "Wholesale & supplies",
+  "44": "Retail",
+  "48": "Transportation & warehousing",
+  "51": "Information & telecom",
+  "52": "Finance & insurance",
+  "53": "Real estate & equipment rental",
+  "54": "Professional, scientific & technical",
+  "55": "Management of companies",
+  "56": "Admin, facilities & waste services",
+  "61": "Education & training",
+  "62": "Health care",
+  "71": "Arts & recreation",
+  "72": "Lodging & food service",
+  "81": "Repair, maintenance & other services",
+  "92": "Public administration",
+};
+export function sectorOf(naics?: string): string | undefined {
+  const p = (naics ?? "").slice(0, 2);
+  const k = ["31", "32", "33"].includes(p) ? "31" : p === "45" ? "44" : p === "49" ? "48" : p;
+  return SECTORS[k] ? k : undefined;
+}
+
+/** Federal product/service codes start with a digit for goods and a letter for services. */
+export function kindOf(psc?: string): "product" | "service" | undefined {
+  const c = (psc ?? "").trim();
+  if (!c) return undefined;
+  return /^\d/.test(c) ? "product" : /^[A-Z]/i.test(c) ? "service" : undefined;
+}
+
+/**
+ * A rough size hint. SAM.gov notices rarely state a dollar value, so this reads the procurement method:
+ * a request for quotation (RFQ, or "Q" in a DoD-style solicitation number) usually means a simplified,
+ * smaller purchase; an RFP, sealed bid (IFB) or IDIQ/multiple-award vehicle usually means a larger one.
+ * It is a hint, not an estimate.
+ */
+export function sizeOf(n: Pick<SamNotice, "title" | "solicitationNumber">): { size: SizeHint; why?: string } {
+  const t = ` ${(n.title ?? "").toLowerCase()} `;
+  if (/\b(idiq|matoc|satoc|multiple[- ]award|indefinite[- ]delivery|ceiling)\b/.test(t)) return { size: "large", why: "IDIQ / multiple-award contract in the title" };
+  const sol = (n.solicitationNumber ?? "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  const dod = /^[A-Z0-9]{6}\d{2}([A-Z])/.exec(sol);
+  if (dod?.[1] === "Q") return { size: "small", why: `Request for quotation (solicitation ${n.solicitationNumber})` };
+  if (dod?.[1] === "R") return { size: "large", why: `Request for proposals (solicitation ${n.solicitationNumber})` };
+  if (dod?.[1] === "B") return { size: "large", why: `Sealed bid / IFB (solicitation ${n.solicitationNumber})` };
+  if (/\b(rfq|request for quot(e|ation)s?)\b/.test(t)) return { size: "small", why: "Request for quotation in the title" };
+  if (/\b(rfp|request for proposals?|ifb|invitation for bids?)\b/.test(t)) return { size: "large", why: "RFP / IFB in the title" };
+  return { size: "unknown" };
+}
+
+export const SIZE_LABEL: Record<SizeHint, string> = { small: "Likely small", large: "Likely large", unknown: "Size unknown" };
+
+export interface FeedQuery {
+  q: string;
+  posted?: number;
+  due?: string;
+  open: boolean;
+  types: string[];
+  cat?: string;
+  kind?: "product" | "service";
+  size?: SizeHint;
+  setaside: boolean;
+  level?: "civil" | "defense";
+  agency?: string;
+  mine: boolean;
+  sort: "posted" | "due";
+  page: number;
+}
+
+type Params = Record<string, string | string[] | undefined>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+
+export function parseQuery(sp: Params): FeedQuery {
+  const posted = Number(one(sp.posted));
+  const kind = one(sp.kind);
+  const size = one(sp.size);
+  const level = one(sp.level);
+  return {
+    q: one(sp.q).slice(0, 200),
+    posted: [1, 2, 3, 7].includes(posted) ? posted : undefined,
+    due: ["7", "14", "30", "60", "none"].includes(one(sp.due)) ? one(sp.due) : undefined,
+    open: one(sp.open) === "1",
+    types: one(sp.type).split(",").filter((t) => (GROUPS as readonly string[]).includes(t)),
+    cat: SECTORS[one(sp.cat)] ? one(sp.cat) : undefined,
+    kind: kind === "product" || kind === "service" ? kind : undefined,
+    size: size === "small" || size === "large" || size === "unknown" ? size : undefined,
+    setaside: one(sp.setaside) === "1",
+    level: level === "civil" || level === "defense" ? level : undefined,
+    agency: one(sp.agency) || undefined,
+    mine: one(sp.mine) === "1",
+    sort: one(sp.sort) === "due" ? "due" : "posted",
+    page: Math.max(1, Math.floor(Number(one(sp.page)) || 1)),
+  };
+}
+
+type Facet = "type" | "cat" | "kind" | "size" | "agency";
+
+/** Does the row pass every filter (except the facet being counted, if given)? */
+export function passes(i: FeedItem, f: FeedQuery, now: number, except?: Facet): boolean {
+  if (f.mine && !i.match.length) return false;
+  if (f.open && !i.open) return false;
+  if (f.setaside && !i.setAside) return false;
+  if (f.level && (f.level === "defense") !== i.defense) return false;
+  if (f.posted) {
+    const cutoff = new Date(now - (f.posted - 1) * 86_400_000).toISOString().slice(0, 10);
+    if (!i.posted || i.posted.slice(0, 10) < cutoff) return false;
+  }
+  if (f.due) {
+    if (f.due === "none") {
+      if (i.deadline) return false;
+    } else {
+      const t = i.deadline ? new Date(i.deadline).getTime() : NaN;
+      if (!(t >= now && t <= now + Number(f.due) * 86_400_000)) return false;
+    }
+  }
+  if (except !== "type" && f.types.length && !f.types.includes(i.group)) return false;
+  if (except !== "cat" && f.cat && i.sector !== f.cat) return false;
+  if (except !== "kind" && f.kind && i.kind !== f.kind) return false;
+  if (except !== "size" && f.size && i.size !== f.size) return false;
+  if (except !== "agency" && f.agency && i.agency !== f.agency) return false;
+  if (f.q) {
+    const hay = `${i.title} ${i.agency} ${i.office ?? ""} ${i.naics ?? ""} ${i.psc ?? ""} ${i.place ?? ""} ${i.solNumber ?? ""}`.toLowerCase();
+    const words = f.q.toLowerCase().split(/[,\s]+/).filter((w) => w.length >= 2);
+    if (!words.every((w) => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+export interface Facets {
+  type: Record<string, number>;
+  cat: Record<string, number>;
+  kind: Record<string, number>;
+  size: Record<string, number>;
+  agency: [string, number][];
+}
+
+export function facetCounts(items: FeedItem[], f: FeedQuery, now: number): Facets {
+  const count = (facet: Facet, key: (i: FeedItem) => string | undefined) => {
+    const out: Record<string, number> = {};
+    for (const i of items) {
+      if (!passes(i, f, now, facet)) continue;
+      const k = key(i);
+      if (k) out[k] = (out[k] ?? 0) + 1;
+    }
+    return out;
+  };
+  const agency = Object.entries(count("agency", (i) => i.agency)).sort((a, b) => b[1] - a[1]);
+  return {
+    type: count("type", (i) => i.group),
+    cat: count("cat", (i) => i.sector ?? "none"),
+    kind: count("kind", (i) => i.kind ?? "none"),
+    size: count("size", (i) => i.size),
+    agency,
+  };
+}
+
+export function sortItems(list: FeedItem[], sort: "posted" | "due") {
+  if (sort === "due") return list.sort((a, b) => (a.deadline ? new Date(a.deadline).getTime() : Infinity) - (b.deadline ? new Date(b.deadline).getTime() : Infinity));
+  return list.sort((a, b) => (b.posted ?? "").localeCompare(a.posted ?? ""));
+}

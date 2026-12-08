@@ -44,7 +44,7 @@ export const AGENTS: AgentDefinition[] = [
     input: "{ daysBack?: number, naics?: string[] } | search: { keywords?: string[], daysBack?: number }", output: "Opportunity[] (source=sam.gov)",
     requires: ["sam", "profile"], defaultSchedule: "0 10 * * *", defaultBudgetUsd: 0,
     verification: "Every record links to its SAM.gov notice; lastVerifiedAt set on each import.",
-    tasks: [{ id: "scan", label: "Scan SAM.gov (last 3 days)" }, { id: "search", label: "Search SAM.gov by keyword (last 90 days)" }],
+    tasks: [{ id: "scan", label: "Import matches from the SAM.gov feed" }, { id: "search", label: "Search SAM.gov by keyword (last 90 days)" }],
     avatar: { initials: "FS", hue: 200 },
   },
   {
@@ -55,7 +55,7 @@ export const AGENTS: AgentDefinition[] = [
     input: "{ daysBack?: number }", output: "Opportunity[] (buyerType=defense)",
     requires: ["sam", "profile"], defaultSchedule: "10 10 * * *", defaultBudgetUsd: 0,
     verification: "Restricted notices are stored as restricted and never sent to an AI model.",
-    tasks: [{ id: "scan", label: "Scan DoD notices" }],
+    tasks: [{ id: "scan", label: "Import DoD matches from the SAM.gov feed" }],
     avatar: { initials: "DS", hue: 150 },
   },
   {

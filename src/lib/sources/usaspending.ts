@@ -42,13 +42,13 @@ function filters(f: SpendingFilters) {
 
 type AwardRow = Record<string, unknown> & { generated_internal_id?: string };
 
-export async function searchAwards(f: SpendingFilters, limit = 50): Promise<AwardRecord[]> {
+export async function searchAwards(f: SpendingFilters, limit = 50, sort: "Award Amount" | "Start Date" = "Award Amount"): Promise<AwardRecord[]> {
   const json = await post<{ results: AwardRow[] }>("/search/spending_by_award/", {
     filters: filters(f),
     fields: ["Award ID", "Recipient Name", "Award Amount", "Awarding Agency", "Awarding Sub Agency", "Start Date", "End Date", "Description", "NAICS"],
     limit: Math.min(limit, 100),
     page: 1,
-    sort: "Award Amount",
+    sort,
     order: "desc",
   });
   const now = new Date().toISOString();
