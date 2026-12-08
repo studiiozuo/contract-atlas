@@ -7,6 +7,10 @@ export interface FeedItem {
   oppId: string;
   title: string;
   agency: string;
+  /** Cabinet department or independent agency, e.g. "Department of Defense". */
+  dept: string;
+  /** Component under it, e.g. "Department of the Army". */
+  sub?: string;
   office?: string;
   group: string;
   setAside?: string;
@@ -104,7 +108,7 @@ export const SIZE_LABEL: Record<SizeHint, string> = { small: "Quote request (RFQ
 export type Source = "defense" | "federal";
 export const SOURCES: [Source, string][] = [
   ["defense", "Department of Defense"],
-  ["federal", "Civilian agencies"],
+  ["federal", "Civilian federal agencies"],
 ];
 
 export type ValueBand = "u250" | "u1m" | "u10m" | "o10m" | "none";
@@ -133,6 +137,8 @@ export interface FeedQuery {
   setaside: boolean;
   level?: "civil" | "defense";
   agency?: string;
+  dept?: string;
+  sub?: string;
   mine: boolean;
   sort: "posted" | "due" | "value";
   page: number;
@@ -155,21 +161,20 @@ export function parseQuery(sp: Params): FeedQuery {
     cat: SECTORS[one(sp.cat)] ? one(sp.cat) : undefined,
     kind: kind === "product" || kind === "service" ? kind : undefined,
     value: VALUE_BANDS.some(([k]) => k === value) ? (value as ValueBand) : undefined,
-    // Department of Defense only unless the URL asks for civilian agencies too.
-    src: (() => {
-      const v = one(sp.src).split(",").filter((x): x is Source => SOURCES.some(([k]) => k === x));
-      return v.length ? v : (["defense"] as Source[]);
-    })(),
+    // Empty = all federal agencies (Department of Defense and civilian).
+    src: one(sp.src).split(",").filter((x): x is Source => SOURCES.some(([k]) => k === x)),
     setaside: one(sp.setaside) === "1",
     level: level === "civil" || level === "defense" ? level : undefined,
     agency: one(sp.agency) || undefined,
+    dept: one(sp.dept) || undefined,
+    sub: one(sp.sub) || undefined,
     mine: one(sp.mine) === "1",
     sort: one(sp.sort) === "due" ? "due" : one(sp.sort) === "value" ? "value" : "posted",
     page: Math.max(1, Math.floor(Number(one(sp.page)) || 1)),
   };
 }
 
-type Facet = "type" | "cat" | "kind" | "value" | "agency" | "src";
+type Facet = "type" | "cat" | "kind" | "value" | "agency" | "src" | "dept";
 
 /** Does the row pass every filter (except the facet being counted, if given)? */
 export function passes(i: FeedItem, f: FeedQuery, now: number, except?: Facet): boolean {
@@ -195,6 +200,8 @@ export function passes(i: FeedItem, f: FeedQuery, now: number, except?: Facet): 
   if (except !== "kind" && f.kind && i.kind !== f.kind) return false;
   if (except !== "value" && f.value && bandOf(i.value?.amount) !== f.value) return false;
   if (except !== "agency" && f.agency && i.agency !== f.agency) return false;
+  if (except !== "dept" && f.dept && i.dept !== f.dept) return false;
+  if (except !== "dept" && f.sub && i.sub !== f.sub) return false;
   if (f.q) {
     const hay = `${i.title} ${i.agency} ${i.office ?? ""} ${i.naics ?? ""} ${i.psc ?? ""} ${i.place ?? ""} ${i.solNumber ?? ""}`.toLowerCase();
     const words = f.q.toLowerCase().split(/[,\s]+/).filter((w) => w.length >= 2);
@@ -210,6 +217,8 @@ export interface Facets {
   value: Record<string, number>;
   src: Record<string, number>;
   agency: [string, number][];
+  /** Departments with counts, largest first, each with its components. */
+  dept: { name: string; count: number; subs: [string, number][] }[];
 }
 
 export function facetCounts(items: FeedItem[], f: FeedQuery, now: number): Facets {
@@ -230,6 +239,17 @@ export function facetCounts(items: FeedItem[], f: FeedQuery, now: number): Facet
     value: count("value", (i) => bandOf(i.value?.amount)),
     src: count("src", (i) => i.source),
     agency,
+    dept: (() => {
+      const m = new Map<string, { count: number; subs: Map<string, number> }>();
+      for (const i of items) {
+        if (!passes(i, f, now, "dept")) continue;
+        const d = m.get(i.dept) ?? { count: 0, subs: new Map() };
+        d.count++;
+        if (i.sub) d.subs.set(i.sub, (d.subs.get(i.sub) ?? 0) + 1);
+        m.set(i.dept, d);
+      }
+      return [...m.entries()].map(([name, d]) => ({ name, count: d.count, subs: [...d.subs.entries()].sort((a, b) => b[1] - a[1]) })).sort((a, b) => b.count - a.count);
+    })(),
   };
 }
 
@@ -237,4 +257,24 @@ export function sortItems(list: FeedItem[], sort: "posted" | "due" | "value") {
   if (sort === "value") return list.sort((a, b) => (b.value?.amount ?? -1) - (a.value?.amount ?? -1));
   if (sort === "due") return list.sort((a, b) => (a.deadline ? new Date(a.deadline).getTime() : Infinity) - (b.deadline ? new Date(b.deadline).getTime() : Infinity));
   return list.sort((a, b) => (b.posted ?? "").localeCompare(a.posted ?? ""));
+}
+
+const SMALL = new Set(["of", "the", "and", "for", "on", "in", "to", "at"]);
+const ACRONYM = new Set(["US", "USA", "NASA", "DLA", "DISA", "GSA", "FAA", "NIH", "VA", "DHS", "DOD", "DOE", "EPA", "IRS", "FBI", "NOAA", "USDA", "SBA", "SSA", "HHS", "ICE", "CBP", "TSA", "FEMA", "NGA", "NSA", "USACE", "AFRL", "NAVSEA", "NAVSUP", "NAVAIR", "NAVFAC", "SPAWAR", "USSOCOM", "DARPA", "II", "III"]);
+/** "VETERANS AFFAIRS, DEPARTMENT OF" → "Department of Veterans Affairs"; "DEPT OF THE ARMY" → "Department of the Army". */
+export function prettyAgency(raw: string): string {
+  let s = raw.trim().replace(/\s+/g, " ");
+  const inv = /^(.*), (DEPARTMENT|DEPT) OF( THE)?$/i.exec(s);
+  if (inv) s = `DEPARTMENT OF${inv[3] ?? ""} ${inv[1]}`;
+  s = s.replace(/\bDEPT\b\.?/gi, "DEPARTMENT");
+  return s
+    .split(" ")
+    .map((w, i) => {
+      const u = w.toUpperCase();
+      if (ACRONYM.has(u.replace(/[^A-Z]/g, ""))) return u;
+      const l = w.toLowerCase();
+      if (i > 0 && SMALL.has(l)) return l;
+      return l.replace(/(^|[-/(])([a-z])/g, (_, a, b) => a + b.toUpperCase());
+    })
+    .join(" ");
 }

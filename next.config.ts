@@ -3,9 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Server-only packages that should not be bundled into client code.
   serverExternalPackages: ["docx"],
-  // The platform focuses on Department of Defense / federal government contracts only.
+  // The platform covers federal government contracts only (Department of Defense and civilian agencies).
   async redirects() {
-    return ["/federal", "/state", "/municipal", "/corporate", "/subcontracting"].map((source) => ({ source, destination: "/feed", permanent: false }));
+    return ["/state", "/municipal", "/corporate", "/subcontracting"].map((source) => ({ source, destination: "/feed", permanent: false }));
   },
 };
 

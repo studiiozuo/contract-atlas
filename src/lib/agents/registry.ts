@@ -42,7 +42,7 @@ export const AGENTS: AgentDefinition[] = [
     responsibilities: ["Query SAM.gov by profile NAICS", "Extract solicitation numbers, agencies, deadlines, set-asides, documents", "Mark only active solicitations with future deadlines as verified open"],
     tools: ["sam.gov opportunities API"],
     input: "{ daysBack?: number, naics?: string[] } | search: { keywords?: string[], daysBack?: number }", output: "Opportunity[] (source=sam.gov)",
-    requires: ["sam", "profile"], defaultBudgetUsd: 0,
+    requires: ["sam", "profile"], defaultSchedule: "0 10 * * *", defaultBudgetUsd: 0,
     verification: "Every record links to its SAM.gov notice; lastVerifiedAt set on each import.",
     tasks: [{ id: "scan", label: "Import matches from the SAM.gov feed" }, { id: "search", label: "Search SAM.gov by keyword (last 90 days)" }],
     avatar: { initials: "FS", hue: 200 },

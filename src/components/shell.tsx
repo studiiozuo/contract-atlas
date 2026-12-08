@@ -9,6 +9,7 @@ export const NAV = [
   ["/", "Command Center"],
   ["/feed", "Live Feed"],
   ["/radar", "Opportunity Radar"],
+  ["/federal", "Federal Contracts"],
   ["/defense", "Defense Contracts"],
   ["/awards", "Award Intelligence"],
   ["/suppliers", "Supplier Network"],

@@ -5,6 +5,7 @@ import { useEffect, useState, useTransition } from "react";
 import type { AwardRecord } from "@/lib/types";
 import { SECTORS, SIZE_LABEL, SOURCES, VALUE_BANDS, type Facets, type FeedItem, type FeedQuery } from "@/lib/feed-view";
 import { Badge, Btn, Card, Empty, inputCls, cn } from "./ui";
+import { DeptTabs } from "./dept-tabs";
 import { api } from "./client-utils";
 import { ago, date, daysUntil, money } from "@/lib/format";
 
@@ -72,9 +73,10 @@ export function FeedClient(props: {
   if (f.cat) active.push([SECTORS[f.cat], () => set({ cat: undefined })]);
   if (f.kind) active.push([f.kind === "product" ? "Products" : "Services", () => set({ kind: undefined })]);
   if (f.value) active.push([VALUE_BANDS.find(([k]) => k === f.value)![1], () => set({ value: undefined })]);
-  if (!(f.src.length === 1 && f.src[0] === "defense")) active.push([f.src.map((x) => SOURCES.find(([k]) => k === x)![1]).join(" / "), () => set({ src: undefined })]);
+  if (f.src.length) active.push([f.src.map((x) => SOURCES.find(([k]) => k === x)![1]).join(" / "), () => set({ src: undefined })]);
 
   if (f.agency) active.push([f.agency, () => set({ agency: undefined })]);
+  if (f.dept) active.push([f.sub ? `${f.dept} › ${f.sub}` : f.dept, () => set({ dept: undefined, sub: undefined })]);
   if (f.setaside) active.push(["Set-aside", () => set({ setaside: undefined })]);
   if (f.mine) active.push(["Matches my profile", () => set({ mine: undefined })]);
 
@@ -133,6 +135,8 @@ export function FeedClient(props: {
           </div>
         )}
 
+        <DeptTabs depts={facets.dept} dept={f.dept} sub={f.sub} total={facets.dept.reduce((t, d) => t + d.count, 0)} onPick={(dept, sub) => set({ dept, sub })} />
+
         <div className="space-y-2 rounded-md border border-line bg-panel p-2.5 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles: promotional, shirts, printing, Texas…" className={cn(inputCls, "w-72")} aria-label="Search the feed" />
@@ -165,30 +169,12 @@ export function FeedClient(props: {
             </select>
           </Row>
 
-          <Row label="Agency" hint="Department of Defense is shown by default. Add civilian federal agencies if you want them too.">
-            {SOURCES.map(([k, label]) => (
-              <button key={k} onClick={() => toggleSrc(k)} className={chip(f.src.includes(k))}>
-                {label} <span className="opacity-70">{n(facets.src[k])}</span>
-              </button>
-            ))}
-          </Row>
-
           <Row label="Value" hint="A stated value where the notice gives one; otherwise the typical federal award in the same NAICS category over the last 12 months (USAspending). A guide to scale, not the value of the notice.">
             {VALUE_BANDS.map(([k, label]) => (
               <button key={k} onClick={() => set({ value: f.value === k ? undefined : k })} className={chip(f.value === k)}>
                 {label} <span className="opacity-70">{n(facets.value[k])}</span>
               </button>
             ))}
-          </Row>
-
-          <Row label="Buyer">
-            <select value={f.agency ?? ""} onChange={(e) => set({ agency: e.target.value || undefined })} className={cn(inputCls, "w-auto max-w-64")} aria-label="Agency">
-              <option value="">All {f.src.length === 1 && f.src[0] === "defense" ? "DoD components" : "agencies"}</option>
-              {f.agency && !facets.agency.some(([a]) => a === f.agency) && <option value={f.agency}>{f.agency} (0)</option>}
-              {facets.agency.map(([a, c]) => (
-                <option key={a} value={a}>{a} ({n(c)})</option>
-              ))}
-            </select>
           </Row>
 
           <Row label="Category">
