@@ -138,24 +138,28 @@ export async function drainQueue(maxJobs = 5, deadlineMs = 50_000): Promise<{ pr
   return { processed, failed };
 }
 
-/** Called by the scheduler every N minutes: enqueue agents whose cron matches the current window. */
-export async function scheduleDue(now = new Date(), windowMinutes = Number(process.env.CRON_WINDOW_MINUTES ?? 15)): Promise<string[]> {
+/**
+ * Called by the scheduler: enqueue each agent's most recent scheduled slot within the look-back window,
+ * unless that slot was already queued. The default window is 24h so a once-a-day tick (Vercel Hobby)
+ * still catches every schedule; frequent ticks are safe because slots are de-duplicated.
+ * Due agents are enqueued in schedule order (e.g. scouts before the daily report).
+ */
+export async function scheduleDue(now = new Date(), windowMinutes = Number(process.env.CRON_WINDOW_MINUTES ?? 1440)): Promise<string[]> {
   const configs = await getAgentConfigs();
-  const queued: string[] = [];
   const existing = await db.list<Job>("jobs");
+  const due: { agentId: string; task: string; slot: string }[] = [];
   for (const def of AGENTS) {
     const cfg = configs[def.id];
     if (!cfg.schedule || cfg.paused || !cfg.enabled) continue;
-    const task = def.tasks[0].id;
     for (let m = 0; m < windowMinutes; m++) {
       const t = new Date(now.getTime() - m * 60_000);
       if (!cronMatches(cfg.schedule, t)) continue;
       const slot = t.toISOString().slice(0, 16);
-      if (existing.some((j) => j.agentId === def.id && (j.input as { slot?: string } | undefined)?.slot === slot)) break;
-      await enqueue(def.id, task, { slot, scheduled: true });
-      queued.push(`${def.id}@${slot}`);
+      if (!existing.some((j) => j.agentId === def.id && (j.input as { slot?: string } | undefined)?.slot === slot)) due.push({ agentId: def.id, task: def.tasks[0].id, slot });
       break;
     }
   }
-  return queued;
+  due.sort((a, b) => a.slot.localeCompare(b.slot));
+  for (const d of due) await enqueue(d.agentId, d.task, { slot: d.slot, scheduled: true });
+  return due.map((d) => `${d.agentId}@${d.slot}`);
 }

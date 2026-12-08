@@ -10,6 +10,6 @@ export async function GET(req: Request) {
   if (!secret) return fail("CRON_SECRET is not configured", 503);
   if (req.headers.get("authorization") !== `Bearer ${secret}`) return fail("unauthorized", 401);
   const queued = await scheduleDue();
-  const drained = await drainQueue(Number(process.env.WORKER_BATCH ?? 4), 240_000);
+  const drained = await drainQueue(Number(process.env.WORKER_BATCH ?? 10), 240_000);
   return ok({ queued, ...drained });
 }

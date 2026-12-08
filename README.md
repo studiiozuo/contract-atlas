@@ -43,7 +43,7 @@ Use **Integrations → Test** to verify each connection.
 
 `/api/cron/tick` enqueues agents whose cron schedule is due and drains the job queue. It requires `Authorization: Bearer $CRON_SECRET`.
 
-- **Vercel:** `vercel.json` calls it every 15 minutes (sub-daily crons need a Pro plan; on Hobby use the local/external worker or run agents manually).
+- **Vercel:** `vercel.json` calls it once a day at 15:30 UTC, which works on the free Hobby plan. Each run looks back 24 hours (`CRON_WINDOW_MINUTES`, default 1440) and queues every agent whose schedule fell in that time, in schedule order, so nothing is missed and nothing runs twice. On Pro you can tick more often by changing the schedule; jobs left over from a run are picked up by the next one.
 - **Anywhere else:** `CRON_SECRET=… APP_URL=https://your-app npm run worker`.
 
 Agents can also be run on demand from Agent Center or an opportunity page. Each agent has a monthly budget, and there's a global cap in Settings.
