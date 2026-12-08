@@ -32,6 +32,10 @@ function sample(p: Partial<Opportunity> & Pick<Opportunity, "id" | "title" | "bu
 }
 
 export function sampleOpportunities(): Opportunity[] {
+  return allSamples().filter((o) => o.buyerType === "defense" || o.buyerType === "federal");
+}
+
+function allSamples(): Opportunity[] {
   return [
     sample({
       id: "sample-001",

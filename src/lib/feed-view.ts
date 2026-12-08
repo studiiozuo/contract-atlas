@@ -101,13 +101,10 @@ export function sizeOf(n: Pick<SamNotice, "title" | "solicitationNumber">): { si
 
 export const SIZE_LABEL: Record<SizeHint, string> = { small: "Quote request (RFQ)", large: "Proposal / bid (RFP, IFB, IDIQ)", unknown: "Method not stated" };
 
-export type Source = "federal" | "defense" | "state" | "local" | "commercial";
+export type Source = "defense" | "federal";
 export const SOURCES: [Source, string][] = [
-  ["federal", "Federal civilian"],
-  ["defense", "Defense"],
-  ["state", "State"],
-  ["local", "City & local"],
-  ["commercial", "Commercial"],
+  ["defense", "Department of Defense"],
+  ["federal", "Civilian agencies"],
 ];
 
 export type ValueBand = "u250" | "u1m" | "u10m" | "o10m" | "none";
@@ -158,7 +155,11 @@ export function parseQuery(sp: Params): FeedQuery {
     cat: SECTORS[one(sp.cat)] ? one(sp.cat) : undefined,
     kind: kind === "product" || kind === "service" ? kind : undefined,
     value: VALUE_BANDS.some(([k]) => k === value) ? (value as ValueBand) : undefined,
-    src: one(sp.src).split(",").filter((x): x is Source => SOURCES.some(([k]) => k === x)),
+    // Department of Defense only unless the URL asks for civilian agencies too.
+    src: (() => {
+      const v = one(sp.src).split(",").filter((x): x is Source => SOURCES.some(([k]) => k === x));
+      return v.length ? v : (["defense"] as Source[]);
+    })(),
     setaside: one(sp.setaside) === "1",
     level: level === "civil" || level === "defense" ? level : undefined,
     agency: one(sp.agency) || undefined,

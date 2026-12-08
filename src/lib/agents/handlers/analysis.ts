@@ -400,7 +400,6 @@ const dailyCycle: Handler = async (_input, ctx) => {
   // Fan out to the scouts via the persistent queue; report runs after they have had time to finish.
   const now = Date.now();
   const plan: [string, string, number][] = [
-    ["federal-scout", "scan", 0],
     ["defense-scout", "scan", 1],
     ["award-intel", "awards", 2],
     ["contract-ops", "review", 2],

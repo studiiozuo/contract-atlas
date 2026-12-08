@@ -45,7 +45,7 @@ export function NewOpportunityButton({ defaultBuyerType }: { defaultBuyerType?: 
         <div className="grid grid-cols-2 gap-2">
           <input name="buyer" required placeholder="Buyer" className={inputCls} />
           <select name="buyerType" defaultValue={defaultBuyerType ?? "federal"} className={inputCls}>
-            {["federal", "defense", "state", "municipal", "corporate", "international"].map((t) => <option key={t}>{t}</option>)}
+            {["defense", "federal"].map((t) => <option key={t}>{t}</option>)}
           </select>
           <select name="verificationClass" defaultValue="prospect_lead" className={inputCls}>
             <option value="verified_open">Verified open solicitation</option>

@@ -152,7 +152,6 @@ const trends: Handler = async (input, ctx) => {
 
 export const intelHandlers = {
   "award-intel": { awards: awardsRefresh },
-  "subcontract-intel": { primes },
   "competitive-intel": { assess: competition },
   "market-forecast": { trends },
 };

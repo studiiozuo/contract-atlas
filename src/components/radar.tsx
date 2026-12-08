@@ -193,7 +193,7 @@ export function Radar({ rows, preset, initialQuery }: { rows: OppRow[]; preset?:
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-line bg-panel p-2">
         <input value={f.q} onChange={set("q")} placeholder="Search title, buyer, solicitation #, NAICS" className={cn(inputCls, "w-64")} />
-        {!preset?.buyerType && sel("Government level", "buyerType", [["federal", "Federal"], ["defense", "Defense"], ["state", "State"], ["municipal", "Municipal"], ["corporate", "Corporate"], ["international", "International"]])}
+        {!preset?.buyerType && sel("Government level", "buyerType", [["defense", "Defense (DoD)"], ["federal", "Federal civilian"]])}
         {sel("Score tier", "tier", ["S", "A", "B", "C", "D", "F"].map((t) => [t, `${t} tier`]))}
         {sel("Eligibility", "eligibility", [["eligible", "Eligible"], ["likely_eligible", "Likely eligible"], ["unverified", "Unverified"], ["ineligible", "Ineligible"]])}
         {sel("Confidence", "confidence", [["High", "High"], ["Medium", "Medium"], ["Low", "Low"]])}

@@ -131,7 +131,7 @@ export async function refreshSamFeed(opts: { force?: boolean } = {}): Promise<Fe
   try {
     for (let page = 0; page < PAGES(); page++) {
       count++;
-      const r = await searchSam({ postedFrom: from, postedTo: to, ptype: "o,k,p,r,s", limit: 1000, offset: page * 1000 });
+      const r = await searchSam({ postedFrom: from, postedTo: to, ptype: "o,k", limit: 1000, offset: page * 1000 });
       total = r.total;
       fetched.push(...r.notices.map(slim));
       if (fetched.length >= total || r.notices.length < 1000) break;

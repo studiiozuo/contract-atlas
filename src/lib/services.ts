@@ -32,7 +32,7 @@ export function blankProfile(): CompanyProfile {
     bondingCapacity: 0,
     pastPerformance: [],
     productionCapacity: "",
-    preferences: { minContractValue: 5000, maxContractValue: 2_000_000, preferredBuyerTypes: ["federal", "state", "municipal", "corporate"], excludeKeywords: [] },
+    preferences: { minContractValue: 5000, maxContractValue: 2_000_000, preferredBuyerTypes: ["defense", "federal"], excludeKeywords: [] },
     updatedAt: new Date().toISOString(),
   };
 }
@@ -80,6 +80,8 @@ export async function listScored(filter?: (o: Opportunity) => boolean): Promise<
   const now = new Date();
   const opps = await db.list<Opportunity>("opportunities");
   return opps
+    // Government contracts only (DoD and federal); leads of other types saved earlier are hidden.
+    .filter((o) => o.buyerType === "defense" || o.buyerType === "federal")
     .filter((o) => (filter ? filter(o) : true))
     .map((opp) => ({ opp, score: scoreOpportunity(opp, profile, scoring, now) }))
     .sort((a, b) => b.score.total - a.score.total);

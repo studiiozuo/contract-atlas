@@ -1,12 +1,8 @@
 import "server-only";
-import { z } from "zod";
 import { db } from "../../db";
-import type { BuyerType, Opportunity, VerificationClass } from "../../types";
+import type { Opportunity } from "../../types";
 import { searchSam, normalizeSamNotice, isDefense, type SamNotice } from "../../sources/sam";
 import { getSamFeed, profileMatch } from "../../sources/feed";
-import { screenRestricted } from "../../sources/restricted";
-import { defaultFinancialInputs } from "../../engine/financial";
-import { structured, webResearch, GUARDRAILS } from "../../ai/claude";
 import { addFinding, profileSummary, type AgentContext, type Handler } from "../context";
 
 /** Merge an imported record into an existing one without clobbering the founder's analysis. */
@@ -136,117 +132,7 @@ const defenseScan: Handler = async (_input, ctx) => {
 };
 
 // ------------------------------------------------------------- web-research scouts
-const LeadSchema = z.object({
-  items: z.array(
-    z.object({
-      title: z.string(),
-      buyer: z.string(),
-      kind: z.enum(["open_solicitation", "supplier_program", "lead"]),
-      state: z.string().nullable(),
-      deadline: z.string().nullable().describe("ISO date YYYY-MM-DD if stated on the source, else null"),
-      sourceUrl: z.string(),
-      summary: z.string(),
-      category: z.string(),
-      solicitationNumber: z.string().nullable(),
-    }),
-  ),
-  notes: z.string(),
-});
-
-async function webScout(ctx: AgentContext, buyerType: BuyerType, brief: string, allowedDomains?: string[]) {
-  const { profile, text } = await profileSummary();
-  const research = await webResearch({
-    system: `You are a procurement research analyst for a small business. ${GUARDRAILS}`,
-    prompt: `${brief}\n\nCompany profile:\n${text}\n\nSearch official procurement sources. For each result note the exact page URL, buyer, title, stated deadline and whether it is an open solicitation, a supplier registration program, or only a lead. Focus on items matching the company's capabilities.`,
-    maxSearches: 6,
-    allowedDomains,
-  });
-  ctx.track(research.usage);
-  const urls = new Set(research.sources.map((s) => s.url));
-  ctx.log("info", `Web research returned ${research.sources.length} source pages`);
-  const { data, usage } = await structured({
-    system: `Extract procurement items from research notes. Only include items whose sourceUrl is one of the ALLOWED URLS exactly. ${GUARDRAILS}`,
-    prompt: `ALLOWED URLS:\n${[...urls].join("\n")}\n\nRESEARCH NOTES:\n${research.text}`,
-    schema: LeadSchema,
-    effort: "low",
-  });
-  ctx.track(usage);
-  let added = 0;
-  let rejected = 0;
-  for (const it of data.items) {
-    if (!urls.has(it.sourceUrl)) {
-      rejected++;
-      continue; // source verification: URL must have been retrieved by the search tool
-    }
-    const cls: VerificationClass = it.kind === "supplier_program" ? "supplier_registration" : "prospect_lead";
-    const id = `web-${Buffer.from(it.sourceUrl + it.title).toString("base64url").slice(0, 24)}`;
-    if (await db.get("opportunities", id)) continue;
-    const now = new Date().toISOString();
-    const screen = screenRestricted(`${it.title} ${it.summary}`);
-    const deadlineOk = it.deadline && !Number.isNaN(Date.parse(it.deadline));
-    const opp: Opportunity = {
-      id,
-      title: it.title,
-      solicitationNumber: it.solicitationNumber ?? undefined,
-      buyer: it.buyer,
-      buyerType,
-      state: it.state ?? undefined,
-      category: it.category,
-      noticeType: it.kind === "supplier_program" ? "supplier_program" : "lead",
-      verificationClass: cls,
-      status: deadlineOk && new Date(it.deadline!) < new Date() ? "closed" : "unknown",
-      deadline: deadlineOk ? new Date(it.deadline!).toISOString() : undefined,
-      description: it.summary,
-      source: "web-research",
-      sourceUrl: it.sourceUrl,
-      discoveredAt: now,
-      discoveredBy: ctx.run.agentId,
-      financial: defaultFinancialInputs(),
-      signals: { competition: "unknown", restricted: screen.restricted, restrictedReason: screen.reason },
-      requirements: [],
-      documents: [],
-      tasks: [{ id: "verify", title: "Verify on the official source", done: false }],
-      pipelineStage: "Discovered",
-      pipelineEnteredAt: now,
-      audit: [{ at: now, actor: ctx.run.agentId, action: "discovered", detail: "Web research lead (unverified)" }],
-    };
-    await db.upsert("opportunities", opp);
-    added++;
-    await addFinding(ctx, {
-      kind: cls === "supplier_registration" ? "supplier_program" : "opportunity",
-      title: it.title,
-      detail: `${it.buyer} · ${cls === "supplier_registration" ? "supplier program (not a contract)" : "unverified lead"}`,
-      opportunityId: id,
-      sources: [{ label: new URL(it.sourceUrl).hostname, url: it.sourceUrl }],
-    });
-  }
-  if (rejected) ctx.log("warn", `Rejected ${rejected} item(s) whose URL was not in the retrieved sources`);
-  void profile;
-  return { output: { added, rejected, notes: data.notes } };
-}
-
-const PRIORITY_STATES = ["California (Cal eProcure)", "Texas (ESBD)", "Florida (MyFloridaMarketPlace)", "New York (Contract Reporter)", "Arizona (APP)", "Nevada (NevadaEPro)", "Washington (WEBS)", "Illinois (BidBuy)"];
-const stateScan: Handler = async (input, ctx) => {
-  const states = (input.states as string[] | undefined) ?? PRIORITY_STATES;
-  return webScout(ctx, "state", `Find currently open state-government bids/solicitations in: ${states.join(", ")}.`);
-};
-const municipalScan: Handler = async (input, ctx) => {
-  const region = String(input.region ?? "the company's service area");
-  return webScout(ctx, "municipal", `Find currently open bids from cities, counties, public school districts, universities, community colleges, public hospitals, transit and airport authorities and utilities in ${region}.`);
-};
-const corporateScan: Handler = async (input, ctx) => {
-  const companies = (input.companies as string[] | undefined) ?? ["Walmart", "Amazon", "Apple", "Microsoft", "Google", "Tesla", "BMW", "Boeing", "Lockheed Martin", "Northrop Grumman", "Disney", "Costco", "Target", "FedEx", "UPS"];
-  return webScout(
-    ctx,
-    "corporate",
-    `Find (a) official supplier registration / supplier diversity programs and (b) any publicly advertised RFPs from: ${companies.join(", ")}. Use only the companies' own websites or their official procurement platforms (SAP Business Network, Coupa, JAGGAER, Oracle). A supplier portal is a supplier_program, not an open solicitation.`,
-  );
-};
-
 export const scoutHandlers = {
   "federal-scout": { scan: federalScan, search: federalKeywordSearch },
   "defense-scout": { scan: defenseScan },
-  "state-scout": { scan: stateScan },
-  "municipal-scout": { scan: municipalScan },
-  "corporate-scout": { scan: corporateScan },
 };

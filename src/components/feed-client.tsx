@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import type { AwardRecord } from "@/lib/types";
-import { GROUPS, SECTORS, SIZE_LABEL, SOURCES, VALUE_BANDS, type Facets, type FeedItem, type FeedQuery } from "@/lib/feed-view";
+import { SECTORS, SIZE_LABEL, SOURCES, VALUE_BANDS, type Facets, type FeedItem, type FeedQuery } from "@/lib/feed-view";
 import { Badge, Btn, Card, Empty, inputCls, cn } from "./ui";
 import { api } from "./client-utils";
 import { ago, date, daysUntil, money } from "@/lib/format";
@@ -15,7 +15,6 @@ export function FeedClient(props: {
   items: FeedItem[];
   shown: number;
   totalStored: number;
-  leadsTotal: number;
   matches: number;
   page: number;
   pages: number;
@@ -59,13 +58,6 @@ export function FeedClient(props: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
 
-  const toggleType = (g: string) => {
-    const cur = new Set(f.types);
-    if (cur.has(g)) cur.delete(g);
-    else cur.add(g);
-    set({ type: [...cur].join(",") || undefined });
-  };
-
   const toggleSrc = (x: string) => {
     const cur = new Set<string>(f.src);
     if (cur.has(x)) cur.delete(x);
@@ -77,28 +69,14 @@ export function FeedClient(props: {
   if (f.q) active.push([`“${f.q}”`, () => { setQ(""); set({ q: undefined }); }]);
   if (f.posted) active.push([f.posted === 1 ? "Posted today" : `Posted in last ${f.posted} days`, () => set({ posted: undefined })]);
   if (f.due) active.push([f.due === "none" ? "No deadline" : `Due within ${f.due} days`, () => set({ due: undefined })]);
-  if (f.types.length) active.push([f.types.join(" / "), () => set({ type: undefined })]);
   if (f.cat) active.push([SECTORS[f.cat], () => set({ cat: undefined })]);
   if (f.kind) active.push([f.kind === "product" ? "Products" : "Services", () => set({ kind: undefined })]);
   if (f.value) active.push([VALUE_BANDS.find(([k]) => k === f.value)![1], () => set({ value: undefined })]);
-  if (f.src.length) active.push([f.src.map((x) => SOURCES.find(([k]) => k === x)![1]).join(" / "), () => set({ src: undefined })]);
+  if (!(f.src.length === 1 && f.src[0] === "defense")) active.push([f.src.map((x) => SOURCES.find(([k]) => k === x)![1]).join(" / "), () => set({ src: undefined })]);
+
   if (f.agency) active.push([f.agency, () => set({ agency: undefined })]);
-  if (f.level) active.push([f.level === "defense" ? "Defense" : "Civilian", () => set({ level: undefined })]);
-  if (f.open) active.push(["Open for bids", () => set({ open: undefined })]);
   if (f.setaside) active.push(["Set-aside", () => set({ setaside: undefined })]);
   if (f.mine) active.push(["Matches my profile", () => set({ mine: undefined })]);
-
-  async function findLeads() {
-    setBusy("leads");
-    setMsg("Researching state, city and commercial buyers… this takes 1–3 minutes.");
-    const scouts = ["state-scout", "municipal-scout", "corporate-scout"];
-    const results = await Promise.allSettled(scouts.map((agentId) => api<{ run: { status: string; output?: { added?: number } } }>("/api/agents/run", "POST", { agentId, task: "scan" })));
-    const added = results.reduce((t, r) => t + (r.status === "fulfilled" ? r.value.run.output?.added ?? 0 : 0), 0);
-    const failed = results.filter((r) => r.status === "rejected" || r.value.run.status !== "succeeded").length;
-    setMsg(`Found ${added} new lead${added === 1 ? "" : "s"}${failed ? ` · ${failed} scout${failed === 1 ? "" : "s"} failed (see AI Agent Center)` : ""}`);
-    setBusy("");
-    router.refresh();
-  }
 
   async function refresh() {
     setBusy("refresh");
@@ -134,7 +112,7 @@ export function FeedClient(props: {
           <span className={cn("h-2 w-2 rounded-full", props.error ? "bg-warn" : props.fetchedAt ? "bg-pos" : "bg-muted")} />
           {props.fetchedAt ? (
             <span suppressHydrationWarning>
-              <b>{n(props.totalStored)}</b> notices posted on SAM.gov {oldest ? `since ${date(oldest)}` : ""} ({props.days.length} of 7 days collected) · updated {ago(props.fetchedAt)}
+              <b>{n(props.totalStored)}</b> solicitations open for bids on SAM.gov, posted {oldest ? `since ${date(oldest)}` : "recently"} ({props.days.length} of 7 days collected) · updated {ago(props.fetchedAt)}
               {props.partial ? ` · last refresh got ${n(props.partial.fetched)} of ${n(props.partial.total)}` : ""}
             </span>
           ) : (
@@ -161,7 +139,6 @@ export function FeedClient(props: {
             <label className={cn("flex items-center gap-1 rounded border px-2 py-1", f.mine ? "border-accent text-accent" : "border-line")} title={props.hasProfile ? "NAICS code or capability keyword from your profile" : "Add NAICS codes or capabilities in Settings first"}>
               <input type="checkbox" checked={f.mine} onChange={(e) => set({ mine: e.target.checked ? "1" : undefined })} disabled={!props.hasProfile} /> Matches my profile ({n(props.matches)})
             </label>
-            <label className="flex items-center gap-1"><input type="checkbox" checked={f.open} onChange={(e) => set({ open: e.target.checked ? "1" : undefined })} /> Open for bids</label>
             <label className="flex items-center gap-1"><input type="checkbox" checked={f.setaside} onChange={(e) => set({ setaside: e.target.checked ? "1" : undefined })} /> Small-business set-aside</label>
             <select value={f.sort} onChange={(e) => set({ sort: e.target.value === "posted" ? undefined : e.target.value })} className={cn(inputCls, "ml-auto w-auto")} aria-label="Sort">
               <option value="posted">Newest first</option>
@@ -188,20 +165,13 @@ export function FeedClient(props: {
             </select>
           </Row>
 
-          <Row label="Source" hint="Federal notices come straight from SAM.gov. State, city & local and commercial items come from the research scouts (AI Agent Center) and are unverified leads until you confirm them on the buyer's site.">
+          <Row label="Agency" hint="Department of Defense is shown by default. Add civilian federal agencies if you want them too.">
             {SOURCES.map(([k, label]) => (
               <button key={k} onClick={() => toggleSrc(k)} className={chip(f.src.includes(k))}>
                 {label} <span className="opacity-70">{n(facets.src[k])}</span>
               </button>
             ))}
           </Row>
-
-          {props.leadsTotal === 0 && (
-            <div className="ml-20 flex flex-wrap items-center gap-2 rounded border border-dashed border-line px-2 py-1.5 text-[11.5px] text-muted">
-              No state, city or commercial leads yet. SAM.gov only covers the federal government; these come from the research scouts, which run on a schedule.
-              <Btn onClick={findLeads} disabled={busy === "leads"} title="Runs the State, Municipal and Corporate scouts now (uses Anthropic credits)">{busy === "leads" ? "Researching…" : "Find leads now"}</Btn>
-            </div>
-          )}
 
           <Row label="Value" hint="A stated value where the notice gives one; otherwise the typical federal award in the same NAICS category over the last 12 months (USAspending). A guide to scale, not the value of the notice.">
             {VALUE_BANDS.map(([k, label]) => (
@@ -211,19 +181,9 @@ export function FeedClient(props: {
             ))}
           </Row>
 
-          <Row label="Opportunity">
-            {GROUPS.map((g) => (
-              <button key={g} onClick={() => toggleType(g)} className={chip(f.types.includes(g))}>
-                {g} <span className="opacity-70">{n(facets.type[g])}</span>
-              </button>
-            ))}
-            <select value={f.level ?? ""} onChange={(e) => set({ level: e.target.value || undefined })} className={cn(inputCls, "w-auto")} aria-label="Buyer">
-              <option value="">Civilian + defense</option>
-              <option value="civil">Civilian agencies</option>
-              <option value="defense">Defense only</option>
-            </select>
+          <Row label="Buyer">
             <select value={f.agency ?? ""} onChange={(e) => set({ agency: e.target.value || undefined })} className={cn(inputCls, "w-auto max-w-64")} aria-label="Agency">
-              <option value="">All agencies</option>
+              <option value="">All {f.src.length === 1 && f.src[0] === "defense" ? "DoD components" : "agencies"}</option>
               {f.agency && !facets.agency.some(([a]) => a === f.agency) && <option value={f.agency}>{f.agency} (0)</option>}
               {facets.agency.map(([a, c]) => (
                 <option key={a} value={a}>{a} ({n(c)})</option>

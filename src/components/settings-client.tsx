@@ -5,7 +5,7 @@ import { SCORE_CATEGORIES, type BuyerType, type CompanyProfile, type Credential,
 import { Badge, Btn, Card, inputCls, cn } from "./ui";
 import { api } from "./client-utils";
 
-const BUYERS: BuyerType[] = ["federal", "defense", "state", "municipal", "corporate", "international"];
+const BUYERS: BuyerType[] = ["defense", "federal"];
 const list = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
 
 function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) {

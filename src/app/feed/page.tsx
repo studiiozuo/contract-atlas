@@ -18,13 +18,13 @@ interface AwardsCache { id: "awards-feed"; fetchedAt: string; key: string; award
 
 /** Recent contract awards from USAspending (history, not open bids). Cached 12h; no key or quota needed. */
 async function recentAwards(keywords: string[], naics: string[]): Promise<AwardsCache> {
-  const key = JSON.stringify([keywords, naics]);
+  const key = JSON.stringify([keywords, naics, "dod"]);
   const cur = await db.get<AwardsCache>("settings", "awards-feed");
   if (cur && cur.key === key && Date.now() - new Date(cur.fetchedAt).getTime() < 12 * 3_600_000) return cur;
   const end = new Date();
   const start = new Date(Date.now() - 90 * 86_400_000);
   try {
-    const awards = await searchAwards({ startDate: start.toISOString().slice(0, 10), endDate: end.toISOString().slice(0, 10), keywords: keywords.length ? keywords : undefined, naics: !keywords.length && naics.length ? naics : undefined }, 40, "Start Date");
+    const awards = await searchAwards({ startDate: start.toISOString().slice(0, 10), endDate: end.toISOString().slice(0, 10), keywords: keywords.length ? keywords : undefined, naics: !keywords.length && naics.length ? naics : undefined, agencyName: "Department of Defense" }, 40, "Start Date");
     const next: AwardsCache = { id: "awards-feed", fetchedAt: new Date().toISOString(), key, awards };
     await db.upsert("settings", next);
     return next;
@@ -38,7 +38,7 @@ const PAGE = 50;
 function typical(bench: Record<string, Benchmark>, naics?: string): FeedItem["value"] {
   const b = naics ? bench[naics] : undefined;
   if (!b) return undefined;
-  return { amount: b.median, low: b.p25, high: b.p75, basis: "typical", note: `Typical federal award in NAICS ${naics}: median of ${b.n} awards in the last 12 months (USAspending), middle half ${money(b.p25, true)}–${money(b.p75, true)}. Not the value of this notice.` };
+  return { amount: b.median, low: b.p25, high: b.p75, basis: "typical", note: `Typical Department of Defense award in NAICS ${naics}: median of ${b.n} DoD awards in the last 12 months (USAspending), middle half ${money(b.p25, true)}–${money(b.p75, true)}. Not the value of this notice.` };
 }
 
 export default async function Feed({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -49,17 +49,20 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
   const caps = profile.capabilities.filter((c) => c.trim().length >= 3).slice(0, 5);
   const awards = await recentAwards(caps, profile.naicsCodes.slice(0, 5));
 
-  const all: FeedItem[] = feed.notices.map((n) => {
+  // Only notices the public can bid on now: solicitations / combined synopses that are active with a future (or no) deadline.
+  const all: FeedItem[] = feed.notices.flatMap((n): FeedItem[] => {
     const o = normalizeSamNotice(n, "live-feed");
     const path = (n.fullParentPathName ?? "").split(".").map((s) => s.trim()).filter(Boolean);
     const size = sizeOf(n);
     const defense = isDefense(n.fullParentPathName ?? "");
     const stated = Number(n.award?.amount);
-    return {
+    if (o.status !== "open" || groupOf(n) !== "Solicitation") return [];
+    return [{
       id: n.noticeId,
       oppId: o.id,
       title: n.title,
-      agency: path[0] ?? "Unknown agency",
+      // For DoD, the component (Army, Navy, Air Force, DLA…) is the useful buyer name.
+      agency: (defense && path[1] ? path[1] : path[0]) ?? "Unknown agency",
       office: path.length > 1 ? path[path.length - 1] : undefined,
       group: groupOf(n),
       setAside: n.typeOfSetAsideDescription ?? n.typeOfSetAside ?? undefined,
@@ -81,38 +84,8 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
       url: n.uiLink ?? `https://sam.gov/opp/${n.noticeId}/view`,
       match: profileMatch(n, profile.naicsCodes, profile.capabilities),
       tracked: tracked.has(o.id),
-    };
+    }];
   });
-  // State, city/local and commercial leads found by the web-research scouts (not on SAM.gov).
-  for (const o of opps) {
-    const source = o.buyerType === "state" ? "state" : o.buyerType === "municipal" ? "local" : o.buyerType === "corporate" ? "commercial" : undefined;
-    if (!source || o.status === "closed" || o.isSample) continue;
-    const pv = o.publishedValue && o.publishedValue.amount > 0 ? o.publishedValue : undefined;
-    all.push({
-      id: o.id,
-      oppId: o.id,
-      title: o.title,
-      agency: o.buyer,
-      group: o.noticeType === "supplier_program" ? "Supplier program" : o.verificationClass === "verified_open" ? "Solicitation" : "Lead",
-      lead: o.noticeType === "supplier_program" ? "supplier_program" : o.verificationClass === "verified_open" ? undefined : "lead",
-      setAside: o.setAside,
-      naics: o.naics,
-      sector: sectorOf(o.naics),
-      size: "unknown",
-      source,
-      value: pv ? { amount: pv.amount, basis: "stated", note: pv.note ?? `Value given by the source (${pv.basis})` } : typical(bench, o.naics),
-      posted: o.postedDate ?? o.discoveredAt,
-      deadline: o.deadline,
-      open: o.status === "open",
-      defense: false,
-      restricted: Boolean(o.signals.restricted),
-      place: o.placeOfPerformance ?? o.state,
-      url: o.sourceUrl ?? `/opportunities/${o.id}`,
-      match: profileMatch({ naicsCode: o.naics, title: o.title }, profile.naicsCodes, profile.capabilities),
-      tracked: true,
-    });
-  }
-
   // Look up typical award sizes for categories not benchmarked yet, after the page is sent.
   const counts = new Map<string, number>();
   for (const i of all) if (i.naics && !bench[i.naics]) counts.set(i.naics, (counts.get(i.naics) ?? 0) + 1);
@@ -126,12 +99,11 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <div>
-      <PageHeader title="Live Feed" sub="Every federal notice posted on SAM.gov in the last 7 days, plus state, city and commercial leads found by the research scouts. Values are stated where the source gives one, otherwise the typical past award for that category. Track a notice to score it and add it to your pipeline." />
+      <PageHeader title="Live Feed" sub="Department of Defense solicitations open to public bidding, from SAM.gov (posted in the last 7 days). Values are stated where the notice gives one, otherwise the typical past DoD award in the same category. Track a notice to score it and add it to your pipeline." />
       <FeedClient
         items={list.slice((page - 1) * PAGE, page * PAGE)}
         shown={list.length}
-        totalStored={feed.notices.length}
-        leadsTotal={all.length - feed.notices.length}
+        totalStored={all.length}
         matches={all.filter((i) => i.match.length).length}
         page={page}
         pages={pages}
@@ -144,7 +116,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
         hasProfile={profile.naicsCodes.length > 0 || profile.capabilities.length > 0}
         awards={awards.awards}
         awardsError={awards.error}
-        awardsBasis={caps.length ? `matching “${caps.join("”, “")}”` : profile.naicsCodes.length ? `in NAICS ${profile.naicsCodes.slice(0, 5).join(", ")}` : "across all contracts"}
+        awardsBasis={caps.length ? `matching “${caps.join("”, “")}”` : profile.naicsCodes.length ? `in NAICS ${profile.naicsCodes.slice(0, 5).join(", ")}` : "across all DoD contracts"}
       />
     </div>
   );
