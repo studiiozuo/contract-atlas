@@ -151,7 +151,8 @@ export function normalizeSamNotice(n: SamNotice, discoveredBy: string, now = new
     noticeType: type,
     // Only active solicitations with a future deadline count as verified open opportunities.
     verificationClass: isOpenType && open ? "verified_open" : "prospect_lead",
-    status: open ? "open" : active ? "unknown" : "closed",
+    // An active flag with a passed response deadline still means responses are closed.
+    status: open ? "open" : "closed",
     postedDate: n.postedDate,
     deadline,
     description: n.description && !n.description.startsWith("http") ? stripHtml(n.description) : "",

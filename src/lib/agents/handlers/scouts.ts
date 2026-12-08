@@ -47,18 +47,23 @@ async function mergeImported(ctx: AgentContext, incoming: Opportunity): Promise<
   return changes.length ? "updated" : "unchanged";
 }
 
-async function samScan(ctx: AgentContext, naicsList: (string | undefined)[], daysBack: number, keep: (o: Opportunity) => boolean) {
+type SamQuery = { naics?: string; title?: string };
+const qLabel = (q: SamQuery) => (q.title ? `"${q.title}"` : `NAICS ${q.naics ?? "any"}`);
+
+async function samScan(ctx: AgentContext, queries: SamQuery[], daysBack: number, keep: (o: Opportunity) => boolean, limit = 200) {
   const to = new Date();
   const from = new Date(Date.now() - daysBack * 86_400_000);
   const stats = { fetched: 0, new: 0, updated: 0, kept: 0 };
-  for (const naics of naicsList) {
-    const { total, notices } = await searchSam({ postedFrom: from, postedTo: to, naics, ptype: "o,k,p,r", limit: 200 });
-    ctx.log("info", `SAM.gov NAICS ${naics ?? "any"}: ${notices.length} of ${total} notices`);
+  const found: { id: string; title: string; buyer: string; deadline?: string; status: string; query: string }[] = [];
+  for (const q of queries) {
+    const { total, notices } = await searchSam({ postedFrom: from, postedTo: to, naics: q.naics, title: q.title, ptype: "o,k,p,r", limit });
+    ctx.log("info", `SAM.gov ${qLabel(q)}: ${notices.length} of ${total} notices`);
     stats.fetched += notices.length;
     for (const n of notices) {
       const opp = normalizeSamNotice(n, ctx.run.agentId);
       if (!keep(opp)) continue;
       stats.kept++;
+      if (!found.some((f) => f.id === opp.id)) found.push({ id: opp.id, title: opp.title, buyer: opp.buyer, deadline: opp.deadline, status: opp.status, query: qLabel(q) });
       const r = await mergeImported(ctx, opp);
       if (r === "new") {
         stats.new++;
@@ -67,7 +72,7 @@ async function samScan(ctx: AgentContext, naicsList: (string | undefined)[], day
       } else if (r === "updated") stats.updated++;
     }
   }
-  return stats;
+  return { ...stats, found };
 }
 
 const federalScan: Handler = async (input, ctx) => {
@@ -75,8 +80,25 @@ const federalScan: Handler = async (input, ctx) => {
   const naics = (input.naics as string[] | undefined) ?? profile.naicsCodes;
   if (!naics.length) ctx.log("warn", "No NAICS codes on the company profile; scanning without a NAICS filter (results will be broad).");
   const exclude = profile.preferences.excludeKeywords.map((k) => k.toLowerCase());
-  const stats = await samScan(ctx, naics.length ? naics.slice(0, 8) : [undefined], Number(input.daysBack ?? 3), (o) => !exclude.some((k) => o.title.toLowerCase().includes(k)));
+  const { found: _found, ...stats } = await samScan(ctx, (naics.length ? naics.slice(0, 8) : [undefined]).map((n) => ({ naics: n })), Number(input.daysBack ?? 3), (o) => !exclude.some((k) => o.title.toLowerCase().includes(k)));
   return { output: stats };
+};
+
+/**
+ * Keyword search: SAM.gov matches each phrase against notice titles over the chosen period (max 1 year).
+ * One SAM.gov request per phrase (basic API keys have a small daily quota), so phrases are capped at 4.
+ * Closed and expired notices are skipped.
+ */
+const federalKeywordSearch: Handler = async (input, ctx) => {
+  const { profile } = await profileSummary();
+  const raw = (input.keywords as string[] | undefined)?.length ? (input.keywords as string[]) : profile.capabilities;
+  const keywords = [...new Set(raw.map((k) => k.trim()).filter((k) => k.length >= 3))].slice(0, 4);
+  if (!keywords.length) throw new Error("Give at least one search phrase (3+ letters), or add capabilities to your profile.");
+  const daysBack = Math.min(364, Math.max(1, Number(input.daysBack ?? 90)));
+  const exclude = profile.preferences.excludeKeywords.map((k) => k.toLowerCase());
+  const out = await samScan(ctx, keywords.map((title) => ({ title })), daysBack, (o) => o.status !== "closed" && !exclude.some((k) => o.title.toLowerCase().includes(k)), 500);
+  ctx.log("info", `Kept ${out.kept} open or undated notices for ${keywords.join(", ")} over the last ${daysBack} days.`);
+  return { output: { ...out, keywords, daysBack, found: out.found.slice(0, 100) } };
 };
 
 // Commercial, non-sensitive categories prioritised for defense buyers.
@@ -84,7 +106,7 @@ const DEFENSE_COMMERCIAL_NAICS = ["315250", "323111", "561210", "541519", "54151
 const defenseScan: Handler = async (input, ctx) => {
   const { profile } = await profileSummary();
   const naics = [...new Set([...profile.naicsCodes, ...DEFENSE_COMMERCIAL_NAICS])].slice(0, 12);
-  const stats = await samScan(ctx, naics, Number(input.daysBack ?? 3), (o) => isDefense(`${o.buyer} ${o.subAgency ?? ""}`));
+  const { found: _found, ...stats } = await samScan(ctx, naics.map((n) => ({ naics: n })), Number(input.daysBack ?? 3), (o) => isDefense(`${o.buyer} ${o.subAgency ?? ""}`));
   return { output: stats };
 };
 
@@ -197,7 +219,7 @@ const corporateScan: Handler = async (input, ctx) => {
 };
 
 export const scoutHandlers = {
-  "federal-scout": { scan: federalScan },
+  "federal-scout": { scan: federalScan, search: federalKeywordSearch },
   "defense-scout": { scan: defenseScan },
   "state-scout": { scan: stateScan },
   "municipal-scout": { scan: municipalScan },
