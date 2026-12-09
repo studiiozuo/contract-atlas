@@ -84,7 +84,8 @@ export function toRow({ opp, score }: ScoredOpportunity): OppRow {
     deadline: opp.deadline,
     discoveredAt: opp.discoveredAt,
     source: opp.source,
-    sourceUrl: opp.sourceUrl,
+    // Older records hold SAM.gov's signed-in workspace link; show the public notice page instead.
+    sourceUrl: opp.sourceUrl?.replace(/^https:\/\/sam\.gov\/workspace\/contract\/opp\//, "https://sam.gov/opp/"),
     lastVerifiedAt: opp.lastVerifiedAt,
     recommendation: score.recommendation,
     pipelineStage: opp.pipelineStage,

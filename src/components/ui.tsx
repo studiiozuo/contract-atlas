@@ -13,24 +13,24 @@ export function cn(...a: (string | false | null | undefined)[]) {
 
 export function Card({ title, action, children, className, href, dense }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; href?: string; dense?: boolean }) {
   return (
-    <section className={cn("rounded-md border border-line bg-panel", className)}>
+    <section className={cn("rounded-lg border border-line bg-panel", className)}>
       {(title || action) && (
-        <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
-          <h2 className="text-[11px] font-semibold uppercase tracking-wider text-muted">{href ? <Link href={href} className="hover:text-accent">{title} ↗</Link> : title}</h2>
+        <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+          <h2 className="text-[15px] font-semibold">{href ? <Link href={href} className="hover:text-accent">{title} <span className="text-[13px] font-normal text-accent">→</span></Link> : title}</h2>
           {action}
         </div>
       )}
-      <div className={dense ? "" : "p-3"}>{children}</div>
+      <div className={dense ? "" : "p-4"}>{children}</div>
     </section>
   );
 }
 
 export function Stat({ label, value, sub, tone, title }: { label: string; value: ReactNode; sub?: ReactNode; tone?: "pos" | "warn" | "neg" | "accent"; title?: string }) {
   return (
-    <div className="rounded-md border border-line bg-panel px-3 py-2.5" title={title}>
-      <div className="text-[10.5px] font-medium uppercase tracking-wider text-muted">{label}</div>
-      <div className={cn("num mt-1 text-xl font-semibold", tone === "pos" && "text-pos", tone === "warn" && "text-warn", tone === "neg" && "text-neg", tone === "accent" && "text-accent")}>{value}</div>
-      {sub && <div className="mt-0.5 text-[11px] text-muted">{sub}</div>}
+    <div className="min-w-0 rounded-lg border border-line bg-panel px-4 py-3" title={title}>
+      <div className="text-[12.5px] font-medium text-muted">{label}</div>
+      <div className={cn("num mt-1 text-[26px] font-semibold leading-tight", tone === "pos" && "text-pos", tone === "warn" && "text-warn", tone === "neg" && "text-neg", tone === "accent" && "text-accent")}>{value}</div>
+      {sub && <div className="mt-1 text-[12px] leading-snug text-muted">{sub}</div>}
     </div>
   );
 }
