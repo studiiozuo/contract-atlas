@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract Atlas Demo</title>
+<meta name="claude:search" content="An interactive demo of Contract Atlas, an app for finding and evaluating federal government contracts, including Department of Defense. A live-feed screen lists real open federal solicitations from SAM.gov with department tabs and agency dropdowns, value, date and category filters, contract values and page numbers; other screens score each opportunity out of 100, model cash flow, track a bid pipeline and re-rank on profile changes. It looks like a dark dashboard with a sidebar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an operator's terminal for one founder deciding which contracts to chase
+   IDEA a trading desk blotter: every row ranked, every number traceable to its reason
+   PICTURE the ranked opportunity board and the profit-vs-capital map, then each deal's cash curve
+   COLOUR charcoal ground, electric blue lead, emerald / amber / red for good, caution, stop
+   TYPE Inter Tight for figures and titles + Inter for text
+   LAYOUT rail + workspace on a laptop; rail becomes a scrolling tab row on a phone, panels stack */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#0e1114);--panel:light-dark(#ffffff,#161a1f);--panel2:light-dark(#f3f5f8,#1d2228);--line:light-dark(#d7dce2,#2a3038);--ink:light-dark(#11151a,#e7eaee);--muted:light-dark(#56616d,#8d97a3);--accent:light-dark(#1764d8,#3d8cff);--pos:light-dark(#0b7d55,#2fcf90);--warn:light-dark(#a86a06,#f2aa35);--neg:light-dark(#c2332a,#ff5d52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100%}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:14px 10px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
+.logo{width:30px;height:30px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 13px "Inter Tight"}
+.brand b{display:block;font:600 15px/1.1 "Inter Tight"}.brand span{font-size:12px;color:var(--muted)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{flex:none;display:block;padding:9px 10px;border-radius:7px;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap}
+nav a:hover{background:var(--panel2);color:var(--ink)}nav a.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.offnote{margin-top:18px;padding:10px;border:1px dashed var(--line);border-radius:8px;font-size:12.5px;color:var(--muted)}
+main{padding:18px max(2.2vw,16px) 40px;max-width:1400px;width:100%}
+.banner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--warn) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:8px;padding:9px 12px;margin-bottom:16px;font-size:13px}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;max-width:72ch}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.two{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em}
+.card .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.kpi .l{font-size:12.5px;color:var(--muted)}.kpi .v{font:600 clamp(22px,2.4vw,28px)/1.15 "Inter Tight";margin:4px 0 2px}.kpi .s{font-size:12.5px;color:var(--muted)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.warn{color:var(--warn)}.mut{color:var(--muted)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:12.5px;font-weight:500;color:var(--muted);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.s{cursor:pointer}th.s:hover{color:var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--panel2)}
+.r{text-align:right}
+.t1{font-weight:600;max-width:340px}.t2{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font:600 12px/1 Inter;padding:4px 6px;border-radius:5px;border:1px solid currentColor;white-space:nowrap}
+.tier{font:700 13px/1 "Inter Tight";padding:5px 7px;border-radius:6px;color:#fff;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px 10px;min-height:40px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:500 14px Inter,sans-serif;min-height:40px;padding:8px 14px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}button.pri{background:var(--accent);border-color:var(--accent);color:#fff}button.on{border-color:var(--accent);color:var(--accent)}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12.5px Inter,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.dist div{display:grid;grid-template-columns:90px minmax(0,1fr) 28px;gap:8px;align-items:center;margin:7px 0}
+.dl li{display:flex;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}.dl{list-style:none;margin:0;padding:0}
+.board{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}
+.col{flex:0 0 232px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;scroll-snap-align:start}
+.col h3{font-size:13.5px;margin:0 0 8px;display:flex;justify-content:space-between}
+.kc{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px;margin-bottom:8px}
+.kc .t1{font-size:13px;margin:6px 0;cursor:pointer}.kc select{width:100%;font-size:14px;min-height:36px;padding:5px 8px}
+.drawer{position:fixed;inset:0;display:none;z-index:10}.drawer.open{display:block}
+.drawer .bk{position:absolute;inset:0;background:rgb(0 0 0/.45)}
+.drawer .pn{position:absolute;top:0;right:0;bottom:0;width:min(880px,100%);background:var(--bg);border-left:1px solid var(--line);overflow-y:auto;padding:18px max(2vw,16px) 40px}
+.dial{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.ring{width:112px;height:112px}
+.comp{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 64px;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.comp .ex{grid-column:2/4;font-size:12.5px;color:var(--muted)}
+.gates li{margin:4px 0}
+.fin{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fin label{font-size:12.5px;color:var(--muted);display:grid;gap:3px}.fin input{width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.out div{background:var(--panel2);border-radius:8px;padding:8px 10px}.out b{display:block;font:600 18px "Inter Tight";white-space:nowrap}.out span{font-size:12.5px;color:var(--muted)}
+.w{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:10px;align-items:center;margin:6px 0}
+.w input[type=range]{accent-color:var(--accent);min-height:30px;padding:0;background:none;border:0}
+.chk{display:flex;gap:8px;align-items:center;min-height:36px}
+.chk input{min-height:auto;width:18px;height:18px}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.shell{grid-template-columns:minmax(0,1fr)}aside{position:sticky;height:auto;z-index:5;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:2px 4px 8px}nav{flex-direction:row;overflow-x:auto}.offnote{display:none}.comp{grid-template-columns:minmax(0,1fr) 64px}.comp .bar{grid-column:1/3;grid-row:2}.comp .ex{grid-column:1/3}.dial{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}.stack td.t{display:block;text-align:left}.stack td.t::before{content:none}}
+@media(prefers-reduced-motion:no-preference){.drawer.open .pn{animation:in .18s ease-out}@keyframes in{from{transform:translateX(24px);opacity:.4}}}
+
+/* Live Feed */
+.ftabs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.ftab{position:relative}
+.ftab .t{display:flex;align-items:center;gap:4px;padding:9px 12px;border-bottom:2px solid transparent;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.ftab .t.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.ftab button{border:0;background:none;padding:0;min-height:0;color:inherit;font:inherit;cursor:pointer}
+.ftab .car{padding:2px 5px;border-radius:4px}.ftab .car:hover{background:var(--panel2)}
+.ftab small{font-size:11px;opacity:.7;margin-left:3px}
+.menu{position:absolute;top:100%;left:0;z-index:20;margin-top:4px;width:280px;max-height:320px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;box-shadow:0 12px 30px rgb(0 0 0/.25)}
+.menu.r{left:auto;right:0}
+.menu button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px;border-radius:5px;min-height:0;font-size:13px;color:var(--ink)}
+.menu button:hover{background:var(--panel2)}.menu button.on{color:var(--accent)}.menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.menu span{color:var(--muted);font-size:11.5px}
+@media(max-width:640px){.menu,.menu.r{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;max-height:60vh}}
+.fpanel{display:grid;gap:8px;font-size:13px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.frow>b{width:74px;flex:none;font-size:11px;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.chip{border:1px solid var(--line);background:none;border-radius:6px;padding:5px 9px;min-height:0;font-size:12.5px;color:var(--muted)}
+.chip.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.chip small{opacity:.7;margin-left:3px}
+.fitem{display:grid;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:8px}
+.fi-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+.fi-dept{font-weight:600;letter-spacing:.03em;text-transform:uppercase;font-size:10.5px;color:var(--accent)}
+.fitem h3{margin:4px 0 2px;font-size:15.5px;line-height:1.35;font-weight:600}
+.fi-ag{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.fi-tags .tag{font-size:11px;padding:3px 6px}
+.fi-stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9px;overflow:hidden;align-self:start}
+.fi-stats>div{padding:9px 11px;min-width:0}.fi-stats>div+div{border-left:1px solid var(--line)}
+.fitem .lab{font-size:10px;color:var(--muted);letter-spacing:.05em;font-weight:600}
+.fitem .val{font:600 19px/1.2 "Inter Tight",Inter,sans-serif;margin-top:2px}
+.fitem .dd{font-weight:600;font-size:14px;margin-top:3px}
+.fitem .mt{font-size:11.5px;color:var(--muted)}
+.fi-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.src{font-size:12.5px;color:var(--accent);text-decoration:none;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.src:hover{text-decoration:underline}.src.vs{color:var(--muted);font-weight:400}@media(max-width:420px){.src.vs{display:none}}
+.fi-foot button{white-space:nowrap;min-height:36px;padding:6px 14px;font-size:13px}
+@media(min-width:900px){.fitem{grid-template-columns:minmax(0,1fr) 300px;column-gap:22px;padding:16px 18px}.fi-foot{grid-column:1/-1}}
+.ftoggle{display:none}.fmore{display:grid;gap:8px}.ftab{flex:none}.tag.mutd{color:var(--muted);border-color:var(--line)}
+@media(max-width:640px){.ftabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:-4px;margin-right:-4px}.ftabs::-webkit-scrollbar{display:none}
+ .ftoggle{display:inline-flex}.fmore:not(.open){display:none}.fpanel #fsearch{max-width:none!important}.frow>b{width:100%}.fpanel select{flex:1 1 auto}}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:12px}
+.pager button{min-width:38px;min-height:34px;padding:4px 10px;font-size:12.5px}.pager button[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.frow label{display:flex;align-items:center;gap:6px;white-space:nowrap}.frow label input{width:auto;min-height:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;font-size:13px;z-index:50;max-width:90vw}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><div class="logo">CA</div><div><b>Contract Atlas</b><span>Discover. Analyze. Acquire.</span></div></div>
+    <nav id="nav">
+      <a href="#feed">Live Feed</a>
+      <a href="#command">Command Center</a>
+      <a href="#radar">Opportunity Radar</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#financial">Financial</a>
+      <a href="#profile">Profile &amp; scoring</a>
+    </nav>
+    <div class="offnote">Off in this demo: automatic SAM.gov refresh (the feed is a snapshot), the AI agents, Proposal Studio, supplier network and contract operations. They run in the full app.</div>
+  </aside>
+  <main>
+    <div class="banner"><span>Live Feed shows real SAM.gov solicitations (a snapshot). The other screens use fictional sample contracts and a fictional company. Filters and scores use the real Contract Atlas code in your browser. Your edits stay in this browser only.</span><button id="reset">Reset demo</button></div>
+    <div id="view">Loading…</div>
+  </main>
+</div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Opportunity detail"><div class="bk" id="bk"></div><div class="pn" id="pn"></div></div>
+<script>/*ENGINE*/</script>
+<script>
+{
+const A = window.Atlas;
+const KEY = "atlas-demo-v1";
+const CLS = { verified_open: ["Verified open", "pos"], supplier_registration: ["Supplier registration", "warn"], prospect_lead: ["Prospect lead", "warn"], predicted: ["Predicted", "mut"] };
+const BT = { federal: "Federal civilian", defense: "Defense" };
+const ELIG = { eligible: ["Eligible", "pos"], likely_eligible: ["Likely eligible", "pos"], unverified: ["Unverified", "warn"], ineligible: ["Ineligible", "neg"] };
+const TIERC = { S: "var(--pos)", A: "var(--pos)", B: "var(--accent)", C: "var(--warn)", D: "var(--neg)", F: "var(--neg)" };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const money = (n, c = true) => { if (n === null || n === undefined || Number.isNaN(n)) return "—"; const a = Math.abs(n); if (c && a >= 1000) { const [d, s] = a >= 1e9 ? [1e9, "B"] : a >= 1e6 ? [1e6, "M"] : [1e3, "K"]; const v = Math.round((a / d) * 10) / 10; return (n < 0 ? "−" : "") + "$" + (Number.isInteger(v) ? v : v.toFixed(1)) + s; } return (n < 0 ? "−" : "") + "$" + Math.round(a).toLocaleString("en-US"); };
+const pct = (n, d = 0) => (n === null || n === undefined || !Number.isFinite(n) ? "—" : (n * 100).toFixed(d) + "%");
+const dt = (s) => (s ? new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "—");
+const days = (s) => (s ? Math.ceil((new Date(s) - Date.now()) / 864e5) : null);
+const tierTag = (r) => `<span class="tier" style="background:${TIERC[r.tier]}">${Math.round(r.total)} · ${r.tier}</span>`;
+const tag = ([l, c]) => `<span class="tag ${c}">${esc(l)}</span>`;
+
+const defaultProfile = () => ({ id: "demo", name: "Demo Supply Co.", entityType: "LLC", location: "Austin, TX", state: "TX", industries: ["Promotional products", "Printing", "Web services"], naicsCodes: ["339999", "323111", "315250", "541511"], productsServices: "Branded merchandise, print and web work", capabilities: ["promotional products", "printing", "embroidery", "screen printing", "website design", "accessibility"], availableCash: 60000, maxWorkingCapital: 45000, employees: 2, supplierRelationships: ["Two decorated-apparel shops", "One commercial printer"], serviceArea: ["NATIONWIDE"], designations: [{ name: "SBA", verified: true }, { name: "WOSB", verified: false }], certifications: [], samRegistered: { name: "SAM.gov registration", verified: true }, insurance: { generalLiability: 1000000, professionalLiability: 0, verified: true }, bondingCapacity: 0, pastPerformance: [], productionCapacity: "Up to 20,000 decorated units per month through partners", preferences: { minContractValue: 5000, maxContractValue: 2000000, preferredBuyerTypes: ["defense", "federal"], excludeKeywords: [] }, updatedAt: "" });
+const defaultWeights = () => Object.fromEntries(A.SCORE_CATEGORIES.map((c) => [c.key, c.max]));
+
+let S = { profile: defaultProfile(), weights: defaultWeights(), margin: 0.25, edits: {}, sort: ["score", -1], f: { q: "", bt: "", cls: "", tier: "", act: false }, open: null, sc: "base" };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ profile: S.profile, weights: S.weights, margin: S.margin, edits: S.edits })); } catch {} };
+
+
+// ---------- Live Feed (real SAM.gov notices from live.json, filtered by the app's own feed code) ----------
+let FEED = [];
+let LIVE = null, LIVE_ERR = "";
+const matchOf = (t, naics) => { const n = naics || "", l = t.toLowerCase(); if (S.profile.naicsCodes.some((c) => c && n.startsWith(c))) return [`NAICS ${n}`]; const c = S.profile.capabilities.find((c) => c.trim().length >= 3 && l.includes(c.trim().toLowerCase())); return c ? [`“${c.trim()}”`] : []; };
+function buildFeed() { FEED = LIVE ? LIVE.items.map((i) => ({ ...i, match: matchOf(i.title, i.naics), tracked: false })) : []; }
+async function loadLive() {
+  try { const r = await fetch("live.json"); if (!r.ok) throw new Error("HTTP " + r.status); LIVE = await r.json(); LIVE_ERR = ""; }
+  catch (e) { LIVE_ERR = String(e && e.message || e); }
+  buildFeed(); if (!location.hash || location.hash === "#feed") render();
+}
+const FQ0 = () => ({ q: "", open: false, types: [], src: [], setaside: false, mine: false, sort: "posted", page: 1, per: 50 });
+let FQ = FQ0(), MENU = null, TRACKED = {}, FOPEN = false;
+const SHORTD = { "Department of Defense": "Defense", "Department of Veterans Affairs": "Veterans Affairs", "Department of Homeland Security": "Homeland Security", "Department of Health and Human Services": "Health & Human Services", "General Services Administration": "GSA" };
+const shortD = (d) => SHORTD[d] ?? d.replace(/^Department of (the )?/, "");
+const chip = (on, label, count, attrs) => `<button class="chip ${on ? "on" : ""}" ${attrs}>${esc(label)}${count !== undefined ? `<small>${count.toLocaleString("en-US")}</small>` : ""}</button>`;
+function feed() {
+  const now = Date.now();
+  const list = A.sortItems(FEED.filter((i) => A.passes(i, FQ, now)), FQ.sort);
+  const listed = list.slice(0, 1000), pages = Math.max(1, Math.ceil(listed.length / FQ.per));
+  FQ.page = Math.min(FQ.page, pages);
+  const items = listed.slice((FQ.page - 1) * FQ.per, FQ.page * FQ.per);
+  const fc = A.facetCounts(FEED, FQ, now);
+  const total = fc.dept.reduce((t, d) => t + d.count, 0);
+  let tabs = fc.dept.slice(0, 6);
+  if (FQ.dept && !tabs.some((t) => t.name === FQ.dept)) tabs = [...tabs.slice(0, 5), fc.dept.find((d) => d.name === FQ.dept) || { name: FQ.dept, count: 0, subs: [] }];
+  const more = fc.dept.filter((d) => !tabs.some((t) => t.name === d.name));
+  const tabH = `<div class="ftabs" role="tablist" aria-label="Departments">
+    <div class="ftab"><div class="t ${!FQ.dept ? "on" : ""}"><button data-dept="">All departments<small>${total}</small></button></div></div>
+    ${tabs.map((d) => `<div class="ftab"><div class="t ${FQ.dept === d.name ? "on" : ""}"><button data-dept="${esc(d.name)}" title="${esc(d.name)}">${esc(shortD(d.name))}<small>${d.count}</small></button>${d.subs.length ? `<button class="car" data-menu="${esc(d.name)}" aria-label="Agencies in ${esc(d.name)}" aria-expanded="${MENU === d.name}">▾</button>` : ""}</div>
+      ${MENU === d.name ? `<div class="menu" role="menu"><button data-dept="${esc(d.name)}" class="${FQ.dept === d.name && !FQ.sub ? "on" : ""}">All of ${esc(shortD(d.name))}<span>${d.count}</span></button><hr>${d.subs.map(([s, c]) => `<button data-dept="${esc(d.name)}" data-sub="${esc(s)}" class="${FQ.sub === s ? "on" : ""}">${esc(s)}<span>${c}</span></button>`).join("")}</div>` : ""}</div>`).join("")}
+    ${more.length ? `<div class="ftab"><div class="t"><button data-menu="__more" aria-expanded="${MENU === "__more"}">More departments ▾</button></div>${MENU === "__more" ? `<div class="menu r" role="menu">${more.map((d) => `<button data-dept="${esc(d.name)}">${esc(d.name)}<span>${d.count}</span></button>`).join("")}</div>` : ""}</div>` : ""}
+    ${FQ.sub ? `<span class="chip on" style="margin:0 0 6px 6px">${esc(FQ.sub)} <button data-dept="${esc(FQ.dept)}" aria-label="Show the whole department" style="border:0;background:none;padding:0;min-height:0;color:inherit">✕</button></span>` : ""}
+  </div>`;
+  const cats = Object.entries(A.SECTORS).filter(([k]) => fc.cat[k]).sort((a, b) => (fc.cat[b[0]] || 0) - (fc.cat[a[0]] || 0));
+  const nAct = [FQ.posted, FQ.due, FQ.value, FQ.kind, FQ.cat, FQ.mine, FQ.setaside].filter(Boolean).length;
+  const panel = `<div class="card fpanel">
+    <div class="frow"><input id="fsearch" value="${esc(FQ.q)}" placeholder="Search titles, places, keywords…" style="flex:1 1 200px;max-width:340px" aria-label="Search the feed">
+      <button class="ftoggle" data-ftoggle aria-expanded="${FOPEN}">Filters${nAct ? ` (${nAct})` : ""} ${FOPEN ? "▴" : "▾"}</button>
+      <select data-fs="sort" aria-label="Sort" style="margin-left:auto"><option value="posted">Newest first</option><option value="due" ${FQ.sort === "due" ? "selected" : ""}>Deadline soonest</option><option value="value" ${FQ.sort === "value" ? "selected" : ""}>Largest value</option></select></div>
+    <div class="fmore ${FOPEN ? "open" : ""}">
+    <div class="frow"><label><input type="checkbox" data-fk="mine" ${FQ.mine ? "checked" : ""}> Matches my profile (${FEED.filter((i) => i.match.length).length})</label>
+      <label><input type="checkbox" data-fk="setaside" ${FQ.setaside ? "checked" : ""}> Small-business set-aside</label></div>
+    <div class="frow"><b>DATE</b><select data-fs="posted" aria-label="Posted within"><option value="">Posted: any time (7 days)</option>${[[1, "Posted today"], [2, "Since yesterday"], [3, "Last 3 days"], [7, "Last 7 days"]].map(([v, l]) => `<option value="${v}" ${FQ.posted === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <select data-fs="due" aria-label="Due within"><option value="">Deadline: any</option>${[["7", "Due within 7 days"], ["14", "Due within 14 days"], ["30", "Due within 30 days"], ["60", "Due within 60 days"], ["none", "No deadline listed"]].map(([v, l]) => `<option value="${v}" ${FQ.due === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    <div class="frow"><b title="Stated value where the notice gives one; otherwise the typical past award in the same category">VALUE ⓘ</b>${A.VALUE_BANDS.map(([k, l]) => chip(FQ.value === k, l, fc.value[k] || 0, `data-fv="${k}"`)).join("")}</div>
+    <div class="frow"><b>CATEGORY</b>${chip(FQ.kind === "product", "Products", fc.kind.product || 0, `data-fkind="product"`)}${chip(FQ.kind === "service", "Services", fc.kind.service || 0, `data-fkind="service"`)}
+      <select data-fs="cat" aria-label="Industry"><option value="">All industries</option>${cats.map(([k, v]) => `<option value="${k}" ${FQ.cat === k ? "selected" : ""}>${esc(v)} (${fc.cat[k]})</option>`).join("")}</select></div>
+    </div>
+  </div>`;
+  const showing = list.length ? `Showing ${(FQ.page - 1) * FQ.per + 1}–${Math.min(FQ.page * FQ.per, listed.length)} of ${listed.length.toLocaleString("en-US")}${list.length > listed.length ? ` (first 1,000 of ${list.length.toLocaleString("en-US")} matches)` : " matches"}` : "0 matches";
+  const head = `<div class="frow" style="margin-top:10px;font-size:12.5px;color:var(--muted)"><span>${showing}</span><label style="margin-left:auto">Per page <select data-fs="per" aria-label="Contracts per page">${[25, 50, 100].map((v) => `<option ${FQ.per === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>`;
+  const SHORTSA = (x) => /veteran/i.test(x) ? "SDVOSB set-aside" : /8\(a\)/i.test(x) ? "8(a) set-aside" : /women/i.test(x) ? "WOSB set-aside" : /hubzone/i.test(x) ? "HUBZone set-aside" : "Small business set-aside";
+  const rows = items.map((i) => { const d = days(i.deadline); const tr = TRACKED[i.id]; const typ = i.value?.basis === "typical"; return `<article class="fitem">
+      <div class="fi-main"><div class="fi-top"><span class="fi-dept">${esc(shortD(i.dept || (i.defense ? "Department of Defense" : i.agency)))}</span><span>Posted ${dt(i.posted)}</span></div>
+        <h3>${esc(i.title)}</h3><div class="fi-ag" title="${esc(i.agency)} · ${esc(i.office)}">${esc(i.agency)} · ${esc(i.office)}</div>
+        <div class="fi-tags">${i.setAside ? `<span class="tag warn" title="${esc(i.setAside)}">${esc(SHORTSA(i.setAside))}</span>` : `<span class="tag mutd">Open to all</span>`}${i.match.length ? `<span class="tag pos" title="${esc(i.match.join(", "))}">Fits you</span>` : ""}${i.restricted ? `<span class="tag neg" title="Mentions controlled or classified material: excluded from AI processing">Restricted: no AI</span>` : ""}</div>
+        <div class="mt" style="margin-top:7px">${esc([A.SECTORS[i.sector], i.place].filter(Boolean).join(" · "))}</div></div>
+      <div class="fi-stats"><div title="${esc(i.value?.note || "SAM.gov notice gives no value, and too few past awards in this category to estimate one")}"><div class="lab">${typ ? "TYPICAL AWARD ⓘ" : "VALUE"}</div>${i.value ? `<div class="val">${typ ? "≈ " : ""}${money(i.value.amount)}</div><div class="mt">${i.value.low ? `${money(i.value.low)}–${money(i.value.high)}` : typ ? "past awards" : "stated on notice"}</div>` : `<div class="dd mt">Not published</div>`}</div>
+        <div><div class="lab">DUE</div>${i.deadline ? `<div class="dd ${d <= 7 ? "warn" : ""}">${dt(i.deadline)}</div><div class="mt ${d <= 7 ? "warn" : ""}">${d} day${d === 1 ? "" : "s"} left</div>` : `<div class="dd mt">No date</div>`}</div></div>
+      <div class="fi-foot"><span style="display:flex;gap:12px;min-width:0;align-items:baseline"><a class="src" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" title="${esc(i.solNumber ? "Solicitation " + i.solNumber + " on SAM.gov" : "The original notice on SAM.gov")}">View on SAM.gov ↗</a>${typ ? `<a class="src vs" href="https://www.usaspending.gov/search" target="_blank" rel="noopener noreferrer" title="Typical award = median of past federal awards in this NAICS category, from USAspending.gov">Value: USAspending ↗</a>` : ""}</span>
+        <button class="${tr ? "" : "pri"}" data-track="${i.id}">${tr ? "Tracked ✓" : "Track & score"}</button></div></article>`; }).join("");
+  const nums = [...new Set([1, FQ.page - 2, FQ.page - 1, FQ.page, FQ.page + 1, FQ.page + 2, pages])].filter((p) => p >= 1 && p <= pages).sort((a, b) => a - b);
+  const pager = pages > 1 ? `<nav class="pager" aria-label="Pages"><button data-page="${FQ.page - 1}" ${FQ.page <= 1 ? "disabled" : ""}>← Prev</button>${nums.map((p, k) => (k && p - nums[k - 1] > 1 ? `<span class="mut" style="align-self:center">…</span>` : "") + `<button data-page="${p}" ${p === FQ.page ? 'aria-current="page"' : ""}>${p}</button>`).join("")}<button data-page="${FQ.page + 1}" ${FQ.page >= pages ? "disabled" : ""}>Next →</button></nav>` : "";
+  return `<h1>Live Feed</h1><p class="sub">${LIVE ? `Real solicitations open for bids on SAM.gov, Department of Defense and civilian agencies. Pulled ${new Date(LIVE.fetchedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} from the ${LIVE.pulled.toLocaleString("en-US")} newest of ${LIVE.totalOnSam.toLocaleString("en-US")} notices posted this week. A snapshot: the full app refreshes on its own.` : LIVE_ERR ? `<b class="warn">Couldn’t load the SAM.gov data (${esc(LIVE_ERR)}).</b>` : "Loading real notices from SAM.gov…"}</p>
+    ${tabH}${panel}${head}${rows || `<div class="card mut" style="margin-top:8px;text-align:center">Nothing matches these filters.</div>`}${pager}`;
+}
+function setFQ(patch, keepPage) { Object.assign(FQ, patch); if (!keepPage) FQ.page = 1; MENU = null; render(); }
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+document.addEventListener("click", (e) => {
+  if (location.hash && location.hash !== "#feed") return;
+  const t = e.target.closest("button"); 
+  if (!t) { if (MENU && !e.target.closest(".menu")) { MENU = null; render(); } return; }
+  if (t.dataset.menu !== undefined) { MENU = MENU === t.dataset.menu ? null : t.dataset.menu; render(); }
+  else if (t.dataset.dept !== undefined) setFQ({ dept: t.dataset.dept || undefined, sub: t.dataset.sub || undefined });
+  else if (t.dataset.fv) setFQ({ value: FQ.value === t.dataset.fv ? undefined : t.dataset.fv });
+  else if (t.hasAttribute("data-ftoggle")) { FOPEN = !FOPEN; render(); }
+  else if (t.dataset.fkind) setFQ({ kind: FQ.kind === t.dataset.fkind ? undefined : t.dataset.fkind });
+  else if (t.dataset.page) { FQ.page = +t.dataset.page; render(); document.querySelector(".ftabs")?.scrollIntoView({ block: "start" }); }
+  else if (t.dataset.track) { TRACKED[t.dataset.track] = true; render(); toast("In the full app this adds the contract to your pipeline and scores it."); }
+}, true);
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.dataset.fs) { const v = t.value; setFQ({ [t.dataset.fs]: v === "" ? undefined : ["posted", "per"].includes(t.dataset.fs) ? +v : v }); }
+  else if (t.dataset.fk) setFQ({ [t.dataset.fk]: t.checked });
+});
+let fqTimer;
+document.addEventListener("input", (e) => { if (e.target.id !== "fsearch") return; clearTimeout(fqTimer); const v = e.target.value; fqTimer = setTimeout(() => { setFQ({ q: v }); const n = document.getElementById("fsearch"); n.focus(); n.setSelectionRange(v.length, v.length); }, 300); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && MENU) { MENU = null; render(); } });
+
+let BASE = [];
+let scored = [];
+function rescore() {
+  const sp = { id: "demo", name: "Demo", weights: A.normalizeWeights(S.weights), targetMargin: S.margin, updatedAt: "" };
+  scored = BASE.map((b) => {
+    const e = S.edits[b.id] || {};
+    const o = { ...b, pipelineStage: e.stage || b.pipelineStage, financial: { ...b.financial, ...(e.fin || {}) } };
+    return { o, r: A.scoreOpportunity(o, S.profile, sp, new Date()) };
+  });
+}
+const ed = (id) => (S.edits[id] = S.edits[id] || {});
+
+function kpi(l, v, s, c = "") { return `<div class="card kpi"><div class="l">${l}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`; }
+
+function command() {
+  const live = scored.filter((x) => x.o.status !== "closed");
+  const act = live.filter((x) => x.r.actionable && x.o.verificationClass === "verified_open");
+  const known = act.filter((x) => x.r.financial.costsKnown);
+  const hi = act.filter((x) => ["S", "A", "B"].includes(x.r.tier));
+  const top = [...live].sort((a, b) => b.r.total - a.r.total).slice(0, 6);
+  const best = top[0];
+  const soon = live.filter((x) => (days(x.o.deadline) ?? -1) >= 0).sort((a, b) => new Date(a.o.deadline) - new Date(b.o.deadline));
+  const by = {}; live.forEach((x) => (by[x.o.buyerType] = (by[x.o.buyerType] || 0) + 1));
+  const maxBy = Math.max(1, ...Object.values(by));
+  return `<div class="head"><div><h1>${best ? esc(best.o.title.replace("[SAMPLE] ", "")) + " leads the board at " + Math.round(best.r.total) : "No opportunities"}</h1><p class="sub">${act.length} actionable verified-open opportunities for ${esc(S.profile.name.replace(/\.$/, ""))}. Pipeline figures are estimates and are kept apart from booked revenue.</p></div></div>
+  <div class="grid kpis">
+    ${kpi("Actionable, verified open", act.length, `${live.filter((x) => x.o.verificationClass === "verified_open").length} verified open in total`)}
+    ${kpi("High priority (S–B)", hi.length, "no blocking gates", hi.length ? "pos" : "")}
+    ${kpi("Attainable revenue", money(act.reduce((a, x) => a + x.r.financial.revenue, 0)), "actionable, modelled")}
+    ${kpi("Potential profit", money(known.reduce((a, x) => a + Math.max(0, x.r.financial.contributionProfit), 0)), "where costs are known", "pos")}
+    ${kpi("Peak capital needed", money(act.reduce((a, x) => a + x.r.financial.peakWorkingCapital, 0)), `vs ${money(S.profile.availableCash)} cash on hand`)}
+    ${kpi("Booked revenue", "$0", "no awards recorded in the demo")}
+  </div>
+  <div class="grid two" style="margin-top:12px">
+    <div class="card"><h2>Top-ranked opportunities</h2><div class="scroll">${table(top, true)}</div></div>
+    <div class="grid">
+      <div class="card"><h2>Profit against peak capital</h2><div class="fig" id="scatter" style="min-height:260px"></div><p class="note">Blue dots are actionable; hover a dot for its name. Anything right of the dashed line needs more cash than you have. Deals needing over 2.5× your cash are counted off scale.</p></div>
+    </div>
+  </div>
+  <div class="grid two" style="margin-top:12px">
+    <div class="card"><h2>Upcoming deadlines</h2><ul class="dl">${soon.map((x) => `<li data-id="${x.o.id}"><span>${esc(x.o.title)}<br><span class="t2">${esc(x.o.buyer)}</span></span><span class="num ${days(x.o.deadline) <= 10 ? "warn" : ""}">${dt(x.o.deadline)} · ${days(x.o.deadline)}d</span></li>`).join("")}</ul></div>
+    <div class="card"><h2>Open opportunities by government level</h2><div class="dist">${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><span>${BT[k]}</span><div class="bar"><i style="width:${(v / maxBy) * 100}%;background:var(--accent)"></i></div><span class="num r">${v}</span></div>`).join("")}</div><p class="note">Supplier registrations and predicted recompetes are counted, but they are never shown as open solicitations.</p></div>
+  </div>`;
+}
+
+function table(rows, compact) {
+  const cols = compact ? [["score", "Score"], ["title", "Opportunity"], ["profit", "Est. profit", 1], ["cap", "Peak capital", 1], ["deadline", "Deadline"]] : [["score", "Score"], ["title", "Opportunity"], ["cls", "Class"], ["value", "Published value", 1], ["profit", "Est. profit", 1], ["cap", "Peak capital", 1], ["elig", "Eligibility"], ["deadline", "Deadline"]];
+  const cell = (k, { o, r }) => {
+    const f = r.financial;
+    if (k === "score") return `<td>${tierTag(r)}<div class="t2">${r.confidenceLabel} conf.</div></td>`;
+    if (k === "title") return `<td class="t"><div class="t1">${esc(o.title)}</div><div class="t2">${esc(o.buyer)} · ${BT[o.buyerType]}</div><div class="t2">${esc(r.recommendation)}</div></td>`;
+    if (k === "cls") return `<td>${tag(CLS[o.verificationClass])}</td>`;
+    if (k === "value") return `<td class="r num">${money(o.publishedValue?.amount)}<div class="t2">${esc(o.publishedValue?.basis || "")}</div></td>`;
+    if (k === "profit") return `<td class="r num ${!f.costsKnown ? "mut" : f.contributionProfit >= 0 ? "pos" : "neg"}">${f.costsKnown ? money(f.contributionProfit) : "unknown"}</td>`;
+    if (k === "cap") return `<td class="r num">${money(f.peakWorkingCapital)}</td>`;
+    if (k === "elig") return `<td>${tag(ELIG[r.eligibility])}</td>`;
+    if (k === "deadline") { const d = days(o.deadline); return `<td class="num ${d !== null && d < 0 ? "mut" : d !== null && d <= 10 ? "warn" : ""}">${dt(o.deadline)}${d !== null && d >= 0 ? ` · ${d}d` : ""}</td>`; }
+  };
+  return `<table class="stack"><thead><tr>${cols.map(([k, l, r]) => `<th class="${compact ? "" : "s"} ${r ? "r" : ""}" data-k="${k}">${l}${!compact && S.sort[0] === k ? (S.sort[1] < 0 ? " ↓" : " ↑") : ""}</th>`).join("")}</tr></thead><tbody>${rows.map((x) => `<tr class="row" data-id="${x.o.id}">${cols.map(([k]) => cell(k, x)).join("")}</tr>`).join("") || `<tr><td colspan="8" class="mut">Nothing matches these filters.</td></tr>`}</tbody></table>`;
+}
+
+function radar() {
+  const f = S.f, q = f.q.toLowerCase();
+  const key = { score: (x) => x.r.total, title: (x) => x.o.title, cls: (x) => x.o.verificationClass, value: (x) => x.o.publishedValue?.amount ?? -1, profit: (x) => (x.r.financial.costsKnown ? x.r.financial.contributionProfit : -1e12), cap: (x) => x.r.financial.peakWorkingCapital, elig: (x) => x.r.eligibility, deadline: (x) => (x.o.deadline ? new Date(x.o.deadline).getTime() : 9e15) }[S.sort[0]];
+  const rows = scored.filter((x) => (!q || (x.o.title + x.o.buyer + (x.o.naics || "") + (x.o.solicitationNumber || "")).toLowerCase().includes(q)) && (!f.bt || x.o.buyerType === f.bt) && (!f.cls || x.o.verificationClass === f.cls) && (!f.tier || x.r.tier === f.tier) && (!f.act || x.r.actionable)).sort((a, b) => { const A1 = key(a), B1 = key(b); return (A1 > B1 ? 1 : A1 < B1 ? -1 : 0) * S.sort[1]; });
+  const opt = (id, label, o, v) => `<select id="${id}" aria-label="${label}"><option value="">${label}</option>${Object.entries(o).map(([k, l]) => `<option value="${k}" ${v === k ? "selected" : ""}>${l}</option>`).join("")}</select>`;
+  return `<div class="head"><div><h1>Opportunity Radar</h1><p class="sub">Every opportunity scored against your profile. Open a row for its score breakdown, gates and cash-flow model.</p></div></div>
+  <div class="filters"><input id="fq" placeholder="Search title, buyer, NAICS" value="${esc(f.q)}" style="flex:1 1 220px">${opt("fbt", "Any level", BT, f.bt)}${opt("fcls", "Any class", Object.fromEntries(Object.entries(CLS).map(([k, v]) => [k, v[0]])), f.cls)}${opt("ftier", "Any tier", { S: "S tier", A: "A tier", B: "B tier", C: "C tier", D: "D tier", F: "F tier" }, f.tier)}<label class="chk"><input type="checkbox" id="fact" ${f.act ? "checked" : ""}> Actionable only</label></div>
+  <div class="card"><div class="mut" style="margin-bottom:6px">${rows.length} of ${scored.length}</div><div class="scroll">${table(rows, false)}</div><p class="note">The score ranks where to spend attention. It is not a win probability. Hard gates override any score.</p></div>`;
+}
+
+function pipeline() {
+  const counts = {}; scored.forEach((x) => (counts[x.o.pipelineStage] = (counts[x.o.pipelineStage] || 0) + 1));
+  return `<div class="head"><div><h1>Acquisition pipeline</h1><p class="sub">19 stages from discovery to payment. Move a card with its stage menu. Nothing is ever submitted to a buyer without your approval.</p></div></div>
+  <div class="board">${A.PIPELINE_STAGES.map((st) => `<div class="col"><h3><span>${st}</span><span class="mut num">${counts[st] || 0}</span></h3>${scored.filter((x) => x.o.pipelineStage === st).map(({ o, r }) => `<div class="kc">${tierTag(r)}<div class="t1" data-id="${o.id}">${esc(o.title)}</div><div class="t2">${r.financial.costsKnown ? "Profit " + money(r.financial.contributionProfit) : "Profit unknown"} · ${dt(o.deadline)}</div><select data-move="${o.id}" aria-label="Stage">${A.PIPELINE_STAGES.map((s) => `<option ${s === st ? "selected" : ""}>${s}</option>`).join("")}</select></div>`).join("") || `<div class="t2">Empty</div>`}</div>`).join("")}</div>`;
+}
+
+function financial() {
+  const rows = scored.filter((x) => x.r.financial.costsKnown && x.o.status !== "closed").sort((a, b) => (b.r.financial.capitalEfficiency ?? 0) - (a.r.financial.capitalEfficiency ?? 0));
+  const ev = rows.filter((x) => x.r.actionable).reduce((a, x) => a + x.r.financial.expectedValue, 0);
+  return `<div class="head"><div><h1>${rows[0] ? esc(rows[0].o.title.replace("[SAMPLE] ", "")) + " earns the most per dollar of capital" : "Financial intelligence"}</h1><p class="sub">Expected value = contribution profit × award probability − pursuit cost. Award probability is your estimate, not the score.</p></div></div>
+  <div class="grid kpis">${kpi("Expected value, actionable", money(ev), "probability-weighted", ev >= 0 ? "pos" : "neg")}${kpi("Cash on hand", money(S.profile.availableCash), "from your profile")}${kpi("Max capital per deal", money(S.profile.maxWorkingCapital), "from your profile")}${kpi("Profit unknown", scored.filter((x) => !x.r.financial.costsKnown).length, "no costs entered yet", "warn")}</div>
+  <div class="grid two" style="margin-top:12px"><div class="card"><h2>Ranked by capital efficiency</h2><div class="scroll"><table class="stack"><thead><tr><th>Opportunity</th><th class="r">Revenue</th><th class="r">Profit</th><th class="r">Margin</th><th class="r">Peak capital</th><th class="r">Profit ÷ capital</th><th class="r">Expected value</th></tr></thead><tbody>${rows.map(({ o, r }) => { const f = r.financial; return `<tr class="row" data-id="${o.id}"><td class="t"><div class="t1">${esc(o.title)}</div></td><td class="r num">${money(f.revenue)}</td><td class="r num ${f.contributionProfit >= 0 ? "pos" : "neg"}">${money(f.contributionProfit)}</td><td class="r num">${pct(f.contributionMargin, 1)}</td><td class="r num">${money(f.peakWorkingCapital)}</td><td class="r num">${pct(f.capitalEfficiency)}</td><td class="r num">${money(f.expectedValue)}</td></tr>`; }).join("")}</tbody></table></div></div>
+  <div class="card"><h2>Profit against peak capital</h2><div class="fig" id="scatter"></div><p class="note">Best deals sit top-left: high profit, little cash tied up.</p></div></div>`;
+}
+
+function profile() {
+  const p = S.profile, tot = Object.values(S.weights).reduce((a, b) => a + b, 0);
+  const field = (id, l, v, t = "text") => `<label class="fin-l"><span class="t2">${l}</span><input id="${id}" type="${t}" value="${esc(v)}" style="width:100%"></label>`;
+  return `<div class="head"><div><h1>Profile &amp; scoring</h1><p class="sub">Your profile drives eligibility gates and every score. Change it and watch the ranking on the right move.</p></div></div>
+  <div class="grid two"><div class="grid">
+    <div class="card"><h2>Company</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${field("p-name", "Company name", p.name)}${field("p-cash", "Available cash ($)", p.availableCash, "number")}${field("p-wc", "Max working capital per deal ($)", p.maxWorkingCapital, "number")}${field("p-naics", "NAICS codes, comma-separated", p.naicsCodes.join(", "))}${field("p-cap", "Capabilities, comma-separated", p.capabilities.join(", "))}</div>
+    <h2 style="margin-top:14px">Credentials</h2><p class="note" style="margin-top:0">Tick only what you hold current documentation for. Unverified credentials never satisfy a requirement.</p>
+    <label class="chk"><input type="checkbox" id="p-sam" ${p.samRegistered.verified ? "checked" : ""}> SAM.gov registration active and verified</label>
+    ${p.designations.map((d, i) => `<label class="chk"><input type="checkbox" data-des="${i}" ${d.verified ? "checked" : ""}> ${esc(d.name)} designation verified</label>`).join("")}</div>
+    <div class="card"><h2>Scoring weights <span class="mut num" id="wt">${tot} points${tot !== 100 ? ", scaled to 100" : ""}</span></h2>${A.SCORE_CATEGORIES.map((c) => `<div class="w"><span>${c.label}</span><input type="range" min="0" max="40" value="${S.weights[c.key]}" data-w="${c.key}" aria-label="${c.label}"><span class="num r" id="wv-${c.key}">${S.weights[c.key]}</span></div>`).join("")}
+    <div class="w"><span>Target margin for full points</span><input type="range" min="5" max="50" value="${Math.round(S.margin * 100)}" id="p-margin" aria-label="Target margin"><span class="num r" id="mv">${Math.round(S.margin * 100)}%</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="wdef">Default weights</button><button id="wcash">Cash-first preset</button></div></div>
+  </div><div class="card"><h2>Live ranking</h2><div id="live"></div></div></div>`;
+}
+function liveRank() {
+  const el = document.getElementById("live"); if (!el) return;
+  el.innerHTML = [...scored].sort((a, b) => b.r.total - a.r.total).map(({ o, r }) => `<div class="kc" style="display:flex;gap:10px;align-items:center;cursor:pointer" data-id="${o.id}">${tierTag(r)}<div><div class="t1" style="font-size:13px">${esc(o.title)}</div><div class="t2">${r.gates.filter((g) => g.severity === "block").map((g) => "⛔ " + esc(g.message)).join("<br>") || esc(r.recommendation)}</div></div></div>`).join("");
+}
+
+function scatter() {
+  const s = document.getElementById("scatter"); if (!s) return;
+  const pts = scored.filter((x) => x.r.financial.costsKnown && x.o.status !== "closed");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.innerHTML = ""; s.appendChild(svg);
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, m = { l: 54, r: 14, t: 12, b: 30 };
+    const cap = S.profile.availableCash * 2.5, inR = pts.filter((x) => x.r.financial.peakWorkingCapital <= cap), outR = pts.filter((x) => x.r.financial.peakWorkingCapital > cap);
+    const xs = Math.max(S.profile.availableCash * 1.3, ...inR.map((x) => x.r.financial.peakWorkingCapital)) * 1.08;
+    const ys = Math.max(1, ...inR.map((x) => x.r.financial.contributionProfit)) * 1.2, y0 = Math.min(0, ...inR.map((x) => x.r.financial.contributionProfit));
+    const X = (v) => m.l + (v / xs) * (W - m.l - m.r), Y = (v) => H - m.b - ((v - y0) / (ys - y0)) * (H - m.t - m.b);
+    const ticks = W < 520 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
+    let h = ticks.map((t) => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y0 + t * (ys - y0))}" y2="${Y(y0 + t * (ys - y0))}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(y0 + t * (ys - y0)) + 4}" text-anchor="end">${money(y0 + t * (ys - y0))}</text>`).join("");
+    h += ticks.map((t) => `<text x="${X(t * xs)}" y="${H - 8}" text-anchor="${t === 0 ? "start" : t === 1 ? "end" : "middle"}">${money(t * xs)}</text>`).join("");
+    const cx = X(S.profile.availableCash);
+    h += `<line x1="${cx}" x2="${cx}" y1="${m.t}" y2="${H - m.b}" stroke="var(--warn)" stroke-dasharray="4 4"/><text x="${cx + 6}" y="${m.t + 30}">Cash on hand</text>`;
+    if (outR.length) h += `<text x="${W - m.r}" y="${m.t + 30}" text-anchor="end">${outR.length} off scale →</text>`;
+    h += inR.map(({ o, r }) => `<g data-id="${o.id}" style="cursor:pointer"><circle cx="${X(r.financial.peakWorkingCapital)}" cy="${Y(r.financial.contributionProfit)}" r="14" fill="transparent"/><circle cx="${X(r.financial.peakWorkingCapital)}" cy="${Y(r.financial.contributionProfit)}" r="6.5" fill="${r.actionable ? "var(--accent)" : "var(--muted)"}" stroke="var(--panel)" stroke-width="2"><title>${esc(o.title)}: profit ${money(r.financial.contributionProfit)}, peak capital ${money(r.financial.peakWorkingCapital)}</title></circle></g>`).join("");
+    svg.innerHTML = h;
+  };
+  draw(); const ro = new ResizeObserver(draw); ro.observe(s);
+}
+
+function openOpp(id) {
+  S.open = id; S.sc = "base";
+  const x = scored.find((y) => y.o.id === id); if (!x) return;
+  const { o } = x, fi = o.financial;
+  const inp = (k, l, v, step = "1") => `<label>${l}<input id="f-${k}" type="number" step="${step}" value="${v ?? ""}"></label>`;
+  document.getElementById("pn").innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div>${tag(CLS[o.verificationClass])} ${o.isSample ? '<span class="tag warn">Fictional sample</span>' : ""}<h1 style="margin-top:8px;font-size:clamp(22px,2.6vw,28px)">${esc(o.title)}</h1><p class="sub">${esc(o.buyer)} · ${BT[o.buyerType]} · ${esc(o.solicitationNumber || "no solicitation #")} · NAICS ${esc(o.naics || "—")}${o.setAside ? " · set-aside " + esc(o.setAside) : ""}</p><p class="sub">Published value ${money(o.publishedValue?.amount)} (${esc(o.publishedValue?.basis || "none")}) · deadline ${dt(o.deadline)}</p></div><button id="close" aria-label="Close">Close</button></div>
+  <div id="dsum" style="margin:14px 0"></div>
+  <div class="card" style="margin-bottom:12px"><h2>Financial model</h2><div class="fin">${inp("units", "Units", fi.units)}${inp("unitPrice", "Bid price per unit ($)", fi.unitPrice, "0.01")}${inp("unitCost", "Supplier cost per unit ($)", fi.unitCost, "0.01")}${inp("laborCost", "Labor cost ($)", fi.laborCost)}${inp("awardProbability", "Award probability (%)", Math.round(fi.awardProbability * 100))}${inp("supplierDepositPct", "Supplier deposit (%)", Math.round(fi.supplierDepositPct * 100))}${inp("buyerPaymentTermsDays", "Buyer pays after (days)", fi.buyerPaymentTermsDays)}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px" id="scs">${["conservative", "base", "optimistic"].map((k) => `<button data-sc="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div><div id="fout"></div><h2 style="margin-top:6px">Cumulative cash position by month</h2><div class="fig" id="cash" style="min-height:220px"></div></div>
+  <div class="card" style="margin-bottom:12px"><h2>Score breakdown, deterministic and explainable</h2><div id="comps"></div></div>
+  <div class="card"><h2>Stage</h2><select id="dstage">${A.PIPELINE_STAGES.map((s) => `<option ${s === o.pipelineStage ? "selected" : ""}>${s}</option>`).join("")}</select><p class="note">In the full app, AI agents extract requirements, check eligibility, find suppliers and draft proposals from here. Every draft waits for your approval.</p></div>`;
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("close").focus();
+  refreshOpp();
+}
+function refreshOpp() {
+  const x = scored.find((y) => y.o.id === S.open); if (!x) return;
+  const { o, r } = x;
+  const fm = A.buildScenarios(o.financial, o.publishedValue)[S.sc] || r.financial;
+  const deg = (r.total / 100) * 360;
+  document.getElementById("dsum").innerHTML = `<div class="card"><div class="dial"><svg class="ring" viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="var(--panel2)" stroke-width="12"/><circle cx="56" cy="56" r="48" fill="none" stroke="${TIERC[r.tier]}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(deg / 360) * 301.6} 302" transform="rotate(-90 56 56)"/><text x="56" y="62" text-anchor="middle" style="font:700 26px 'Inter Tight';fill:var(--ink);stroke:none">${Math.round(r.total)}</text></svg>
+  <div><div style="display:flex;gap:6px;flex-wrap:wrap">${tierTag(r)} ${tag(ELIG[r.eligibility])} <span class="tag mut">Evidence confidence ${r.confidence}/100</span></div><p style="margin:8px 0 4px;font-weight:600">${esc(r.recommendation)}</p><ul class="gates" style="margin:0;padding-left:18px">${r.gates.map((g) => `<li class="${g.severity === "block" ? "neg" : "warn"}">${g.severity === "block" ? "Blocks: " : "Caution: "}${esc(g.message)}</li>`).join("") || '<li class="pos">No gates triggered</li>'}</ul></div></div></div>`;
+  document.getElementById("comps").innerHTML = r.components.map((c) => `<div class="comp"><span>${esc(c.label)}</span><div class="bar"><i style="width:${c.ratio * 100}%;background:${c.ratio >= 0.7 ? "var(--pos)" : c.ratio >= 0.4 ? "var(--warn)" : "var(--neg)"}"></i></div><span class="num r">${c.points.toFixed(1)} / ${c.max}</span><div class="ex">${esc(c.explanation)}${c.evidence.length ? "<br>Evidence: " + c.evidence.map(esc).join("; ") : ""}${c.missing.length ? `<br><span class="warn">Missing: ${c.missing.map(esc).join("; ")}</span>` : ""}${c.assumptions.length ? "<br><i>Assumes: " + c.assumptions.map(esc).join("; ") + "</i>" : ""}</div></div>`).join("");
+  document.querySelectorAll("#scs button").forEach((b) => b.classList.toggle("on", b.dataset.sc === S.sc));
+  document.getElementById("fout").innerHTML = `<div class="out"><div><span>Revenue</span><b>${money(fm.revenue)}</b><span>${esc(fm.revenueBasis)}</span></div><div><span>Contribution profit</span><b class="${!fm.costsKnown ? "mut" : fm.contributionProfit >= 0 ? "pos" : "neg"}">${fm.costsKnown ? money(fm.contributionProfit) : "unknown"}</b><span>${fm.costsKnown ? pct(fm.contributionMargin, 1) + " margin" : "add costs"}</span></div><div><span>Peak working capital</span><b>${money(fm.peakWorkingCapital)}</b><span>month ${fm.maxCashExposureMonth}</span></div><div><span>Break-even</span><b>${fm.breakEvenMonth === null ? "not reached" : "month " + fm.breakEvenMonth}</b><span>cash cycle ${Math.round(fm.cashConversionCycleDays)} days</span></div><div><span>Expected value</span><b class="${fm.expectedValue >= 0 ? "" : "neg"}">${fm.costsKnown ? money(fm.expectedValue) : "unknown"}</b><span>at ${pct(fm.awardProbability)} award odds</span></div></div>${fm.flags.length ? `<ul style="margin:0 0 8px;padding-left:18px" class="warn">${fm.flags.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}`;
+  const s = document.getElementById("cash"); s.innerHTML = ""; const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.appendChild(svg);
+  const cf = fm.cashFlow;
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, m = { l: 54, r: 8, t: 10, b: 26 };
+    const lo = Math.min(0, ...cf.map((c) => c.cumulative)), hi = Math.max(1, ...cf.map((c) => c.cumulative));
+    const Y = (v) => m.t + ((hi - v) / (hi - lo)) * (H - m.t - m.b), bw = (W - m.l - m.r) / cf.length;
+    let h = [hi, 0, lo].filter((v, i, a) => a.indexOf(v) === i).map((v) => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${money(v)}</text>`).join("");
+    h += cf.map((c, i) => { const y = Y(Math.max(0, c.cumulative)), hh = Math.abs(Y(c.cumulative) - Y(0)); return `<rect x="${m.l + i * bw + 2}" y="${y}" width="${Math.max(2, bw - 4)}" height="${Math.max(1, hh)}" rx="3" fill="${c.cumulative < 0 ? "var(--neg)" : "var(--pos)"}"><title>Month ${c.month}: in ${money(c.inflow)}, out ${money(c.outflow)}, position ${money(c.cumulative)}</title></rect>` + (W > 520 || i % 2 === 0 ? `<text x="${m.l + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">M${c.month}</text>` : ""); }).join("");
+    svg.innerHTML = h;
+  };
+  draw(); const ro2 = new ResizeObserver(draw); ro2.observe(s);
+}
+function closeOpp() { S.open = null; document.getElementById("drawer").classList.remove("open"); }
+
+const VIEWS = { feed, command, radar, pipeline, financial, profile };
+function render() {
+  const v = (location.hash || "#feed").slice(1), fn = VIEWS[v] || feed;
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + (VIEWS[v] ? v : "feed")));
+  document.getElementById("view").innerHTML = fn();
+  scatter(); liveRank();
+}
+function update() { save(); rescore(); if (S.open) refreshOpp(); }
+
+const view = document.getElementById("view");
+document.addEventListener("click", (e) => {
+  const t = e.target;
+  if (t.closest("select,input,button,label") && !t.closest("button[data-sc]")) { if (t.id === "reset") { S.profile = defaultProfile(); S.weights = defaultWeights(); S.margin = 0.25; S.edits = {}; update(); render(); closeOpp(); } else if (t.id === "close") closeOpp(); else if (t.id === "wdef" || t.id === "wcash") { S.weights = t.id === "wdef" ? defaultWeights() : { ...defaultWeights(), workingCapital: 25, payment: 10, competition: 5, buyer: 0 }; update(); render(); } return; }
+  if (t.closest("button[data-sc]")) { S.sc = t.closest("button").dataset.sc; refreshOpp(); return; }
+  if (t.id === "bk") return closeOpp();
+  const th = t.closest("th.s"); if (th) { const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : k === "title" || k === "deadline" ? 1 : -1]; render(); return; }
+  const idEl = t.closest("[data-id]"); if (idEl && !t.closest("#pn")) openOpp(idEl.dataset.id);
+});
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.dataset.w) { S.weights[t.dataset.w] = +t.value; document.getElementById("wv-" + t.dataset.w).textContent = t.value; const tot = Object.values(S.weights).reduce((a, b) => a + b, 0); document.getElementById("wt").textContent = `${tot} points${tot !== 100 ? ", scaled to 100" : ""}`; update(); liveRank(); return; }
+  if (t.id === "p-margin") { S.margin = +t.value / 100; document.getElementById("mv").textContent = t.value + "%"; update(); liveRank(); return; }
+  if (t.id === "fq") { S.f.q = t.value; const pos = t.selectionStart; render(); const n = document.getElementById("fq"); n.focus(); n.setSelectionRange(pos, pos); return; }
+  if (t.id?.startsWith("f-") && S.open) { const k = t.id.slice(2); const v = t.value === "" ? undefined : +t.value; const fin = (ed(S.open).fin = ed(S.open).fin || {}); fin[k] = v === undefined ? undefined : ["awardProbability", "supplierDepositPct"].includes(k) ? v / 100 : v; if (k === "unitCost" && v !== undefined) fin.supplierQuoteVerified = false; update(); render(); return; }
+  if (t.id?.startsWith("p-") && t.type !== "checkbox") { const p = S.profile; if (t.id === "p-name") p.name = t.value; if (t.id === "p-cash") p.availableCash = +t.value || 0; if (t.id === "p-wc") p.maxWorkingCapital = +t.value || 0; if (t.id === "p-naics") p.naicsCodes = t.value.split(",").map((s) => s.trim()).filter(Boolean); if (t.id === "p-cap") p.capabilities = t.value.split(",").map((s) => s.trim()).filter(Boolean); update(); liveRank(); }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (["fbt", "fcls", "ftier"].includes(t.id)) { S.f[{ fbt: "bt", fcls: "cls", ftier: "tier" }[t.id]] = t.value; render(); }
+  else if (t.id === "fact") { S.f.act = t.checked; render(); }
+  else if (t.dataset.move) { ed(t.dataset.move).stage = t.value; update(); render(); }
+  else if (t.id === "dstage" && S.open) { ed(S.open).stage = t.value; update(); render(); }
+  else if (t.id === "p-sam") { S.profile.samRegistered.verified = t.checked; update(); liveRank(); }
+  else if (t.dataset.des) { S.profile.designations[+t.dataset.des].verified = t.checked; update(); liveRank(); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.open) closeOpp(); });
+window.addEventListener("hashchange", () => { closeOpp(); render(); window.scrollTo(0, 0); });
+
+const start = (data) => {
+  try { const d = data && data.profile ? data : JSON.parse(localStorage.getItem(KEY) || "null"); if (d) { S.profile = d.profile || S.profile; S.weights = d.weights || S.weights; S.margin = d.margin || S.margin; S.edits = d.edits || {}; } } catch {}
+  BASE = A.sampleOpportunities();
+  buildFeed(); loadLive();
+  rescore(); render();
+};
+window.claude?.hot?.snapshot?.(() => ({ profile: S.profile, weights: S.weights, margin: S.margin, edits: S.edits }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
