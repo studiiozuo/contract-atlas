@@ -189,9 +189,10 @@ function MobileScanButton() {
     <Button
       size="lg"
       variant={running ? "danger" : "default"}
-      className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full px-5 shadow-xl shadow-black/40"
+      className={cn("absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full px-5 shadow-xl shadow-black/40 transition-none", running && "border border-danger/60 bg-panel hover:bg-panel-2")}
       onClick={() => (running ? cancelScan() : void requestScan(get().params, { origin: "manual" }))}
       data-testid="mobile-scan"
+      data-running={running}
     >
       {running ? <Square /> : <Radar />} {running ? `Stop (${scan.tilesDone}/${scan.tilesTotal})` : "Scan this radius"}
     </Button>

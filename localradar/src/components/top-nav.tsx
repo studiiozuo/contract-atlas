@@ -21,8 +21,16 @@ export function TopNav() {
   return (
     <header className="z-20 flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel/80 px-2.5 backdrop-blur lg:gap-3 lg:px-3">
       <Logo />
-      <Badge variant={mode === "demo" ? "demo" : "green"} className="hidden sm:inline-flex" data-testid="mode-badge">
-        {mode === "demo" ? "DEMO DATA" : "LIVE · GOOGLE"}
+      <Badge variant={mode === "demo" ? "demo" : "green"} className="shrink-0" data-testid="mode-badge">
+        {mode === "demo" ? (
+          <>
+            DEMO<span className="hidden sm:inline">&nbsp;DATA</span>
+          </>
+        ) : (
+          <>
+            LIVE<span className="hidden sm:inline">&nbsp;· GOOGLE</span>
+          </>
+        )}
       </Badge>
       <GlobalSearch query={query} />
       <Popover>
@@ -38,16 +46,18 @@ export function TopNav() {
           <LocationSearch />
         </PopoverContent>
       </Popover>
-      <div className="ml-auto flex items-center gap-1">
-        <AgentIndicator />
+      <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+        <div className="hidden sm:block">
+          <AgentIndicator />
+        </div>
         <UsageIndicator />
         <Tip content="Sales pipeline (P)">
-          <Button variant="ghost" size="icon" onClick={() => setUI({ pipelineOpen: true })} aria-label="Open pipeline">
+          <Button variant="ghost" size="icon" className="hidden sm:inline-flex" onClick={() => setUI({ pipelineOpen: true })} aria-label="Open pipeline">
             <KanbanSquare />
           </Button>
         </Tip>
         <Tip content={theme === "dark" ? "Light mode" : "Dark mode"}>
-          <Button variant="ghost" size="icon" onClick={() => set({ theme: theme === "dark" ? "light" : "dark" })} aria-label="Toggle theme" data-testid="theme-toggle">
+          <Button variant="ghost" size="icon" className="hidden sm:inline-flex" onClick={() => set({ theme: theme === "dark" ? "light" : "dark" })} aria-label="Toggle theme" data-testid="theme-toggle">
             {theme === "dark" ? <Sun /> : <Moon />}
           </Button>
         </Tip>
@@ -170,6 +180,7 @@ function Row({ label, value, sub }: { label: string; value: string; sub: string 
 function ProfileMenu() {
   const user = useStore((s) => s.user);
   const supa = useStore((s) => s.status?.supabase);
+  const theme = useStore((s) => s.theme);
   return (
     <Dropdown>
       <DropdownTrigger asChild>
@@ -192,6 +203,13 @@ function ProfileMenu() {
             <User /> Account & sync setup
           </DropdownItem>
         )}
+        {/* On phones these live here instead of the header */}
+        <DropdownItem className="sm:hidden" onSelect={() => setUI({ pipelineOpen: true })} data-testid="menu-pipeline">
+          <KanbanSquare /> Sales pipeline
+        </DropdownItem>
+        <DropdownItem className="sm:hidden" onSelect={() => set({ theme: theme === "dark" ? "light" : "dark" })} data-testid="menu-theme">
+          {theme === "dark" ? <Sun /> : <Moon />} {theme === "dark" ? "Light mode" : "Dark mode"}
+        </DropdownItem>
         <DropdownItem onSelect={() => setUI({ helpOpen: true })}>
           <HelpCircle /> Keyboard shortcuts
         </DropdownItem>
