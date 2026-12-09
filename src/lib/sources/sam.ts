@@ -21,6 +21,7 @@ export interface SamSearchParams {
   state?: string;
   title?: string;
   limit?: number;
+  /** Page number (0, 1, 2…), not a record count: SAM.gov returns page `offset` of size `limit`. */
   offset?: number;
 }
 
@@ -157,7 +158,7 @@ export function normalizeSamNotice(n: SamNotice, discoveredBy: string, now = new
     deadline,
     description: n.description && !n.description.startsWith("http") ? stripHtml(n.description) : "",
     source: "sam.gov",
-    sourceUrl: n.uiLink ?? `https://sam.gov/opp/${n.noticeId}/view`,
+    sourceUrl: `https://sam.gov/opp/${n.noticeId}/view`, // public page; uiLink is the signed-in workspace view
     lastVerifiedAt: nowIso,
     discoveredAt: nowIso,
     discoveredBy,

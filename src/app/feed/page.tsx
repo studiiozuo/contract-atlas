@@ -85,7 +85,8 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
       defense,
       restricted: Boolean(o.signals.restricted),
       place: [n.placeOfPerformance?.city?.name, n.placeOfPerformance?.state?.code].filter(Boolean).join(", ") || undefined,
-      url: n.uiLink ?? `https://sam.gov/opp/${n.noticeId}/view`,
+      // Public notice page. SAM.gov's uiLink points into the signed-in workspace, which visitors without an account cannot open.
+      url: `https://sam.gov/opp/${n.noticeId}/view`,
       match: profileMatch(n, profile.naicsCodes, profile.capabilities),
       tracked: tracked.has(o.id),
     }];
