@@ -2,7 +2,7 @@
   "name": "localradar",
   "version": "0.1.0",
   "private": true,
-  "description": "LOCALRADAR — agentic local business intelligence terminal",
+  "description": "LOCALRADAR \u2014 agentic local business intelligence terminal",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "mcp:places": "tsx mcp/google-places/server.ts",
-    "check": "npm run typecheck && npm run lint && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "demo:static": "node static-demo/build.mjs"
   },
   "engines": {
     "node": ">=20.9"

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCALRADAR mobile demo</title>
+<meta name="claude:search" content="A working, tappable demo of the LOCALRADAR local business radar app inside a phone frame, using synthetic demo businesses. Visitors type plain-English search instructions, approve scans, watch the radar and agents, filter results and open business details. Includes suggested commands, a reset button and a wide layout toggle, like an interactive app preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product preview, quiet frame so the app is the star
+   IDEA a device on a desk: the real app running in a phone, with a card of things to try beside it
+   PICTURE the live app itself, in a phone frame, taking the left half of the first screen
+   COLOUR the app's own night: #080D14 ground, #141F2D cards, radar green #22C55E, amber #F59E0B for the demo note
+   TYPE Geist throughout
+   LAYOUT phone left, guide right on laptops; on phones the app fills the screen and the guide follows below */
+:root{color-scheme:dark;--bg:#080D14;--bg2:#101923;--panel:#141F2D;--line:#243244;--ink:#E2E8F0;--muted:#94A3B8;--green:#22C55E;--sky:#38BDF8;--amber:#F59E0B}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,ui-sans-serif,system-ui,-apple-system,sans-serif}
+body{overflow-x:clip;background:radial-gradient(90% 60% at 20% 0%,#0d2418 0%,transparent 60%),var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.device{position:relative;border-radius:48px;padding:12px;background:linear-gradient(150deg,#2b3a4f,#0d141e 45%,#1d2938);box-shadow:0 0 0 1px #33445c,0 30px 60px -20px #000,inset 0 1px 0 #4a5d78;width:414px;transition:width .3s ease}
+.device iframe{display:block;width:390px;height:clamp(560px,calc(100svh - 120px),800px);border:0;border-radius:36px;background:var(--bg);transition:width .3s ease}
+.wide .wrap{grid-template-columns:minmax(0,1fr)}
+.wide .device{width:100%;border-radius:20px;padding:8px}
+.wide .device iframe{width:100%;height:clamp(560px,calc(100svh - 160px),860px);border-radius:14px}
+.side{position:sticky;top:24px}
+h1{margin:0;font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.lede{margin:10px 0 18px;color:var(--muted);max-width:52ch}
+.note{display:flex;gap:10px;align-items:flex-start;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));background:color-mix(in srgb,var(--amber) 8%,var(--panel));border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink);margin-bottom:22px}
+.note b{flex:none;color:var(--amber);white-space:nowrap}
+h2{margin:0 0 10px;font-size:18px;font-weight:600}
+.tries{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px}
+.tries li{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
+.tries q{flex:1;font-size:15px;quotes:"“" "”"}
+.tries small{display:block;color:var(--muted);font-size:13px}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.copy{flex:none;min-height:40px;min-width:64px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-size:14px;padding:0 12px}
+.copy:hover,.act:hover{background:#1b2a3c}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.act{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font-size:15px}
+.act.primary{background:var(--green);border-color:var(--green);color:#052e16;font-weight:600}
+.act.primary:hover{background:#2bd468}
+button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.steps{margin:0;padding-left:20px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.steps b{color:var(--ink);font-weight:600}
+.foot{color:var(--muted);font-size:13px;margin-top:18px}
+.topbar{display:none;height:52px;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.topbar b{color:var(--ink)}
+.topbar button{min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 12px;font-size:14px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.device{margin:0 auto}.side{position:static}}
+@media(max-width:600px){.wrap{padding:0 0 24px;gap:20px}.device,.wide .device{width:100%;border-radius:0;padding:0;box-shadow:none;background:none}.device iframe,.wide .device iframe{width:100%;height:calc(100svh - 52px);border-radius:0}.side{padding:0 16px}.wideBtn{display:none}.topbar{display:flex}}
+@media(prefers-reduced-motion:reduce){.device,.device iframe{transition:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><span><b>LOCALRADAR</b> · demo data</span><button type="button" data-reset>Reset</button></div>
+<div class="wrap">
+  <div class="device"><iframe id="app" src="app.html" title="LOCALRADAR app, demo mode" allow="clipboard-write"></iframe></div>
+  <aside class="side">
+    <h1>LOCALRADAR, live on a phone</h1>
+    <p class="lede">This is the real app, running with synthetic demo businesses. Tap anything: scan, filter, open a business, save it to the pipeline, check the agents.</p>
+    <div class="note"><b>Demo data</b><span>Every business here is made up (example.com sites, 555 numbers). No Google requests are made and nothing costs money. Live data needs the deployed app with your keys.</span></div>
+    <h2>Try typing these into the COMMANDER bar</h2>
+    <ul class="tries" id="tries"></ul>
+    <div class="acts">
+      <button class="act primary" type="button" data-reset>Reset the demo</button>
+      <button class="act wideBtn" type="button" id="wide" aria-pressed="false">Wide layout</button>
+    </div>
+    <h2>A quick tour</h2>
+    <ol class="steps">
+      <li><b>Map</b>: tap <b>Scan this radius</b> and watch the radar and agents.</li>
+      <li><b>Results</b>: tap a card for the business intel panel; save it or mark it contacted.</li>
+      <li><b>Filters</b>: set Website to <b>Not listed</b>, which runs locally with no API calls.</li>
+      <li><b>Agents</b>: each workstation shows its real state as work happens.</li>
+      <li><b>Profile menu</b> (top right): open the sales pipeline.</li>
+    </ol>
+    <p class="foot">Your taps and saved items stay in this browser only.</p>
+  </aside>
+</div>
+<script>
+{
+  const tries = [
+    ["find plumbers, electricians and roofers in Ontario within 5 miles", "Shows the plan and waits for your approval"],
+    ["find dentists near 91710 within 3 miles", "Moves the search to a ZIP code"],
+    ["show only the ones without a website", "Filters what's on screen, no new search"],
+    ["find taco trucks in Pomona", "No library category, so it uses a custom keyword"],
+  ];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const list = document.getElementById("tries");
+  list.innerHTML = tries.map(([t, d], i) => `<li><span style="flex:1"><q>${esc(t)}</q><small>${esc(d)}</small></span><button class="copy" type="button" data-i="${i}">Copy</button></li>`).join("");
+  list.addEventListener("click", async (e) => {
+    const b = e.target.closest("button[data-i]"); if (!b) return;
+    const text = tries[Number(b.dataset.i)][0];
+    let done = false;
+    try { await navigator.clipboard.writeText(text); done = true; } catch {}
+    // Same-origin frame: also drop it straight into the app's command bar
+    try {
+      const doc = document.getElementById("app").contentDocument;
+      const input = doc && doc.querySelector('[data-testid="command-input"]');
+      if (input) {
+        const setter = Object.getOwnPropertyDescriptor(input.ownerDocument.defaultView.HTMLInputElement.prototype, "value").set;
+        setter.call(input, text);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.focus();
+        done = true;
+      }
+    } catch {}
+    b.textContent = done ? "Added" : "Copy failed";
+    setTimeout(() => (b.textContent = "Copy"), 1600);
+  });
+  const frame = document.getElementById("app");
+  document.querySelectorAll("[data-reset]").forEach((b) => b.addEventListener("click", () => {
+    try { frame.contentWindow.localStorage.removeItem("localradar-v1"); } catch {}
+    frame.src = "app.html?r=" + Math.floor(Math.random() * 1e6);
+  }));
+  const wide = document.getElementById("wide");
+  wide.addEventListener("click", () => {
+    const on = document.body.classList.toggle("wide");
+    wide.setAttribute("aria-pressed", String(on));
+    wide.textContent = on ? "Phone layout" : "Wide layout";
+  });
+}
+</script>
+</body>
+</html>
