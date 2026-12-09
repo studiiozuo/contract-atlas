@@ -52,7 +52,7 @@
 }
 
 html, body { background: var(--bg); color: var(--text); }
-body { font-size: 13px; -webkit-font-smoothing: antialiased; }
+body { font-size: 14px; -webkit-font-smoothing: antialiased; }
 .num { font-variant-numeric: tabular-nums; }
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 @media print {

@@ -85,7 +85,7 @@ export function Btn({ children, onClick, variant = "default", disabled, type = "
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1.5 text-[13px] font-medium transition disabled:cursor-not-allowed disabled:opacity-50",
         variant === "default" && "border-line bg-panel-2 hover:border-accent/60",
         variant === "primary" && "border-accent bg-accent text-white hover:brightness-110",
         variant === "danger" && "border-neg/50 text-neg hover:bg-neg/10",
@@ -100,10 +100,10 @@ export function Btn({ children, onClick, variant = "default", disabled, type = "
 
 export function PageHeader({ title, sub, children }: { title: string; sub?: ReactNode; children?: ReactNode }) {
   return (
-    <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
       <div>
-        <h1 className="text-lg font-semibold">{title}</h1>
-        {sub && <p className="text-xs text-muted">{sub}</p>}
+        <h1 className="text-[26px] font-bold leading-tight tracking-tight md:text-[30px]">{title}</h1>
+        {sub && <p className="mt-1 max-w-3xl text-[14px] leading-relaxed text-muted">{sub}</p>}
       </div>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
@@ -123,4 +123,5 @@ export function SampleBanner({ show }: { show: boolean }) {
   );
 }
 
-export const inputCls = "w-full rounded border border-line bg-panel-2 px-2 py-1 text-xs outline-none focus:border-accent";
+// 16px text on phones stops iOS Safari from zooming in when a field is tapped.
+export const inputCls = "w-full rounded-md border border-line bg-panel-2 px-2.5 py-1.5 text-base outline-none focus:border-accent sm:text-[13px]";

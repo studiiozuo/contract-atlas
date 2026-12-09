@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Bell, Building2, Moon, RefreshCw, Search, Settings, Sun, Menu } from "lucide-react";
+import { Bell, Building2, Moon, RefreshCw, Search, Settings, Sun } from "lucide-react";
 import { cn } from "./ui";
 
 export const NAV = [
-  ["/", "Command Center"],
   ["/feed", "Live Feed"],
+  ["/", "Command Center"],
   ["/radar", "Opportunity Radar"],
   ["/federal", "Federal Contracts"],
   ["/defense", "Defense Contracts"],
@@ -23,29 +23,54 @@ export const NAV = [
   ["/settings", "Settings"],
 ] as const;
 
-export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () => void }) {
+const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+
+function Brand({ size = "md" }: { size?: "md" | "lg" }) {
+  return (
+    <Link href="/feed" className="flex min-w-0 items-center gap-2.5">
+      <div className={cn("grid shrink-0 place-items-center rounded-lg bg-accent font-bold text-white", size === "lg" ? "h-9 w-9 text-sm" : "h-8 w-8 text-[13px]")}>CA</div>
+      <div className="min-w-0">
+        <div className="truncate text-[15px] font-semibold leading-tight">Contract Atlas</div>
+        <div className="truncate text-[12px] text-muted">Discover. Analyze. Acquire.</div>
+      </div>
+    </Link>
+  );
+}
+
+/** Desktop navigation (md and up). */
+export function Sidebar() {
   const path = usePathname();
   return (
-    <aside className={cn("fixed inset-y-0 left-0 z-30 w-52 shrink-0 border-r border-line bg-panel transition-transform md:static md:translate-x-0", open ? "translate-x-0" : "-translate-x-full")}>
-      <div className="flex h-12 items-center gap-2 border-b border-line px-3">
-        <div className="grid h-6 w-6 place-items-center rounded bg-accent text-[11px] font-bold text-white">CA</div>
-        <div>
-          <div className="text-[13px] font-semibold leading-tight">Contract Atlas</div>
-          <div className="whitespace-nowrap text-[9px] uppercase tracking-wide text-muted">Discover · Analyze · Acquire</div>
-        </div>
-      </div>
-      <nav className="overflow-y-auto p-1.5" style={{ maxHeight: "calc(100vh - 48px)" }}>
-        {NAV.map(([href, label], i) => {
-          const active = href === "/" ? path === "/" : path.startsWith(href);
-          return (
-            <Link key={href} href={href} onClick={onNavigate} className={cn("flex items-center gap-2 rounded px-2 py-1.5 text-[12.5px]", active ? "bg-accent/12 text-accent" : "text-muted hover:bg-panel-2 hover:text-fg")}>
-              <span className="num w-4 text-right text-[10px] opacity-60">{i + 1}</span>
-              {label}
-            </Link>
-          );
-        })}
+    <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-panel md:flex">
+      <div className="border-b border-line px-4 py-3.5"><Brand /></div>
+      <nav className="flex-1 overflow-y-auto p-2">
+        {NAV.map(([href, label]) => (
+          <Link key={href} href={href} className={cn("block rounded-md px-3 py-2 text-[13.5px]", isActive(path, href) ? "bg-accent/12 font-medium text-accent" : "text-muted hover:bg-panel-2 hover:text-fg")}>
+            {label}
+          </Link>
+        ))}
       </nav>
     </aside>
+  );
+}
+
+/** Phone navigation: one row of page tabs you swipe sideways; the current page scrolls into view. */
+function MobileNav() {
+  const path = usePathname();
+  useEffect(() => {
+    document.querySelector("[data-mnav] [aria-current]")?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [path]);
+  return (
+    <nav data-mnav className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-2 [scrollbar-width:none] md:hidden" aria-label="Pages">
+      {NAV.map(([href, label]) => {
+        const on = isActive(path, href);
+        return (
+          <Link key={href} href={href} aria-current={on ? "page" : undefined} className={cn("shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-[14px]", on ? "bg-accent/15 font-medium text-accent" : "text-muted hover:text-fg")}>
+            {label}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }
 
@@ -57,7 +82,7 @@ interface TopStatus {
   profileName: string;
 }
 
-export function TopBar({ onMenu }: { onMenu: () => void }) {
+export function TopBar() {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<TopStatus | null>(null);
@@ -94,63 +119,62 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
   const budgetPct = status ? Math.min(100, (status.aiSpend / Math.max(1, status.aiBudget)) * 100) : 0;
 
   return (
-    <header className="sticky top-0 z-20 flex h-11 items-center gap-2 border-b border-line bg-panel/95 px-3 backdrop-blur">
-      <button className="md:hidden" onClick={onMenu} aria-label="Menu">
-        <Menu size={16} />
-      </button>
-      <form
-        className="flex max-w-md flex-1 items-center gap-1.5 rounded border border-line bg-panel-2 px-2 py-1"
-        onSubmit={(e) => {
-          e.preventDefault();
-          router.push(`/radar?q=${encodeURIComponent(q)}`);
-        }}
-      >
-        <Search size={13} className="text-muted" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search opportunities, buyers, NAICS, solicitation #" className="w-full bg-transparent text-xs outline-none" />
-      </form>
-      <select value={range} onChange={(e) => setRangeAndGo(e.target.value)} className="rounded border border-line bg-panel-2 px-1.5 py-1 text-xs" title="Date range for discovery/deadline views">
-        <option value="7">7 days</option>
-        <option value="30">30 days</option>
-        <option value="90">90 days</option>
-        <option value="365">1 year</option>
-      </select>
-      <button onClick={refresh} className="rounded p-1.5 text-muted hover:text-fg" title="Refresh data">
-        <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} />
-      </button>
-      <Link href="/agents" className="hidden items-center gap-1.5 rounded border border-line px-2 py-1 text-[11px] text-muted sm:flex" title="AI spend this month vs budget">
-        AI ${status?.aiSpend.toFixed(2) ?? "0.00"} / ${status?.aiBudget ?? "—"}
-        <span className="h-1 w-10 overflow-hidden rounded bg-panel-2">
-          <span className={cn("block h-full", budgetPct > 85 ? "bg-neg" : budgetPct > 60 ? "bg-warn" : "bg-pos")} style={{ width: `${budgetPct}%` }} />
-        </span>
-      </Link>
-      <Link href="/agents#approvals" className="relative rounded p-1.5 text-muted hover:text-fg" title="Approvals & new findings">
-        <Bell size={14} />
-        {!!status && status.pendingApprovals + status.newFindings > 0 && <span className="absolute -right-0.5 -top-0.5 rounded-full bg-accent px-1 text-[9px] text-white">{status.pendingApprovals + status.newFindings}</span>}
-      </Link>
-      <Link href="/settings" className="hidden items-center gap-1 rounded px-1.5 py-1 text-[11px] text-muted hover:text-fg sm:flex" title="Company profile">
-        <Building2 size={13} /> {status?.profileName ?? "Profile"}
-      </Link>
-      <button onClick={toggleTheme} className="rounded p-1.5 text-muted hover:text-fg" title="Toggle light/dark">
-        {dark ? <Sun size={14} /> : <Moon size={14} />}
-      </button>
-      <Link href="/settings" className="rounded p-1.5 text-muted hover:text-fg" title="Settings">
-        <Settings size={14} />
-      </Link>
+    <header className="sticky top-0 z-20 border-b border-line bg-panel/95 px-3 backdrop-blur">
+      <div className="flex h-14 items-center gap-2 md:h-12">
+        <div className="min-w-0 flex-1 md:hidden"><Brand /></div>
+        <form
+          className="hidden max-w-md flex-1 items-center gap-1.5 rounded-md border border-line bg-panel-2 px-2.5 py-1.5 md:flex"
+          onSubmit={(e) => {
+            e.preventDefault();
+            router.push(`/radar?q=${encodeURIComponent(q)}`);
+          }}
+        >
+          <Search size={14} className="text-muted" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search opportunities, buyers, NAICS, solicitation #" className="w-full bg-transparent text-[13px] outline-none" />
+        </form>
+        <select value={range} onChange={(e) => setRangeAndGo(e.target.value)} className="hidden rounded-md border border-line bg-panel-2 px-2 py-1.5 text-[13px] md:block" title="Date range for discovery/deadline views">
+          <option value="7">7 days</option>
+          <option value="30">30 days</option>
+          <option value="90">90 days</option>
+          <option value="365">1 year</option>
+        </select>
+        <button onClick={refresh} className="rounded-md p-2 text-muted hover:text-fg" title="Refresh data" aria-label="Refresh data">
+          <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />
+        </button>
+        <Link href="/agents" className="hidden items-center gap-1.5 rounded-md border border-line px-2 py-1.5 text-[12px] text-muted lg:flex" title="AI spend this month vs budget">
+          AI ${status?.aiSpend.toFixed(2) ?? "0.00"} / ${status?.aiBudget ?? "—"}
+          <span className="h-1 w-10 overflow-hidden rounded bg-panel-2">
+            <span className={cn("block h-full", budgetPct > 85 ? "bg-neg" : budgetPct > 60 ? "bg-warn" : "bg-pos")} style={{ width: `${budgetPct}%` }} />
+          </span>
+        </Link>
+        <Link href="/agents#approvals" className="relative rounded-md p-2 text-muted hover:text-fg" title="Approvals & new findings" aria-label="Approvals and new findings">
+          <Bell size={16} />
+          {!!status && status.pendingApprovals + status.newFindings > 0 && <span className="absolute right-0.5 top-0.5 rounded-full bg-accent px-1 text-[9px] text-white">{status.pendingApprovals + status.newFindings}</span>}
+        </Link>
+        <Link href="/settings" className="hidden items-center gap-1 rounded-md px-2 py-1.5 text-[12px] text-muted hover:text-fg lg:flex" title="Company profile">
+          <Building2 size={14} /> {status?.profileName ?? "Profile"}
+        </Link>
+        <button onClick={toggleTheme} className="rounded-md p-2 text-muted hover:text-fg" title="Toggle light/dark" aria-label="Toggle light or dark">
+          {dark ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+        <Link href="/settings" className="hidden rounded-md p-2 text-muted hover:text-fg sm:block" title="Settings" aria-label="Settings">
+          <Settings size={16} />
+        </Link>
+      </div>
+      <MobileNav />
     </header>
   );
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
   const path = usePathname();
   if (path === "/login") return <>{children}</>;
   return (
     <div className="flex min-h-screen">
-      <Sidebar open={open} onNavigate={() => setOpen(false)} />
-      {open && <div className="fixed inset-0 z-20 bg-black/40 md:hidden" onClick={() => setOpen(false)} />}
+      <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar onMenu={() => setOpen(true)} />
-        <main className="min-w-0 flex-1 p-3 md:p-4">{children}</main>
+        <TopBar />
+        <main className="min-w-0 flex-1 p-3 sm:p-4 md:p-6">{children}</main>
       </div>
     </div>
   );

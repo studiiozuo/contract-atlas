@@ -45,7 +45,7 @@ export function DeptTabs({ depts, dept, sub, total, onPick }: { depts: Dept[]; d
   const more = depts.filter((d) => !tabs.some((t) => t.name === d.name));
   const pick = (d?: string, s?: string) => { setOpen(null); onPick(d, s); };
 
-  const tabCls = (on: boolean) => cn("flex shrink-0 items-center gap-1 whitespace-nowrap border-b-2 px-3 py-2 text-[13px]", on ? "border-accent font-semibold text-accent" : "border-transparent text-muted hover:text-fg");
+  const tabCls = (on: boolean) => cn("flex shrink-0 items-center gap-1 whitespace-nowrap border-b-2 px-3 py-2.5 text-[14px]", on ? "border-accent font-semibold text-accent" : "border-transparent text-muted hover:text-fg");
 
   return (
     <div ref={ref} className="-mx-1 flex flex-nowrap items-end gap-x-1 overflow-x-auto border-b border-line [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible" role="tablist" aria-label="Departments">

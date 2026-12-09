@@ -113,18 +113,19 @@ export function FeedClient(props: {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2 rounded-md border border-line bg-panel px-3 py-2 text-xs">
-          <span className={cn("h-2 w-2 rounded-full", props.error ? "bg-warn" : props.fetchedAt ? "bg-pos" : "bg-muted")} />
+        <div className="flex items-center gap-2.5 rounded-lg border border-line bg-panel px-3 py-2 text-[13px]">
+          <span className={cn("h-2 w-2 shrink-0 rounded-full", props.error ? "bg-warn" : props.fetchedAt ? "bg-pos" : "bg-muted")} />
           {props.fetchedAt ? (
-            <span suppressHydrationWarning>
-              <b>{n(props.totalStored)}</b> solicitations open for bids on SAM.gov, posted {oldest ? `since ${date(oldest)}` : "recently"} ({props.days.length} of 7 days collected) · updated {ago(props.fetchedAt)}
+            <span suppressHydrationWarning className="min-w-0 text-muted">
+              <b className="text-fg">{n(props.totalStored)}</b> open on SAM.gov, posted {oldest ? `since ${date(oldest)}` : "recently"} · updated {ago(props.fetchedAt)}
+              <span className="hidden sm:inline"> · {props.days.length} of 7 days collected</span>
               {props.partial ? ` · last refresh got ${n(props.partial.fetched)} of ${n(props.partial.total)}` : ""}
             </span>
           ) : (
             <span>No feed loaded yet.</span>
           )}
-          <span className="ml-auto flex items-center gap-2">
-            {msg && <span className="text-muted">{msg}</span>}
+          <span className="ml-auto flex shrink-0 items-center gap-2">
+            {msg && <span className="hidden text-muted sm:inline">{msg}</span>}
             <Btn onClick={refresh} disabled={busy === "refresh" || !stale} title={stale ? "Fetch the newest notices (uses 1–2 SAM.gov requests)" : "Refreshed less than 20 minutes ago"}>
               {busy === "refresh" ? "Refreshing…" : "Refresh"}
             </Btn>
@@ -140,20 +141,20 @@ export function FeedClient(props: {
 
         <DeptTabs depts={facets.dept} dept={f.dept} sub={f.sub} total={facets.dept.reduce((t, d) => t + d.count, 0)} onPick={(dept, sub) => set({ dept, sub })} />
 
-        <div className="space-y-2 rounded-md border border-line bg-panel p-2.5 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles, places, keywords…" className={cn(inputCls, "min-w-0 flex-1 sm:w-72 sm:flex-none")} aria-label="Search the feed" />
-            <button onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen} className={cn("rounded border px-3 py-1.5 sm:hidden", nFilters ? "border-accent text-accent" : "border-line")}>
+        <div className="space-y-3 rounded-lg border border-line bg-panel p-3 text-[13px] sm:p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles, places, keywords…" className={cn(inputCls, "min-w-[150px] flex-1 sm:max-w-sm")} aria-label="Search the feed" />
+            <button onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen} className={cn("shrink-0 rounded-md border bg-panel-2 px-3 py-1.5 text-base font-medium sm:hidden", nFilters ? "border-accent text-accent" : "border-line")}>
               Filters{nFilters ? ` (${nFilters})` : ""} {filtersOpen ? "▴" : "▾"}
             </button>
-            <select value={f.sort} onChange={(e) => set({ sort: e.target.value === "posted" ? undefined : e.target.value })} className={cn(inputCls, "w-full sm:ml-auto sm:w-auto")} aria-label="Sort">
+            <select value={f.sort} onChange={(e) => set({ sort: e.target.value === "posted" ? undefined : e.target.value })} className={cn(inputCls, "w-auto flex-1 sm:ml-auto sm:flex-none")} aria-label="Sort">
               <option value="posted">Newest first</option>
               <option value="due">Deadline soonest</option>
               <option value="value">Largest value</option>
             </select>
           </div>
 
-          <div className={cn("space-y-2", !filtersOpen && "hidden sm:block")}>
+          <div className={cn("space-y-3", !filtersOpen && "hidden sm:block")}>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <label className={cn("flex items-center gap-1 whitespace-nowrap rounded border px-2 py-1", f.mine ? "border-accent text-accent" : "border-line")} title={props.hasProfile ? "NAICS code or capability keyword from your profile" : "Add NAICS codes or capabilities in Settings first"}>
               <input type="checkbox" checked={f.mine} onChange={(e) => set({ mine: e.target.checked ? "1" : undefined })} disabled={!props.hasProfile} /> Matches my profile ({n(props.matches)})
@@ -223,12 +224,12 @@ export function FeedClient(props: {
           </p>
         )}
 
-        <div className={cn("flex flex-wrap items-center gap-2 text-xs text-muted", pending && "opacity-60")}>
+        <div className={cn("flex items-center gap-3 text-[13px] text-muted", pending && "opacity-60")}>
           <span>
             {props.shown === 0 ? "0 matches" : `Showing ${n((props.page - 1) * f.per + 1)}–${n(Math.min(props.page * f.per, props.listed))} of ${n(props.listed)}`}
-            {props.shown > props.listed ? ` (first ${n(props.listed)} of ${n(props.shown)} matches; add a filter to see the rest)` : props.shown ? ` match${props.shown === 1 ? "" : "es"}` : ""}
+            {props.shown > props.listed ? ` (first ${n(props.listed)} of ${n(props.shown)} matches)` : props.shown ? ` match${props.shown === 1 ? "" : "es"}` : ""}
           </span>
-          <label className="ml-auto flex items-center gap-1">
+          <label className="ml-auto flex shrink-0 items-center gap-2 whitespace-nowrap">
             Per page
             <select value={f.per} onChange={(e) => set({ per: e.target.value === "50" ? undefined : e.target.value })} className={cn(inputCls, "w-auto")} aria-label="Contracts per page">
               <option value="25">25</option>
@@ -258,11 +259,11 @@ export function FeedClient(props: {
                 <li key={i.id} className="grid gap-3 rounded-lg border border-line bg-panel p-3.5 md:grid-cols-[minmax(0,1fr)_300px] md:gap-x-6 md:px-5 md:py-4">
                   <div className="min-w-0">
                     <div className="flex items-center justify-between gap-2 text-[11px] text-muted">
-                      <span className="truncate text-[10.5px] font-semibold uppercase tracking-wide text-accent">{shortDept(i.dept ?? (i.defense ? "Department of Defense" : i.agency))}</span>
-                      <span className="shrink-0">Posted {date(i.posted)}</span>
+                      <span className="truncate text-[12px] font-semibold uppercase tracking-wide text-accent">{shortDept(i.dept ?? (i.defense ? "Department of Defense" : i.agency))}</span>
+                      <span className="shrink-0 text-[12.5px]">Posted {date(i.posted)}</span>
                     </div>
-                    <a href={i.url} target={external ? "_blank" : undefined} rel="noreferrer" className="mt-1 block text-[15px] font-semibold leading-snug hover:text-accent">{i.title}</a>
-                    <div className="mt-0.5 truncate text-[12.5px] text-muted" title={`${i.agency}${i.office ? ` · ${i.office}` : ""}`}>
+                    <a href={i.url} target={external ? "_blank" : undefined} rel="noreferrer" className="mt-1 block text-[16px] font-semibold leading-snug hover:text-accent">{i.title}</a>
+                    <div className="mt-0.5 truncate text-[13.5px] text-muted" title={`${i.agency}${i.office ? ` · ${i.office}` : ""}`}>
                       {i.agency}{i.office ? ` · ${i.office}` : ""}
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-1 text-[11px]">
@@ -270,7 +271,7 @@ export function FeedClient(props: {
                       {i.match.length > 0 && <Badge tone="pos" title={`Matches your profile: ${i.match.join(", ")}`}>Fits you</Badge>}
                       {i.restricted && <Badge tone="neg">Restricted: no AI</Badge>}
                     </div>
-                    <div className="mt-1.5 text-[11.5px] text-muted">{[i.sector ? SECTORS[i.sector] : undefined, i.place].filter(Boolean).join(" · ")}</div>
+                    <div className="mt-2 text-[12.5px] text-muted">{[i.sector ? SECTORS[i.sector] : undefined, i.place].filter(Boolean).join(" · ")}</div>
                   </div>
 
                   <div className="grid grid-cols-2 self-start overflow-hidden rounded-md border border-line">
@@ -278,7 +279,7 @@ export function FeedClient(props: {
                       <div className="text-[10px] font-semibold uppercase tracking-wide text-muted">{typical ? "Typical award ⓘ" : "Value"}</div>
                       {i.value ? (
                         <>
-                          <div className="text-[19px] font-semibold leading-tight">{typical ? "≈ " : ""}{money(i.value.amount, true)}</div>
+                          <div className="text-[21px] font-semibold leading-tight">{typical ? "≈ " : ""}{money(i.value.amount, true)}</div>
                           <div className="text-[11px] text-muted">
                             {i.value.low !== undefined && i.value.high !== undefined ? `${money(i.value.low, true)}–${money(i.value.high, true)}` : typical ? "past awards" : "stated in notice"}
                           </div>
@@ -291,7 +292,7 @@ export function FeedClient(props: {
                       <div className="text-[10px] font-semibold uppercase tracking-wide text-muted">Due</div>
                       {i.deadline ? (
                         <>
-                          <div className={cn("mt-0.5 text-sm font-semibold", soon && "text-warn")}>{date(i.deadline)}</div>
+                          <div className={cn("mt-0.5 text-[16px] font-semibold", soon && "text-warn")}>{date(i.deadline)}</div>
                           <div className={cn("text-[11px]", soon ? "text-warn" : "text-muted")}>{d === null ? "" : d < 0 ? "passed" : d === 0 ? "today" : `${d} day${d === 1 ? "" : "s"} left`}</div>
                         </>
                       ) : (
@@ -301,7 +302,7 @@ export function FeedClient(props: {
                   </div>
 
                   <div className="flex items-center justify-between gap-3 border-t border-line pt-2.5 md:col-span-2">
-                    <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
+                    <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px]">
                       {external && (
                         <a href={i.url} target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline" title={i.solNumber ? `Solicitation ${i.solNumber} on SAM.gov` : "The original notice on SAM.gov"}>
                           View on SAM.gov ↗

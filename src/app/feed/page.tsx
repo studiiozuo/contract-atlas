@@ -114,7 +114,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <div>
-      <PageHeader title="Live Feed" sub="Federal government solicitations open to public bidding, from SAM.gov (posted in the last 7 days): Department of Defense and civilian agencies. Values are stated where the notice gives one, otherwise the typical past award in the same category. Track a notice to score it and add it to your pipeline." />
+      <PageHeader title="Live Feed" sub="Federal solicitations open for public bidding on SAM.gov, from the Department of Defense and civilian agencies, posted in the last 7 days. ≈ values are the typical past award in the same category, not the value of the notice." />
       <FeedClient
         items={listed.slice((page - 1) * f.per, page * f.per)}
         listed={listed.length}
