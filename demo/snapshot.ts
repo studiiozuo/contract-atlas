@@ -1,9 +1,9 @@
 // Turns raw SAM.gov notices into Contract Atlas feed items using the app's own code,
 // and adds typical-award benchmarks from USAspending (same method as src/lib/sources/benchmarks.ts).
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { normalizeSamNotice, isDefense, type SamNotice } from "@/lib/sources/sam";
 import { searchAwards } from "@/lib/sources/usaspending";
-import { groupOf, kindOf, prettyAgency, sectorOf, sizeOf } from "@/lib/feed-view";
+import { contactsOf, groupOf, kindOf, prettyAgency, sectorOf, sizeOf, statedValueIn } from "@/lib/feed-view";
 
 const [out, ...files] = process.argv.slice(2);
 const notices: SamNotice[] = files.flatMap((f) => JSON.parse(readFileSync(f, "utf8")).opportunitiesData ?? []);
@@ -25,7 +25,11 @@ const items = notices.flatMap((n) => {
   const defense = isDefense(n.fullParentPathName ?? "");
   const size = sizeOf(n);
   const stated = Number(n.award?.amount);
-  const value: Value | undefined = stated > 0 ? { amount: stated, basis: "stated", note: "Amount stated on the SAM.gov notice" } : undefined;
+  const inTitle = statedValueIn(n.title ?? "", true);
+  const value: Value | undefined =
+    stated > 0 ? { amount: stated, basis: "stated", note: "Amount stated on the SAM.gov notice" }
+    : inTitle ? { amount: inTitle.amount, low: inTitle.low, high: inTitle.high, basis: "stated", note: `From the notice title: ${inTitle.quote}` }
+    : undefined;
   return [{
     id: n.noticeId, oppId: o.id, title: n.title,
     agency: prettyAgency((defense && path[1] ? path[1] : path[0]) ?? "Unknown agency"),
@@ -40,6 +44,7 @@ const items = notices.flatMap((n) => {
     restricted: Boolean(o.signals.restricted),
     place: [n.placeOfPerformance?.city?.name, n.placeOfPerformance?.state?.code].filter(Boolean).join(", ") || undefined,
     url: `https://sam.gov/opp/${n.noticeId}/view`,
+    contacts: contactsOf(n.pointOfContact),
   }];
 });
 
@@ -70,5 +75,6 @@ for (const i of items) {
   if (b) i.value = { amount: b.median, low: b.p25, high: b.p75, basis: "typical", note: `Typical ${i.defense ? "Department of Defense" : "federal"} award in NAICS ${i.naics}: median of ${b.n} ${i.defense ? "DoD" : "federal"} awards in the last 12 months (USAspending), middle half ${money(b.p25)}–${money(b.p75)}. Not the value of this notice.` };
 }
 const total = JSON.parse(readFileSync(files[0], "utf8")).totalRecords;
-writeFileSync(out, JSON.stringify({ fetchedAt: new Date().toISOString(), totalOnSam: total, pulled: notices.length, items }));
+// "Pulled" time = when the SAM.gov pages were downloaded, not when this script ran.
+writeFileSync(out, JSON.stringify({ fetchedAt: statSync(files[0]).mtime.toISOString(), totalOnSam: total, pulled: notices.length, items }));
 console.log({ notices: notices.length, items: items.length, pairs: pairs.length, benchOk: Object.values(bench).filter(Boolean).length, withValue: items.filter((i) => i.value).length });
