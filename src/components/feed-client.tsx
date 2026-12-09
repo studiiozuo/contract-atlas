@@ -15,6 +15,7 @@ const n = (x: number | undefined) => (x ?? 0).toLocaleString("en-US");
 export function FeedClient(props: {
   items: FeedItem[];
   shown: number;
+  listed: number;
   totalStored: number;
   matches: number;
   page: number;
@@ -212,8 +213,19 @@ export function FeedClient(props: {
           </p>
         )}
 
-        <div className={cn("flex items-center text-xs text-muted", pending && "opacity-60")}>
-          <span>{n(props.shown)} match{props.shown === 1 ? "" : "es"}{props.pages > 1 ? ` · page ${props.page} of ${props.pages}` : ""}</span>
+        <div className={cn("flex flex-wrap items-center gap-2 text-xs text-muted", pending && "opacity-60")}>
+          <span>
+            {props.shown === 0 ? "0 matches" : `Showing ${n((props.page - 1) * f.per + 1)}–${n(Math.min(props.page * f.per, props.listed))} of ${n(props.listed)}`}
+            {props.shown > props.listed ? ` (first ${n(props.listed)} of ${n(props.shown)} matches; add a filter to see the rest)` : props.shown ? ` match${props.shown === 1 ? "" : "es"}` : ""}
+          </span>
+          <label className="ml-auto flex items-center gap-1">
+            Per page
+            <select value={f.per} onChange={(e) => set({ per: e.target.value === "50" ? undefined : e.target.value })} className={cn(inputCls, "w-auto")} aria-label="Contracts per page">
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
           {pending && <span className="ml-2">Updating…</span>}
         </div>
         {items.length === 0 ? (
@@ -292,13 +304,7 @@ export function FeedClient(props: {
             })}
           </ul>
         )}
-        {props.pages > 1 && (
-          <div className="flex items-center justify-center gap-2 text-xs">
-            <Btn onClick={() => set({ page: String(props.page - 1) }, true)} disabled={props.page <= 1 || pending}>← Newer</Btn>
-            <span className="text-muted">Page {props.page} of {props.pages}</span>
-            <Btn onClick={() => set({ page: String(props.page + 1) }, true)} disabled={props.page >= props.pages || pending}>More →</Btn>
-          </div>
-        )}
+        {props.pages > 1 && <Pager page={props.page} pages={props.pages} disabled={pending} go={(p) => set({ page: p === 1 ? undefined : String(p) }, true)} />}
       </div>
 
       <div className="space-y-3">
@@ -335,5 +341,23 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
       </span>
       {children}
     </div>
+  );
+}
+
+/** Numbered pages: first, last, and two either side of the current one, with gaps as "…". */
+function Pager({ page, pages, go, disabled }: { page: number; pages: number; go: (p: number) => void; disabled?: boolean }) {
+  const nums = [...new Set([1, page - 2, page - 1, page, page + 1, page + 2, pages])].filter((p) => p >= 1 && p <= pages).sort((a, b) => a - b);
+  const btn = "min-w-9 rounded border px-2.5 py-1.5 text-xs disabled:opacity-40";
+  return (
+    <nav className="flex flex-wrap items-center justify-center gap-1" aria-label="Pages">
+      <button className={cn(btn, "border-line")} onClick={() => go(page - 1)} disabled={disabled || page <= 1}>← Prev</button>
+      {nums.map((p, i) => (
+        <span key={p} className="flex items-center gap-1">
+          {i > 0 && p - nums[i - 1] > 1 && <span className="px-1 text-muted">…</span>}
+          <button className={cn(btn, p === page ? "border-accent bg-accent/10 font-semibold text-accent" : "border-line")} aria-current={p === page ? "page" : undefined} onClick={() => go(p)} disabled={disabled || p === page}>{p}</button>
+        </span>
+      ))}
+      <button className={cn(btn, "border-line")} onClick={() => go(page + 1)} disabled={disabled || page >= pages}>Next →</button>
+    </nav>
   );
 }

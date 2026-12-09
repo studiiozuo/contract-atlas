@@ -33,7 +33,8 @@ async function recentAwards(keywords: string[], naics: string[]): Promise<Awards
   }
 }
 
-const PAGE = 50;
+/** The feed lists at most this many contracts at once (after filters and sorting); filters narrow the rest. */
+const MAX_LISTED = 1000;
 
 function typical(bench: Record<string, Benchmark>, naics: string | undefined, dod: boolean): FeedItem["value"] {
   const b = naics ? bench[naics] : undefined;
@@ -63,10 +64,10 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
       oppId: o.id,
       title: n.title,
       // For DoD, the component (Army, Navy, Air Force, DLA…) is the useful buyer name.
-      agency: (defense && path[1] ? path[1] : path[0]) ?? "Unknown agency",
+      agency: prettyAgency((defense && path[1] ? path[1] : path[0]) ?? "Unknown agency"),
       dept: path[0] ? prettyAgency(path[0]) : "Unknown agency",
       sub: path[1] && path[1] !== path[0] ? prettyAgency(path[1]) : undefined,
-      office: path.length > 1 ? path[path.length - 1] : undefined,
+      office: path.length > 1 ? prettyAgency(path[path.length - 1]) : undefined,
       group: groupOf(n),
       setAside: n.typeOfSetAsideDescription ?? n.typeOfSetAside ?? undefined,
       naics: n.naicsCode,
@@ -106,14 +107,16 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
 
   const now = Date.now();
   const list = sortItems(all.filter((i) => passes(i, f, now)), f.sort);
-  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  const listed = list.slice(0, MAX_LISTED);
+  const pages = Math.max(1, Math.ceil(listed.length / f.per));
   const page = Math.min(f.page, pages);
 
   return (
     <div>
       <PageHeader title="Live Feed" sub="Federal government solicitations open to public bidding, from SAM.gov (posted in the last 7 days): Department of Defense and civilian agencies. Values are stated where the notice gives one, otherwise the typical past award in the same category. Track a notice to score it and add it to your pipeline." />
       <FeedClient
-        items={list.slice((page - 1) * PAGE, page * PAGE)}
+        items={listed.slice((page - 1) * f.per, page * f.per)}
+        listed={listed.length}
         shown={list.length}
         totalStored={all.length}
         matches={all.filter((i) => i.match.length).length}

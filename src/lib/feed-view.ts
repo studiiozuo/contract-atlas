@@ -142,6 +142,7 @@ export interface FeedQuery {
   mine: boolean;
   sort: "posted" | "due" | "value";
   page: number;
+  per: number;
 }
 
 type Params = Record<string, string | string[] | undefined>;
@@ -171,6 +172,7 @@ export function parseQuery(sp: Params): FeedQuery {
     mine: one(sp.mine) === "1",
     sort: one(sp.sort) === "due" ? "due" : one(sp.sort) === "value" ? "value" : "posted",
     page: Math.max(1, Math.floor(Number(one(sp.page)) || 1)),
+    per: [25, 50, 100].includes(Number(one(sp.per))) ? Number(one(sp.per)) : 50,
   };
 }
 
