@@ -45,17 +45,17 @@ export function DeptTabs({ depts, dept, sub, total, onPick }: { depts: Dept[]; d
   const more = depts.filter((d) => !tabs.some((t) => t.name === d.name));
   const pick = (d?: string, s?: string) => { setOpen(null); onPick(d, s); };
 
-  const tabCls = (on: boolean) => cn("flex items-center gap-1 whitespace-nowrap border-b-2 px-3 py-2 text-[13px]", on ? "border-accent font-semibold text-accent" : "border-transparent text-muted hover:text-fg");
+  const tabCls = (on: boolean) => cn("flex shrink-0 items-center gap-1 whitespace-nowrap border-b-2 px-3 py-2 text-[13px]", on ? "border-accent font-semibold text-accent" : "border-transparent text-muted hover:text-fg");
 
   return (
-    <div ref={ref} className="flex flex-wrap items-end gap-x-1 border-b border-line" role="tablist" aria-label="Departments">
+    <div ref={ref} className="-mx-1 flex flex-nowrap items-end gap-x-1 overflow-x-auto border-b border-line [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible" role="tablist" aria-label="Departments">
       <button role="tab" aria-selected={!dept} onClick={() => pick()} className={tabCls(!dept)}>
         All departments <span className="text-[11px] opacity-70">{n(total)}</span>
       </button>
       {tabs.map((d) => {
         const on = dept === d.name;
         return (
-          <div key={d.name} className="relative">
+          <div key={d.name} className="relative shrink-0">
             <div className={tabCls(on)}>
               <button role="tab" aria-selected={on} onClick={() => pick(d.name)} title={d.name}>
                 {short(d.name)} <span className="text-[11px] opacity-70">{n(d.count)}</span>
@@ -78,7 +78,7 @@ export function DeptTabs({ depts, dept, sub, total, onPick }: { depts: Dept[]; d
         );
       })}
       {more.length > 0 && (
-        <div className="relative">
+        <div className="relative shrink-0">
           <button aria-expanded={open === "__more"} onClick={() => setOpen(open === "__more" ? null : "__more")} className={tabCls(false)}>
             More departments ▾
           </button>

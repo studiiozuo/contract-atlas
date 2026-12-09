@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import type { AwardRecord } from "@/lib/types";
-import { SECTORS, SIZE_LABEL, SOURCES, VALUE_BANDS, type Facets, type FeedItem, type FeedQuery } from "@/lib/feed-view";
+import { SECTORS, SOURCES, VALUE_BANDS, type Facets, type FeedItem, type FeedQuery } from "@/lib/feed-view";
 import { Badge, Btn, Card, Empty, inputCls, cn } from "./ui";
 import { DeptTabs } from "./dept-tabs";
 import { api } from "./client-utils";
@@ -39,6 +39,7 @@ export function FeedClient(props: {
   const [busy, setBusy] = useState("");
   const [msg, setMsg] = useState("");
   const [trackedNow, setTrackedNow] = useState<Record<string, boolean>>({});
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   /** Change one or more filters; every change goes back to page 1. */
   function set(next: Partial<Record<string, string | undefined>>, keepPage = false) {
@@ -67,6 +68,7 @@ export function FeedClient(props: {
     set({ src: [...cur].join(",") || undefined });
   };
 
+  const nFilters = [f.posted, f.due, f.value, f.kind, f.cat, f.mine, f.setaside].filter(Boolean).length;
   const active: [string, () => void][] = [];
   if (f.q) active.push([`“${f.q}”`, () => { setQ(""); set({ q: undefined }); }]);
   if (f.posted) active.push([f.posted === 1 ? "Posted today" : `Posted in last ${f.posted} days`, () => set({ posted: undefined })]);
@@ -109,7 +111,7 @@ export function FeedClient(props: {
   const oldest = props.days[props.days.length - 1];
 
   return (
-    <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2 rounded-md border border-line bg-panel px-3 py-2 text-xs">
           <span className={cn("h-2 w-2 rounded-full", props.error ? "bg-warn" : props.fetchedAt ? "bg-pos" : "bg-muted")} />
@@ -140,16 +142,23 @@ export function FeedClient(props: {
 
         <div className="space-y-2 rounded-md border border-line bg-panel p-2.5 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles: promotional, shirts, printing, Texas…" className={cn(inputCls, "w-72")} aria-label="Search the feed" />
-            <label className={cn("flex items-center gap-1 rounded border px-2 py-1", f.mine ? "border-accent text-accent" : "border-line")} title={props.hasProfile ? "NAICS code or capability keyword from your profile" : "Add NAICS codes or capabilities in Settings first"}>
-              <input type="checkbox" checked={f.mine} onChange={(e) => set({ mine: e.target.checked ? "1" : undefined })} disabled={!props.hasProfile} /> Matches my profile ({n(props.matches)})
-            </label>
-            <label className="flex items-center gap-1"><input type="checkbox" checked={f.setaside} onChange={(e) => set({ setaside: e.target.checked ? "1" : undefined })} /> Small-business set-aside</label>
-            <select value={f.sort} onChange={(e) => set({ sort: e.target.value === "posted" ? undefined : e.target.value })} className={cn(inputCls, "ml-auto w-auto")} aria-label="Sort">
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles, places, keywords…" className={cn(inputCls, "min-w-0 flex-1 sm:w-72 sm:flex-none")} aria-label="Search the feed" />
+            <button onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen} className={cn("rounded border px-3 py-1.5 sm:hidden", nFilters ? "border-accent text-accent" : "border-line")}>
+              Filters{nFilters ? ` (${nFilters})` : ""} {filtersOpen ? "▴" : "▾"}
+            </button>
+            <select value={f.sort} onChange={(e) => set({ sort: e.target.value === "posted" ? undefined : e.target.value })} className={cn(inputCls, "w-full sm:ml-auto sm:w-auto")} aria-label="Sort">
               <option value="posted">Newest first</option>
               <option value="due">Deadline soonest</option>
               <option value="value">Largest value</option>
             </select>
+          </div>
+
+          <div className={cn("space-y-2", !filtersOpen && "hidden sm:block")}>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <label className={cn("flex items-center gap-1 whitespace-nowrap rounded border px-2 py-1", f.mine ? "border-accent text-accent" : "border-line")} title={props.hasProfile ? "NAICS code or capability keyword from your profile" : "Add NAICS codes or capabilities in Settings first"}>
+              <input type="checkbox" checked={f.mine} onChange={(e) => set({ mine: e.target.checked ? "1" : undefined })} disabled={!props.hasProfile} /> Matches my profile ({n(props.matches)})
+            </label>
+            <label className="flex items-center gap-1 whitespace-nowrap"><input type="checkbox" checked={f.setaside} onChange={(e) => set({ setaside: e.target.checked ? "1" : undefined })} /> Small-business set-aside</label>
           </div>
 
           <Row label="Date">
@@ -194,6 +203,7 @@ export function FeedClient(props: {
                 ))}
             </select>
           </Row>
+          </div>
 
           {active.length > 0 && (
             <div className="flex flex-wrap items-center gap-1 border-t border-line pt-2">
@@ -237,64 +247,75 @@ export function FeedClient(props: {
               : "Nothing matches these filters. Remove a filter above, or press “Clear all”."}
           </Empty>
         ) : (
-          <ul className={cn("space-y-1.5", pending && "opacity-60")}>
-            <li className="hidden grid-cols-[minmax(0,1fr)_140px_120px_130px] gap-x-4 px-4 text-[10.5px] font-medium uppercase tracking-wide text-muted md:grid">
-              <span>Opportunity</span>
-              <span title="Stated value, or the typical past award in the same category">Value</span>
-              <span>Deadline</span>
-              <span />
-            </li>
+          <ul className={cn("space-y-2", pending && "opacity-60")}>
             {items.map((i) => {
               const d = daysUntil(i.deadline);
+              const soon = d !== null && d >= 0 && d <= 7;
               const isTracked = i.tracked || trackedNow[i.id];
+              const external = !i.url.startsWith("/");
+              const typical = i.value?.basis === "typical";
               return (
-                <li key={i.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 rounded-md border border-line bg-panel px-4 py-3 md:grid-cols-[minmax(0,1fr)_140px_120px_130px]">
+                <li key={i.id} className="grid gap-3 rounded-lg border border-line bg-panel p-3.5 md:grid-cols-[minmax(0,1fr)_300px] md:gap-x-6 md:px-5 md:py-4">
                   <div className="min-w-0">
-                    <a href={i.url} target={i.url.startsWith("/") ? undefined : "_blank"} rel="noreferrer" className="text-[14.5px] font-semibold leading-snug hover:text-accent">{i.title}</a>
-                    <div className="mt-0.5 text-[12.5px] text-fg/80">
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-muted">
+                      <span className="truncate text-[10.5px] font-semibold uppercase tracking-wide text-accent">{shortDept(i.dept ?? (i.defense ? "Department of Defense" : i.agency))}</span>
+                      <span className="shrink-0">Posted {date(i.posted)}</span>
+                    </div>
+                    <a href={i.url} target={external ? "_blank" : undefined} rel="noreferrer" className="mt-1 block text-[15px] font-semibold leading-snug hover:text-accent">{i.title}</a>
+                    <div className="mt-0.5 truncate text-[12.5px] text-muted" title={`${i.agency}${i.office ? ` · ${i.office}` : ""}`}>
                       {i.agency}{i.office ? ` · ${i.office}` : ""}
                     </div>
-                    <div className="mt-0.5 text-[11.5px] text-muted">
-                      {[SOURCES.find(([k]) => k === i.source)?.[1], i.group, i.sector ? SECTORS[i.sector] : undefined, i.kind, i.place].filter(Boolean).join(" · ")}
-                    </div>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px]">
-                      {i.lead === "lead" && <Badge tone="warn" title="Found by web research. Confirm on the buyer's site before acting.">Unverified lead</Badge>}
-                      {i.lead === "supplier_program" && <Badge title="A registration program, not an open contract">Supplier program</Badge>}
-                      {i.setAside && <Badge tone="warn">{i.setAside.replace(/\s*\(FAR[^)]*\)/, "")}</Badge>}
-                      {i.match.length > 0 && <Badge tone="pos">Fits you: {i.match.join(", ")}</Badge>}
+                    <div className="mt-2 flex flex-wrap items-center gap-1 text-[11px]">
+                      {i.setAside ? <Badge tone="warn" title={i.setAside}>{shortSetAside(i.setAside)}</Badge> : <Badge>Open to all</Badge>}
+                      {i.match.length > 0 && <Badge tone="pos" title={`Matches your profile: ${i.match.join(", ")}`}>Fits you</Badge>}
                       {i.restricted && <Badge tone="neg">Restricted: no AI</Badge>}
                     </div>
+                    <div className="mt-1.5 text-[11.5px] text-muted">{[i.sector ? SECTORS[i.sector] : undefined, i.place].filter(Boolean).join(" · ")}</div>
                   </div>
 
-                  <div className="text-right md:text-left" title={i.value?.note}>
-                    <div className="text-[10.5px] uppercase tracking-wide text-muted">{i.value?.basis === "typical" ? "Typical award" : "Value"}</div>
-                    {i.value ? (
-                      <>
-                        <div className="text-lg font-semibold leading-tight">{i.value.basis === "typical" ? "≈ " : ""}{money(i.value.amount, true)}</div>
-                        {i.value.low !== undefined && i.value.high !== undefined && <div className="text-[11px] text-muted">{money(i.value.low, true)}–{money(i.value.high, true)}</div>}
-                      </>
-                    ) : (
-                      <div className="text-sm text-muted">Not published</div>
-                    )}
-                    {i.size !== "unknown" && <div className="mt-0.5 text-[10.5px] text-muted" title={i.sizeWhy}>{SIZE_LABEL[i.size]}</div>}
+                  <div className="grid grid-cols-2 self-start overflow-hidden rounded-md border border-line">
+                    <div className="min-w-0 px-3 py-2" title={i.value?.note}>
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-muted">{typical ? "Typical award ⓘ" : "Value"}</div>
+                      {i.value ? (
+                        <>
+                          <div className="text-[19px] font-semibold leading-tight">{typical ? "≈ " : ""}{money(i.value.amount, true)}</div>
+                          <div className="text-[11px] text-muted">
+                            {i.value.low !== undefined && i.value.high !== undefined ? `${money(i.value.low, true)}–${money(i.value.high, true)}` : typical ? "past awards" : "stated in notice"}
+                          </div>
+                        </>
+                      ) : (
+                        <div className="mt-1 text-sm text-muted">Not published</div>
+                      )}
+                    </div>
+                    <div className="min-w-0 border-l border-line px-3 py-2" suppressHydrationWarning>
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-muted">Due</div>
+                      {i.deadline ? (
+                        <>
+                          <div className={cn("mt-0.5 text-sm font-semibold", soon && "text-warn")}>{date(i.deadline)}</div>
+                          <div className={cn("text-[11px]", soon ? "text-warn" : "text-muted")}>{d === null ? "" : d < 0 ? "passed" : d === 0 ? "today" : `${d} day${d === 1 ? "" : "s"} left`}</div>
+                        </>
+                      ) : (
+                        <div className="mt-1 text-sm text-muted">No date</div>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="col-span-2 flex items-baseline gap-3 md:col-span-1 md:block">
-                    <div className="text-[10.5px] uppercase tracking-wide text-muted">Due</div>
-                    {i.deadline ? (
-                      <div suppressHydrationWarning>
-                        <div className={cn("font-semibold", d !== null && d >= 0 && d <= 7 ? "text-warn" : "")}>{date(i.deadline)}</div>
-                        <div className="text-[11px] text-muted">{d === null ? "" : d < 0 ? "passed" : d === 0 ? "today" : `${d} day${d === 1 ? "" : "s"} left`}</div>
-                      </div>
-                    ) : (
-                      <div className="text-sm text-muted">No date</div>
-                    )}
-                    <div className="text-[11px] text-muted md:mt-1">{d !== null && d < 0 ? "Closed" : i.lead ? "Check source" : i.open ? "Open for bids" : i.group === "Pre-solicitation" || i.group === "Sources sought" ? "Not yet open" : "Status not stated"} · posted {date(i.posted)}</div>
-                  </div>
-
-                  <div className="col-span-2 flex items-center justify-end md:col-span-1 md:items-start">
+                  <div className="flex items-center justify-between gap-3 border-t border-line pt-2.5 md:col-span-2">
+                    <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
+                      {external && (
+                        <a href={i.url} target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline" title={i.solNumber ? `Solicitation ${i.solNumber} on SAM.gov` : "The original notice on SAM.gov"}>
+                          View on SAM.gov ↗
+                        </a>
+                      )}
+                      {typical && (
+                        <a href="https://www.usaspending.gov/search" target="_blank" rel="noreferrer" className="hidden text-muted hover:text-accent hover:underline sm:inline" title="Typical award is the median of past federal awards in this NAICS category, from USAspending.gov">
+                          Value source: USAspending ↗
+                        </a>
+                      )}
+                      {i.solNumber && <span className="hidden truncate text-[11px] text-muted md:inline">#{i.solNumber}</span>}
+                    </div>
                     {isTracked ? (
-                      <Link href={`/opportunities/${i.oppId}`} className="rounded border border-accent/50 px-3 py-1.5 text-xs text-accent hover:bg-accent/10">Open in Atlas →</Link>
+                      <Link href={`/opportunities/${i.oppId}`} className="shrink-0 whitespace-nowrap rounded border border-accent/50 px-3 py-1.5 text-xs text-accent hover:bg-accent/10">Open in Atlas →</Link>
                     ) : (
                       <Btn variant="primary" onClick={() => track(i)} disabled={busy === i.id}>{busy === i.id ? "Adding…" : "Track & score"}</Btn>
                     )}
@@ -360,4 +381,25 @@ function Pager({ page, pages, go, disabled }: { page: number; pages: number; go:
       <button className={cn(btn, "border-line")} onClick={() => go(page + 1)} disabled={disabled || page >= pages}>Next →</button>
     </nav>
   );
+}
+
+const SHORT_DEPT: Record<string, string> = {
+  "Department of Defense": "Defense",
+  "Department of Veterans Affairs": "Veterans Affairs",
+  "Department of Homeland Security": "Homeland Security",
+  "Department of Health and Human Services": "Health & Human Services",
+  "General Services Administration": "GSA",
+};
+function shortDept(d: string) {
+  return SHORT_DEPT[d] ?? d.replace(/^Department of (the )?/, "");
+}
+
+/** Set-aside names on SAM.gov are long; the full text stays in the tooltip. */
+function shortSetAside(x: string) {
+  if (/veteran/i.test(x)) return "SDVOSB set-aside";
+  if (/8\(a\)/i.test(x)) return "8(a) set-aside";
+  if (/women/i.test(x)) return "WOSB set-aside";
+  if (/hubzone/i.test(x)) return "HUBZone set-aside";
+  if (/total small business|small business/i.test(x)) return "Small business set-aside";
+  return x.replace(/\s*\(FAR[^)]*\)/, "");
 }
