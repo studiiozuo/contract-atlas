@@ -274,6 +274,8 @@ export function prettyAgency(raw: string): string {
     .map((w, i) => {
       const u = w.toUpperCase();
       if (ACRONYM.has(u.replace(/[^A-Z]/g, ""))) return u;
+      // Office codes such as "W6QK", "ACC-APG" or "N00104" stay as written.
+      if (/\d/.test(w) || /^[A-Z]{2,5}(-[A-Z]{2,5})+$/.test(u)) return u;
       const l = w.toLowerCase();
       if (i > 0 && SMALL.has(l)) return l;
       return l.replace(/(^|[-/(])([a-z])/g, (_, a, b) => a + b.toUpperCase());
