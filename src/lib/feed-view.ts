@@ -23,6 +23,12 @@ export interface FeedItem {
   source: Source;
   /** "stated" = the notice or source gives a value; "typical" = median of past awards in this NAICS. */
   value?: { amount: number; low?: number; high?: number; basis: "stated" | "typical"; note: string };
+  /** Contacts from the notice, primary first (SAM.gov pointOfContact). */
+  contacts?: Contact[];
+  /** SAM.gov URL of the notice text, used to look for a stated value on request. */
+  descUrl?: string;
+  /** The notice text has already been checked for a stated value. */
+  valueChecked?: boolean;
   /** Leads from web research are unverified until checked on the buyer's site. */
   lead?: "lead" | "supplier_program";
   solNumber?: string;
@@ -283,4 +289,79 @@ export function prettyAgency(raw: string): string {
       return l.replace(/(^|[-/(])([a-z])/g, (_, a, b) => a + b.toUpperCase());
     })
     .join(" ");
+}
+
+// ---------- Contacts ----------
+
+export interface Contact { name?: string; title?: string; email?: string; phone?: string; note?: string; primary: boolean }
+export interface SamPoc { type?: string; fullName?: string | null; title?: string | null; email?: string | null; phone?: string | null }
+
+function formatPhone(raw?: string | null): string | undefined {
+  if (!raw) return undefined;
+  const d = raw.replace(/\D/g, "");
+  const ten = d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
+  if (ten.length === 10) return `(${ten.slice(0, 3)}) ${ten.slice(3, 6)}-${ten.slice(6)}`;
+  return raw.trim() || undefined;
+}
+
+/**
+ * Clean SAM.gov points of contact. Agencies sometimes put instructions or a phone number in the
+ * name field ("Telephone: 6146930591", "Questions regarding this solicitation…"); those become a
+ * phone number or a short note instead of a name.
+ */
+export function contactsOf(pocs?: SamPoc[] | null): Contact[] {
+  const out: Contact[] = [];
+  for (const p of [...(pocs ?? [])].sort((a, b) => (a.type === "primary" ? -1 : 0) - (b.type === "primary" ? -1 : 0))) {
+    let name = (p.fullName ?? "").replace(/\s+/g, " ").trim();
+    let phone = formatPhone(p.phone);
+    let note: string | undefined;
+    const tel = /^(telephone|phone|tel)\b[:.\s]*([\d().\s-]{7,})$/i.exec(name);
+    if (tel) {
+      phone = phone ?? formatPhone(tel[2]);
+      name = "";
+    } else if (name.length > 60 || /https?:|questions|please|see |refer /i.test(name)) {
+      note = name.length > 160 ? name.slice(0, 157).trimEnd() + "…" : name;
+      name = "";
+    }
+    const email = p.email?.trim() || undefined;
+    if (!name && !email && !phone && !note) continue;
+    out.push({ name: name || undefined, title: p.title?.trim() || undefined, email: email?.toLowerCase(), phone, note, primary: p.type === "primary" });
+  }
+  return out;
+}
+
+// ---------- Stated values in notice text ----------
+
+export interface StatedValue { amount: number; low?: number; high?: number; quote: string }
+
+const MONEY = /\$\s?(\d[\d,]*(?:\.\d+)?)\s*(billion|million|thousand|bn|mm|[bmk])?\b/gi;
+const VALUE_WORDS = /estimat|value|magnitude|ceiling|not[- ]to[- ]exceed|\bNTE\b|budget|maximum|minimum|range|between|anticipat|approximat|funding|total|price/i;
+
+function toNumber(n: string, unit?: string) {
+  const v = Number(n.replace(/,/g, ""));
+  const u = (unit ?? "").toLowerCase();
+  return v * (u.startsWith("b") ? 1e9 : u === "m" || u === "mm" || u === "million" ? 1e6 : u === "k" || u === "thousand" ? 1e3 : 1);
+}
+
+/**
+ * Find a dollar value the notice itself states (for example "estimated magnitude between $1M and $5M").
+ * Only amounts of $1,000 or more next to value words count, except in a title, where any amount counts.
+ * Returns the quote it came from so people can check it. Never estimates.
+ */
+export function statedValueIn(text: string, inTitle = false): StatedValue | undefined {
+  const t = text.replace(/\s+/g, " ");
+  const hits = [...t.matchAll(MONEY)].map((m) => ({ amount: toNumber(m[1], m[2]), at: m.index ?? 0, end: (m.index ?? 0) + m[0].length }));
+  for (let k = 0; k < hits.length; k++) {
+    const h = hits[k];
+    if (h.amount < 1000) continue;
+    const before = t.slice(Math.max(0, h.at - 120), h.at);
+    if (!inTitle && !VALUE_WORDS.test(before)) continue;
+    const next = hits[k + 1];
+    const range = next && next.at - h.end < 12 && /^\s*(-|–|to|and)\s*$/i.test(t.slice(h.end, next.at)) && next.amount > h.amount ? next : undefined;
+    const from = Math.max(0, h.at - 90);
+    const to = Math.min(t.length, (range ?? h).end + 60);
+    const quote = (from > 0 ? "…" : "") + t.slice(from, to).trim() + (to < t.length ? "…" : "");
+    return range ? { amount: range.amount, low: h.amount, high: range.amount, quote } : { amount: h.amount, quote };
+  }
+  return undefined;
 }

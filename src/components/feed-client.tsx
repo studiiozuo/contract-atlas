@@ -40,6 +40,7 @@ export function FeedClient(props: {
   const [msg, setMsg] = useState("");
   const [trackedNow, setTrackedNow] = useState<Record<string, boolean>>({});
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [found, setFound] = useState<Record<string, StatedLookup>>({});
 
   /** Change one or more filters; every change goes back to page 1. */
   function set(next: Partial<Record<string, string | undefined>>, keepPage = false) {
@@ -103,6 +104,18 @@ export function FeedClient(props: {
       router.push(`/opportunities/${r.id}`);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : "Could not track");
+    }
+    setBusy("");
+  }
+
+  /** Read the notice text on SAM.gov (one request, saved) and look for a value the agency states. */
+  async function checkValue(i: FeedItem) {
+    setBusy(`v:${i.id}`);
+    try {
+      const r = await api<StatedLookup>("/api/feed", "POST", { action: "value", noticeId: i.id });
+      setFound((f) => ({ ...f, [i.id]: r }));
+    } catch (e) {
+      setFound((f) => ({ ...f, [i.id]: { error: e instanceof Error ? e.message : "Couldn’t check the notice" } }));
     }
     setBusy("");
   }
@@ -255,6 +268,10 @@ export function FeedClient(props: {
               const isTracked = i.tracked || trackedNow[i.id];
               const external = !i.url.startsWith("/");
               const typical = i.value?.basis === "typical";
+              const look = found[i.id];
+              const stated = look && "amount" in look ? { amount: look.amount, low: look.low, high: look.high, note: `From the notice text: ${look.quote}` } : i.value?.basis === "stated" ? i.value : undefined;
+              const checked = i.valueChecked || (look !== undefined && !("error" in look));
+              const contact = i.contacts?.[0];
               return (
                 <li key={i.id} className="grid gap-3 rounded-lg border border-line bg-panel p-3.5 md:grid-cols-[minmax(0,1fr)_300px] md:gap-x-6 md:px-5 md:py-4">
                   <div className="min-w-0">
@@ -272,20 +289,40 @@ export function FeedClient(props: {
                       {i.restricted && <Badge tone="neg">Restricted: no AI</Badge>}
                     </div>
                     <div className="mt-2 text-[12.5px] text-muted">{[i.sector ? SECTORS[i.sector] : undefined, i.place].filter(Boolean).join(" · ")}</div>
+                    {contact && (
+                      <div className="mt-2.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-md bg-panel-2 px-3 py-2 text-[13px]" title={contact.note}>
+                        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted">Contact</span>
+                        {contact.name && <span className="font-medium">{contact.name}{contact.title ? <span className="font-normal text-muted">, {contact.title}</span> : null}</span>}
+                        {contact.email && <a href={`mailto:${contact.email}`} className="break-all text-accent hover:underline">{contact.email}</a>}
+                        {contact.phone && <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className="whitespace-nowrap text-accent hover:underline">{contact.phone}</a>}
+                        {!contact.name && contact.note && <span className="w-full text-[12px] text-muted">{contact.note}</span>}
+                        {(i.contacts?.length ?? 0) > 1 && <span className="text-[12px] text-muted" title={i.contacts!.slice(1).map((c) => [c.name, c.email, c.phone].filter(Boolean).join(" · ")).join("\n")}>+{i.contacts!.length - 1} more</span>}
+                      </div>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-2 self-start overflow-hidden rounded-md border border-line">
-                    <div className="min-w-0 px-3 py-2" title={i.value?.note}>
-                      <div className="text-[10px] font-semibold uppercase tracking-wide text-muted">{typical ? "Typical award ⓘ" : "Value"}</div>
-                      {i.value ? (
+                    <div className="min-w-0 px-3 py-2" title={stated?.note}>
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-muted">{stated ? "Stated value" : "Value"}</div>
+                      {stated ? (
                         <>
-                          <div className="text-[21px] font-semibold leading-tight">{typical ? "≈ " : ""}{money(i.value.amount, true)}</div>
-                          <div className="text-[11px] text-muted">
-                            {i.value.low !== undefined && i.value.high !== undefined ? `${money(i.value.low, true)}–${money(i.value.high, true)}` : typical ? "past awards" : "stated in notice"}
-                          </div>
+                          <div className="text-[21px] font-semibold leading-tight">{stated.low !== undefined && stated.high !== undefined ? `${money(stated.low, true)}–${money(stated.high, true)}` : money(stated.amount, true)}</div>
+                          <div className="text-[11px] text-muted">{stated.note.startsWith("From the notice") ? "from the notice ⓘ" : "stated on SAM.gov"}</div>
                         </>
                       ) : (
-                        <div className="mt-1 text-sm text-muted">Not published</div>
+                        <>
+                          <div className="mt-0.5 text-[15px] font-semibold text-muted">Not stated</div>
+                          {look && "error" in look ? (
+                            <div className="text-[11px] text-warn">{look.error}</div>
+                          ) : checked ? (
+                            <div className="text-[11px] text-muted">no amount in the notice text</div>
+                          ) : i.descUrl ? (
+                            <button onClick={() => checkValue(i)} disabled={busy === `v:${i.id}`} className="mt-0.5 text-left text-[12px] font-medium text-accent hover:underline disabled:opacity-60" title="Reads the notice text on SAM.gov for a stated value or budget. Uses 1 SAM.gov request; the result is saved.">
+                              {busy === `v:${i.id}` ? "Checking…" : "Check notice for value"}
+                            </button>
+                          ) : null}
+                          {typical && i.value && <div className="mt-0.5 text-[11px] text-muted" title={i.value.note}>Past awards ≈ {money(i.value.amount, true)}</div>}
+                        </>
                       )}
                     </div>
                     <div className="min-w-0 border-l border-line px-3 py-2" suppressHydrationWarning>
@@ -308,9 +345,9 @@ export function FeedClient(props: {
                           View on SAM.gov ↗
                         </a>
                       )}
-                      {typical && (
-                        <a href="https://www.usaspending.gov/search" target="_blank" rel="noreferrer" className="hidden text-muted hover:text-accent hover:underline sm:inline" title="Typical award is the median of past federal awards in this NAICS category, from USAspending.gov">
-                          Value source: USAspending ↗
+                      {typical && !stated && (
+                        <a href="https://www.usaspending.gov/search" target="_blank" rel="noreferrer" className="hidden text-muted hover:text-accent hover:underline sm:inline" title="“Past awards” is the median of federal awards in this NAICS category over the last 12 months, from USAspending.gov. It is not the value of this notice.">
+                          Past awards: USAspending ↗
                         </a>
                       )}
                       {i.solNumber && <span className="hidden truncate text-[11px] text-muted md:inline">#{i.solNumber}</span>}
@@ -404,3 +441,5 @@ function shortSetAside(x: string) {
   if (/total small business|small business/i.test(x)) return "Small business set-aside";
   return x.replace(/\s*\(FAR[^)]*\)/, "");
 }
+
+type StatedLookup = { amount: number; low?: number; high?: number; quote: string } | { none: true } | { error: string };

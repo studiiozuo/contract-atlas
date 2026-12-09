@@ -5,11 +5,12 @@ import { money } from "@/lib/format";
 import type { AwardRecord, Opportunity } from "@/lib/types";
 import { getActiveProfile } from "@/lib/services";
 import { explainSamError, getSamFeed, profileMatch } from "@/lib/sources/feed";
+import { readNoticeValues } from "@/lib/sources/notice-values";
 import { isDefense, normalizeSamNotice } from "@/lib/sources/sam";
 import { searchAwards } from "@/lib/sources/usaspending";
 import { PageHeader } from "@/components/ui";
 import { FeedClient } from "@/components/feed-client";
-import { prettyAgency, facetCounts, groupOf, kindOf, parseQuery, passes, sectorOf, sizeOf, sortItems, type FeedItem } from "@/lib/feed-view";
+import { contactsOf, statedValueIn, prettyAgency, facetCounts, groupOf, kindOf, parseQuery, passes, sectorOf, sizeOf, sortItems, type FeedItem } from "@/lib/feed-view";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -46,7 +47,7 @@ function typical(bench: Record<string, Benchmark>, naics: string | undefined, do
 export default async function Feed({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const f = parseQuery(await searchParams);
   const profile = await getActiveProfile();
-  const [feed, opps, benchDod, benchAll] = await Promise.all([getSamFeed(), db.list<Opportunity>("opportunities"), readBenchmarks("dod"), readBenchmarks("all")]);
+  const [feed, opps, benchDod, benchAll, noticeValues] = await Promise.all([getSamFeed(), db.list<Opportunity>("opportunities"), readBenchmarks("dod"), readBenchmarks("all"), readNoticeValues()]);
   const tracked = new Set(opps.map((o) => o.id));
   const caps = profile.capabilities.filter((c) => c.trim().length >= 3).slice(0, 5);
   const awards = await recentAwards(caps, profile.naicsCodes.slice(0, 5));
@@ -58,6 +59,8 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
     const size = sizeOf(n);
     const defense = isDefense(n.fullParentPathName ?? "");
     const stated = Number(n.award?.amount);
+    const looked = noticeValues[n.noticeId];
+    const inTitle = statedValueIn(n.title ?? "", true);
     if (o.status !== "open" || groupOf(n) !== "Solicitation") return [];
     return [{
       id: n.noticeId,
@@ -77,7 +80,15 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
       size: size.size,
       sizeWhy: size.why,
       source: defense ? "defense" : "federal",
-      value: stated > 0 ? { amount: stated, basis: "stated", note: "Amount stated on the SAM.gov notice" } : typical(defense ? benchDod : benchAll, n.naicsCode, defense),
+      // Only values the notice states are shown as its value; the typical past award is a separate, labelled hint.
+      value:
+        stated > 0 ? { amount: stated, basis: "stated", note: "Amount stated on the SAM.gov notice" }
+        : looked && !("none" in looked) ? { amount: looked.amount, low: looked.low, high: looked.high, basis: "stated", note: `From the notice text: ${looked.quote}` }
+        : inTitle ? { amount: inTitle.amount, low: inTitle.low, high: inTitle.high, basis: "stated", note: `From the notice title: ${inTitle.quote}` }
+        : typical(defense ? benchDod : benchAll, n.naicsCode, defense),
+      valueChecked: Boolean(looked),
+      contacts: contactsOf(n.pointOfContact),
+      descUrl: n.description?.startsWith("https://api.sam.gov/") ? n.description : undefined,
       solNumber: n.solicitationNumber,
       posted: n.postedDate,
       deadline: o.deadline,
@@ -114,7 +125,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <div>
-      <PageHeader title="Live Feed" sub="Federal solicitations open for public bidding on SAM.gov, from the Department of Defense and civilian agencies, posted in the last 7 days. ≈ values are the typical past award in the same category, not the value of the notice." />
+      <PageHeader title="Live Feed" sub="Federal solicitations open for public bidding on SAM.gov, from the Department of Defense and civilian agencies, posted in the last 7 days. Values shown are only those the notice states; most don’t, so use “Check notice for value” to read the notice text." />
       <FeedClient
         items={listed.slice((page - 1) * f.per, page * f.per)}
         listed={listed.length}

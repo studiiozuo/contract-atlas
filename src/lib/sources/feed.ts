@@ -21,6 +21,8 @@ export interface FeedMeta {
   /** SAM.gov's reported total for the last refresh window, when more than was fetched. */
   lastTotal?: number;
   lastFetched?: number;
+  /** 1 once stored notices include contacts; older caches are refetched for the whole week once. */
+  contactsV?: number;
 }
 interface FeedDay { id: string; date: string; notices: SamNotice[] }
 export interface FeedCache extends Omit<FeedMeta, "id"> { notices: SamNotice[]; windowFrom?: string }
@@ -52,6 +54,7 @@ function slim(n: SamNotice): SamNotice {
     uiLink: n.uiLink,
     placeOfPerformance: n.placeOfPerformance,
     award: n.award,
+    pointOfContact: n.pointOfContact?.map((c) => ({ type: c.type, fullName: c.fullName, title: c.title, email: c.email, phone: c.phone })),
   };
 }
 
@@ -123,7 +126,10 @@ export async function refreshSamFeed(opts: { force?: boolean } = {}): Promise<Fe
   if (!samConfigured()) return { ...cur, error: "SAM_GOV_API_KEY is not set", errorAt: new Date().toISOString() };
 
   const to = new Date();
-  const from = new Date(Date.now() - 86_400_000); // SAM.gov filters by calendar date
+  // Normally only since yesterday (SAM.gov filters by calendar date). Once, refetch the whole week so
+  // notices stored before contacts were kept get them (newest first, up to the page limit).
+  const backfill = cur.contactsV !== 1;
+  const from = new Date(Date.now() - (backfill ? FEED_KEEP_DAYS : 1) * 86_400_000);
   const today = to.toISOString().slice(0, 10);
   let count = cur.requestsToday?.date === today ? cur.requestsToday.count : 0;
   const fetched: SamNotice[] = [];
@@ -148,7 +154,7 @@ export async function refreshSamFeed(opts: { force?: boolean } = {}): Promise<Fe
   const all = [...new Set([...(cur.days ?? []), ...byDay.keys()])].sort().reverse();
   const keep = all.filter((d) => d > cutoff);
   for (const d of all.filter((d) => d <= cutoff)) await db.remove("settings", dayId(d));
-  const next: FeedMeta = { id: "sam-feed", fetchedAt: new Date().toISOString(), days: keep, lastTotal: total, lastFetched: fetched.length, requestsToday: { date: today, count } };
+  const next: FeedMeta = { id: "sam-feed", fetchedAt: new Date().toISOString(), days: keep, lastTotal: total, lastFetched: fetched.length, requestsToday: { date: today, count }, contactsV: 1 };
   await db.upsert("settings", next);
   return next;
 }

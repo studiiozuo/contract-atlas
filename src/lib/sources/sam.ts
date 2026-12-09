@@ -45,6 +45,7 @@ export interface SamNotice {
   resourceLinks?: string[] | null;
   placeOfPerformance?: { city?: { name?: string }; state?: { code?: string; name?: string }; country?: { code?: string } } | null;
   award?: { amount?: string | number; awardee?: { name?: string } } | null;
+  pointOfContact?: { type?: string; fullName?: string | null; title?: string | null; email?: string | null; phone?: string | null }[] | null;
 }
 
 const fmt = (d: Date) => `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${d.getFullYear()}`;
@@ -78,15 +79,21 @@ export async function searchSam(p: SamSearchParams): Promise<{ total: number; no
 
 /** The description field is a URL to a separate endpoint that also needs the API key. */
 export async function fetchSamDescription(descriptionUrl: string): Promise<string | null> {
+  const r = await fetchSamDescriptionStatus(descriptionUrl);
+  return r.ok ? r.text : null;
+}
+
+/** Same, but says why it failed (429 = the key's daily SAM.gov request limit is used up). */
+export async function fetchSamDescriptionStatus(descriptionUrl: string): Promise<{ ok: true; text: string } | { ok: false; status: number }> {
   const key = process.env.SAM_GOV_API_KEY;
-  if (!key || !descriptionUrl.startsWith("https://api.sam.gov/")) return null;
+  if (!key || !descriptionUrl.startsWith("https://api.sam.gov/")) return { ok: false, status: 0 };
   await take("sam.gov");
   const u = new URL(descriptionUrl);
   u.searchParams.set("api_key", key);
   const res = await fetch(u, { cache: "no-store" });
-  if (!res.ok) return null;
+  if (!res.ok) return { ok: false, status: res.status };
   const j = (await res.json().catch(() => null)) as { description?: string } | null;
-  return j?.description ? stripHtml(j.description) : null;
+  return { ok: true, text: j?.description ? stripHtml(j.description) : "" };
 }
 
 export function stripHtml(s: string) {
