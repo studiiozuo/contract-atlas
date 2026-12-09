@@ -5,7 +5,11 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["docx"],
   // The platform covers federal government contracts only (Department of Defense and civilian agencies).
   async redirects() {
-    return ["/state", "/municipal", "/corporate", "/subcontracting"].map((source) => ({ source, destination: "/feed", permanent: false }));
+    return [
+      // The app opens on the Live Feed; the Command Center lives at /command.
+      { source: "/", destination: "/feed", permanent: false },
+      ...["/state", "/municipal", "/corporate", "/subcontracting"].map((source) => ({ source, destination: "/feed", permanent: false })),
+    ];
   },
 };
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { prettyAgency } from "@/lib/feed-view";
 import { db } from "@/lib/db";
 import { listScored, integrationStatus, getActiveProfile } from "@/lib/services";
 import { toRow } from "@/lib/rows";
@@ -131,7 +132,7 @@ export default async function CommandCenter({ searchParams }: { searchParams: Pr
                       <td className="px-3 py-1.5"><TierBadge tier={r.tier} score={r.score} /></td>
                       <td className="max-w-[320px] px-2">
                         <Link href={`/opportunities/${r.id}`} className="line-clamp-1 font-medium hover:text-accent">{r.title}</Link>
-                        <div className="line-clamp-1 text-[11px] text-muted">{r.buyer}</div>
+                        <div className="line-clamp-1 text-[11px] text-muted">{prettyAgency(r.buyer)}</div>
                       </td>
                       <td className="px-2"><Badge tone={r.confidenceLabel === "High" ? "pos" : r.confidenceLabel === "Medium" ? "warn" : "neutral"}>{r.confidenceLabel}</Badge></td>
                       <td className={`num px-2 text-right ${r.profit === null ? "text-muted" : r.profit >= 0 ? "text-pos" : "text-neg"}`}>{money(r.profit, true)}</td>

@@ -11,7 +11,7 @@ export default function Login() {
         onSubmit={async (e) => {
           e.preventDefault();
           const r = await fetch("/api/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
-          if (r.ok) window.location.href = new URLSearchParams(window.location.search).get("next") ?? "/";
+          if (r.ok) window.location.href = new URLSearchParams(window.location.search).get("next") ?? "/feed";
           else setErr("Invalid password");
         }}
       >
