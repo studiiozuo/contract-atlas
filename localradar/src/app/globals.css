@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme */
+:root {
+  --bg: #f4f7fb;
+  --bg-2: #eaf0f7;
+  --panel: #ffffff;
+  --panel-2: #f6f9fc;
+  --border: #d6e0ec;
+  --text: #0f172a;
+  --muted: #5b6b80;
+  --radar: #16a34a;
+  --blue: #0284c7;
+  --amber: #d97706;
+  --purple: #7c3aed;
+  --cyan: #0891b2;
+  --danger: #dc2626;
+  --glass: rgb(255 255 255 / 0.78);
+  --ring: #0284c7;
+  --map-bg: #e8eef5;
+  --map-grid: #cdd8e5;
+}
+
+/* Dark theme — LOCALRADAR palette */
+.dark {
+  --bg: #080d14;
+  --bg-2: #101923;
+  --panel: #141f2d;
+  --panel-2: #111a26;
+  --border: #243244;
+  --text: #e2e8f0;
+  --muted: #8193a8;
+  --radar: #22c55e;
+  --blue: #38bdf8;
+  --amber: #f59e0b;
+  --purple: #a78bfa;
+  --cyan: #22d3ee;
+  --danger: #f87171;
+  --glass: rgb(20 31 45 / 0.72);
+  --ring: #38bdf8;
+  --map-bg: #0b131d;
+  --map-grid: #16222f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-radar: var(--radar);
+  --color-blue: var(--blue);
+  --color-amber: var(--amber);
+  --color-purple: var(--purple);
+  --color-cyan: var(--cyan);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-xl: 0.875rem;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+* {
+  border-color: var(--border);
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin scrollbars */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+@keyframes radar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ping-soft {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel-2);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(148 163 184 / 0.12), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+/* Reduced motion: honoured from the OS, or forced from Settings via [data-motion="reduce"]. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Google Maps info/labels on dark */
+.gm-style .gm-style-iw-c {
+  border-radius: 12px !important;
+}
