@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronUp, Globe, Phone, Star, X } from "lucide-react";
+import { ChevronUp, Globe, Mail, Phone, Star, UserRound, X } from "lucide-react";
 import { set, setUI, useStore } from "@/lib/store/store";
 import { useScoredRows } from "@/lib/store/selectors";
 import { getCategory } from "@/lib/categories";
@@ -56,6 +56,12 @@ export function SelectedPreview() {
             </Badge>
             <Badge variant={b.phoneState === "listed" ? "green" : "default"}>
               <Phone /> {b.phoneState === "listed" ? b.phone : b.phoneState === "not_listed" ? "No phone listed" : "Phone not retrieved"}
+            </Badge>
+            <Badge variant={b.ownerName ? "purple" : "default"} className="max-w-full" data-testid="preview-owner">
+              <UserRound /> <span className="truncate">{b.ownerName ?? "Owner not listed"}</span>
+            </Badge>
+            <Badge variant={b.email ? "purple" : "default"} className="max-w-full" data-testid="preview-email">
+              <Mail /> <span className="truncate">{b.email ?? "No email listed"}</span>
             </Badge>
           </div>
           <Button

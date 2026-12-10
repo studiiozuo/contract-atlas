@@ -108,7 +108,7 @@ The model defaults to `claude-opus-5-5`. You can override it with `ANTHROPIC_MOD
 ## 3. Supabase (sign-in + sync), optional
 
 1. Create a project at <https://supabase.com/dashboard>.
-2. Go to **SQL Editor**, paste the contents of `supabase/migrations/0001_localradar.sql`, and run it. This creates:
+2. Go to **SQL Editor**, paste the contents of `supabase/migrations/0001_localradar.sql`, and run it. Then do the same with `0002_business_contacts.sql` (the owner / email you enter per business). This creates:
    - 11 tables, each with row-level security
    - a trigger that creates a profile for each new user
 
@@ -126,7 +126,7 @@ The model defaults to `claude-opus-5-5`. You can override it with `ANTHROPIC_MOD
 
 - **Paid API routes require a signed-in user.**
 - **Usage ledger:** the shared usage ledger moves to the `api_usage` table. It is written only by the server using the service role.
-- **What syncs:** your saved place IDs, notes, campaigns and search preferences sync across devices.
+- **What syncs:** your saved place IDs, notes, the owner/email contacts you entered, campaigns and search preferences sync across devices.
 - **What is never stored:** Google business content (names, addresses, phone numbers, ratings, photos).
 
 ---

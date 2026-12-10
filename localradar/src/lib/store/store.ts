@@ -2,6 +2,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type {
+  Contact,
   AgentId,
   AgentState,
   Business,
@@ -150,6 +151,8 @@ export type AppState = {
   sort: SortKey;
   refs: Record<string, SavedRef>;
   notes: Note[];
+  /** User-entered owner/email per place ID. */
+  contacts: Record<string, Contact>;
   assessments: Record<string, ManualAssessment>;
   campaigns: Campaign[];
   savedSearches: SavedSearch[];
@@ -195,6 +198,7 @@ export const useStore = create<AppState>()(
       sort: "distance",
       refs: {},
       notes: [],
+      contacts: {},
       assessments: {},
       campaigns: [],
       savedSearches: [],
@@ -255,6 +259,7 @@ export const useStore = create<AppState>()(
         sort: s.sort,
         refs: s.refs,
         notes: s.notes,
+        contacts: s.contacts,
         assessments: s.assessments,
         campaigns: s.campaigns,
         savedSearches: s.savedSearches,
@@ -271,6 +276,18 @@ export const useStore = create<AppState>()(
 
 export const set = useStore.setState;
 export const get = useStore.getState;
+
+/** Save (or clear, when both fields are empty) the user's own contact for a place. */
+export function setContact(placeId: string, c: { ownerName?: string; email?: string }) {
+  const ownerName = c.ownerName?.trim().slice(0, 120) || undefined;
+  const email = c.email?.trim().slice(0, 254) || undefined;
+  set((s) => {
+    const contacts = { ...s.contacts };
+    if (!ownerName && !email) delete contacts[placeId];
+    else contacts[placeId] = { placeId, ownerName, email, updatedAt: new Date().toISOString() };
+    return { contacts };
+  });
+}
 
 export function setUI(patch: Partial<UI>) {
   set((s) => ({ ui: { ...s.ui, ...patch } }));

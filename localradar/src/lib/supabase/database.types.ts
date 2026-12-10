@@ -24,6 +24,7 @@ export type SearchSessionRow = { id: Uuid; user_id: Uuid; location_label: string
 export type CampaignRow = { id: Uuid; user_id: Uuid; name: string; category_ids: string[]; radius_miles: number | null; require_no_website: boolean; require_phone: boolean; min_rating: number; notes: string; created_at: Ts };
 export type CampaignMemberRow = { campaign_id: Uuid; user_id: Uuid; place_id: string; added_at: Ts };
 export type UserBusinessNoteRow = { id: Uuid; user_id: Uuid; place_id: string; body: string; created_at: Ts };
+export type UserBusinessContactRow = { user_id: Uuid; place_id: string; owner_name: string | null; email: string | null; updated_at: Ts };
 export type AgentTaskRow = { id: Uuid; user_id: Uuid; agent: AgentName; kind: string; status: "queued" | "running" | "waiting_approval" | "completed" | "failed" | "cancelled"; input: Json; result: Json | null; external_id: string | null; created_at: Ts };
 export type AgentEventRow = { id: number; user_id: Uuid; task_id: Uuid | null; agent: string; level: "info" | "warn" | "error" | "success"; message: string; created_at: Ts };
 export type ApiUsageRow = { id: number; user_id: Uuid | null; sku: string; requests: number; estimated_cost: number; ok: boolean; created_at: Ts };
@@ -39,6 +40,7 @@ export type Database = {
       campaigns: Table<CampaignRow, "user_id" | "name">;
       campaign_members: Table<CampaignMemberRow, "campaign_id" | "user_id" | "place_id">;
       user_business_notes: Table<UserBusinessNoteRow, "user_id" | "place_id" | "body">;
+      user_business_contacts: Table<UserBusinessContactRow, "user_id" | "place_id">;
       agent_tasks: Table<AgentTaskRow, "user_id" | "agent" | "kind" | "status", "id" | "created_at">;
       agent_events: Table<AgentEventRow, "user_id" | "agent" | "level" | "message", "id">;
       api_usage: Table<ApiUsageRow, "sku", "id">;

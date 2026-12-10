@@ -30,7 +30,7 @@ To use real data, follow **[docs/API_SETUP.md](docs/API_SETUP.md)**. You'll put 
 | `GOOGLE_PLACES_API_KEY` (server) | Real business scans, details, hours, photos, ZIP/address lookup |
 | `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` (browser) | Real Google map with streets and satellite. Without it, a built-in schematic map is used. |
 | `ant auth login` *or* `ANTHROPIC_API_KEY` | Claude understands free-form COMMANDER instructions. Without it, a rule-based parser is used. |
-| Supabase URL + keys | Sign-in, and sync of your saved places, notes and campaigns across devices |
+| Supabase URL + keys | Sign-in, and sync of your saved places, notes, contacts and campaigns across devices |
 
 ---
 
@@ -48,6 +48,7 @@ To use real data, follow **[docs/API_SETUP.md](docs/API_SETUP.md)**. You'll put 
    - Pure filter instructions apply instantly and cost nothing.
 7. **Intel panel:** click a card or pin.
    - Details are loaded only now, on demand, to save cost.
+   - Each result shows the **phone, owner and email** side by side. Google Places does not provide owner names or emails, so on live results these read "Owner not listed" / "No email listed" until *you* add them (**Add owner & email** in the detail panel; marked "you" on the card). Demo records carry synthetic owners and `example.com` emails.
    - From here you can: save, add notes, set pipeline stage, assign a campaign, mark contacted, run an independent website check, or ask ANALYST for research.
 8. **PixelSpun mode:** shows a transparent 0–100 lead score. Every point has a written reason, and unknown data never counts against a business.
 
@@ -81,7 +82,7 @@ Every workstation animation (searching, analyzing, waiting for approval, rate li
   - Large radii are split into 7 or 19 sub-areas, depending on your per-scan request cap.
   - Results are still **a sample, not a census**, and the app says so after every scan.
 - **"No website listed"** means Google has no website on file. It does **not** mean the business has no website. Only the independent website check reports what it actually found.
-- **No invented data.** The app never fills in missing phones, emails, websites or owner names.
+- **No invented data.** The app never fills in missing phones, emails, websites or owner names. Owner and email on live results come only from what you type in yourself.
 - **Google content isn't stored permanently.** Only place IDs plus *your own* notes and stages are saved (in your browser, and in Supabase if you sign in). Business names and details are re-fetched when needed.
 
 ---

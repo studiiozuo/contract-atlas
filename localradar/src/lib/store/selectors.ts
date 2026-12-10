@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useStore } from "./store";
-import type { Business, Filters, SortKey } from "../types";
+import type { Business, Contact, Filters, SortKey } from "../types";
 import { scoreBusiness, type Score } from "../scoring";
 import { metersToMiles } from "../geo";
 
@@ -22,7 +22,7 @@ export function filterRows(rows: Row[], f: Filters, sort: SortKey, query = ""): 
     if (f.openNow && b.openNow !== true) return false;
     if (f.maxDistanceMiles != null && b.distanceM != null && metersToMiles(b.distanceM) > f.maxDistanceMiles) return false;
     if (f.minPriority > 0 && b.score.score < f.minPriority) return false;
-    if (q && !`${b.name} ${b.primaryTypeLabel ?? ""} ${b.address ?? ""}`.toLowerCase().includes(q)) return false;
+    if (q && !`${b.name} ${b.primaryTypeLabel ?? ""} ${b.address ?? ""} ${b.ownerName ?? ""} ${b.email ?? ""}`.toLowerCase().includes(q)) return false;
     return true;
   });
   const cmp: Record<SortKey, (a: Row, b: Row) => number> = {
@@ -35,11 +35,19 @@ export function filterRows(rows: Row[], f: Filters, sort: SortKey, query = ""): 
   return out.sort(cmp[sort]);
 }
 
+/** A contact the user entered replaces the record's own (demo) contact as a whole, so
+ * the two sources are never mixed in one row. */
+export function withContact(b: Business, c?: Contact): Business {
+  if (!c) return b;
+  return { ...b, ownerName: c.ownerName, email: c.email, contactSource: "you" };
+}
+
 /** All scored rows (unfiltered). Scores are computed at display time, never stored. */
 export function useScoredRows(): Row[] {
-  const { businesses, checks, refs, campaigns, activeCampaignId, assessments, pixelspun } = useStore(
+  const { businesses, checks, refs, campaigns, activeCampaignId, assessments, pixelspun, contacts } = useStore(
     useShallow((s) => ({
       businesses: s.businesses,
+      contacts: s.contacts,
       checks: s.checks,
       refs: s.refs,
       campaigns: s.campaigns,
@@ -51,7 +59,7 @@ export function useScoredRows(): Row[] {
   return useMemo(() => {
     const campaign = pixelspun ? campaigns.find((c) => c.id === activeCampaignId) ?? null : null;
     return businesses.map((b) => ({
-      ...b,
+      ...withContact(b, contacts[b.id]),
       score: scoreBusiness(b, {
         check: b.website ? checks[b.website] : undefined,
         stage: refs[b.id]?.stage,
@@ -59,7 +67,7 @@ export function useScoredRows(): Row[] {
         manual: assessments[b.id],
       }),
     }));
-  }, [businesses, checks, refs, campaigns, activeCampaignId, assessments, pixelspun]);
+  }, [businesses, checks, refs, campaigns, activeCampaignId, assessments, pixelspun, contacts]);
 }
 
 export function useVisibleRows(query = ""): Row[] {

@@ -110,6 +110,7 @@ export function generateDemoTile(opts: {
       websiteState: hasSite ? "listed" : "not_listed",
       phone: hasPhone ? `(555) 01${Math.floor(rnd() * 10)}-${String(Math.floor(rnd() * 10000)).padStart(4, "0")}` : undefined,
       phoneState: hasPhone ? "listed" : "not_listed",
+      ...demoContact(id, name),
       status,
       openNow: status === "OPERATIONAL" ? rnd() > 0.35 : false,
       retrievedAt: new Date().toISOString(),
@@ -118,6 +119,28 @@ export function generateDemoTile(opts: {
     });
   }
   return out;
+}
+
+const FIRST = ["Maria", "James", "Linh", "Carlos", "Priya", "David", "Aisha", "Tom", "Sofia", "Kevin", "Grace", "Omar", "Elena", "Marcus", "Hana", "Luis"];
+const LAST = ["Alvarez", "Chen", "Patel", "Nguyen", "Johnson", "Okafor", "Romero", "Kim", "Fischer", "Singh", "Morales", "Brooks", "Tanaka", "Haddad"];
+
+/** Synthetic owner + email for a demo record. Seeded by the record id (its own stream,
+ * so the listing generator's sequence is unchanged). Some are left blank on purpose so
+ * the "not listed" states are visible. Emails always use the reserved example.com domain. */
+function demoContact(id: string, name: string): Pick<Business, "ownerName" | "email" | "contactSource"> {
+  const rnd = mulberry32(hash(`${id}|contact`));
+  const first = FIRST[Math.floor(rnd() * FIRST.length)];
+  const last = LAST[Math.floor(rnd() * LAST.length)];
+  const hasOwner = rnd() > 0.3;
+  const hasEmail = rnd() > 0.35;
+  if (!hasOwner && !hasEmail) return {};
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const local = hasOwner ? first.toLowerCase() : rnd() > 0.5 ? "info" : "office";
+  return {
+    ownerName: hasOwner ? `${first} ${last}` : undefined,
+    email: hasEmail ? `${local}@${slug}.${DEMO_DOMAIN}` : undefined,
+    contactSource: "demo",
+  };
 }
 
 export function demoDetails(b: Business): BusinessDetails {

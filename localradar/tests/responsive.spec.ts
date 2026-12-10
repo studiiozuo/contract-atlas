@@ -12,8 +12,17 @@ test("small screens: tabs switch panels and the map keeps a scan button", async 
   await expect(page.getByTestId("mobile-scan")).toContainText("Scan this radius");
   await page.getByRole("button", { name: /^Results/ }).last().click();
   await expect(page.getByTestId("business-card").first()).toBeVisible();
-  await page.getByTestId("business-card").first().click();
+  // phone, owner and email fit on the card without pushing the layout sideways
+  const card = page.getByTestId("business-card").first();
+  await expect(card.getByTestId("card-contact")).toBeVisible();
+  const cardBox = (await card.boundingBox())!;
+  for (const id of ["card-phone", "card-owner", "card-email"]) {
+    const b = (await card.getByTestId(id).boundingBox())!;
+    expect(b.x + b.width).toBeLessThanOrEqual(cardBox.x + cardBox.width + 0.5);
+  }
+  await card.click();
   await expect(page.getByTestId("detail-panel")).toBeVisible();
+  await expect(page.getByTestId("contact-facts")).toBeVisible();
   await page.getByRole("button", { name: /^Agents/ }).last().click();
   await expect(page.getByTestId("agent-scout")).toBeVisible();
   await page.getByRole("button", { name: /^Filters/ }).last().click();

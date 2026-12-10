@@ -188,6 +188,33 @@ test.describe("business intel & pipeline", () => {
     await expect(page.getByTestId("stage-contacted").getByTestId("pipeline-card")).toHaveCount(1);
   });
 
+  test("result cards show phone, owner and email together; demo contacts are labelled synthetic", async ({ page }) => {
+    await boot(page);
+    await runDemoScan(page);
+    const cards = page.getByTestId("business-card");
+    const n = await cards.count();
+    // every card has the same three-part contact line (value or a quiet "not listed")
+    await expect(page.getByTestId("card-contact")).toHaveCount(n);
+    await expect(page.getByTestId("card-owner")).toHaveCount(n);
+    await expect(page.getByTestId("card-email")).toHaveCount(n);
+    // demo owners/emails exist, and every demo email uses the reserved example.com domain
+    const emails = await page.locator('[data-testid="card-email"]:not([data-missing])').allTextContents();
+    expect(emails.length).toBeGreaterThan(0);
+    for (const e of emails) expect(e).toMatch(/@[a-z0-9-]+\.example\.com$/);
+    // open a card with an owner: detail shows it, marked synthetic, and emailing is disabled
+    const withOwner = page.locator('[data-testid="business-card"]:has([data-testid="card-owner"]:not([data-missing]))').first();
+    const owner = (await withOwner.getByTestId("card-owner").textContent())!.replace(/^Owner:\s*/, "").trim();
+    await withOwner.click();
+    await expect(page.getByTestId("detail-owner")).toContainText(owner);
+    await expect(page.getByTestId("contact-facts")).toContainText("Synthetic demo contact");
+    await expect(page.getByTestId("email-owner")).toBeDisabled();
+    // the results search box also matches owner names
+    await page.getByTestId("detail-back").click();
+    await page.getByTestId("global-search").fill(owner);
+    await expect(page.getByTestId("card-owner").filter({ hasText: owner }).first()).toBeVisible();
+    for (const t of await page.getByTestId("card-owner").allTextContents()) expect(t).toContain(owner);
+  });
+
   test("website check on a demo record works without any network fetch to the site", async ({ page }) => {
     await boot(page);
     await runDemoScan(page);

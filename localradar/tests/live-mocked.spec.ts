@@ -113,3 +113,42 @@ test("budget settings save through the budget API and explain estimates vs billi
   await page.getByTestId("save-budget").click();
   await expect.poll(() => saved).toMatchObject({ monthlyBudget: 40, dailyBudget: 3 });
 });
+
+test("Google results never get an invented owner or email; the user can add, edit and remove their own", async ({ page }) => {
+  await page.route("**/api/places/nearby", (r) => r.fulfill({ json: { places: PLACES, cached: false, capped: false } }));
+  await page.route("**/api/places/details**", (r) => r.fulfill({ json: { details: { id: PLACES[0].id, source: "google", name: "Mock Plumbing Co", address: "1 Test St", phone: "(909) 000-0000", status: "OPERATIONAL", retrievedAt: new Date().toISOString() } } }));
+  await boot(page, { mode: "live", categoryIds: ["plumbers"] });
+  await page.getByTestId("start-scan").click();
+  const card = page.locator('[data-testid="business-card"][data-id="ChIJmockplumber001"]');
+  await expect(card.getByTestId("card-phone")).toContainText("(909) 000-0000");
+  await expect(card.getByTestId("card-owner")).toContainText("Owner not listed");
+  await expect(card.getByTestId("card-email")).toContainText("No email listed");
+
+  await card.click();
+  await expect(page.getByTestId("contact-facts")).toContainText("Google does not provide owner or email");
+  await page.getByTestId("contact-edit").click();
+  await page.getByTestId("contact-owner-input").fill("Dana Reyes");
+  await page.getByTestId("contact-email-input").fill("dana@");
+  await page.getByTestId("contact-save").click();
+  await expect(page.getByTestId("contact-form")).toContainText("Enter a full email address");
+  await page.getByTestId("contact-email-input").fill("dana@mockplumbing.com");
+  await page.getByTestId("contact-email-input").press("Enter");
+  await expect(page.getByTestId("detail-owner")).toContainText("Dana Reyes");
+  await expect(page.getByTestId("contact-facts")).toContainText("Added by you");
+  await expect(page.getByTestId("email-owner")).toHaveAttribute("href", "mailto:dana@mockplumbing.com");
+
+  await page.getByTestId("detail-back").click();
+  await expect(card.getByTestId("card-owner")).toContainText("Dana Reyes");
+  await expect(card.getByTestId("card-email")).toContainText("dana@mockplumbing.com");
+  await expect(card.getByTestId("card-owner")).toContainText(/you/i);
+  // the other Google result is untouched
+  await expect(page.locator('[data-testid="business-card"][data-id="ChIJmockplumber002"]').getByTestId("card-owner")).toContainText("Owner not listed");
+
+  // saved with the user's data (survives a reload) and removable
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("localradar-v1")!).state.contacts);
+  expect(stored.ChIJmockplumber001).toMatchObject({ ownerName: "Dana Reyes", email: "dana@mockplumbing.com" });
+  await card.click();
+  await page.getByTestId("contact-edit").click();
+  await page.getByTestId("contact-clear").click();
+  await expect(page.getByTestId("detail-owner")).toContainText("Not listed");
+});

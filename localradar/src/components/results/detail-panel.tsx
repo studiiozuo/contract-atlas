@@ -2,18 +2,18 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft, BadgeCheck, Bookmark, BookmarkCheck, Clock, ExternalLink, FileSearch, Globe, Loader2, Map as MapIcon, MapPin, MessageSquarePlus, Phone, PhoneCall,
-  RefreshCw, ShieldCheck, Star, Trash2, UserCheck, Info, Minus, Plus, Image as ImageIcon,
+  RefreshCw, ShieldCheck, Star, Trash2, UserCheck, Info, Minus, Plus, Image as ImageIcon, Mail, UserRound, Pencil, Check as Check2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useShallow } from "zustand/react/shallow";
-import { get, log, set, useStore } from "@/lib/store/store";
+import { get, log, set, setContact, useStore } from "@/lib/store/store";
 import type { Row } from "@/lib/store/selectors";
 import { approveAndLoadDetails, checkWebsite, loadDetails, requestResearch } from "@/lib/agents/orchestrator";
 import { ApiError } from "@/lib/agents/api";
 import { getCategory } from "@/lib/categories";
 import { formatDistance } from "@/lib/geo";
 import { TIERS } from "@/lib/scoring";
-import { PIPELINE_STAGES, type PipelineStage } from "@/lib/types";
+import { EMAIL_RE, PIPELINE_STAGES, type PipelineStage } from "@/lib/types";
 import { formatUsd, priceOf } from "@/lib/pricing";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
@@ -155,6 +155,14 @@ export function DetailPanel({ b }: { b: Row }) {
             <ActionLink href={mapsUrl} icon={<MapIcon />} label="View on Google Maps" disabled={!mapsUrl} hint={b.source === "demo" ? "Demo record" : undefined} />
             <ActionLink href={website} icon={<Globe />} label="Visit website" disabled={!website} hint={!website ? "No website listed" : undefined} />
             <ActionLink href={phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : undefined} icon={<PhoneCall />} label="Call business" disabled={!phone || b.source === "demo"} hint={!phone ? "No phone listed" : b.source === "demo" ? "Demo number" : undefined} />
+            <ActionLink
+              href={b.email ? `mailto:${b.email}` : undefined}
+              icon={<Mail />}
+              label="Email owner"
+              disabled={!b.email || b.contactSource === "demo"}
+              hint={!b.email ? "No email listed" : b.contactSource === "demo" ? "Demo address" : undefined}
+              testid="email-owner"
+            />
             <Button
               size="sm"
               variant={ref ? "blue" : "secondary"}
@@ -269,6 +277,7 @@ export function DetailPanel({ b }: { b: Row }) {
           )}
           <Fact icon={<MapPin />} label="Address" value={d?.address ?? b.address} />
           <Fact icon={<Phone />} label="Public phone" value={phone} missing={b.phoneState === "not_requested" && !d ? "Not retrieved" : "No phone listed"} />
+          <ContactFacts b={b} />
           <Fact
             icon={<Globe />}
             label="Website"
@@ -385,6 +394,121 @@ export function DetailPanel({ b }: { b: Row }) {
   );
 }
 
+/** Owner and email, with where they came from, and a small inline editor. Google does
+ * not supply either, so live records start empty until the user adds them. */
+function ContactFacts({ b }: { b: Row }) {
+  const [editing, setEditing] = useState(false);
+  const [owner, setOwner] = useState("");
+  const [email, setEmail] = useState("");
+  const [touched, setTouched] = useState(false);
+  const emailOk = !email.trim() || EMAIL_RE.test(email.trim());
+  const has = !!(b.ownerName || b.email);
+  const sourceNote = b.contactSource === "you" ? "Added by you" : b.contactSource === "demo" ? "Synthetic demo contact" : "Google does not provide owner or email";
+
+  const open = () => {
+    setOwner(b.ownerName ?? "");
+    setEmail(b.email ?? "");
+    setTouched(false);
+    setEditing(true);
+  };
+  const save = () => {
+    setTouched(true);
+    if (!emailOk) {
+      document.getElementById(`email-${b.id}`)?.focus();
+      return;
+    }
+    setContact(b.id, { ownerName: owner, email });
+    if (!get().refs[b.id]) saveRef(b);
+    log("archivist", owner.trim() || email.trim() ? `Contact saved for ${b.name} (entered by you).` : `Contact cleared for ${b.name}.`);
+    toast.success(owner.trim() || email.trim() ? "Contact saved" : "Contact cleared");
+    setEditing(false);
+  };
+  const clear = () => {
+    setContact(b.id, {});
+    log("archivist", `Your contact for ${b.name} was removed.`);
+    setEditing(false);
+  };
+
+  if (editing)
+    return (
+      <form
+        className="my-1.5 rounded-lg border border-line bg-panel-2 p-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          save();
+        }}
+        onKeyDown={(e) => e.key === "Escape" && (e.stopPropagation(), setEditing(false))}
+        data-testid="contact-form"
+      >
+        <label className="block text-[10.5px] uppercase tracking-wider text-muted" htmlFor={`owner-${b.id}`}>
+          Owner / contact name
+        </label>
+        <input
+          id={`owner-${b.id}`}
+          value={owner}
+          onChange={(e) => setOwner(e.target.value)}
+          autoFocus
+          autoComplete="off"
+          maxLength={120}
+          placeholder="e.g. Maria Alvarez"
+          className="mt-0.5 h-8 w-full rounded-md border border-line bg-panel px-2 text-[12.5px] outline-none focus:border-blue/60"
+          data-testid="contact-owner-input"
+        />
+        <label className="mt-2 block text-[10.5px] uppercase tracking-wider text-muted" htmlFor={`email-${b.id}`}>
+          Email
+        </label>
+        <input
+          id={`email-${b.id}`}
+          type="email"
+          inputMode="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          onBlur={() => setTouched(true)}
+          autoComplete="off"
+          maxLength={254}
+          placeholder="name@business.com"
+          aria-invalid={touched && !emailOk}
+          className={cn("mt-0.5 h-8 w-full rounded-md border bg-panel px-2 text-[12.5px] outline-none", touched && !emailOk ? "border-danger ring-2 ring-danger/25" : "border-line focus:border-blue/60")}
+          data-testid="contact-email-input"
+        />
+        {touched && !emailOk && <p className="mt-1 text-[11px] text-danger">Enter a full email address, like name@business.com.</p>}
+        <p className="mt-1.5 text-[10.5px] text-muted">Only add details you got from the business itself or a source you trust. Stored with your notes.</p>
+        <div className="mt-2 flex gap-1.5">
+          <Button size="sm" type="submit" data-testid="contact-save">
+            <Check2 /> Save
+          </Button>
+          <Button size="sm" variant="ghost" type="button" onClick={() => setEditing(false)}>
+            Cancel
+          </Button>
+          {b.contactSource === "you" && (
+            <Button size="sm" variant="ghost" type="button" className="ml-auto text-danger" onClick={clear} data-testid="contact-clear">
+              <Trash2 /> Remove
+            </Button>
+          )}
+        </div>
+      </form>
+    );
+
+  return (
+    <div data-testid="contact-facts">
+      <Fact icon={<UserRound />} label="Owner / contact" value={b.ownerName} missing="Not listed" testid="detail-owner" />
+      <Fact
+        icon={<Mail />}
+        label="Email"
+        value={b.email ? <span className="break-all">{b.email}</span> : undefined}
+        missing="Not listed"
+        testid="detail-email"
+      />
+      <div className="flex items-center gap-2 pb-1 pl-[22px]">
+        <span className={cn("text-[10.5px]", b.contactSource === "you" ? "text-purple" : "text-muted")}>{sourceNote}</span>
+        <button type="button" onClick={open} className="ml-auto flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] text-blue hover:bg-blue/10" data-testid="contact-edit">
+          <Pencil className="size-3" /> {has ? "Edit" : "Add owner & email"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function statusLabel(s: string) {
   return s === "OPERATIONAL" ? "Operational" : s === "CLOSED_TEMPORARILY" ? "Temporarily closed" : s === "CLOSED_PERMANENTLY" ? "Permanently closed" : "Unknown";
 }
@@ -433,9 +557,9 @@ function SourceTag({ demo }: { demo: boolean }) {
   return demo ? <Badge variant="demo">synthetic</Badge> : <Badge variant="blue">Google Places</Badge>;
 }
 
-function Fact({ icon, label, value, missing }: { icon: React.ReactNode; label: string; value?: React.ReactNode; missing?: string }) {
+function Fact({ icon, label, value, missing, testid }: { icon: React.ReactNode; label: string; value?: React.ReactNode; missing?: string; testid?: string }) {
   return (
-    <div className="flex gap-2 py-1 text-[12.5px] [&>svg]:mt-0.5 [&>svg]:size-3.5 [&>svg]:shrink-0 [&>svg]:text-muted">
+    <div data-testid={testid} className="flex gap-2 py-1 text-[12.5px] [&>svg]:mt-0.5 [&>svg]:size-3.5 [&>svg]:shrink-0 [&>svg]:text-muted">
       {icon}
       <div className="min-w-0">
         <div className="text-[10.5px] uppercase tracking-wider text-muted">{label}</div>
@@ -445,17 +569,18 @@ function Fact({ icon, label, value, missing }: { icon: React.ReactNode; label: s
   );
 }
 
-function ActionLink({ href, icon, label, disabled, hint }: { href?: string; icon: React.ReactNode; label: string; disabled?: boolean; hint?: string }) {
+function ActionLink({ href, icon, label, disabled, hint, testid }: { href?: string; icon: React.ReactNode; label: string; disabled?: boolean; hint?: string; testid?: string }) {
   if (disabled || !href)
     return (
-      <Button size="sm" variant="secondary" disabled title={hint}>
+      <Button size="sm" variant="secondary" disabled title={hint} data-testid={testid}>
         {icon} {label}
       </Button>
     );
+  const local = href.startsWith("tel:") || href.startsWith("mailto:");
   return (
     <Button size="sm" variant="secondary" asChild>
-      <a href={href} target={href.startsWith("tel:") ? undefined : "_blank"} rel="noopener noreferrer nofollow">
-        {icon} {label} {!href.startsWith("tel:") && <ExternalLink className="!size-3 opacity-60" />}
+      <a href={href} target={local ? undefined : "_blank"} rel="noopener noreferrer nofollow" data-testid={testid}>
+        {icon} {label} {!local && <ExternalLink className="!size-3 opacity-60" />}
       </a>
     </Button>
   );

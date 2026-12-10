@@ -29,6 +29,13 @@ export type Business = {
   websiteState: WebsiteState;
   phone?: string;
   phoneState: "listed" | "not_listed" | "not_requested";
+  /** Owner / contact name. Google Places never returns this: it is only present on
+   * synthetic demo records or when the user entered it themselves. Never inferred. */
+  ownerName?: string;
+  /** Contact email. Same rule as ownerName: demo records or user-entered only. */
+  email?: string;
+  /** Where ownerName/email came from, when either is present. */
+  contactSource?: "demo" | "you";
   status: BusinessStatus;
   openNow?: boolean;
   googleMapsUri?: string;
@@ -176,3 +183,9 @@ export const DEFAULT_BUDGET: BudgetSettings = {
   maxRequestsPerScan: 6,
   throttleMs: 250,
 };
+
+/** A contact the user typed in for a business (keyed by place ID). User-generated data,
+ * like notes — never taken from Google. */
+export type Contact = { placeId: string; ownerName?: string; email?: string; updatedAt: string };
+
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
