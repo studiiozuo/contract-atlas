@@ -1,10 +1,10 @@
 "use client";
+import { When, utc } from "../radar/when";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ExternalLink, KeyRound, Plug, Unplug } from "lucide-react";
 import { api, errText } from "../api";
 import { Badge, Button, Card, cn, PageHeader, type Tone } from "../ui";
-import { ago } from "@/lib/format";
 
 type Item = Awaited<ReturnType<typeof import("@/lib/integrations").listIntegrations>>[number];
 interface Log { id: string; action: string; created_at: string; details: { status?: string; detail?: string } }
@@ -59,7 +59,7 @@ function IntegrationCard({ it, isAdmin }: { it: Item; isAdmin: boolean }) {
         {it.supported_actions.length > 0 && <div><dt className="text-muted">Supported actions</dt><dd>{it.supported_actions.join(" · ")}</dd></div>}
         {it.manual_mode && <div><dt className="text-muted">Manual mode</dt><dd>{it.manual_mode}</dd></div>}
         <div className="num grid grid-cols-2 gap-x-3 text-[11px] text-muted">
-          <span>Last success: {ago(it.last_success_at)}</span><span>Last test: {ago(it.last_tested_at)}</span>
+          <span>Last success: {<When iso={it.last_success_at} />}</span><span>Last test: {<When iso={it.last_tested_at} />}</span>
           <span>Usage: {it.usage_count}</span>
         </div>
         {it.last_error && <div className="break-words text-[11px] text-err">Last error: {it.last_error}</div>}

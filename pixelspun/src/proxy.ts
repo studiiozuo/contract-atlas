@@ -15,4 +15,6 @@ export function proxy(req: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|icon|apple-icon|.*\\.png$|.*\\.svg$).*)"] };
+// /api/sources/upload is excluded: Proxy buffers request bodies (10 MB default), which would truncate
+// streamed video uploads. That route authenticates itself via route().
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|icon|apple-icon|api/sources/upload|.*\\.png$|.*\\.svg$).*)"] };

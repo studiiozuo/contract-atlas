@@ -1,11 +1,12 @@
 "use client";
+import { When, utc } from "./when";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ArrowDownUp, ChevronDown, ChevronUp, Plus, Search } from "lucide-react";
 import { api, errText } from "../api";
 import { Badge, Button, Card, CardHeader, cn, Empty, Input, Label, PageHeader, Select } from "../ui";
-import { ago, usd } from "@/lib/format";
+import { usd } from "@/lib/format";
 import { CAMPAIGN_STATUSES, CATEGORIES, PLATFORMS, type Campaign } from "@/lib/db/types";
 import { CampaignForm } from "./campaign-form";
 import { ActivateButton, complianceTone, complOf, qualOf, StatusBadge, STATUS_HELP } from "./shared";
@@ -121,7 +122,7 @@ export function RadarBoard({ campaigns, humanApproved, pendingReview, canEdit }:
                     <div><dt className="text-muted">Net/clip</dt><dd>{ql ? usd(ql.expected_net_per_clip_usd) : "…"}</dd></div>
                     <div><dt className="text-muted">Compliance</dt><dd><Badge tone={complianceTone(cp?.result)}>{cp?.result ?? "pending"}</Badge></dd></div>
                   </dl>
-                  <div className="mt-1 text-[10px] text-muted">{ql && <Label kind="prediction" />} Terms verified {ago(c.last_verified_at)}</div>
+                  <div className="mt-1 text-[10px] text-muted">{ql && <Label kind="prediction" />} Terms verified {<When iso={c.last_verified_at} />}</div>
                   <div className="mt-3 flex flex-wrap items-start gap-2">
                     {canEdit && <ActivateButton c={c} humanApproved={approved.has(c.id)} size="sm" />}
                     {pendingReview[c.id] && <Link href="/approvals"><Button size="sm" variant="warn">Review compliance</Button></Link>}
@@ -158,7 +159,7 @@ export function RadarBoard({ campaigns, humanApproved, pendingReview, canEdit }:
                         <td className="num">{ql ? ql.profitability_score : "…"}</td>
                         <td className={cn("num", ql && ql.expected_net_per_clip_usd < 0 && "text-err")}>{ql ? usd(ql.expected_net_per_clip_usd) : "…"}</td>
                         <td><Badge tone={complianceTone(cp?.result)}>{cp?.result ?? "pending"}</Badge>{pendingReview[c.id] && <Link className="ml-1 text-[10px] text-warn" href="/approvals">review</Link>}</td>
-                        <td className="text-xs text-muted">{ago(c.last_verified_at)}</td>
+                        <td className="text-xs text-muted">{<When iso={c.last_verified_at} />}</td>
                         <td>{canEdit && <ActivateButton c={c} humanApproved={approved.has(c.id)} size="sm" />}</td>
                       </tr>
                     );

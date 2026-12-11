@@ -1,11 +1,12 @@
 "use client";
+import { When, utc } from "./when";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, CircleAlert, CircleX, ExternalLink, Pause, Pencil, RefreshCw, ShieldQuestion, XCircle } from "lucide-react";
 import { api, errText } from "../api";
 import { Badge, Button, Card, CardHeader, cn, Empty, Label, statusTone } from "../ui";
-import { ago, pct, secs, usd } from "@/lib/format";
+import { num, pct, secs, usd } from "@/lib/format";
 import type { Campaign, CampaignRule, SourceAsset } from "@/lib/db/types";
 import { CampaignForm } from "./campaign-form";
 import { ActivateButton, complianceTone, complOf, StatusBadge, STATUS_HELP } from "./shared";
@@ -51,12 +52,12 @@ export function CampaignDetail({ campaign: c, rules, sources, pendingApprovalId,
     ["Advertiser", c.advertiser || "—"], ["Category", c.category], ["Platforms", c.platforms.join(", ") || "—"],
     ["Rate / 1k eligible views", usd(c.rate_per_1k_usd)], ["Total budget", usd(c.total_budget_usd)], ["Remaining budget", usd(c.remaining_budget_usd)],
     ["Minimum payout", usd(c.min_payout_usd)], ["Max reward / submission", usd(c.max_reward_per_submission_usd)],
-    ["Expires", c.expires_at ? new Date(c.expires_at).toLocaleString() : "—"], ["AI-generated allowed", c.allows_ai_generated === null ? "Not stated" : c.allows_ai_generated ? "Yes" : "No"],
+    ["Expires", c.expires_at ? utc(c.expires_at) : "—"], ["AI-generated allowed", c.allows_ai_generated === null ? "Not stated" : c.allows_ai_generated ? "Yes" : "No"],
     ["Source permission", <Badge key="p" tone={c.source_permission === "explicit" ? "green" : c.source_permission === "none" ? "red" : "yellow"}>{c.source_permission}</Badge>],
     ["Permission evidence", c.source_permission_evidence || "—"], ["Required hashtags", c.required_hashtags.join(" ") || "—"],
     ["Required disclosure", c.required_disclosure || "—"], ["Required branding", c.required_branding || "—"],
     ["Content requirements", c.content_requirements || "—"], ["Eligibility restrictions", c.eligibility_restrictions || "—"],
-    ["Submission instructions", c.submission_instructions || "—"], ["Import method", c.import_method], ["Terms last verified", ago(c.last_verified_at)],
+    ["Submission instructions", c.submission_instructions || "—"], ["Import method", c.import_method], ["Terms last verified", <When iso={c.last_verified_at} />],
   ];
   const statusIcon = (s: string) => (s === "pass" ? <CheckCircle2 size={14} className="text-accent" /> : s === "fail" ? <CircleX size={14} className="text-err" /> : s === "review" ? <ShieldQuestion size={14} className="text-warn" /> : <CircleAlert size={14} className="text-warn" />);
 
@@ -111,7 +112,7 @@ export function CampaignDetail({ campaign: c, rules, sources, pendingApprovalId,
             )}
             {c.terms_text && !editing && (
               <details className="border-t border-line px-4 py-3 text-xs">
-                <summary className="cursor-pointer text-muted">Pasted official terms ({c.terms_text.length.toLocaleString()} chars)</summary>
+                <summary className="cursor-pointer text-muted">Pasted official terms ({num(c.terms_text.length)} chars)</summary>
                 <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-lg bg-panel-2 p-3 text-muted">{c.terms_text}</pre>
               </details>
             )}
@@ -145,13 +146,13 @@ export function CampaignDetail({ campaign: c, rules, sources, pendingApprovalId,
 
         <div className="space-y-4">
           <Card>
-            <CardHeader title={<>Financial qualification <Label kind="prediction" /></>} sub={q ? `Penny · ${q.basis === "org_history" ? "based on your measured history" : "conservative prior (no history yet)"} · ${ago(q.computed_at)}` : "Penny has not run yet"} />
+            <CardHeader title={<>Financial qualification <Label kind="prediction" /></>} sub={q ? <>Penny · {q.basis === "org_history" ? "based on your measured history" : "conservative prior (no history yet)"} · <When iso={q.computed_at} /></> : "Penny has not run yet"} />
             {q ? (
               <div className="p-4 text-sm">
                 <div className="flex items-end justify-between"><span className="text-muted">Profitability score</span><span className="num text-2xl font-semibold text-accent">{q.profitability_score}</span></div>
                 <dl className="num mt-3 space-y-1 text-xs">
                   {([
-                    ["Est. eligible views / clip", q.est_eligible_views_per_clip.toLocaleString()], ["Approval probability", pct(q.approval_probability)],
+                    ["Est. eligible views / clip", num(q.est_eligible_views_per_clip)], ["Approval probability", pct(q.approval_probability)],
                     ["Gross reward / clip", usd(q.gross_reward_per_clip_usd)], ["Expected reward / clip", usd(q.expected_reward_per_clip_usd)],
                     ["Production cost / clip", usd(q.production_cost_per_clip_usd, 4)], ["Expected net / clip", usd(q.expected_net_per_clip_usd)],
                     ["Budget exhaustion risk", q.budget_exhaustion_risk], ["Payout uncertainty", q.payout_uncertainty],
@@ -172,7 +173,7 @@ export function CampaignDetail({ campaign: c, rules, sources, pendingApprovalId,
           </Card>
 
           <Card>
-            <CardHeader title="Compliance" sub={comp ? `Lex · ${ago(comp.evaluated_at)}` : "Lex has not run yet"} action={comp && <Badge tone={complianceTone(comp.result)}>{comp.result}</Badge>} />
+            <CardHeader title="Compliance" sub={comp ? <>Lex · <When iso={comp.evaluated_at} /></> : "Lex has not run yet"} action={comp && <Badge tone={complianceTone(comp.result)}>{comp.result}</Badge>} />
             {comp ? (
               <div className="p-4 text-sm">
                 <ul className="space-y-2">

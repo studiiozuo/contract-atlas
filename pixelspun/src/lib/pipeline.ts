@@ -162,6 +162,10 @@ export async function uploadSource(orgId: string, actor: Actor, metaRaw: unknown
     await store.update("source_assets", orgId, asset.id, { status: "failed", error: (e as Error).message });
     throw new HttpError(413, "upload_failed", (e as Error).message);
   }
+  if (contentLength && w.bytes !== contentLength) {
+    await store.update("source_assets", orgId, asset.id, { status: "failed", error: `incomplete upload: ${w.bytes} of ${contentLength} bytes` });
+    throw new HttpError(400, "incomplete_upload", `Upload incomplete (${w.bytes} of ${contentLength} bytes received) — try again`);
+  }
   const updated = await store.update("source_assets", orgId, asset.id, { storage_key: key, size_bytes: w.bytes, sha256: w.sha256 });
   await audit(orgId, actor, "source.upload", { table: "source_assets", id: asset.id }, { rights_basis: meta.rights_basis, bytes: w.bytes, sha256: w.sha256 });
   const probe = await enqueue(orgId, { task_type: "source.probe", campaign_id: c.id, input: { source_asset_id: asset.id }, idempotency_key: `probe:${asset.id}`, priority: 60 });
@@ -437,7 +441,11 @@ export async function updateSubmission(orgId: string, actor: Actor, id: string, 
 }
 
 export const PayoutInput = z.object({
-  amount_usd: z.coerce.number().positive().max(10_000_000), payout_reference: z.string().trim().min(3).max(200), received_at: z.string().datetime({ offset: true }).or(z.string().regex(/^\d{4}-\d{2}-\d{2}$/).transform((d) => new Date(d + "T12:00:00Z").toISOString())),
+  amount_usd: z.coerce.number().positive().max(10_000_000), payout_reference: z.string().trim().min(3).max(200), received_at: z.string().datetime({ offset: true }).or(z.string().regex(/^\d{4}-\d{2}-\d{2}$/).transform((d) => {
+    // date-only: noon UTC, but never in the future (a payout received "today" before 12:00 UTC)
+    const t = Math.min(new Date(d + "T12:00:00Z").getTime(), Date.now());
+    return new Date(Math.max(t, new Date(d + "T00:00:00Z").getTime())).toISOString();
+  })),
   payer: z.string().max(200).default(""), campaign_submission_id: z.string().uuid().nullable().optional(), campaign_id: z.string().uuid().nullable().optional(), note: z.string().max(1000).default(""),
 });
 
