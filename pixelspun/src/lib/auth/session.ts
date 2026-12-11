@@ -47,7 +47,8 @@ export async function setSessionCookie(userId: string, orgId: string) {
   jar.set(SESSION_COOKIE, signSession(userId, orgId), {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    // Secure in production; COOKIE_SECURE=false only for plain-HTTP local runs (e.g. E2E on 127.0.0.1)
+    secure: process.env.COOKIE_SECURE ? process.env.COOKIE_SECURE !== "false" : process.env.NODE_ENV === "production",
     path: "/",
     maxAge: MAX_AGE_S,
   });

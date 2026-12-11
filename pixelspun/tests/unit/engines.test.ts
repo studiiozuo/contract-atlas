@@ -156,3 +156,11 @@ describe("office progression", () => {
     expect(officeLevel(150000).next).toBeNull();
   });
 });
+
+describe("composeCaption", () => {
+  it("does not repeat hashtags already in the disclosure", async () => {
+    const { composeCaption } = await import("@/lib/engine/viral");
+    expect(composeCaption("“q”", "#ad", ["#ad", "#pod", "#POD"])).toBe("“q”\n\n#ad\n\n#pod");
+    expect(composeCaption("", "Paid partnership #Ad", ["#ad"])).toBe("Paid partnership #Ad");
+  });
+});

@@ -15,3 +15,4 @@ export function uuidOr404(v: string) {
 }
 /** JSON-safe copy for passing rows to client components. */
 export const plain = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
+export const daysAgo = (n: number) => new Date(Date.now() - n * 86400000);

@@ -78,7 +78,7 @@ export function generateCandidates(segs: TSeg[], opts: { campaign?: Campaign | n
       const { score, breakdown } = scoreWindow(text, end - start, cuts, opts.campaign);
       const tags = [...new Set([...(opts.campaign?.required_hashtags ?? [])].map((h) => (h.startsWith("#") ? h : `#${h}`)))];
       const quote = truncate(strongestSentence(text), 110);
-      const caption = [`“${quote}”`, opts.disclosure || opts.campaign?.required_disclosure || "", tags.join(" ")].filter(Boolean).join("\n\n");
+      const caption = composeCaption(`“${quote}”`, opts.disclosure || opts.campaign?.required_disclosure || "", tags);
       windows.push({
         start, end, excerpt: text, score, breakdown,
         title: truncate(strongestSentence(text).replace(/[.!]+$/, ""), 60), caption, hashtags: tags,
@@ -116,4 +116,11 @@ export function captionsFor(segs: (TSeg & { words?: { start: number; end: number
     }
   }
   return out;
+}
+
+/** quote / disclosure / hashtags, with hashtags already present in the disclosure (e.g. "#ad") not repeated */
+export function composeCaption(quote: string, disclosure: string, tags: string[]) {
+  const inDisclosure = new Set((disclosure.toLowerCase().match(/#\w+/g) ?? []));
+  const rest = [...new Set(tags.map((t) => t.toLowerCase()))].filter((t) => !inDisclosure.has(t));
+  return [quote, disclosure.trim(), rest.join(" ")].filter(Boolean).join("\n\n");
 }

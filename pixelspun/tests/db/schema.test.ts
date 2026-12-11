@@ -69,7 +69,7 @@ d("row-level security: cross-organization access", () => {
     const camp = await c.query(`select id from campaigns where org_id=$1`, [o1]);
     await c.query(`insert into expenses(org_id,category,amount_usd) values ($1,'api',1)`, [o1]);
     await expect(c.query(`update expenses set amount_usd=0 where org_id=$1`, [o1])).rejects.toThrow(/append-only/);
-    await expect(c.query(`delete from audit_logs`)).resolves.toBeTruthy(); // no rows yet is fine
+    await expect(c.query(`delete from audit_logs where org_id=$1`, [o1])).resolves.toBeTruthy(); // statement-level OK when no rows match
     await c.query(`insert into audit_logs(org_id,actor_type,actor_id,action) values ($1,'system','t','x')`, [o1]);
     await expect(c.query(`delete from audit_logs where org_id=$1`, [o1])).rejects.toThrow(/append-only/);
     // idempotency + duplicate-submission constraints

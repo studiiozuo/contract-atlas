@@ -9,7 +9,7 @@ import { CATEGORIES, PLATFORMS, type ApprovalRequest, type Campaign, type Json, 
 import { evaluateCompliance } from "./engine/compliance";
 import { signDecision, verifyApproval, payloadHash } from "./engine/approvals";
 import { rewardForViews } from "./engine/finance";
-import { captionsFor } from "./engine/viral";
+import { captionsFor, composeCaption } from "./engine/viral";
 import { HttpError } from "./http";
 import { approvalPayload, checkProgression, styleForCampaign } from "./orchestrator/handlers";
 import { enqueue, retryTask } from "./orchestrator/queue";
@@ -42,12 +42,13 @@ export const CampaignInput = z.object({
   source_permission_evidence: z.string().max(5000).default(""),
   submission_instructions: z.string().max(5000).default(""),
   expires_at: z.string().datetime({ offset: true }).nullable().optional().or(z.string().regex(/^\d{4}-\d{2}-\d{2}$/).transform((d) => new Date(d + "T23:59:59Z").toISOString())).or(z.literal("").transform(() => null)),
-  import_method: z.enum(["manual", "url", "screenshot", "terms"]).default("manual"),
+  import_method: z.enum(["manual", "url", "screenshot", "terms"]).optional(),
   terms_text: z.string().max(50000).default(""),
 });
 
 export async function importCampaign(orgId: string, actor: Actor, raw: unknown): Promise<Campaign> {
-  const i = CampaignInput.parse(raw);
+  const parsed = CampaignInput.parse(raw);
+  const i = { ...parsed, import_method: parsed.import_method ?? (parsed.terms_text ? "terms" : parsed.official_url ? "url" : "manual") };
   const store = db();
   const c = await store.insert("campaigns", {
     ...i, org_id: orgId, official_url: i.official_url ?? null, expires_at: i.expires_at ?? null,
@@ -212,8 +213,7 @@ export async function createClipProject(orgId: string, actor: Actor, i: { source
   const [tr] = await store.list("transcriptions", orgId, { source_asset_id: a.id, status: "completed" }, { orderBy: "created_at", desc: true, limit: 1 });
   const segs = tr ? await store.list("transcript_segments", orgId, { transcription_id: tr.id }, { orderBy: "idx" }) : [];
   const captions = captionsFor(segs.map((s) => ({ start: s.start_s, end: s.end_s, text: s.text, words: s.words })), i.start_s, i.end_s);
-  const tags = c.required_hashtags.join(" ");
-  const caption = i.publish_caption ?? [c.required_disclosure, tags].filter(Boolean).join("\n\n");
+  const caption = i.publish_caption ?? composeCaption("", c.required_disclosure, c.required_hashtags);
   const p = await store.insert("clip_projects", {
     org_id: orgId, campaign_id: c.id, source_asset_id: a.id, candidate_id: i.candidate_id ?? null, title: i.title.slice(0, 200), start_s: i.start_s, end_s: i.end_s,
     captions, caption_style: {} as never, crop: { mode: "blur", x_center: 0.5, zoom: 1 }, stage: "editing", viral_score: i.viral_score ?? null,

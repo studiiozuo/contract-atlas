@@ -20,6 +20,8 @@ export interface Qualification {
   min_payout_reachable_with_clips: number | null;
   profitability_score: number;
   components: Record<keyof Weights, number>;
+  /** weights used for this score (components are 0–1; score = Σ weight × component) */
+  weights: Weights;
   notes: string[];
   computed_at: string;
 }
@@ -64,7 +66,7 @@ export function qualifyCampaign(c: Campaign, h: History, costPerClipUsd: number,
     gross_reward_per_clip_usd: +gross.toFixed(2), expected_reward_per_clip_usd: +expected.toFixed(2),
     production_cost_per_clip_usd: +costPerClipUsd.toFixed(4), expected_net_per_clip_usd: +net.toFixed(2),
     budget_exhaustion_risk: risk, payout_uncertainty: uncertainty, min_payout_reachable_with_clips: minClips,
-    profitability_score: score, components: Object.fromEntries(Object.entries(comp).map(([k, v]) => [k, +v.toFixed(3)])) as Record<keyof Weights, number>,
+    profitability_score: score, weights: { ...w }, components: Object.fromEntries(Object.entries(comp).map(([k, v]) => [k, +v.toFixed(3)])) as Record<keyof Weights, number>,
     notes, computed_at: now.toISOString(),
   };
 }

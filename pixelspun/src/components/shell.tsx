@@ -61,7 +61,6 @@ export function Shell({ user, org, orgs, status, unread, pendingApprovals, child
     const t = setInterval(loadNotes, 30_000);
     return () => clearInterval(t);
   }, [loadNotes]);
-  useEffect(() => setMoreOpen(false), [path]);
 
   async function logout() {
     await api("/api/auth/logout", { method: "POST" }).catch(() => {});
@@ -163,7 +162,7 @@ export function Shell({ user, org, orgs, status, unread, pendingApprovals, child
           <div className="absolute inset-x-0 bottom-0 rounded-t-2xl border-t border-line bg-panel p-4 safe-b" onClick={(e) => e.stopPropagation()}>
             <div className="grid grid-cols-3 gap-2">
               {NAV.map(({ href, label, icon: Icon }) => (
-                <Link key={href} href={href} className={cn("flex flex-col items-center gap-1 rounded-lg border border-line p-3 text-center text-[11px]", active(path, href) ? "text-accent" : "text-muted")}>
+                <Link key={href} href={href} onClick={() => setMoreOpen(false)} className={cn("flex flex-col items-center gap-1 rounded-lg border border-line p-3 text-center text-[11px]", active(path, href) ? "text-accent" : "text-muted")}>
                   <Icon size={18} />{label}
                 </Link>
               ))}

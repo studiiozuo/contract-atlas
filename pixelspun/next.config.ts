@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["pg"],
+  // this app lives in a subfolder of a repo that has its own lockfile
+  turbopack: { root: import.meta.dirname },
   async headers() {
     return [
       {

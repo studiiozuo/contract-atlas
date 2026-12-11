@@ -39,7 +39,7 @@ async function main() {
   const vport = await freePort();
   const aport = await freePort();
   procs.push(spawn("python3", ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", String(vport)], { cwd: path.join(root, "video-service"), env: { ...process.env, MEDIA_ROOT: media, RENDER_PRESET: "ultrafast" }, stdio: "ignore" }));
-  const env = { ...process.env, NODE_ENV: "production", PORT: String(aport), LOCAL_DATA_DIR: path.join(work, "data"), MEDIA_ROOT: media, VIDEO_SERVICE_URL: `http://127.0.0.1:${vport}`, AUTH_SECRET: "e2e-auth-secret-0123456789abcdef", CRON_SECRET: "e2e-cron-secret-0123456789", DATABASE_URL: process.env.E2E_DATABASE_URL ?? "", TASK_BACKOFF_BASE_MS: "200" };
+  const env = { ...process.env, NODE_ENV: "production", PORT: String(aport), LOCAL_DATA_DIR: path.join(work, "data"), MEDIA_ROOT: media, VIDEO_SERVICE_URL: `http://127.0.0.1:${vport}`, AUTH_SECRET: "e2e-auth-secret-0123456789abcdef", CRON_SECRET: "e2e-cron-secret-0123456789", DATABASE_URL: process.env.E2E_DATABASE_URL ?? "", TASK_BACKOFF_BASE_MS: "200", COOKIE_SECURE: "false" };
   const app = spawn("npx", ["next", "start", "-p", String(aport)], { cwd: root, env, stdio: ["ignore", "pipe", "pipe"] });
   let appLog = "";
   app.stdout.on("data", (d) => (appLog += d));
@@ -86,7 +86,9 @@ async function main() {
   await page.waitForURL(base + "/");
   await page.getByRole("heading", { name: "Command Center" }).waitFor();
   pass("sign-up via UI lands on Command Center");
-  const agents = (await j("GET", "/api/agents")).body.agents;
+  const ag = await j("GET", "/api/agents");
+  if (!ag.body?.agents) console.log("agents response", ag.status, JSON.stringify(ag.body)?.slice(0, 300));
+  const agents = ag.body?.agents ?? [];
   check(agents.length === 12, "organization seeded with 12 agents");
 
   // 2. campaign import — unclear permission must NOT activate
@@ -113,6 +115,14 @@ async function main() {
   const up = await http.fetch(base + "/api/sources/upload", { method: "PUT", data: readFileSync(video), headers: { origin: base, "content-type": "application/octet-stream", "x-source-meta": encodeURIComponent(JSON.stringify(meta)) } });
   const asset = (await up.json()).asset;
   check(up.status() === 200 && asset?.sha256?.length === 64, "source video uploaded with sha256");
+
+  // large upload (> Next proxy's 10 MB body buffer) arrives intact
+  const big = path.join(work, "big.mp4");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=30:duration=8", "-vf", "noise=alls=40:allf=t", "-c:v", "libx264", "-preset", "ultrafast", "-b:v", "24M", "-maxrate", "24M", "-bufsize", "24M", big]);
+  const bigBytes = readFileSync(big);
+  const bigUp = await http.fetch(base + "/api/sources/upload", { method: "PUT", data: bigBytes, headers: { origin: base, "content-type": "application/octet-stream", "x-source-meta": encodeURIComponent(JSON.stringify({ ...meta, title: "Large file", filename: "big.mp4" })) } });
+  const bigAsset = (await bigUp.json()).asset;
+  check(bigBytes.length > 12 * 1024 * 1024 && bigUp.status() === 200 && bigAsset?.size_bytes === bigBytes.length, `${(bigBytes.length / 1048576).toFixed(1)} MB upload stored intact (no 10 MB truncation)`);
 
   // 5. transcription: blocked without whisper → upload transcript → candidates
   await until(async () => {
