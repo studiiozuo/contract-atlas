@@ -43,7 +43,7 @@ export function HBars({ data, height, color = "#8b5cf6", format = "usd" }: { dat
   return (
     <div style={{ height: height ?? Math.max(120, data.length * 30) }}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} layout="vertical" margin={{ top: 0, right: 40, left: 0, bottom: 0 }} barCategoryGap={6}>
+        <BarChart data={data} layout="vertical" margin={{ top: 0, right: 76, left: 0, bottom: 0 }} barCategoryGap={6}>
           <XAxis type="number" hide />
           <YAxis type="category" dataKey="label" {...AXIS} width={120} />
           <Tooltip {...TIP} cursor={{ fill: "#151522" }} formatter={(v) => [fmt(Number(v)), ""]} />
