@@ -3,6 +3,7 @@
 ## Access
 - `APP_PASSWORD` gates the whole app (`src/proxy.ts`). The session cookie is a SHA-256 digest of the password and `AUTH_SECRET`, httpOnly, SameSite=Lax, Secure in production. Changing either value signs everyone out.
 - `/api/cron/tick` is excluded from the password gate and instead requires `Authorization: Bearer $CRON_SECRET`; it returns 503 if `CRON_SECRET` isn't set.
+- `/api/widget` is also excluded from the password gate and requires `Authorization: Bearer $WIDGET_TOKEN` (503 if unset). It is read-only and returns only titles, buyers, scores and deadlines of open records. Rotate the token if your phone is lost.
 - For multi-user access, put the app behind Vercel Deployment Protection or replace the gate with Supabase Auth.
 
 ## Secrets

@@ -5,7 +5,7 @@ export async function proxy(req: NextRequest) {
   const expected = await sessionToken();
   if (!expected) return NextResponse.next(); // no password configured (local development)
   const { pathname } = req.nextUrl;
-  if (pathname === "/login" || pathname.startsWith("/api/auth") || pathname.startsWith("/api/cron")) return NextResponse.next();
+  if (pathname === "/login" || pathname.startsWith("/api/auth") || pathname.startsWith("/api/cron") || pathname === "/api/widget") return NextResponse.next();
   const got = req.cookies.get(SESSION_COOKIE)?.value ?? "";
   if (safeEqual(got, expected)) return NextResponse.next();
   if (pathname.startsWith("/api/")) return NextResponse.json({ error: "unauthorized" }, { status: 401 });

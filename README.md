@@ -48,6 +48,16 @@ Use **Integrations → Test** to verify each connection.
 
 Agents can also be run on demand from Agent Center or an opportunity page. Each agent has a monthly budget, and there's a global cap in Settings.
 
+## iPhone home-screen widget
+
+`/api/widget` returns a small read-only summary: open count, verified-open count, bids due this week, the next deadline and the top actionable opportunities. `scripts/scriptable-widget.js` turns it into a home-screen widget with the free [Scriptable](https://scriptable.app) app.
+
+1. Set `WIDGET_TOKEN` in Vercel (`openssl rand -hex 32`) and redeploy.
+2. In Scriptable, tap **+**, paste `scripts/scriptable-widget.js`, and fill in `APP_URL` and `WIDGET_TOKEN` at the top.
+3. Long-press the home screen → **+** → Scriptable → pick a size → tap the widget while it jiggles → **Script** → your script.
+
+Tapping the widget opens Contract Atlas (or the top opportunity, on the small size).
+
 ## Deploy to Vercel
 
 1. Push the repo, import it in Vercel.

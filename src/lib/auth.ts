@@ -1,5 +1,5 @@
 // Single-founder access gate. When APP_PASSWORD is set, every page and API route (except /login,
-// /api/auth and the cron endpoint, which has its own secret) requires a session cookie.
+// /api/auth, and the cron and widget endpoints, which have their own secrets) requires a session cookie.
 // For multi-user deployments replace this with Supabase Auth.
 export const SESSION_COOKIE = "ca_session";
 
