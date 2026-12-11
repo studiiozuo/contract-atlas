@@ -1,0 +1,862 @@
+{
+  "_notice": "Draft products. Not for sale until garment blanks, print layouts, DTF resolution, puff vinyl placement, costs and samples are approved.",
+  "currency": "USD",
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  "products": [
+    {
+      "parent_sku": "ROH-001-TEE-BLK",
+      "name": "CLAY & FIRE \u2014 Heritage T-Shirt",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "category": "t-shirts",
+      "type": "TEE",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 4500,
+      "production_cost_estimate": 1400,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-001-TEE-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-001-TEE-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-001-TEE-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-001-TEE-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-001-TEE-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-001-TEE-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-001-HOOD-BLK",
+      "name": "CLAY & FIRE \u2014 Heritage Hoodie",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "category": "hoodies",
+      "type": "HOOD",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 8500,
+      "production_cost_estimate": 2800,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-001-HOOD-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-001-HOOD-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-001-HOOD-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-001-HOOD-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-001-HOOD-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-001-HOOD-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-001-PANT-BLK",
+      "name": "CLAY & FIRE \u2014 Heritage Sweatpants",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "category": "sweatpants",
+      "type": "PANT",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 7500,
+      "production_cost_estimate": 2400,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-001-PANT-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-001-PANT-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-001-PANT-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-001-PANT-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-001-PANT-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-001-PANT-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-001-SET-BLK",
+      "name": "CLAY & FIRE \u2014 Hoodie + Sweatpants Set",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "category": "tracksuits",
+      "type": "SET",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 15000,
+      "production_cost_estimate": null,
+      "bundle_components": [
+        "HOOD",
+        "PANT"
+      ],
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-001-SET-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-001-SET-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-001-SET-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-001-SET-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-001-SET-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-001-SET-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-001-FULL-BLK",
+      "name": "CLAY & FIRE \u2014 Complete Three-Piece Set",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "category": "complete-heritage-sets",
+      "type": "FULL",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 18500,
+      "production_cost_estimate": null,
+      "bundle_components": [
+        "TEE",
+        "HOOD",
+        "PANT"
+      ],
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-001-FULL-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-001-FULL-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-001-FULL-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-001-FULL-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-001-FULL-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-001-FULL-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-002-TEE-BLK",
+      "name": "MENDED HISTORY \u2014 Heritage T-Shirt",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "category": "t-shirts",
+      "type": "TEE",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 4500,
+      "production_cost_estimate": 1400,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-002-TEE-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-002-TEE-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-002-TEE-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-002-TEE-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-002-TEE-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-002-TEE-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-002-HOOD-BLK",
+      "name": "MENDED HISTORY \u2014 Heritage Hoodie",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "category": "hoodies",
+      "type": "HOOD",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 8500,
+      "production_cost_estimate": 2800,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-002-HOOD-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-002-HOOD-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-002-HOOD-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-002-HOOD-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-002-HOOD-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-002-HOOD-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-002-PANT-BLK",
+      "name": "MENDED HISTORY \u2014 Heritage Sweatpants",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "category": "sweatpants",
+      "type": "PANT",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 7500,
+      "production_cost_estimate": 2400,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-002-PANT-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-002-PANT-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-002-PANT-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-002-PANT-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-002-PANT-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-002-PANT-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-002-SET-BLK",
+      "name": "MENDED HISTORY \u2014 Hoodie + Sweatpants Set",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "category": "tracksuits",
+      "type": "SET",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 15000,
+      "production_cost_estimate": null,
+      "bundle_components": [
+        "HOOD",
+        "PANT"
+      ],
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-002-SET-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-002-SET-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-002-SET-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-002-SET-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-002-SET-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-002-SET-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-002-FULL-BLK",
+      "name": "MENDED HISTORY \u2014 Complete Three-Piece Set",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "category": "complete-heritage-sets",
+      "type": "FULL",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 18500,
+      "production_cost_estimate": null,
+      "bundle_components": [
+        "TEE",
+        "HOOD",
+        "PANT"
+      ],
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-002-FULL-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-002-FULL-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-002-FULL-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-002-FULL-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-002-FULL-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-002-FULL-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-003-TEE-BLK",
+      "name": "HAND-PULLED NOODLES \u2014 Heritage T-Shirt",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "category": "t-shirts",
+      "type": "TEE",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 4500,
+      "production_cost_estimate": 1400,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-003-TEE-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-003-TEE-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-003-TEE-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-003-TEE-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-003-TEE-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-003-TEE-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-003-HOOD-BLK",
+      "name": "HAND-PULLED NOODLES \u2014 Heritage Hoodie",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "category": "hoodies",
+      "type": "HOOD",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 8500,
+      "production_cost_estimate": 2800,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-003-HOOD-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-003-HOOD-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-003-HOOD-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-003-HOOD-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-003-HOOD-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-003-HOOD-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-003-PANT-BLK",
+      "name": "HAND-PULLED NOODLES \u2014 Heritage Sweatpants",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "category": "sweatpants",
+      "type": "PANT",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 7500,
+      "production_cost_estimate": 2400,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-003-PANT-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-003-PANT-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-003-PANT-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-003-PANT-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-003-PANT-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-003-PANT-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-003-SET-BLK",
+      "name": "HAND-PULLED NOODLES \u2014 Hoodie + Sweatpants Set",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "category": "tracksuits",
+      "type": "SET",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 15000,
+      "production_cost_estimate": null,
+      "bundle_components": [
+        "HOOD",
+        "PANT"
+      ],
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-003-SET-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-003-SET-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-003-SET-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-003-SET-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-003-SET-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-003-SET-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-003-FULL-BLK",
+      "name": "HAND-PULLED NOODLES \u2014 Complete Three-Piece Set",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "category": "complete-heritage-sets",
+      "type": "FULL",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 18500,
+      "production_cost_estimate": null,
+      "bundle_components": [
+        "TEE",
+        "HOOD",
+        "PANT"
+      ],
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-003-FULL-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-003-FULL-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-003-FULL-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-003-FULL-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-003-FULL-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-003-FULL-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-004-TEE-BLK",
+      "name": "WOVEN MEMORY \u2014 Heritage T-Shirt",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "category": "t-shirts",
+      "type": "TEE",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 4500,
+      "production_cost_estimate": 1400,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-004-TEE-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-004-TEE-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-004-TEE-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-004-TEE-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-004-TEE-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-004-TEE-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-004-HOOD-BLK",
+      "name": "WOVEN MEMORY \u2014 Heritage Hoodie",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "category": "hoodies",
+      "type": "HOOD",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 8500,
+      "production_cost_estimate": 2800,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-004-HOOD-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-004-HOOD-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-004-HOOD-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-004-HOOD-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-004-HOOD-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-004-HOOD-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-004-PANT-BLK",
+      "name": "WOVEN MEMORY \u2014 Heritage Sweatpants",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "category": "sweatpants",
+      "type": "PANT",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 7500,
+      "production_cost_estimate": 2400,
+      "bundle_components": null,
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-004-PANT-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-004-PANT-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-004-PANT-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-004-PANT-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-004-PANT-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-004-PANT-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-004-SET-BLK",
+      "name": "WOVEN MEMORY \u2014 Hoodie + Sweatpants Set",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "category": "tracksuits",
+      "type": "SET",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 15000,
+      "production_cost_estimate": null,
+      "bundle_components": [
+        "HOOD",
+        "PANT"
+      ],
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-004-SET-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-004-SET-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-004-SET-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-004-SET-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-004-SET-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-004-SET-BLK-3XL"
+        }
+      ]
+    },
+    {
+      "parent_sku": "ROH-004-FULL-BLK",
+      "name": "WOVEN MEMORY \u2014 Complete Three-Piece Set",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "category": "complete-heritage-sets",
+      "type": "FULL",
+      "color": "BLK",
+      "color_status": "pending_reference_verification",
+      "regular_price": 18500,
+      "production_cost_estimate": null,
+      "bundle_components": [
+        "TEE",
+        "HOOD",
+        "PANT"
+      ],
+      "status": "draft",
+      "initial_stock_per_size": 0,
+      "variations": [
+        {
+          "size": "S",
+          "sku": "ROH-004-FULL-BLK-S"
+        },
+        {
+          "size": "M",
+          "sku": "ROH-004-FULL-BLK-M"
+        },
+        {
+          "size": "L",
+          "sku": "ROH-004-FULL-BLK-L"
+        },
+        {
+          "size": "XL",
+          "sku": "ROH-004-FULL-BLK-XL"
+        },
+        {
+          "size": "2XL",
+          "sku": "ROH-004-FULL-BLK-2XL"
+        },
+        {
+          "size": "3XL",
+          "sku": "ROH-004-FULL-BLK-3XL"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "_notice": "Planned episodes. Nothing has been filmed.",
+  "episodes": [
+    {
+      "episode_number": 1,
+      "expedition_id": "001",
+      "slug": "episode-001-clay-and-fire",
+      "title": "RELICS OF HUMANITY \u2014 EPISODE 001: CLAY & FIRE",
+      "production_status": "research",
+      "youtube_video_id": null,
+      "trailer_youtube_id": null,
+      "trailer_is_ai_generated": null,
+      "acts": [
+        {
+          "numeral": "I",
+          "title": "THE ORIGIN",
+          "summary": "Historical and cultural context."
+        },
+        {
+          "numeral": "II",
+          "title": "THE PEOPLE",
+          "summary": "Meet the individuals preserving the tradition."
+        },
+        {
+          "numeral": "III",
+          "title": "THE PROCESS",
+          "summary": "Document how the craft is performed."
+        },
+        {
+          "numeral": "IV",
+          "title": "THE CHALLENGE",
+          "summary": "Modernization, economic challenges and the future of the craft."
+        },
+        {
+          "numeral": "V",
+          "title": "THE LEGACY",
+          "summary": "How the tradition continues."
+        },
+        {
+          "numeral": "VI",
+          "title": "THE RELIC",
+          "summary": "The authentic product and its maker."
+        }
+      ],
+      "sources": [],
+      "notice": "Episode not yet filmed. No documentary footage exists yet."
+    },
+    {
+      "episode_number": 2,
+      "expedition_id": "002",
+      "slug": "episode-002-mended-history",
+      "title": "RELICS OF HUMANITY \u2014 EPISODE 002: MENDED HISTORY",
+      "production_status": "research",
+      "youtube_video_id": null,
+      "trailer_youtube_id": null,
+      "trailer_is_ai_generated": null,
+      "acts": [
+        {
+          "numeral": "I",
+          "title": "THE ORIGIN",
+          "summary": "Historical and cultural context."
+        },
+        {
+          "numeral": "II",
+          "title": "THE PEOPLE",
+          "summary": "Meet the individuals preserving the tradition."
+        },
+        {
+          "numeral": "III",
+          "title": "THE PROCESS",
+          "summary": "Document how the craft is performed."
+        },
+        {
+          "numeral": "IV",
+          "title": "THE CHALLENGE",
+          "summary": "Modernization, economic challenges and the future of the craft."
+        },
+        {
+          "numeral": "V",
+          "title": "THE LEGACY",
+          "summary": "How the tradition continues."
+        },
+        {
+          "numeral": "VI",
+          "title": "THE RELIC",
+          "summary": "The authentic product and its maker."
+        }
+      ],
+      "sources": [],
+      "notice": "Episode not yet filmed. No documentary footage exists yet."
+    },
+    {
+      "episode_number": 3,
+      "expedition_id": "003",
+      "slug": "episode-003-hand-pulled-heritage",
+      "title": "RELICS OF HUMANITY \u2014 EPISODE 003: HAND-PULLED HERITAGE",
+      "production_status": "research",
+      "youtube_video_id": null,
+      "trailer_youtube_id": null,
+      "trailer_is_ai_generated": null,
+      "acts": [
+        {
+          "numeral": "I",
+          "title": "THE ORIGIN",
+          "summary": "Historical and cultural context."
+        },
+        {
+          "numeral": "II",
+          "title": "THE PEOPLE",
+          "summary": "Meet the individuals preserving the tradition."
+        },
+        {
+          "numeral": "III",
+          "title": "THE PROCESS",
+          "summary": "Document how the craft is performed."
+        },
+        {
+          "numeral": "IV",
+          "title": "THE CHALLENGE",
+          "summary": "Modernization, economic challenges and the future of the craft."
+        },
+        {
+          "numeral": "V",
+          "title": "THE LEGACY",
+          "summary": "How the tradition continues."
+        },
+        {
+          "numeral": "VI",
+          "title": "THE RELIC",
+          "summary": "The authentic product and its maker."
+        }
+      ],
+      "sources": [],
+      "notice": "Episode not yet filmed. No documentary footage exists yet."
+    },
+    {
+      "episode_number": 4,
+      "expedition_id": "004",
+      "slug": "episode-004-woven-memory",
+      "title": "RELICS OF HUMANITY \u2014 EPISODE 004: WOVEN MEMORY",
+      "production_status": "research",
+      "youtube_video_id": null,
+      "trailer_youtube_id": null,
+      "trailer_is_ai_generated": null,
+      "acts": [
+        {
+          "numeral": "I",
+          "title": "THE ORIGIN",
+          "summary": "Historical and cultural context."
+        },
+        {
+          "numeral": "II",
+          "title": "THE PEOPLE",
+          "summary": "Meet the individuals preserving the tradition."
+        },
+        {
+          "numeral": "III",
+          "title": "THE PROCESS",
+          "summary": "Document how the craft is performed."
+        },
+        {
+          "numeral": "IV",
+          "title": "THE CHALLENGE",
+          "summary": "Modernization, economic challenges and the future of the craft."
+        },
+        {
+          "numeral": "V",
+          "title": "THE LEGACY",
+          "summary": "How the tradition continues."
+        },
+        {
+          "numeral": "VI",
+          "title": "THE RELIC",
+          "summary": "The authentic product and its maker."
+        }
+      ],
+      "sources": [],
+      "notice": "Episode not yet filmed. No documentary footage exists yet."
+    }
+  ]
+}
