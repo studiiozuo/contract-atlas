@@ -139,7 +139,7 @@ export function SettingsForm({ data, role }: { data: Data; role: string }) {
             </Table>
           )}
           {isAdmin && (
-            <form className="grid grid-cols-2 gap-2 border-t border-line/70 p-4 sm:grid-cols-5" onSubmit={(e) => { e.preventDefault(); run("acct", () => api("/api/social-accounts", { method: "POST", json: { ...acct, daily_post_limit: Number(acct.daily_post_limit) } }).then(() => setAcct({ ...acct, handle: "", display_name: "" })), "Account added"); }}>
+            <form className="grid grid-cols-2 gap-2 border-t border-line/70 p-4 2xl:grid-cols-5" onSubmit={(e) => { e.preventDefault(); run("acct", () => api("/api/social-accounts", { method: "POST", json: { ...acct, daily_post_limit: Number(acct.daily_post_limit) } }).then(() => setAcct({ ...acct, handle: "", display_name: "" })), "Account added"); }}>
               <Select aria-label="Platform" value={acct.platform} onChange={(e) => setAcct({ ...acct, platform: e.target.value })}>
                 <option value="tiktok">TikTok</option><option value="instagram">Instagram</option><option value="youtube">YouTube</option><option value="other">Other</option>
               </Select>

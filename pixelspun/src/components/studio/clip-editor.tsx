@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Download, MessageSquareWarning, Minus, Plus, Save, Trash2, Wand2, X } from "lucide-react";
-import { ago, secs } from "@/lib/format";
+import { secs } from "@/lib/format";
+import { Ago } from "./ago";
 import { api, errText } from "../api";
 import { Badge, Button, Card, CardHeader, cn, Field, Input, Label, Select, statusTone, Textarea } from "../ui";
 
@@ -207,7 +208,7 @@ export function ClipEditor({ d, canEdit }: { d: Data; canEdit: boolean }) {
         <div className="space-y-4">
           {/* render preview */}
           <Card>
-            <CardHeader title="Rendered clip" sub={d.current ? `${d.current.width}×${d.current.height} · ${d.current.duration_s.toFixed(1)}s · ${(d.current.size_bytes / 1e6).toFixed(1)} MB · ${ago(d.current.created_at)}` : "Not rendered yet"} />
+            <CardHeader title="Rendered clip" sub={d.current ? <>{d.current.width}×{d.current.height} · {d.current.duration_s.toFixed(1)}s · {(d.current.size_bytes / 1e6).toFixed(1)} MB · <Ago iso={d.current.created_at} /></> : "Not rendered yet"} />
             <div className="p-3">
               {d.current ? (
                 <video key={d.current.id} src={media(d.current.storage_key)} poster={d.current.thumbnail_key ? media(d.current.thumbnail_key) : undefined} controls playsInline preload="metadata" className="mx-auto aspect-[9/16] max-h-[520px] rounded-lg bg-black" />
@@ -235,12 +236,12 @@ export function ClipEditor({ d, canEdit }: { d: Data; canEdit: boolean }) {
             </Card>
           )}
           {["ready_to_publish", "awaiting_approval"].includes(p.stage) && !d.pending && d.approvals[0]?.status === "approved" && (
-            <Card className="p-3 text-sm">Approved {ago(d.approvals[0].decided_at)}. <Link href="/distribution" className="text-accent-2">Open Distribution →</Link></Card>
+            <Card className="p-3 text-sm">Approved <Ago iso={d.approvals[0].decided_at} />. <Link href="/distribution" className="text-accent-2">Open Distribution →</Link></Card>
           )}
 
           {/* quality */}
           <Card>
-            <CardHeader title="Quality inspection" sub={d.review ? `Qin · ${ago(d.review.created_at)}` : "Runs automatically after each render"} />
+            <CardHeader title="Quality inspection" sub={d.review ? <>Qin · <Ago iso={d.review.created_at} /></> : "Runs automatically after each render"} />
             {d.review ? (
               <div className="p-3 text-sm">
                 <div className="flex items-center gap-2"><span className="num text-2xl font-semibold">{Math.round(d.review.score)}</span><span className="text-muted">/100</span><Badge tone={d.review.passed ? "green" : "red"}>{d.review.passed ? "passed" : "failed"}</Badge></div>
@@ -289,7 +290,7 @@ export function ClipEditor({ d, canEdit }: { d: Data; canEdit: boolean }) {
               {d.jobs.map((j) => (
                 <li key={j.id} className="rounded-md border border-line/50 p-1.5">
                   <div className="flex items-center justify-between"><span>render</span><Badge tone={statusTone(j.status)}>{j.status}</Badge></div>
-                  <div className="num text-[10px] text-muted">{ago(j.created_at)}{j.ffmpeg_seconds !== null && ` · ${j.ffmpeg_seconds.toFixed(1)}s ffmpeg`} · ${j.cost_usd.toFixed(4)}</div>
+                  <div className="num text-[10px] text-muted"><Ago iso={j.created_at} />{j.ffmpeg_seconds !== null && ` · ${j.ffmpeg_seconds.toFixed(1)}s ffmpeg`} · ${j.cost_usd.toFixed(4)}</div>
                   {j.error && <p className="mt-0.5 break-words text-err">{j.error}</p>}
                 </li>
               ))}

@@ -57,7 +57,7 @@ export function CampaignDetail({ campaign: c, rules, sources, pendingApprovalId,
     ["Permission evidence", c.source_permission_evidence || "—"], ["Required hashtags", c.required_hashtags.join(" ") || "—"],
     ["Required disclosure", c.required_disclosure || "—"], ["Required branding", c.required_branding || "—"],
     ["Content requirements", c.content_requirements || "—"], ["Eligibility restrictions", c.eligibility_restrictions || "—"],
-    ["Submission instructions", c.submission_instructions || "—"], ["Import method", c.import_method], ["Terms last verified", <When iso={c.last_verified_at} />],
+    ["Submission instructions", c.submission_instructions || "—"], ["Import method", c.import_method], ["Terms last verified", <When key="v" iso={c.last_verified_at} />],
   ];
   const statusIcon = (s: string) => (s === "pass" ? <CheckCircle2 size={14} className="text-accent" /> : s === "fail" ? <CircleX size={14} className="text-err" /> : s === "review" ? <ShieldQuestion size={14} className="text-warn" /> : <CircleAlert size={14} className="text-warn" />);
 

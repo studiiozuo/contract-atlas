@@ -1,3 +1,4 @@
+import { OFFICE_LEVELS } from "@/lib/engine/progression";
 export type DepartmentKey =
   | "executive"
   | "campaign_intel"
@@ -75,15 +76,8 @@ export const DEPARTMENT_NAMES: Record<DepartmentKey, string> = {
   accounting: "Revenue Accounting Office",
 };
 
-export const OFFICE_LEVEL_NAMES: Record<number, string> = {
-  1: "Bedroom Startup",
-  2: "Garage Studio",
-  3: "Department Floor",
-  4: "Tech Ops Suite",
-  5: "Executive Floor",
-  6: "Global HQ",
-  7: "Skyline Tower",
-};
+// Single source of truth: the progression table (cosmetic levels driven only by received payouts).
+export const OFFICE_LEVEL_NAMES: Record<number, string> = Object.fromEntries(OFFICE_LEVELS.map((l) => [l.level, l.name]));
 
 export const STATUS_LABELS: Record<AgentStatus, string> = {
   IDLE: "Idle",

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Film, FileVideo } from "lucide-react";
-import { ago } from "@/lib/format";
+import { Ago } from "./ago";
 import { Badge, cn } from "../ui";
 
 export interface BoardCard {
@@ -29,7 +29,7 @@ function Card({ c }: { c: BoardCard }) {
         {c.viral_score !== null && <Badge tone="violet" className="num">viral {Math.round(c.viral_score)}</Badge>}
         {c.quality_score !== null && <Badge tone={c.quality_score >= 80 ? "green" : "yellow"} className="num">QA {Math.round(c.quality_score)}</Badge>}
         {c.agent && <Badge tone="gray">{AGENT[c.agent] ?? c.agent}</Badge>}
-        <span className="num ml-auto text-[10px] text-muted">{ago(c.updated_at)}</span>
+        <span className="num ml-auto text-[10px] text-muted"><Ago iso={c.updated_at} /></span>
       </div>
     </Link>
   );

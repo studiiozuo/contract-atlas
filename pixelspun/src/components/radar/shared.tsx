@@ -57,7 +57,7 @@ export function ActivateButton({ c, humanApproved, disabled, size = "md" }: { c:
   if (c.status === "ACTIVE") return <Badge tone="green">Active</Badge>;
   return (
     <div>
-      <Button size={size} variant="primary" disabled={!ok || busy || disabled} onClick={go} title={ok ? "Activate campaign" : why}>
+      <Button size={size} variant={ok ? "primary" : "secondary"} disabled={!ok || busy || disabled} onClick={go} title={ok ? "Activate campaign" : why}>
         <Rocket size={14} /> {busy ? "Activating…" : "ACTIVATE"}
       </Button>
       {!ok && why && <p className="mt-1 text-[11px] text-muted">{why}</p>}

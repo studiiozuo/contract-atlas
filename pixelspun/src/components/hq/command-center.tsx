@@ -6,7 +6,8 @@ import { OctagonAlert, Pause, Play, RefreshCw, ShieldCheck, Zap } from "lucide-r
 import { api, errText } from "../api";
 import { CashFlowChart, FlowTable, NetLineChart, type FlowRow } from "../charts";
 import { Badge, Button, Card, CardHeader, cn, Field, Input, Label, PageHeader, Select, Stat } from "../ui";
-import { ago, num, pct, usd } from "@/lib/format";
+import { num, pct, usd } from "@/lib/format";
+import { Ago } from "../agents/time";
 
 type Data = Awaited<ReturnType<typeof import("@/lib/metrics").commandCenter>>;
 interface Ev { id: string; agent_key: string | null; event_type: string; level: "info" | "success" | "warn" | "error"; message: string; created_at: string }
@@ -166,7 +167,7 @@ export function CommandCenter({ initial, initialSeries, initialEvents, role }: {
                 <span className={cn("mt-1 h-1.5 w-1.5 shrink-0 rounded-full", e.level === "error" ? "bg-err" : e.level === "warn" ? "bg-warn" : e.level === "success" ? "bg-accent" : "bg-accent-2")} aria-hidden />
                 <div className="min-w-0 flex-1">
                   <div className="text-fg">{e.message}</div>
-                  <div className="num text-[10px] text-muted">{e.event_type} · {ago(e.created_at)}</div>
+                  <div className="num text-[10px] text-muted">{e.event_type} · <Ago iso={e.created_at} /></div>
                 </div>
               </li>
             ))}
