@@ -24,6 +24,9 @@ const LOCKED = ["published", "submitted", "approved", "paid"];
 const BUSY_STAGES = ["rendering", "quality_review"];
 const media = (key: string) => `/api/media?key=${encodeURIComponent(key)}`;
 const r1 = (n: number) => Math.round(n * 10) / 10;
+// The editor remounts when server data changes (key=updated_at); carry the last result message across.
+let flash: { ok: boolean; text: string; at: number } | null = null;
+const takeFlash = () => { const f = flash && Date.now() - flash.at < 15_000 ? { ok: flash.ok, text: flash.text } : null; flash = null; return f; };
 
 export function ClipEditor({ d, canEdit }: { d: Data; canEdit: boolean }) {
   const router = useRouter();
@@ -45,7 +48,7 @@ export function ClipEditor({ d, canEdit }: { d: Data; canEdit: boolean }) {
   const [variant, setVariant] = useState(p.variant ?? "");
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(takeFlash);
   const [note, setNote] = useState("");
   const [t, setT] = useState(p.start_s);
   const src = useRef<HTMLVideoElement>(null);
@@ -90,6 +93,7 @@ export function ClipEditor({ d, canEdit }: { d: Data; canEdit: boolean }) {
     try {
       await fn();
       setMsg({ ok: true, text: ok });
+      flash = { ok: true, text: ok, at: Date.now() };
       after?.();
       router.refresh();
     } catch (e) {

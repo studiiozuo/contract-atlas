@@ -18,7 +18,7 @@ export async function approvalQueue(orgId: string) {
         approval: a,
         clip: p && clip ? {
           project_id: p.id, title: p.title, video_key: clip.storage_key, thumb_key: clip.thumbnail_key, duration_s: clip.duration_s, sha256: clip.sha256,
-          caption: p.publish_caption, hashtags: (p.publish_caption.match(/#[\w]+/g) ?? []) as string[], required_hashtags: c?.required_hashtags ?? [],
+          caption: p.publish_caption, hashtags: [...new Set((p.publish_caption.match(/#[\w]+/g) ?? []).map((h) => h.toLowerCase()))], required_hashtags: c?.required_hashtags ?? [],
           required_disclosure: c?.required_disclosure ?? "", campaign: c?.name ?? "", quality: qr ? { score: qr.score, passed: qr.passed, issues: qr.issues } : null,
         } : null,
         campaign: null as null | { id: string; name: string },

@@ -292,7 +292,7 @@ def render(
         else:
             argv += ["-an"]
         argv += [
-            "-c:v", "libx264", "-preset", render_preset(), "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", render_preset(), "-crf", "21", "-maxrate", os.environ.get("RENDER_MAXRATE", "6M"), "-bufsize", "12M", "-pix_fmt", "yuv420p",
             "-sn", "-dn", "-map_metadata", "-1", "-movflags", "+faststart", "-f", "mp4", tmp_out,
         ]
         t0 = time.monotonic()
