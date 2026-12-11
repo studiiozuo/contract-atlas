@@ -138,6 +138,8 @@ return array (
             'estimate' => 70000,
           ),
         ),
+        'season' => 1,
+        'design_board' => 'assets/references/001-clay-and-fire-board.png',
       ),
       1 => 
       array (
@@ -216,6 +218,8 @@ return array (
             'estimate' => 60000,
           ),
         ),
+        'season' => 1,
+        'design_board' => 'assets/references/002-mended-history-board.png',
       ),
       2 => 
       array (
@@ -294,6 +298,8 @@ return array (
             'estimate' => 70000,
           ),
         ),
+        'season' => 1,
+        'design_board' => 'assets/references/003-hand-pulled-noodles-board.png',
       ),
       3 => 
       array (
@@ -373,6 +379,8 @@ return array (
             'estimate' => 80000,
           ),
         ),
+        'season' => 1,
+        'design_board' => 'assets/references/004-woven-memory-board.png',
       ),
     ),
   ),
@@ -400,7 +408,26 @@ return array (
         'category' => 't-shirts',
         'type' => 'TEE',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/001-tee-front.webp',
+            'garment' => 'tee',
+            'view' => 'front',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/001-tee-back.webp',
+            'garment' => 'tee',
+            'view' => 'back',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 4500,
         'production_cost_estimate' => 1400,
         'bundle_components' => NULL,
@@ -449,7 +476,26 @@ return array (
         'category' => 'hoodies',
         'type' => 'HOOD',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/001-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/001-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 8500,
         'production_cost_estimate' => 2800,
         'bundle_components' => NULL,
@@ -498,7 +544,26 @@ return array (
         'category' => 'sweatpants',
         'type' => 'PANT',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/001-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/001-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 7500,
         'production_cost_estimate' => 2400,
         'bundle_components' => NULL,
@@ -547,7 +612,40 @@ return array (
         'category' => 'tracksuits',
         'type' => 'SET',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/001-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/001-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          2 => 
+          array (
+            'src' => 'assets/garments/001-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          3 => 
+          array (
+            'src' => 'assets/garments/001-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 15000,
         'production_cost_estimate' => NULL,
         'bundle_components' => 
@@ -600,7 +698,54 @@ return array (
         'category' => 'complete-heritage-sets',
         'type' => 'FULL',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/001-tee-front.webp',
+            'garment' => 'tee',
+            'view' => 'front',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/001-tee-back.webp',
+            'garment' => 'tee',
+            'view' => 'back',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          2 => 
+          array (
+            'src' => 'assets/garments/001-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          3 => 
+          array (
+            'src' => 'assets/garments/001-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          4 => 
+          array (
+            'src' => 'assets/garments/001-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+          5 => 
+          array (
+            'src' => 'assets/garments/001-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/001-clay-and-fire-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 18500,
         'production_cost_estimate' => NULL,
         'bundle_components' => 
@@ -654,7 +799,26 @@ return array (
         'category' => 't-shirts',
         'type' => 'TEE',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/002-tee-front.webp',
+            'garment' => 'tee',
+            'view' => 'front',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/002-tee-back.webp',
+            'garment' => 'tee',
+            'view' => 'back',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 4500,
         'production_cost_estimate' => 1400,
         'bundle_components' => NULL,
@@ -703,7 +867,26 @@ return array (
         'category' => 'hoodies',
         'type' => 'HOOD',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/002-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/002-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 8500,
         'production_cost_estimate' => 2800,
         'bundle_components' => NULL,
@@ -752,7 +935,26 @@ return array (
         'category' => 'sweatpants',
         'type' => 'PANT',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/002-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/002-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 7500,
         'production_cost_estimate' => 2400,
         'bundle_components' => NULL,
@@ -801,7 +1003,40 @@ return array (
         'category' => 'tracksuits',
         'type' => 'SET',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/002-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/002-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          2 => 
+          array (
+            'src' => 'assets/garments/002-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          3 => 
+          array (
+            'src' => 'assets/garments/002-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 15000,
         'production_cost_estimate' => NULL,
         'bundle_components' => 
@@ -854,7 +1089,54 @@ return array (
         'category' => 'complete-heritage-sets',
         'type' => 'FULL',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/002-tee-front.webp',
+            'garment' => 'tee',
+            'view' => 'front',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/002-tee-back.webp',
+            'garment' => 'tee',
+            'view' => 'back',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          2 => 
+          array (
+            'src' => 'assets/garments/002-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          3 => 
+          array (
+            'src' => 'assets/garments/002-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          4 => 
+          array (
+            'src' => 'assets/garments/002-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+          5 => 
+          array (
+            'src' => 'assets/garments/002-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/002-mended-history-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 18500,
         'production_cost_estimate' => NULL,
         'bundle_components' => 
@@ -908,7 +1190,26 @@ return array (
         'category' => 't-shirts',
         'type' => 'TEE',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/003-tee-front.webp',
+            'garment' => 'tee',
+            'view' => 'front',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/003-tee-back.webp',
+            'garment' => 'tee',
+            'view' => 'back',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 4500,
         'production_cost_estimate' => 1400,
         'bundle_components' => NULL,
@@ -957,7 +1258,26 @@ return array (
         'category' => 'hoodies',
         'type' => 'HOOD',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/003-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/003-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 8500,
         'production_cost_estimate' => 2800,
         'bundle_components' => NULL,
@@ -1006,7 +1326,26 @@ return array (
         'category' => 'sweatpants',
         'type' => 'PANT',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/003-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/003-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 7500,
         'production_cost_estimate' => 2400,
         'bundle_components' => NULL,
@@ -1055,7 +1394,40 @@ return array (
         'category' => 'tracksuits',
         'type' => 'SET',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/003-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/003-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          2 => 
+          array (
+            'src' => 'assets/garments/003-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          3 => 
+          array (
+            'src' => 'assets/garments/003-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 15000,
         'production_cost_estimate' => NULL,
         'bundle_components' => 
@@ -1108,7 +1480,54 @@ return array (
         'category' => 'complete-heritage-sets',
         'type' => 'FULL',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/003-tee-front.webp',
+            'garment' => 'tee',
+            'view' => 'front',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/003-tee-back.webp',
+            'garment' => 'tee',
+            'view' => 'back',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          2 => 
+          array (
+            'src' => 'assets/garments/003-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          3 => 
+          array (
+            'src' => 'assets/garments/003-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          4 => 
+          array (
+            'src' => 'assets/garments/003-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+          5 => 
+          array (
+            'src' => 'assets/garments/003-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/003-hand-pulled-noodles-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 18500,
         'production_cost_estimate' => NULL,
         'bundle_components' => 
@@ -1162,7 +1581,26 @@ return array (
         'category' => 't-shirts',
         'type' => 'TEE',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/004-tee-front.webp',
+            'garment' => 'tee',
+            'view' => 'front',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/004-tee-back.webp',
+            'garment' => 'tee',
+            'view' => 'back',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 4500,
         'production_cost_estimate' => 1400,
         'bundle_components' => NULL,
@@ -1211,7 +1649,26 @@ return array (
         'category' => 'hoodies',
         'type' => 'HOOD',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/004-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/004-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 8500,
         'production_cost_estimate' => 2800,
         'bundle_components' => NULL,
@@ -1260,7 +1717,26 @@ return array (
         'category' => 'sweatpants',
         'type' => 'PANT',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/004-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/004-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 7500,
         'production_cost_estimate' => 2400,
         'bundle_components' => NULL,
@@ -1309,7 +1785,40 @@ return array (
         'category' => 'tracksuits',
         'type' => 'SET',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/004-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/004-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          2 => 
+          array (
+            'src' => 'assets/garments/004-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          3 => 
+          array (
+            'src' => 'assets/garments/004-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 15000,
         'production_cost_estimate' => NULL,
         'bundle_components' => 
@@ -1362,7 +1871,54 @@ return array (
         'category' => 'complete-heritage-sets',
         'type' => 'FULL',
         'color' => 'BLK',
-        'color_status' => 'pending_reference_verification',
+        'color_status' => 'board_reference_acid_wash_black',
+        'color_note' => 'Acid-washed / mineral-washed black per founding design board; blank supplier shade to be matched at sampling.',
+        'images' => 
+        array (
+          0 => 
+          array (
+            'src' => 'assets/garments/004-tee-front.webp',
+            'garment' => 'tee',
+            'view' => 'front',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          1 => 
+          array (
+            'src' => 'assets/garments/004-tee-back.webp',
+            'garment' => 'tee',
+            'view' => 'back',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          2 => 
+          array (
+            'src' => 'assets/garments/004-hoodie-front.webp',
+            'garment' => 'hoodie',
+            'view' => 'front',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          3 => 
+          array (
+            'src' => 'assets/garments/004-hoodie-back.webp',
+            'garment' => 'hoodie',
+            'view' => 'back',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          4 => 
+          array (
+            'src' => 'assets/garments/004-pants-front.webp',
+            'garment' => 'pants',
+            'view' => 'front',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+          5 => 
+          array (
+            'src' => 'assets/garments/004-pants-back.webp',
+            'garment' => 'pants',
+            'view' => 'back',
+            'source' => 'assets/references/004-woven-memory-board.png',
+          ),
+        ),
+        'image_notice' => 'Design-board render, not a photograph of a produced garment.',
         'regular_price' => 18500,
         'production_cost_estimate' => NULL,
         'bundle_components' => 

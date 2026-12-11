@@ -110,6 +110,7 @@ final class Expeditions {
 			'number'                 => (string) $e['id'],
 			'title'                  => (string) $e['title'],
 			'original_apparel_title' => $e['original_apparel_title'] ?? null,
+			'season'                 => isset( $e['season'] ) ? (int) $e['season'] : null,
 			'country'                => (string) $e['country'],
 			'continent'              => (string) $e['continent'],
 			'region_label'           => (string) ( $e['region_label'] ?? '' ),

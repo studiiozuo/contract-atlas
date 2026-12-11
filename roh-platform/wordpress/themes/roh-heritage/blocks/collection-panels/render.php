@@ -31,7 +31,7 @@ $roh_any_demo = false;
 			?>
 			<article class="roh-panel<?php echo 1 === $roh_i % 2 ? ' roh-panel--flip' : ''; ?>" style="<?php echo esc_attr( roh_theme_palette_style( $roh_e['palette'] ) ); ?>" aria-labelledby="<?php echo esc_attr( $roh_tid ); ?>">
 				<div class="roh-panel__media">
-					<?php echo roh_theme_board_placeholder( $roh_e ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo roh_theme_garment_figure( $roh_e, array( 'hoodie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 				<div class="roh-panel__body">
 					<p class="roh-panel__meta">

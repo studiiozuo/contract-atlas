@@ -76,7 +76,7 @@ $roh_cats    = roh_theme_product_categories();
 							<?php if ( $roh_p->get_image_id() ) : ?>
 								<?php echo wp_get_attachment_image( $roh_p->get_image_id(), 'woocommerce_thumbnail', false, array( 'loading' => 'lazy', 'class' => 'roh-product-card__img' ) ); ?>
 							<?php elseif ( $roh_pe ) : ?>
-								<?php echo roh_theme_board_placeholder( $roh_pe ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo roh_theme_garment_figure( $roh_pe, array( 'hoodie' ), '', false, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<?php endif; ?>
 							<span class="roh-product-card__name"><?php echo esc_html( $roh_p->get_name() ); ?></span>
 						</a>
@@ -108,7 +108,7 @@ $roh_cats    = roh_theme_product_categories();
 						<a class="roh-product-card__link" href="<?php echo esc_url( $roh_p['url'] ); ?>">
 							<?php
 							if ( $roh_pe ) {
-								echo roh_theme_board_placeholder( $roh_pe, $roh_cats[ $roh_p['category'] ] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+								echo roh_theme_garment_figure( $roh_pe, roh_theme_category_garments( (string) $roh_p['category'] ), $roh_cats[ $roh_p['category'] ] ?? '', false, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							}
 							?>
 							<span class="roh-product-card__name"><?php echo esc_html( $roh_p['name'] ); ?></span>

@@ -4,6 +4,8 @@
 |---|---|---|---|---|
 | MapLibre GL JS | 4.7.1 | `vendor/maplibre/maplibre-gl.js`, `maplibre-gl.css` | BSD-3-Clause (see `vendor/maplibre/LICENSE.txt`) | npm `maplibre-gl` |
 | Natural Earth land (1:50m) and country boundaries (1:110m) | via `world-atlas` 2.0.2 | `assets/data/land-50m.geojson`, `assets/data/borders-110m.geojson` | Natural Earth data: **public domain**. `world-atlas` packaging: ISC, © Mike Bostock | npm `world-atlas`, converted with `topojson-client` (ISC), coordinates rounded to 3 decimals |
+| three.js | r170 (0.170.0) | `vendor/three/three.module.min.js` | MIT (`vendor/three/LICENSE`) | npm `three` |
+| Lenis | 1.1.18 | `vendor/lenis/lenis.min.js`, `lenis.css` | MIT (`vendor/lenis/LICENSE`) | npm `lenis` |
 | Fraunces | @fontsource 5.3.1 | `assets/fonts/fraunces-*.woff2` | SIL Open Font License 1.1 (`assets/fonts/OFL-Fraunces.txt`) | npm `@fontsource/fraunces` |
 | Oswald | @fontsource 5.3.1 | `assets/fonts/oswald-*.woff2` | SIL OFL 1.1 (`assets/fonts/OFL-Oswald.txt`) | npm `@fontsource/oswald` |
 | Inter | @fontsource 5.3.1 | `assets/fonts/inter-*.woff2` | SIL OFL 1.1 (`assets/fonts/OFL-Inter.txt`) | npm `@fontsource/inter` |

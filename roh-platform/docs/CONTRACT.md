@@ -34,7 +34,7 @@ All functions are safe to call from the theme; guard with `function_exists()`.
 ### Expedition array shape
 
 ```
-id, post_id, slug, number ("001"), title, original_apparel_title|null,
+id, post_id, slug, number ("001"), title, original_apparel_title|null, season (int|null — release season; the founding four are 1),
 country, continent, region_label, lat, lng, location_status ("provisional"),
 craft_category, status (research|upcoming|active|production|completed|paused|cancelled),
 palette [hex...], documentary_premise, heritage_overview,
@@ -138,3 +138,17 @@ Engine: `GET /stats`, `POST /admin/ledger/settle`, `POST /admin/ledger/reconcile
 `POST /webhooks/settlement` (header `ROH-Signature: t=<unix>,v1=<hex HMAC-SHA256("t.body")>`,
 300 s tolerance, dedupe on event_id).
 Passport and HQ routes are listed in their plugin READMEs / docs/ARCHITECTURE.md.
+
+## Addendum — Season 01 and garment images
+
+- `season` (int|null) is part of the public expedition shape. The four
+  founding expeditions are Season 1. Seeding is non-destructive: existing
+  records gain new seed keys, but stored edits are never overwritten.
+- `data/seed/products.json` products carry `images[]`
+  (`{src, garment, view, source}`). `src` is theme-relative
+  (`assets/garments/{exp}-{tee|hoodie|pants}-{front|back}.webp`) and `source`
+  is the founding board in `assets/references/`. SET = hoodie + pants;
+  FULL = tee + hoodie + pants. The WooCommerce seeder imports them once:
+  front first as the product image, the rest as the gallery.
+- The theme block `roh/season-experience` renders the season's chapters from
+  `roh_get_expeditions()` filtered by `season`.

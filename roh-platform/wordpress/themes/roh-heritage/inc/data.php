@@ -78,7 +78,7 @@ function roh_theme_normalise_expedition( $e ): ?array {
 		return null;
 	}
 	$defaults = array(
-		'post_id' => 0, 'slug' => '', 'number' => (string) $e['id'], 'title' => '', 'original_apparel_title' => null,
+		'post_id' => 0, 'slug' => '', 'number' => (string) $e['id'], 'title' => '', 'original_apparel_title' => null, 'season' => null,
 		'country' => '', 'continent' => '', 'region_label' => '', 'lat' => 0.0, 'lng' => 0.0, 'location_status' => 'provisional',
 		'craft_category' => '', 'status' => 'research', 'palette' => array(), 'documentary_premise' => '', 'heritage_overview' => '',
 		'potential_products' => array(), 'sourcing_plan' => '', 'risk_level' => 'standard', 'risk_notes' => '',

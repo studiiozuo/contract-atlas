@@ -20,15 +20,14 @@
             }
         };
         form.addEventListener('submit', async (e) => {
-            var _a;
-            var _b, _c, _d, _e, _f;
+            var _a, _b, _c, _d, _e, _f;
             e.preventDefault();
             if (form.dataset.available !== '1') {
                 say((L.closed || 'Passport sign-up is not open yet. Nothing was submitted.'), 'info');
                 return;
             }
             const data = new FormData(form);
-            const email = String((_b = data.get('email')) !== null && _b !== void 0 ? _b : '').trim();
+            const email = String((_a = data.get('email')) !== null && _a !== void 0 ? _a : '').trim();
             const updates = data.get('expedition_updates') === '1';
             const releases = data.get('documentary_releases') === '1';
             const emailInput = form.querySelector('input[name="email"]');
@@ -39,7 +38,7 @@
             }
             if (!updates && !releases) {
                 say((L.consent || 'Please tick at least one consent box so we know which emails you want.'), 'error');
-                (_a = form.querySelector('input[name="expedition_updates"]')) === null || _a === void 0 ? void 0 : _a.focus();
+                (_b = form.querySelector('input[name="expedition_updates"]')) === null || _b === void 0 ? void 0 : _b.focus();
                 return;
             }
             const button = form.querySelector('button[type="submit"]');

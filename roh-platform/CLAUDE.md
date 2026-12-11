@@ -43,7 +43,9 @@ code), `docs/FINANCIAL_MODEL.md`, `docs/CONTENT_GUIDELINES.md`.
   on PHP 8.3. Abilities API needs WP ≥ 6.9 — guard with
   `function_exists( 'wp_register_ability' )`.
 - Higgsfield MCP: 0 credits, CLI not installed. YouTube: no key.
-- Design boards for the four collections have not been uploaded.
+- Design boards for the four collections are in `assets/references/` (uploaded
+  by the owner). Garment cutouts in the theme come from them via
+  `scripts/garment-cutouts/`.
 
 ## How to run checks
 

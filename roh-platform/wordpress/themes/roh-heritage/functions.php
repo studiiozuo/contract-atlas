@@ -52,7 +52,16 @@ add_action(
 			'roh-theme-nav'      => array( 'assets/js/nav.js', array() ),
 			'roh-theme-hero'     => array( 'assets/js/hero.js', array() ),
 			'roh-theme-signup'   => array( 'assets/js/signup.js', array() ),
+			'roh-theme-garments' => array( 'assets/js/garments.js', array() ),
+			'roh-theme-smooth'   => array( 'assets/js/smooth.js', array( 'lenis' ) ),
 		);
+		// Lenis smooth scrolling (MIT, vendored) — skipped by smooth.js under prefers-reduced-motion.
+		wp_register_script( 'lenis', get_theme_file_uri( 'assets/vendor/lenis/lenis.min.js' ), array(), '1.1.18', array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_register_style( 'lenis', get_theme_file_uri( 'assets/vendor/lenis/lenis.css' ), array(), '1.1.18' );
+		// Season 3D journey: an ES module that lazy-imports the vendored three.js (MIT) by relative URL.
+		if ( function_exists( 'wp_register_script_module' ) ) {
+			wp_register_script_module( 'roh-theme-season', get_theme_file_uri( 'assets/js/season.js' ), array(), roh_theme_asset_ver( 'assets/js/season.js' ) );
+		}
 		foreach ( $js as $handle => $def ) {
 			wp_register_script( $handle, get_theme_file_uri( $def[0] ), $def[1], roh_theme_asset_ver( $def[0] ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		}
@@ -72,8 +81,11 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	static function (): void {
-		wp_enqueue_style( 'roh-heritage', get_theme_file_uri( 'assets/css/roh.css' ), array(), roh_theme_asset_ver( 'assets/css/roh.css' ) );
+		wp_enqueue_style( 'lenis' );
+		wp_enqueue_style( 'roh-heritage', get_theme_file_uri( 'assets/css/roh.css' ), array( 'lenis' ), roh_theme_asset_ver( 'assets/css/roh.css' ) );
 		wp_enqueue_script( 'roh-theme-nav' );
+		wp_enqueue_script( 'roh-theme-smooth' );
+		wp_enqueue_script( 'roh-theme-garments' );
 	}
 );
 

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/season-experience",
+	"version": "0.1.0",
+	"title": "ROH — Season 01 3D journey",
+	"category": "theme",
+	"description": "Scroll-driven WebGL globe that travels to each Season 01 destination, with the collection's design-board garments as two-sided 3D pieces. Static, accessible fallback without WebGL or with reduced motion.",
+	"textdomain": "roh-heritage",
+	"attributes": {
+		"season": { "type": "integer", "default": 1 },
+		"heading": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php"
+}

@@ -82,7 +82,14 @@ final class Seeder {
 			$lines = (array) ( $e['budget_lines'] ?? array() );
 			$data  = self::normalise( $e, $json );
 			unset( $data['post_id'], $data['post_status'] );
-			if ( Expeditions::find_post_id( (string) $e['id'] ) ) {
+			$existing_id = Expeditions::find_post_id( (string) $e['id'] );
+			if ( $existing_id ) {
+				// Non-destructive: add seed keys the stored record lacks (e.g. season), never overwrite edits.
+				$stored = (array) get_post_meta( $existing_id, '_roh_expedition', true );
+				$merged = $stored + $data;
+				if ( $merged !== $stored ) {
+					update_post_meta( $existing_id, '_roh_expedition', $merged );
+				}
 				continue;
 			}
 			$post_id = wp_insert_post(

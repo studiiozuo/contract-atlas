@@ -657,3 +657,147 @@ html.roh-js .roh-nav.is-collapsible.is-open {
 	.roh-site-header, .roh-hero__stage, .roh-map__canvas, .roh-signup { display: none; }
 	body { background: #fff; color: #000; }
 }
+
+/* =====================================================================
+   Garment flip cards (design-board cutouts)
+   ===================================================================== */
+.roh-garments { margin: 0; }
+.roh-garments__stage {
+	position: relative; aspect-ratio: 4 / 5; display: flex; align-items: flex-end; justify-content: center; gap: 0;
+	padding: clamp(1rem, 4vw, 2.5rem) clamp(0.5rem, 3vw, 2rem) clamp(1.5rem, 4vw, 2.5rem);
+	background:
+		radial-gradient(120% 70% at 50% 42%, color-mix(in srgb, var(--roh-p2, #4a4036) 38%, transparent), transparent 70%),
+		linear-gradient(180deg, #1c1a17, #0f0e0c);
+	border: 1px solid rgba(240, 230, 210, 0.16); perspective: 1400px; overflow: hidden;
+}
+.roh-garments__stage::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 8%; height: 7%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent); pointer-events: none; }
+.roh-garment { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; width: 78%; }
+.roh-garments--n2 .roh-garment--hoodie { width: 56%; }
+.roh-garments--n2 .roh-garment--pants { width: 34%; margin-left: -3%; }
+.roh-garments--n3 .roh-garment--tee { width: 33%; }
+.roh-garments--n3 .roh-garment--hoodie { width: 40%; margin-inline: -3%; z-index: 2; }
+.roh-garments--n3 .roh-garment--pants { width: 25%; }
+.roh-garment__card {
+	--roh-flip: 0deg; --roh-tilt-x: 0deg; --roh-tilt-y: 0deg;
+	position: relative; width: 100%; transform-style: preserve-3d;
+	transform: rotateX(var(--roh-tilt-x)) rotateY(calc(var(--roh-flip) + var(--roh-tilt-y)));
+	transition: transform 0.9s var(--roh-ease);
+}
+.roh-garment.is-flipped .roh-garment__card,
+.roh-product-card__link:hover .roh-garment__card,
+.roh-product-card__link:focus-visible .roh-garment__card { --roh-flip: 180deg; }
+.roh-garment__face { display: block; width: 100%; height: auto; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.55)); }
+.roh-garment__face--back { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: rotateY(180deg); }
+.roh-garment__flip {
+	min-height: 32px; padding: 0.3rem 0.75rem; border: 1px solid rgba(240, 230, 210, 0.45); border-radius: 999px;
+	background: rgba(18, 18, 16, 0.7); color: var(--roh-cream); font-family: var(--roh-cond); font-size: 0.75rem;
+	letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.roh-garment__flip:hover, .roh-garment__flip[aria-pressed="true"] { background: var(--roh-cream); color: var(--roh-obsidian); }
+.roh-garment__flip:focus-visible { outline: var(--roh-focus); outline-offset: 2px; }
+.roh-product-card .roh-garments__stage { aspect-ratio: 1 / 1; }
+@media (prefers-reduced-motion: reduce) { .roh-garment__card { transition: none; } }
+
+/* =====================================================================
+   Season experience (3D journey)
+   ===================================================================== */
+.roh-season {
+	--roh-season-tint: #2a2622;
+	position: relative; isolation: isolate; color: var(--roh-cream);
+	background:
+		radial-gradient(90% 70% at 70% 35%, color-mix(in srgb, var(--roh-season-tint) 55%, transparent), transparent 70%),
+		var(--roh-obsidian);
+	transition: background-color 0.6s;
+}
+.roh-season__sticky { display: none; }
+.roh-season__intro { padding-block: clamp(4rem, 10vw, 8rem) clamp(2rem, 6vw, 4rem); max-width: var(--roh-wide); }
+.roh-season__title { font-family: var(--roh-serif); font-weight: 900; text-transform: uppercase; line-height: 0.9; font-size: clamp(2.6rem, 8vw, 6.5rem); margin: 0.3em 0 0.25em; max-width: 12ch; }
+.roh-season__lede { max-width: 46ch; font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--roh-parchment); }
+.roh-season__scroll { display: inline-flex; align-items: center; gap: 0.7rem; margin-top: 1.5rem; font-family: var(--roh-cond); letter-spacing: 0.24em; text-transform: uppercase; font-size: 0.75rem; color: var(--roh-parchment); }
+.roh-season__scroll span { width: 1px; height: 2.6rem; background: linear-gradient(var(--roh-parchment), transparent); animation: roh-season-cue 2.2s var(--roh-ease) infinite; transform-origin: top; }
+@keyframes roh-season-cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+.roh-season__hud { display: none; }
+.roh-season__chapters { list-style: none; margin: 0; padding: 0; }
+.roh-season__chapter { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding: clamp(2.5rem, 6vw, 5rem) var(--roh-gutter); max-width: var(--roh-wide); margin-inline: auto; border-top: var(--roh-hair); }
+@media (min-width: 900px) { .roh-season__chapter { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+.roh-season__card { position: relative; max-width: 34rem; }
+.roh-season__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin: 0; font-family: var(--roh-cond); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8125rem; color: var(--roh-parchment); }
+.roh-season__no { color: var(--roh-cream); }
+.roh-season__name { font-family: var(--roh-serif); font-weight: 900; text-transform: uppercase; line-height: 0.92; font-size: clamp(2.2rem, 5.4vw, 4.4rem); margin: 0.35em 0 0.2em; }
+.roh-season__alt, .roh-season__craft { margin: 0.2rem 0; font-family: var(--roh-cond); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8125rem; color: var(--roh-parchment); }
+.roh-season__premise { margin: 1rem 0; }
+.roh-season__notice { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-left: 3px solid var(--roh-oxide); background: rgba(183, 60, 43, 0.12); font-size: 0.9375rem; }
+.roh-season__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.roh-season__draft { margin: 0.9rem 0 0; font-size: 0.8125rem; color: var(--roh-parchment); opacity: 0.85; }
+.roh-season__foot { padding-block: 1.5rem 3rem; }
+
+/* --- 3D mode: sticky WebGL stage behind scrolling chapters --- */
+.roh-season.is-3d .roh-season__sticky {
+	display: block; position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; z-index: 0; overflow: hidden;
+}
+.roh-season.is-3d .roh-season__canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.roh-season.is-3d .roh-season__canvas:active { cursor: grabbing; }
+.roh-season__vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 60% 45%, transparent 55%, rgba(10, 10, 9, 0.75)); }
+.roh-season__hint { position: absolute; right: var(--roh-gutter); bottom: 1.2rem; margin: 0; font-family: var(--roh-cond); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--roh-parchment); opacity: 0.8; transition: opacity 0.6s; pointer-events: none; }
+.roh-season__hint.is-used { opacity: 0; }
+.roh-season.is-3d .roh-season__intro, .roh-season.is-3d .roh-season__chapters, .roh-season.is-3d .roh-season__foot { position: relative; z-index: 1; pointer-events: none; }
+.roh-season.is-3d .roh-season__intro a, .roh-season.is-3d .roh-season__card, .roh-season.is-3d .roh-season__foot > * { pointer-events: auto; }
+.roh-season.is-3d .roh-season__intro { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.roh-season.is-3d .roh-season__fallback { display: none; }
+.roh-season.is-3d .roh-season__chapter { display: flex; align-items: center; min-height: 150vh; min-height: 150svh; border-top: 0; padding-block: 0; }
+.roh-season.is-3d .roh-season__card {
+	padding: clamp(1.25rem, 2.5vw, 2rem); background: rgba(14, 13, 12, 0.72); border: 1px solid rgba(240, 230, 210, 0.16);
+	-webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+	/* Movement only: dimming the card would drop text below WCAG contrast. */
+	transform: translateY(32px) scale(0.98); transition: transform 0.9s var(--roh-ease), border-color 0.6s;
+}
+.roh-season.is-3d .roh-season__chapter.is-active .roh-season__card { transform: none; border-color: rgba(240, 230, 210, 0.34); }
+.roh-season.is-3d .roh-season__hud {
+	display: block; position: sticky; top: calc(var(--roh-header-h) + 1rem); z-index: 2; height: 0; overflow: visible; pointer-events: none;
+}
+.roh-season__hud ol { list-style: none; margin: 0 var(--roh-gutter) 0 auto; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; width: max-content; pointer-events: auto; }
+.roh-season__hud a { display: flex; align-items: center; gap: 0.55rem; justify-content: flex-end; min-height: 32px; color: var(--roh-parchment); text-decoration: none; font-family: var(--roh-cond); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; opacity: 0.7; transition: opacity 0.3s, color 0.3s; }
+.roh-season__hud a:hover, .roh-season__hud a[aria-current] { opacity: 1; color: var(--roh-cream); }
+.roh-season__dot-no { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid currentColor; border-radius: 50%; order: 2; transition: background 0.3s, color 0.3s; }
+.roh-season__hud a[aria-current] .roh-season__dot-no { background: var(--roh-oxide); border-color: var(--roh-oxide); color: var(--roh-cream); }
+.roh-season__hud a:focus-visible { outline: var(--roh-focus); outline-offset: 2px; }
+
+@media (max-width: 899.98px) {
+	.roh-season__dot-name { display: none; }
+	.roh-season.is-3d .roh-season__chapter { align-items: flex-end; min-height: 170vh; min-height: 170svh; padding-bottom: 6vh; }
+	.roh-season.is-3d .roh-season__card { width: 100%; max-width: none; padding: 1rem 1.1rem; }
+	.roh-season.is-3d .roh-season__name { font-size: clamp(1.9rem, 9vw, 2.6rem); margin: 0.25em 0 0.1em; }
+	.roh-season.is-3d .roh-season__premise { font-size: 0.9375rem; margin: 0.5rem 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+	.roh-season.is-3d .roh-season__draft { display: none; }
+	.roh-season.is-3d .roh-season__intro { justify-content: flex-end; padding-bottom: 12vh; }
+	.roh-season__hint { bottom: auto; top: calc(var(--roh-header-h) + 0.8rem); left: var(--roh-gutter); right: auto; }
+}
+
+/* =====================================================================
+   Scroll reveals (only when smooth.js has run; never under reduced motion)
+   ===================================================================== */
+.roh-reveal-on :is(.roh-section .roh-section-head, .roh-panel, .roh-product-card, .roh-milestones li, .roh-how li, .roh-relic-card):not(.is-in) { opacity: 0; transform: translateY(28px); }
+.roh-reveal-on :is(.roh-section .roh-section-head, .roh-panel, .roh-product-card, .roh-milestones li, .roh-how li, .roh-relic-card) { transition: opacity 0.9s var(--roh-ease), transform 1.1s var(--roh-ease); }
+@media (prefers-reduced-motion: reduce) {
+	.roh-reveal-on :is(.roh-section .roh-section-head, .roh-panel, .roh-product-card, .roh-milestones li, .roh-how li, .roh-relic-card) { opacity: 1 !important; transform: none !important; }
+	.roh-season__scroll span { animation: none; }
+}
+.roh-season.is-3d .roh-season__hud ol { opacity: 0; transform: translateX(12px); transition: opacity 0.5s, transform 0.6s var(--roh-ease); }
+.roh-season.is-3d.has-active .roh-season__hud ol { opacity: 1; transform: none; }
+@media (max-width: 899.98px) {
+	.roh-season.is-3d .roh-season__alt, .roh-season.is-3d .roh-season__premise { display: none; }
+	.roh-season.is-3d .roh-season__meta { font-size: 0.75rem; }
+	.roh-season.is-3d .roh-season__notice { font-size: 0.8125rem; padding: 0.45rem 0.6rem; margin-bottom: 0.6rem; }
+	.roh-season.is-3d .roh-season__actions { margin-top: 0.7rem; }
+	.roh-season.is-3d .roh-season__actions .roh-btn { min-height: 44px; padding-inline: 0.9rem; font-size: 0.8125rem; }
+	.roh-season__hint { max-width: calc(100% - 6rem); }
+	.roh-season.is-3d .roh-progress__figures + p, .roh-season.is-3d .roh-progress__pending { font-size: 0.8125rem; }
+}
+.roh-garments__stage { align-items: center; }
+.roh-garments--n2 .roh-garments__stage, .roh-garments--n3 .roh-garments__stage { aspect-ratio: 5 / 4; }
+.roh-garments--n1 .roh-garment--hoodie { width: 72%; }
+.roh-garments--n1 .roh-garment--tee { width: 84%; }
+.roh-garments--n1 .roh-garment--pants { width: 38%; }
+.roh-product-card .roh-garments--n1 .roh-garment--pants { width: 30%; }
+.roh-product-card .roh-garments--n1 .roh-garment--hoodie { width: 64%; }

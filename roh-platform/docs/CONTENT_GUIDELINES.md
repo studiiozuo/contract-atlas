@@ -113,8 +113,16 @@ screening where relevant. Until then it is labelled
 
 Product visuals and descriptions must match the approved design boards and
 physical samples: typography, print artwork, garment colour, print
-placement, front/back. Garment colour in seed data is "BLK" pending
-verification against the boards (`color_status: pending_reference_verification`).
+placement, front/back. The four founding boards are in `assets/references/`;
+garment colour "BLK" is acid-washed black as shown on the boards
+(`color_status: board_reference_acid_wash_black`). The blank supplier's shade
+still has to be matched at sampling.
+
+Product images are cut directly from the boards (`scripts/garment-cutouts/`):
+the boards' own pixels, nothing redrawn or generated. Always caption them as
+design-board renders, not photographs of produced garments. Do not repeat
+the boards' "production ready" wording as a claim: nothing is production
+ready until samples are approved.
 
 ## 10. Review checklist before any publication approval
 

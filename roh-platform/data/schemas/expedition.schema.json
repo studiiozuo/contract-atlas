@@ -149,6 +149,15 @@
     "funding": {
       "type": "object",
       "description": "optional public funding summary (roh_get_funding_summary shape)"
+    },
+    "season": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Release season the destination belongs to (founding four = 1)."
+    },
+    "design_board": {
+      "type": "string",
+      "description": "Repo-relative path to the founding design board."
     }
   }
 }

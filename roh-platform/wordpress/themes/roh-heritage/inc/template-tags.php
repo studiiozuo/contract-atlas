@@ -95,6 +95,81 @@ function roh_theme_board_placeholder( array $e, string $context = '' ): string {
 }
 
 /**
+ * Garment pieces shown for a product category (front + back each).
+ *
+ * @param string $category Product category slug ('' = the whole three-piece look).
+ * @return string[] Garment keys: tee, hoodie, pants.
+ */
+function roh_theme_category_garments( string $category ): array {
+	$map = array(
+		't-shirts'               => array( 'tee' ),
+		'hoodies'                => array( 'hoodie' ),
+		'sweatpants'             => array( 'pants' ),
+		'tracksuits'             => array( 'hoodie', 'pants' ),
+		'complete-heritage-sets' => array( 'tee', 'hoodie', 'pants' ),
+	);
+	return $map[ $category ] ?? array( 'hoodie' );
+}
+
+/**
+ * Theme URL of a design-board garment cutout, or '' when it is not bundled.
+ *
+ * @param string $exp_id  Expedition id (001-004).
+ * @param string $garment tee|hoodie|pants.
+ * @param string $view    front|back.
+ */
+function roh_theme_garment_uri( string $exp_id, string $garment, string $view ): string {
+	$rel = 'assets/garments/' . sanitize_file_name( $exp_id . '-' . $garment . '-' . $view ) . '.webp';
+	return file_exists( get_theme_file_path( $rel ) ) ? get_theme_file_uri( $rel ) : '';
+}
+
+/**
+ * Interactive two-sided garment display cut from the founding design board.
+ * Each piece is a 3D flip card (front/back) with a pointer tilt; works without JS
+ * (the back is shown on hover/focus via CSS, and a button toggles it with JS).
+ * Falls back to the typographic placeholder when the cutouts are missing.
+ *
+ * @param array<string,mixed> $e        Expedition.
+ * @param string[]            $garments Garment keys.
+ * @param string              $context  Optional product type line.
+ * @param bool                $eager    Load images eagerly (above the fold).
+ * @param bool                $controls Render flip buttons (false inside links: hover/focus flips instead).
+ */
+function roh_theme_garment_figure( array $e, array $garments = array( 'hoodie' ), string $context = '', bool $eager = false, bool $controls = true ): string {
+	$labels = array(
+		'tee'    => __( 'T-shirt', 'roh-heritage' ),
+		'hoodie' => __( 'Hoodie', 'roh-heritage' ),
+		'pants'  => __( 'Sweatpants', 'roh-heritage' ),
+	);
+	$pieces = '';
+	foreach ( $garments as $g ) {
+		$front = roh_theme_garment_uri( (string) $e['id'], $g, 'front' );
+		$back  = roh_theme_garment_uri( (string) $e['id'], $g, 'back' );
+		if ( '' === $front || '' === $back ) {
+			return roh_theme_board_placeholder( $e, $context );
+		}
+		$name    = sprintf( '%s %s', (string) $e['title'], $labels[ $g ] ?? $g );
+		$loading = $eager ? 'eager' : 'lazy';
+		$pieces .= '<div class="roh-garment roh-garment--' . esc_attr( $g ) . '" data-roh-garment>';
+		$pieces .= '<div class="roh-garment__card">';
+		/* translators: %s: garment name */
+		$pieces .= '<img class="roh-garment__face roh-garment__face--front" src="' . esc_url( $front ) . '" alt="' . esc_attr( sprintf( __( '%s — front, design board artwork', 'roh-heritage' ), $name ) ) . '" loading="' . $loading . '" decoding="async">';
+		/* translators: %s: garment name */
+		$pieces .= '<img class="roh-garment__face roh-garment__face--back" src="' . esc_url( $back ) . '" alt="' . esc_attr( sprintf( __( '%s — back, design board artwork', 'roh-heritage' ), $name ) ) . '" loading="lazy" decoding="async">';
+		$pieces .= '</div>';
+		if ( $controls ) {
+			$pieces .= '<button type="button" class="roh-garment__flip" aria-pressed="false" data-label-front="' . esc_attr__( 'Show back', 'roh-heritage' ) . '" data-label-back="' . esc_attr__( 'Show front', 'roh-heritage' ) . '">' . esc_html__( 'Show back', 'roh-heritage' ) . '<span class="screen-reader-text"> — ' . esc_html( $labels[ $g ] ?? $g ) . '</span></button>';
+		}
+		$pieces .= '</div>';
+	}
+	$html  = '<figure class="roh-garments roh-garments--n' . count( $garments ) . '" style="' . esc_attr( roh_theme_palette_style( (array) $e['palette'] ) ) . '">';
+	$html .= '<div class="roh-garments__stage">' . $pieces . '</div>';
+	$html .= '<figcaption class="roh-board__caption">' . esc_html__( 'Founding design board artwork · render, not a photographed sample', 'roh-heritage' ) . '</figcaption>';
+	$html .= '</figure>';
+	return $html;
+}
+
+/**
  * Funding progress bar: settled allocation only drives the bar; pending is shown separately.
  *
  * @param array<string,mixed> $f       Funding summary.

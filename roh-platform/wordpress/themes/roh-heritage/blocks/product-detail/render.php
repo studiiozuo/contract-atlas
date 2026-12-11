@@ -30,7 +30,7 @@ $roh_cats = roh_theme_product_categories();
 ?>
 <div <?php echo roh_theme_wrapper_attrs( array( 'class' => 'roh-product' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="roh-product__media">
-		<?php echo $roh_e ? roh_theme_board_placeholder( $roh_e, $roh_cats[ $roh_p['category'] ] ?? '' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php echo $roh_e ? roh_theme_garment_figure( $roh_e, roh_theme_category_garments( (string) $roh_p['category'] ), $roh_cats[ $roh_p['category'] ] ?? '', true ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	</div>
 	<div class="roh-product__summary">
 		<?php if ( $roh_e ) : ?>
@@ -49,7 +49,7 @@ $roh_cats = roh_theme_product_categories();
 			<?php endforeach; ?>
 		</fieldset>
 		<p class="roh-store-closed__k"><?php esc_html_e( 'Not yet available to purchase', 'roh-heritage' ); ?></p>
-		<p class="roh-product__note"><?php esc_html_e( 'This product is a draft. Garment colour, print layout and costs are pending reference verification and sample approval.', 'roh-heritage' ); ?></p>
+		<p class="roh-product__note"><?php esc_html_e( 'This product is a draft. Images are renders from the founding design board; blank shade, print layout and costs are pending sample approval.', 'roh-heritage' ); ?></p>
 		<dl class="roh-facts">
 			<div><dt><?php esc_html_e( 'SKU', 'roh-heritage' ); ?></dt><dd><?php echo esc_html( (string) $roh_p['parent_sku'] ); ?></dd></div>
 			<div><dt><?php esc_html_e( 'Category', 'roh-heritage' ); ?></dt><dd><a href="<?php echo esc_url( roh_theme_url( 'product_cat', (string) $roh_p['category'] ) ); ?>"><?php echo esc_html( $roh_cats[ $roh_p['category'] ] ?? (string) $roh_p['category'] ); ?></a></dd></div>

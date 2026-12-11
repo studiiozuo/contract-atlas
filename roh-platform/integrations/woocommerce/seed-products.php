@@ -79,6 +79,49 @@ function roh_seed_log( string $msg ): void {
 	echo $msg . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CLI output.
 }
 
+/**
+ * Import a theme garment cutout into the media library once (idempotent by source path).
+ *
+ * @param string $rel    Theme-relative path, e.g. assets/garments/001-tee-front.webp.
+ * @param int    $parent Product ID.
+ * @param string $alt    Alt text.
+ * @return int Attachment ID, 0 on failure.
+ */
+function roh_seed_import_image( string $rel, int $parent, string $alt ): int {
+	$existing = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_roh_source_path', 'meta_value' => $rel, 'fields' => 'ids', 'numberposts' => 1 ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	if ( $existing ) {
+		return (int) $existing[0];
+	}
+	$file = trailingslashit( get_theme_root() ) . 'roh-heritage/' . $rel;
+	if ( ! is_readable( $file ) ) {
+		roh_seed_log( "WARN image missing: {$rel}" );
+		return 0;
+	}
+	$upload = wp_upload_bits( basename( $file ), null, (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	if ( ! empty( $upload['error'] ) ) {
+		roh_seed_log( 'WARN upload failed: ' . $upload['error'] );
+		return 0;
+	}
+	$id = wp_insert_attachment(
+		array(
+			'post_mime_type' => (string) wp_check_filetype( $upload['file'] )['type'],
+			'post_title'     => $alt,
+			'post_content'   => 'Cut from the founding ROH design board. Design-board render, not a photograph of a produced garment.',
+			'post_status'    => 'inherit',
+		),
+		$upload['file'],
+		$parent
+	);
+	if ( ! $id || is_wp_error( $id ) ) {
+		return 0;
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $upload['file'] ) );
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	update_post_meta( $id, '_roh_source_path', $rel );
+	return (int) $id;
+}
+
 $roh_summary = array(
 	'categories_created' => 0,
 	'terms_created'      => 0,
@@ -239,6 +282,29 @@ foreach ( $roh_data['products'] as $roh_p ) {
 				continue;
 			}
 		}
+	}
+
+	// Attach design-board cutouts (front first) when the product has no image yet.
+	if ( ! $roh_dry_run && $roh_parent_id && ! empty( $roh_p['images'] ) ) {
+		$roh_obj = wc_get_product( $roh_parent_id );
+		if ( $roh_obj && ! $roh_obj->get_image_id() ) {
+			$roh_ids = array();
+			foreach ( (array) $roh_p['images'] as $roh_img ) {
+				$roh_alt = sprintf( '%s — %s %s (design board render)', (string) $roh_p['name'], (string) $roh_img['garment'], (string) $roh_img['view'] );
+				$roh_aid = roh_seed_import_image( (string) $roh_img['src'], $roh_parent_id, $roh_alt );
+				if ( $roh_aid ) {
+					$roh_ids[] = $roh_aid;
+				}
+			}
+			if ( $roh_ids ) {
+				$roh_obj->set_image_id( array_shift( $roh_ids ) );
+				$roh_obj->set_gallery_image_ids( $roh_ids );
+				$roh_obj->save();
+				roh_seed_log( '  images ' . ( count( $roh_ids ) + 1 ) . " attached to {$roh_parent_sku}" );
+			}
+		}
+	} elseif ( $roh_dry_run && ! empty( $roh_p['images'] ) ) {
+		roh_seed_log( '  would attach ' . count( (array) $roh_p['images'] ) . ' design-board images' );
 	}
 
 	foreach ( (array) $roh_p['variations'] as $roh_v ) {
