@@ -1,0 +1,42 @@
+# Local/self-hosted stack: web + worker + video service sharing one media volume.
+# Postgres is optional: set DATABASE_URL to Supabase (recommended) or enable the `db` profile.
+services:
+  web:
+    build: .
+    env_file: .env
+    environment:
+      MEDIA_ROOT: /media
+      LOCAL_DATA_DIR: /data
+      VIDEO_SERVICE_URL: http://video:8000
+    ports: ["3100:3100"]
+    volumes: [media:/media, appdata:/data]
+    depends_on: [video]
+    restart: unless-stopped
+  worker:
+    build: .
+    env_file: .env
+    environment:
+      APP_URL: http://web:3100
+    command: ["node", "scripts/worker.mjs"]
+    depends_on: [web]
+    restart: unless-stopped
+  video:
+    build:
+      context: ./video-service
+      args:
+        WITH_WHISPER: "${WITH_WHISPER:-0}"
+    environment:
+      MEDIA_ROOT: /media
+      VIDEO_SERVICE_TOKEN: ${VIDEO_SERVICE_TOKEN:-}
+    volumes: [media:/media, whisper-cache:/home/video/.cache]
+    expose: ["8000"]
+    restart: unless-stopped
+  db:
+    profiles: ["db"]
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+      POSTGRES_DB: pixelspun
+    volumes: [pg:/var/lib/postgresql/data, ./supabase/migrations:/docker-entrypoint-initdb.d:ro]
+    ports: ["127.0.0.1:5432:5432"]
+volumes: { media: {}, appdata: {}, whisper-cache: {}, pg: {} }

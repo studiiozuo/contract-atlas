@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.5
+
+# Optional capabilities (the service detects them at runtime and degrades gracefully):
+# faster-whisper>=1.0          # POST /transcribe (otherwise 501 transcription_unavailable)
+# scenedetect[opencv]>=0.6     # PySceneDetect scene engine for /analyze (otherwise ffmpeg)
+# opencv-python-headless>=4.8  # face crop mode for /render (otherwise falls back to center)

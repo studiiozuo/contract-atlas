@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+@theme {
+  --color-bg: #080d17;
+  --color-panel: #111a2b;
+  --color-panel-2: #0d1524;
+  --color-line: #26354a;
+  --color-accent: #39f5ac;
+  --color-accent-2: #38bdf8;
+  --color-warn: #fbbf24;
+  --color-err: #f87171;
+  --color-fg: #f4f7fa;
+  --color-muted: #8796ac;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html, body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); }
+body { -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.grid-bg {
+  background-image: linear-gradient(rgba(38,53,74,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(38,53,74,.35) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.safe-b { padding-bottom: env(safe-area-inset-bottom); }
+.safe-t { padding-top: env(safe-area-inset-top); }
+input, select, textarea { color-scheme: dark; }
+:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 2px; }
+::selection { background: rgba(57,245,172,.3); }
