@@ -70,3 +70,41 @@ body { font-size: 14px; -webkit-font-smoothing: antialiased; }
 .prose-atlas table { border-collapse: collapse; margin: .5rem 0; width: 100%; }
 .prose-atlas th, .prose-atlas td { border: 1px solid var(--border); padding: 4px 6px; text-align: left; }
 .prose-atlas code { font-family: var(--font-mono); font-size: .9em; }
+
+/* ───────────── PixelSpun Workforce design tokens (scoped to .pw) ─────────────
+   Obsidian black, electric violet, neon cyan, emerald revenue. Space Grotesk + Inter. */
+@theme inline {
+  --color-pw-bg: #07070b;
+  --color-pw-panel: #0e0e16;
+  --color-pw-panel2: #151522;
+  --color-pw-line: #24243a;
+  --color-pw-fg: #ececf5;
+  --color-pw-muted: #8d8da8;
+  --color-pw-violet: #8b5cf6;
+  --color-pw-violet-hi: #a78bfa;
+  --color-pw-cyan: #22d3ee;
+  --color-pw-emerald: #10b981;
+  --color-pw-amber: #f59e0b;
+  --color-pw-red: #f43f5e;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-pw: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.pw { background: #07070b; color: #ececf5; font-family: var(--font-pw); font-size: 14px; }
+.pw ::selection { background: rgb(139 92 246 / 0.4); }
+.pw-grid-bg {
+  background-image: linear-gradient(rgb(139 92 246 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(34 211 238 / 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.pw-glow { box-shadow: 0 0 0 1px rgb(139 92 246 / 0.25), 0 0 24px -6px rgb(139 92 246 / 0.45); }
+.pw-scan { position: relative; overflow: hidden; }
+.pw-scan::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgb(34 211 238 / 0.06), transparent); animation: pw-scan 4s linear infinite; pointer-events: none; }
+@keyframes pw-scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+@keyframes pw-sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pw-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes pw-type { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-1px); } 75% { transform: translateY(1px); } }
+@keyframes pw-jump { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-9px); } }
+@keyframes pw-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes pw-pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes pw-rise { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes pw-confetti { 0% { transform: translateY(-10vh) rotate(0); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pw *, .pw *::after { animation: none !important; transition: none !important; } }

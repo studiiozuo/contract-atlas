@@ -168,7 +168,8 @@ export function TopBar() {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  if (path === "/login") return <>{children}</>;
+  // /login and the PixelSpun Workforce surfaces (own shell / public storefront) render without the Atlas chrome.
+  if (path === "/login" || /^\/(workforce|store|portal)(\/|$)/.test(path)) return <>{children}</>;
   return (
     <div className="flex min-h-screen">
       <Sidebar />

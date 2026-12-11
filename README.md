@@ -1,3 +1,29 @@
+# PixelSpun Workforce — Digital Labor. Real Results.
+
+A supervised agentic workforce platform for PixelSpun.com: 20 specialised Grok agents discover permitted
+freelance work, draft proposals, produce client deliverables, check quality and track verified revenue — with a
+human approving every external action. It runs at **`/workforce`** (console), **`/store`** (public storefront) and
+**`/portal/[token]`** (customer portal), alongside Contract Atlas below.
+
+```bash
+npm install && npm run dev        # http://localhost:3000/workforce → "Load demonstration data"
+npm run pw:worker                 # optional persistent agent worker (Railway in production)
+npm test && npm run test:e2e      # unit + flow + migration tests; Playwright end-to-end
+```
+
+- **Demo first.** The demonstration environment is isolated from live data and runs the real engine with clearly
+  labelled simulated agent output. **ENABLE LIVE WORKFORCE** verifies credentials, database, access control,
+  encryption, spend limits and operator approval before live operation.
+- **Never fabricated.** Revenue = confirmed payments with a reference. Proposals use only your real qualifications
+  and portfolio. Simulated work is labelled and never counted.
+- **Supervised by default.** Proposals, contracts, client messages, deliveries, purchases, over-cap API spend,
+  deployments, confidential access, permission changes and agent activation all go through the Approval Center.
+  $5/day API cap, emergency stop, department and agent pause.
+
+Docs: [architecture](docs/PIXELSPUN.md) · [deployment](docs/DEPLOYMENT.md) · [build progress](BUILD_PROGRESS.md)
+
+---
+
 # Contract Atlas — Discover. Analyze. Acquire.
 
 Procurement intelligence for a single founder: find open contracts and subcontracting leads, check eligibility, model the money, and run a pipeline from discovery to collected revenue — with AI agents that do the reading and drafting, and a human who approves everything that leaves the building.
