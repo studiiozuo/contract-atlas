@@ -3,7 +3,7 @@
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { normalizeSamNotice, isDefense, type SamNotice } from "@/lib/sources/sam";
 import { searchAwards } from "@/lib/sources/usaspending";
-import { contactsOf, groupOf, kindOf, prettyAgency, sectorOf, sizeOf, statedValueIn } from "@/lib/feed-view";
+import { contactsOf, everydaySupply, groupOf, kindOf, prettyAgency, sectorOf, sizeOf, statedValueIn } from "@/lib/feed-view";
 
 const [out, ...files] = process.argv.slice(2);
 const notices: SamNotice[] = files.flatMap((f) => JSON.parse(readFileSync(f, "utf8")).opportunitiesData ?? []);
@@ -21,6 +21,7 @@ const items = notices.flatMap((n) => {
   seen.add(n.noticeId);
   const o = normalizeSamNotice(n, "live-feed");
   if (o.status !== "open" || groupOf(n) !== "Solicitation") return [];
+  if (!everydaySupply({ psc: n.classificationCode, title: n.title, restricted: Boolean(o.signals.restricted) })) return [];
   const path = (n.fullParentPathName ?? "").split(".").map((s) => s.trim()).filter(Boolean);
   const defense = isDefense(n.fullParentPathName ?? "");
   const size = sizeOf(n);

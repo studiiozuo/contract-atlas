@@ -365,3 +365,57 @@ export function statedValueIn(text: string, inTitle = false): StatedValue | unde
   }
   return undefined;
 }
+
+// ---------- Everyday supplies only ----------
+//
+// The feed is limited to purchases of ordinary goods (toilet paper, cups, cleaning and office supplies,
+// packaging, furniture, clothing, food, fuel…) and screens out anything that looks sensitive. SAM.gov's
+// listing data does not say whether a security clearance is needed (that is in the solicitation
+// documents), so this is a screen on the product category code (PSC) and the title, not a guarantee.
+
+/** PSC groups (first two digits) for everyday goods. */
+export const SUPPLY_GROUPS: Record<string, string> = {
+  "39": "Materials handling (forklifts, pallet jacks)",
+  "40": "Rope, cable, chain",
+  "41": "Refrigeration, air conditioning, fans",
+  "45": "Plumbing, heating, sanitation",
+  "51": "Hand tools",
+  "52": "Measuring tools",
+  "55": "Lumber and wood products",
+  "56": "Construction materials",
+  "62": "Lights and lamps",
+  "65": "Medical and dental supplies",
+  "67": "Photographic supplies",
+  "71": "Furniture",
+  "72": "Household and commercial furnishings",
+  "73": "Food preparation and serving (cups, plates, kitchen)",
+  "74": "Office machines",
+  "75": "Office supplies",
+  "76": "Books, maps, subscriptions",
+  "77": "Musical instruments",
+  "78": "Recreational and athletic equipment",
+  "79": "Cleaning equipment and supplies",
+  "80": "Brushes, paints, sealers, adhesives",
+  "81": "Containers, packaging, packing supplies",
+  "83": "Textiles, tents, flags",
+  "84": "Clothing and individual equipment",
+  "85": "Toiletries (toilet paper, soap, paper towels)",
+  "87": "Agricultural supplies",
+  "89": "Food (subsistence)",
+  "91": "Fuels, lubricants, oils",
+  "93": "Plastic and non-metal materials (bags, sheeting)",
+  "94": "Non-metal crude materials",
+};
+
+/** Codes inside those groups that are not everyday goods. */
+const EXCLUDED_PSC = new Set(["8470", "8475", "6505", "6508"]); // body armor, specialized flight clothing, drugs and biologicals
+
+/** Title words that point to sensitive or controlled work. */
+const SENSITIVE = /classif|top secret|\bsecret\b|clearance|\bitar\b|export[- ]control|\bcui\b|controlled unclass|noforn|\bjcp\b|joint certification|weapon|ammunition|\bammo\b|munition|explosive|missile|ordnance|\barmor|armour|crypt|tactical|lethal|firearm|rifle|pistol|warhead|nuclear|radioactive|biolog|pathogen|surveillance|intelligence/i;
+
+export function everydaySupply(i: { psc?: string; title: string; restricted?: boolean }): boolean {
+  const psc = (i.psc ?? "").toUpperCase();
+  if (!SUPPLY_GROUPS[psc.slice(0, 2)] || EXCLUDED_PSC.has(psc.slice(0, 4))) return false;
+  if (i.restricted || SENSITIVE.test(i.title)) return false;
+  return true;
+}

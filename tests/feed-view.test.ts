@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contactsOf, statedValueIn } from "@/lib/feed-view";
+import { contactsOf, everydaySupply, statedValueIn } from "@/lib/feed-view";
 
 describe("contactsOf", () => {
   it("keeps a normal contact and formats the phone", () => {
@@ -38,5 +38,22 @@ describe("statedValueIn", () => {
   });
   it("accepts any amount in a title", () => {
     expect(statedValueIn("$465M SPK SMALL BUSINESS MATOC FOR DBB/DB CONSTRUCTION", true)?.amount).toBe(465_000_000);
+  });
+});
+
+describe("everydaySupply", () => {
+  it("keeps ordinary goods", () => {
+    expect(everydaySupply({ psc: "8540", title: "Toilet tissue, 2-ply" })).toBe(true);
+    expect(everydaySupply({ psc: "7350", title: "Disposable cups" })).toBe(true);
+    expect(everydaySupply({ psc: "8145", title: "81--CONTAINER,SHIPPING" })).toBe(true);
+  });
+  it("drops weapon-system parts, services and sensitive titles", () => {
+    expect(everydaySupply({ psc: "1005", title: "Rifle parts" })).toBe(false);
+    expect(everydaySupply({ psc: "4730", title: "47--STRAINER,SEDIMENT" })).toBe(false);
+    expect(everydaySupply({ psc: "S201", title: "Custodial services" })).toBe(false);
+    expect(everydaySupply({ psc: "8415", title: "Tactical cold weather gear" })).toBe(false);
+    expect(everydaySupply({ psc: "7510", title: "Office supplies (Secret clearance required)" })).toBe(false);
+    expect(everydaySupply({ psc: "8470", title: "Body armor plates" })).toBe(false);
+    expect(everydaySupply({ psc: "7510", title: "Office supplies", restricted: true })).toBe(false);
   });
 });

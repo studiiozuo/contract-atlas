@@ -10,7 +10,7 @@ import { isDefense, normalizeSamNotice } from "@/lib/sources/sam";
 import { searchAwards } from "@/lib/sources/usaspending";
 import { PageHeader } from "@/components/ui";
 import { FeedClient } from "@/components/feed-client";
-import { contactsOf, statedValueIn, prettyAgency, facetCounts, groupOf, kindOf, parseQuery, passes, sectorOf, sizeOf, sortItems, type FeedItem } from "@/lib/feed-view";
+import { contactsOf, everydaySupply, statedValueIn, prettyAgency, facetCounts, groupOf, kindOf, parseQuery, passes, sectorOf, sizeOf, sortItems, type FeedItem } from "@/lib/feed-view";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -53,6 +53,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
   const awards = await recentAwards(caps, profile.naicsCodes.slice(0, 5));
 
   // Only notices the public can bid on now: solicitations / combined synopses that are active with a future (or no) deadline.
+  // Everyday supplies only: ordinary goods, nothing sensitive (see everydaySupply).
   const all: FeedItem[] = feed.notices.flatMap((n): FeedItem[] => {
     const o = normalizeSamNotice(n, "live-feed");
     const path = (n.fullParentPathName ?? "").split(".").map((s) => s.trim()).filter(Boolean);
@@ -62,6 +63,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
     const looked = noticeValues[n.noticeId];
     const inTitle = statedValueIn(n.title ?? "", true);
     if (o.status !== "open" || groupOf(n) !== "Solicitation") return [];
+    if (!everydaySupply({ psc: n.classificationCode, title: n.title, restricted: Boolean(o.signals.restricted) })) return [];
     return [{
       id: n.noticeId,
       oppId: o.id,
@@ -125,7 +127,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <div>
-      <PageHeader title="Live Feed" sub="Federal solicitations open for public bidding on SAM.gov, from the Department of Defense and civilian agencies, posted in the last 7 days. Values shown are only those the notice states; most don’t, so use “Check notice for value” to read the notice text." />
+      <PageHeader title="Live Feed" sub="Everyday supplies the federal government is buying now (cleaning and paper goods, cups and kitchen supplies, office supplies, packaging, furniture, clothing, food, fuel…), open for public bidding on SAM.gov. Weapons, aircraft and ship parts, and anything that looks controlled or classified are left out. Clearance requirements are in each solicitation’s documents, so confirm on SAM.gov before bidding." />
       <FeedClient
         items={listed.slice((page - 1) * f.per, page * f.per)}
         listed={listed.length}

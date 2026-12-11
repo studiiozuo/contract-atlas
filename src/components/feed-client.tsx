@@ -130,7 +130,7 @@ export function FeedClient(props: {
           <span className={cn("h-2 w-2 shrink-0 rounded-full", props.error ? "bg-warn" : props.fetchedAt ? "bg-pos" : "bg-muted")} />
           {props.fetchedAt ? (
             <span suppressHydrationWarning className="min-w-0 text-muted">
-              <b className="text-fg">{n(props.totalStored)}</b> open on SAM.gov, posted {oldest ? `since ${date(oldest)}` : "recently"} · updated {ago(props.fetchedAt)}
+              <b className="text-fg">{n(props.totalStored)}</b> everyday-supply contracts open on SAM.gov, posted {oldest ? `since ${date(oldest)}` : "recently"} · updated {ago(props.fetchedAt)}
               <span className="hidden sm:inline"> · {props.days.length} of 7 days collected</span>
               {props.partial ? ` · last refresh got ${n(props.partial.fetched)} of ${n(props.partial.total)}` : ""}
             </span>
