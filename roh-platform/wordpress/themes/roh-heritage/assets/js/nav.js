@@ -4,6 +4,7 @@
  * Without this script every link stays reachable (see CSS fallbacks).
  */
 (() => {
+    var _a;
     const root = document.documentElement;
     root.classList.add('roh-js');
     const nav = document.querySelector('[data-roh-nav]');
@@ -31,11 +32,19 @@
             }
         });
     };
+    const toggleText = (_a = toggle === null || toggle === void 0 ? void 0 : toggle.querySelector('.roh-nav-toggle__text')) !== null && _a !== void 0 ? _a : null;
     const setMenu = (open) => {
         if (!toggle) {
             return;
         }
         toggle.setAttribute('aria-expanded', String(open));
+        if (toggleText) {
+            toggleText.textContent = (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) || toggleText.textContent;
+        }
+        if (open) {
+            const bar = toggle.closest('.roh-masthead__bar');
+            nav.style.setProperty('--roh-nav-top', `${Math.round(bar ? bar.getBoundingClientRect().bottom : 60)}px`);
+        }
         nav.classList.toggle('is-open', open);
         root.classList.toggle('roh-menu-open', open);
         if (!open) {

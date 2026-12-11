@@ -16,7 +16,7 @@ if ( ! empty( $roh_s['as_of'] ) ) {
 }
 $roh_cells = array(
 	array( __( 'Active expeditions', 'roh-heritage' ), number_format_i18n( (int) $roh_s['active_expeditions'] ), '' ),
-	array( __( 'Merchandise revenue', 'roh-heritage' ), roh_theme_money( (int) $roh_s['merchandise_revenue'], $roh_cur ), __( 'Gross, settled orders', 'roh-heritage' ) ),
+	array( __( 'Merchandise revenue', 'roh-heritage' ), roh_theme_money( (int) $roh_s['merchandise_revenue'], $roh_cur ), __( 'Settled sales, net of refunds', 'roh-heritage' ) ),
 	array( __( 'Net funds allocated', 'roh-heritage' ), roh_theme_money( (int) $roh_s['expedition_funds_allocated'], $roh_cur ), __( 'Settled allocation to expeditions', 'roh-heritage' ) ),
 	array( __( 'Verified supporters', 'roh-heritage' ), number_format_i18n( (int) $roh_s['verified_supporters'] ), __( 'Distinct customers with a settled order', 'roh-heritage' ) ),
 	array( __( 'Documentary milestones', 'roh-heritage' ), number_format_i18n( (int) $roh_s['documentary_milestones_achieved'] ), __( 'Achieved', 'roh-heritage' ) ),

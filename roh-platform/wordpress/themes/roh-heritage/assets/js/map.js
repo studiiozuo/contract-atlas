@@ -158,8 +158,8 @@
                 (!v('band') || e.band === v('band')) &&
                 (!v('documentary') || (v('documentary') === 'yes') === e.documentary));
             const ids = new Set(visible.map((e) => e.id));
-            markers.forEach(({ node }, id) => {
-                node.hidden = !ids.has(id);
+            markers.forEach(({ marker }, id) => {
+                marker.getElement().hidden = !ids.has(id);
             });
             list === null || list === void 0 ? void 0 : list.querySelectorAll('[data-id]').forEach((li) => {
                 li.hidden = !ids.has(li.dataset.id || '');
@@ -213,6 +213,8 @@
                 pitchWithRotate: false,
                 renderWorldCopies: false,
             });
+            // Exposed for automated QA (pin-position assertions in tests/e2e).
+            section.rohMap = map;
             map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Natural Earth (public domain)' }));
             map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
             map.scrollZoom.disable();
@@ -228,10 +230,16 @@
                 if (exps.length > 1) {
                     const b = new maplibregl.LngLatBounds();
                     exps.forEach((e) => b.extend([e.lng, e.lat]));
-                    map.fitBounds(b, { padding: { top: 80, bottom: 80, left: 80, right: 80 }, maxZoom: 3.6, duration: 0 });
+                    const pad = canvas.clientWidth < 600 ? 36 : 80;
+                    map.fitBounds(b, { padding: { top: pad + 20, bottom: pad, left: pad, right: pad }, maxZoom: 3.6, duration: 0 });
                 }
             });
             exps.forEach((e) => {
+                // MapLibre positions the marker element with its own absolute positioning and
+                // transform, so the element it receives is an unstyled wrapper; all visual styling
+                // (and hover motion) lives on the inner button. The wrapper's bottom edge is the
+                // tip of the pin's pointer, which is the anchor point.
+                const wrap = el('div', 'roh-pin-wrap');
                 const node = el('button', 'roh-pin');
                 node.type = 'button';
                 node.style.setProperty('--roh-pin', e.color);
@@ -242,7 +250,11 @@
                     ev.stopPropagation();
                     openPanel(e.id, node);
                 });
-                const marker = new maplibregl.Marker({ element: node, anchor: 'bottom' }).setLngLat([e.lng, e.lat]).addTo(map);
+                wrap.append(node);
+                wrap.dataset.id = e.id;
+                wrap.dataset.lng = String(e.lng);
+                wrap.dataset.lat = String(e.lat);
+                const marker = new maplibregl.Marker({ element: wrap, anchor: 'bottom' }).setLngLat([e.lng, e.lat]).addTo(map);
                 markers.set(e.id, { marker, node });
             });
             apply();

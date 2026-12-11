@@ -126,12 +126,30 @@ for (const vp of VIEWPORTS) {
 			});
 		}
 
+		/* Layout checks: nothing (outside decorative aria-hidden layers) may extend past the viewport. */
+		const layout = await page.evaluate(() => {
+			const vw = document.documentElement.clientWidth;
+			const over = [];
+			document.querySelectorAll('body *').forEach((el) => {
+				if (el.closest('[aria-hidden="true"], .maplibregl-map, .screen-reader-text, .roh-pin__label, .roh-hp, .roh-skip-link, script, style')) return;
+				const r = el.getBoundingClientRect();
+				if (!r.width || !r.height) return;
+				const cs = getComputedStyle(el);
+				if (cs.visibility === 'hidden' || cs.display === 'none') return;
+				if (r.right > vw + 1 || r.left < -1) over.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} [${Math.round(r.left)}..${Math.round(r.right)}]`);
+			});
+			const header = document.querySelector('.roh-site-header');
+			return { viewport: vw, overflowing: [...new Set(over)].slice(0, 15), headerHeight: header ? Math.round(header.getBoundingClientRect().height) : null };
+		});
+
 		/* Interaction checks */
 		const interactions = {};
 		if (pg.name === 'home' && vp.name === 'mobile') {
 			const toggle = page.locator('.roh-nav-toggle');
 			await toggle.click();
 			interactions.mobileMenuOpens = await page.locator('#roh-primary-nav').isVisible();
+			interactions.toggleWhenOpen = { text: (await toggle.textContent()).trim(), expanded: await toggle.getAttribute('aria-expanded'), visible: await toggle.isVisible() };
+			await page.screenshot({ path: path.join(outDir, 'menu-open-mobile.png'), fullPage: false });
 			await page.keyboard.press('Escape');
 			interactions.mobileMenuClosesOnEscape = !(await page.locator('#roh-primary-nav').isVisible());
 		}
@@ -144,6 +162,26 @@ for (const vp of VIEWPORTS) {
 			interactions.submenuClosesOnEscape = !(await page.locator('#roh-sub-shop').isVisible());
 		}
 		if (pg.map) {
+			// Pin geo-accuracy: each marker's anchor (bottom-centre of the wrapper = pointer tip)
+			// must sit within 3px of map.project([lng, lat]) at the fitted zoom and at zoom 4.
+			const pinCheck = async (label, setView) => page.evaluate(async ({ label, setView }) => {
+				const section = document.querySelector('[data-roh-map]');
+				const map = section && section.rohMap;
+				if (!map) return { label, error: 'map instance not exposed' };
+				if (setView) { map.jumpTo(setView); await new Promise((r) => setTimeout(r, 400)); }
+				const box = map.getContainer().getBoundingClientRect();
+				return { label, zoom: Math.round(map.getZoom() * 100) / 100, pins: [...section.querySelectorAll('.roh-pin-wrap')].map((w) => {
+					const r = w.getBoundingClientRect();
+					const p = map.project([Number(w.dataset.lng), Number(w.dataset.lat)]);
+					const dx = (r.left + r.width / 2 - box.left) - p.x;
+					const dy = (r.bottom - box.top) - p.y;
+					return { id: w.dataset.id, dx: Math.round(dx * 10) / 10, dy: Math.round(dy * 10) / 10, ok: Math.abs(dx) < 3 && Math.abs(dy) < 3 };
+				}) };
+			}, { label, setView });
+			interactions.pinPositions = [await pinCheck('fitted', null), await pinCheck('zoom4-lanzhou', { center: [103.83, 36.06], zoom: 4 })];
+			interactions.pinsAccurate = interactions.pinPositions.every((c) => c.pins && c.pins.length > 0 && c.pins.every((pp) => pp.ok));
+			await page.evaluate(() => { const m = document.querySelector('[data-roh-map]').rohMap; if (m) { m.jumpTo({ center: [95, 30], zoom: 2.4 }); } });
+			await page.waitForTimeout(300);
 			const pin = page.locator('.roh-pin').first();
 			if (await pin.count()) {
 				await pin.click();
@@ -158,17 +196,23 @@ for (const vp of VIEWPORTS) {
 		}
 
 		const seriousAxe = (axe || []).filter((v) => v.impact === 'serious' || v.impact === 'critical');
-		const ok = resp && resp.status() < 400 && consoleErrors.length === 0 && failedRequests.length === 0 && basic.h1 === 1 && seriousAxe.length === 0
+		const ok = resp && resp.status() < 400 && layout.overflowing.length === 0 && (vp.name !== 'mobile' || layout.headerHeight <= 72)
+			&& (!pg.map || interactions.pinsAccurate === true) && consoleErrors.length === 0 && failedRequests.length === 0 && basic.h1 === 1 && seriousAxe.length === 0
 			&& basic.buttonsNoName.length === 0 && basic.linksNoName.length === 0 && basic.imgNoAlt === 0 && basic.duplicateIds.length === 0;
 		if (!ok) failures++;
-		results.push({ page: pg.name, viewport: vp.name, url, status: resp?.status(), screenshot: path.relative(root, file), ok, consoleErrors, failedRequests, basic, axe, interactions });
+		results.push({ page: pg.name, viewport: vp.name, url, status: resp?.status(), screenshot: path.relative(root, file), ok, consoleErrors, failedRequests, basic, layout, axe, interactions });
 
 		console.log(`${ok ? 'PASS' : 'FAIL'}  ${vp.name.padEnd(7)} ${pg.name.padEnd(18)} HTTP ${resp?.status()}  h1=${basic.h1}  demoLabels=${basic.demoLabels}  console=${consoleErrors.length}  req4xx=${failedRequests.length}  axe=${axe ? axe.length + ' (' + seriousAxe.length + ' serious/critical)' : 'n/a'}`);
 		consoleErrors.forEach((e) => console.log('      console:', e));
 		failedRequests.forEach((e) => console.log('      request:', e));
 		(axe || []).forEach((v) => console.log(`      axe ${v.impact}: ${v.id} — ${v.help} (${v.nodes}) ${v.sample.join(' | ')}`));
 		['buttonsNoName', 'linksNoName', 'duplicateIds'].forEach((k) => basic[k].length && console.log(`      ${k}:`, basic[k]));
-		if (Object.keys(interactions).length) console.log('      interactions:', JSON.stringify(interactions));
+		console.log(`      layout: header=${layout.headerHeight}px overflowing=${layout.overflowing.length ? layout.overflowing.join(', ') : 'none'}`);
+		if (interactions.pinPositions) {
+			interactions.pinPositions.forEach((c) => console.log(`      pins @${c.label} z=${c.zoom}: ${c.error || c.pins.map((pp) => `${pp.id} dx=${pp.dx} dy=${pp.dy} ${pp.ok ? 'ok' : 'OFF'}`).join('; ')}`));
+		}
+		const { pinPositions, ...rest } = interactions;
+		if (Object.keys(rest).length) console.log('      interactions:', JSON.stringify(rest));
 		await page.close();
 	}
 	await context.close();

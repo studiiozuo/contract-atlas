@@ -363,7 +363,7 @@ function roh_theme_relics(): array {
 				'expedition_id'     => (string) ( $r['expedition_id'] ?? '' ),
 				'name'              => (string) ( $r['name'] ?? '' ),
 				'provenance_status' => (string) ( $r['provenance_status'] ?? 'not_sourced' ),
-				'url'               => (string) ( $r['url'] ?? roh_theme_cpt_url( 'roh_relic', $slug, '/relics/' ) ),
+				'url'               => (string) ( $r['url'] ?? roh_theme_cpt_url( 'roh_relic', $slug, '/relic-archive/' ) ),
 			)
 		);
 	}
@@ -484,7 +484,7 @@ function roh_theme_url( string $key, string $arg = '' ): string {
 				}
 			}
 			$link = post_type_exists( 'roh_relic' ) ? get_post_type_archive_link( 'roh_relic' ) : false;
-			$url  = $link ? $link : home_url( '/relics/' );
+			$url  = $link ? $link : home_url( '/relic-archive/' );
 			return '' !== $arg ? add_query_arg( 'view', rawurlencode( $arg ), $url ) : $url;
 		case 'map':
 			return home_url( '/expedition-map/' );

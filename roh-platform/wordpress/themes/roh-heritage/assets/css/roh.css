@@ -24,7 +24,10 @@
 	--roh-hair-dark: 1px solid rgba(18, 18, 16, 0.25);
 	--roh-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 	--roh-focus: 3px solid var(--roh-parchment);
+	--roh-header-h: 60px;
 }
+/* Anchored sections must not hide under the sticky header. */
+[id] { scroll-margin-top: calc(var(--roh-header-h) + 1rem); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -128,12 +131,17 @@ main.roh-main { min-height: 50vh; }
 .roh-site-header { position: sticky; top: 0; z-index: 100; background: rgba(18, 18, 16, 0.97); border-bottom: var(--roh-hair); }
 .roh-masthead__bar {
 	max-width: var(--roh-wide); margin-inline: auto; padding: 0.6rem var(--roh-gutter);
-	display: flex; align-items: center; gap: 1rem; min-height: 68px;
+	display: flex; align-items: center; gap: 0.75rem; min-height: var(--roh-header-h);
 }
-.roh-logo { display: inline-flex; align-items: baseline; gap: 0.7rem; text-decoration: none; color: var(--roh-cream); margin-right: auto; }
+@media (max-width: 1099.98px) { .roh-masthead__bar { padding-block: 0.35rem; } }
+@media (max-width: 559.98px) {
+	.roh-logo__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%); white-space: nowrap; }
+}
+.roh-logo { display: inline-flex; align-items: baseline; gap: 0.7rem; text-decoration: none; color: var(--roh-cream); margin-right: auto; min-width: 0; }
 .roh-logo__mark { font-family: var(--roh-serif); font-weight: 900; font-size: 1.9rem; letter-spacing: 0.04em; line-height: 1; color: var(--roh-cream); margin: 0; }
 .roh-logo__name { font-family: var(--roh-cond); font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--roh-parchment); }
 .roh-nav-toggle {
+	flex: none; margin-left: auto; position: relative; z-index: 101;
 	display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.4rem 0.9rem;
 	background: transparent; border: 1px solid var(--roh-parchment); color: var(--roh-cream); cursor: pointer;
 	font-family: var(--roh-cond); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.875rem;
@@ -176,7 +184,8 @@ main.roh-main { min-height: 50vh; }
 	html.roh-js .roh-nav { display: none; }
 }
 html.roh-js .roh-nav.is-collapsible.is-open {
-	display: block; position: fixed; inset: 68px 0 0 0; overflow-y: auto; background: var(--roh-obsidian);
+	display: block; position: fixed; inset: var(--roh-nav-top, var(--roh-header-h)) 0 0 0; overflow-y: auto; background: var(--roh-obsidian);
+	z-index: 99; border-top: var(--roh-hair);
 	padding: 0 var(--roh-gutter) 3rem;
 }
 
@@ -203,7 +212,7 @@ html.roh-js .roh-nav.is-collapsible.is-open {
 /* ---------- Hero ---------- */
 .roh-hero {
 	position: relative; overflow: hidden; isolation: isolate;
-	min-height: min(92vh, 900px); display: grid; grid-template-rows: 1fr auto;
+	min-height: min(92vh, 900px); display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0, 1fr);
 	background: radial-gradient(120% 90% at 70% 20%, #2a2722 0%, var(--roh-obsidian) 62%);
 	border-bottom: var(--roh-hair);
 }
@@ -236,12 +245,12 @@ html.roh-js .roh-nav.is-collapsible.is-open {
 }
 .roh-hero__vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%); }
 .roh-hero__content {
-	align-self: center; width: 100%; max-width: var(--roh-wide); margin-inline: auto;
+	align-self: center; width: 100%; max-width: var(--roh-wide); margin-inline: auto; min-width: 0; overflow-wrap: break-word;
 	padding: clamp(3rem, 10vw, 8rem) var(--roh-gutter) 2rem;
 }
 .roh-hero__eyebrow { animation: roh-fade 1.2s 0.1s both var(--roh-ease); }
 .roh-hero__title {
-	font-size: clamp(2.8rem, 9vw, 7.5rem); text-transform: uppercase; max-width: 14ch; letter-spacing: -0.02em; line-height: 0.92;
+	font-size: clamp(2.1rem, 10vw, 7.5rem); text-transform: uppercase; max-width: 14ch; overflow-wrap: break-word; letter-spacing: -0.02em; line-height: 0.92;
 	margin-bottom: 1.5rem; animation: roh-title 1.8s 0.2s both var(--roh-ease);
 }
 .roh-hero__lede { max-width: 38rem; font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: var(--roh-cream); animation: roh-fade 1.4s 0.7s both var(--roh-ease); }
@@ -255,7 +264,12 @@ html.roh-js .roh-nav.is-collapsible.is-open {
 .roh-hero__coords li { display: flex; flex-wrap: wrap; gap: 0 0.7rem; color: var(--roh-parchment); }
 .roh-hero__coords-no { color: var(--roh-cream); font-weight: 600; }
 .roh-hero__coords-t { color: var(--roh-cream); }
-.roh-hero__note { position: absolute; top: clamp(1.25rem, 3vw, 2.5rem); right: clamp(1.25rem, 3.5vw, 3rem); margin: 0; font-family: var(--roh-cond); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; color: var(--roh-parchment); max-width: 16rem; text-align: right; }
+.roh-hero__note { position: absolute; z-index: 1; top: clamp(1.25rem, 3vw, 2.5rem); right: clamp(1.25rem, 3.5vw, 3rem); margin: 0; font-family: var(--roh-cond); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; color: var(--roh-parchment); max-width: 16rem; text-align: right; }
+@media (max-width: 699.98px) {
+	.roh-hero__note { position: static; max-width: none; text-align: left; padding: 0 var(--roh-gutter) 1rem; }
+	.roh-hero__eyebrow { letter-spacing: 0.14em; }
+	.roh-hero__coords { grid-template-columns: minmax(0, 1fr); }
+}
 .roh-hero__controls { position: absolute; top: 1.25rem; right: 1.25rem; display: flex; gap: 0.5rem; }
 .roh-hero__ctl { min-height: 40px; padding: 0.35rem 0.8rem; background: rgba(18, 18, 16, 0.85); color: var(--roh-cream); border: 1px solid var(--roh-parchment); font-family: var(--roh-cond); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8125rem; cursor: pointer; }
 .roh-hero__caption { position: absolute; left: var(--roh-gutter); bottom: 5rem; }
@@ -268,10 +282,10 @@ html.roh-js .roh-nav.is-collapsible.is-open {
 
 /* ---------- Funding tracker ---------- */
 .roh-tracker { background: var(--roh-charcoal); border-bottom: var(--roh-hair); }
-.roh-tracker__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); margin: 1.5rem 0 0; border-top: var(--roh-hair); border-left: var(--roh-hair); }
+.roh-tracker__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); margin: 1.5rem 0 0; border-top: var(--roh-hair); border-left: var(--roh-hair); }
 .roh-tracker__cell { padding: 1.4rem 1.2rem; border-right: var(--roh-hair); border-bottom: var(--roh-hair); }
 .roh-tracker__k { font-family: var(--roh-cond); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8125rem; color: var(--roh-parchment); }
-.roh-tracker__v { margin: 0.4rem 0 0; font-family: var(--roh-serif); font-weight: 900; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.roh-tracker__v { margin: 0.4rem 0 0; font-family: var(--roh-serif); font-weight: 900; font-size: clamp(1.75rem, 2.6vw, 2.5rem); overflow-wrap: anywhere; line-height: 1; font-variant-numeric: tabular-nums; }
 .roh-tracker__note { margin: 0.4rem 0 0; font-size: 0.875rem; color: var(--roh-parchment); }
 .roh-tracker__foot { margin-top: 1.25rem; font-size: 0.9375rem; color: var(--roh-parchment); }
 .roh-tracker__asof { display: block; font-family: var(--roh-cond); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; margin-top: 0.3rem; }
@@ -381,22 +395,24 @@ html.roh-js .roh-nav.is-collapsible.is-open {
 .roh-map__item-title { font-family: var(--roh-serif); font-weight: 700; font-size: 1.15rem; color: var(--roh-cream); }
 .roh-map__item-meta { font-size: 0.875rem; color: var(--roh-parchment); }
 .roh-map__attr { font-size: 0.8125rem; color: var(--roh-parchment); }
+.roh-pin-wrap { padding-bottom: 9px; line-height: 1; }
+.roh-pin-wrap[hidden] { display: none !important; }
 .roh-pin {
-	display: flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.55rem 0.25rem 0.3rem; cursor: pointer;
+	display: flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.55rem 0.25rem 0.3rem; cursor: pointer; margin: 0;
 	background: var(--roh-obsidian); color: var(--roh-cream); border: 2px solid var(--roh-pin, var(--roh-oxide));
-	font-family: var(--roh-cond); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; white-space: nowrap;
+	font-family: var(--roh-cond); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; white-space: nowrap; line-height: 1.4;
 	position: relative; transition: transform 150ms;
 }
 .roh-pin::after {
-	content: ""; position: absolute; left: 50%; bottom: -9px; width: 0; height: 0; transform: translateX(-50%);
-	border: 7px solid transparent; border-top-color: var(--roh-pin, var(--roh-oxide)); border-bottom: 0;
+	content: ""; position: absolute; left: 50%; top: 100%; width: 0; height: 0; transform: translateX(-50%);
+	border: 9px solid transparent; border-top-color: var(--roh-pin, var(--roh-oxide)); border-bottom: 0; border-left-width: 7px; border-right-width: 7px;
 }
-.roh-pin[hidden] { display: none !important; }
 .roh-pin__no { background: var(--roh-cream); color: var(--roh-obsidian); padding: 0.05rem 0.3rem; font-weight: 600; }
 /* Label is visually hidden on small screens but stays in the accessible name. */
 .roh-pin__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%); white-space: nowrap; }
 .roh-pin .screen-reader-text { position: absolute !important; }
-.roh-pin:hover, .roh-pin:focus-visible, .roh-pin[aria-expanded="true"] { transform: translateY(-2px); z-index: 5; }
+.roh-pin:hover, .roh-pin:focus-visible, .roh-pin[aria-expanded="true"] { transform: translateY(-2px); }
+.maplibregl-marker:has(.roh-pin:hover, .roh-pin:focus-visible, .roh-pin[aria-expanded="true"]) { z-index: 5; }
 .roh-pin:hover .roh-pin__label, .roh-pin:focus-visible .roh-pin__label, .roh-pin[aria-expanded="true"] .roh-pin__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; }
 @media (min-width: 900px) { .roh-pin__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; } }
 .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { color: var(--roh-obsidian) !important; }
@@ -547,7 +563,7 @@ html.roh-js .roh-nav.is-collapsible.is-open {
 .roh-exp-cards, .roh-film-cards { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
 .roh-exp-card, .roh-film-card { padding: 1.4rem; border: var(--roh-hair); border-top: 6px solid var(--roh-p1, var(--roh-oxide)); background: var(--roh-charcoal); }
 .roh-exp-card__no, .roh-film-card__no { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; font-family: var(--roh-cond); letter-spacing: 0.14em; color: var(--roh-parchment); }
-.roh-exp-card__no span { font-family: var(--roh-serif); font-weight: 900; font-size: 1.8rem; color: var(--roh-cream); }
+.roh-exp-card__no > span:first-child { font-family: var(--roh-serif); font-weight: 900; font-size: 1.8rem; color: var(--roh-cream); }
 .roh-exp-card__title, .roh-film-card__title { font-size: clamp(1.5rem, 3vw, 2rem); text-transform: uppercase; margin: 0.6rem 0 0.3rem; }
 .roh-exp-card__title a, .roh-film-card__title a { color: var(--roh-cream); text-decoration: none; }
 .roh-exp-card__title a:hover, .roh-film-card__title a:hover { text-decoration: underline; }

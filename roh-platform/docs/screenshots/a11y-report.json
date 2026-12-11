@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:8080",
-  "generated": "2026-12-11T02:57:21.136Z",
+  "generated": "2026-12-11T03:00:59.233Z",
   "axe": true,
   "contrast": [
     {
@@ -59,7 +59,7 @@
       "url": "http://localhost:8080/",
       "status": 200,
       "screenshot": "docs/screenshots/home-desktop.png",
-      "ok": false,
+      "ok": true,
       "consoleErrors": [],
       "failedRequests": [],
       "basic": {
@@ -73,28 +73,12 @@
         "demoLabels": 4,
         "duplicateIds": []
       },
-      "axe": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "nodes": 7,
-          "sample": [
-            "#roh-how-title",
-            ".roh-how__step:nth-child(1) > .roh-how__title"
-          ]
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "nodes": 4,
-          "sample": [
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
-          ]
-        }
-      ],
+      "layout": {
+        "viewport": 1440,
+        "overflowing": [],
+        "headerHeight": 64
+      },
+      "axe": [],
       "interactions": {
         "submenuOpensWithKeyboard": true,
         "submenuClosesOnEscape": true
@@ -106,7 +90,7 @@
       "url": "http://localhost:8080/expeditions/",
       "status": 200,
       "screenshot": "docs/screenshots/expeditions-desktop.png",
-      "ok": false,
+      "ok": true,
       "consoleErrors": [],
       "failedRequests": [],
       "basic": {
@@ -120,18 +104,12 @@
         "demoLabels": 3,
         "duplicateIds": []
       },
-      "axe": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "nodes": 4,
-          "sample": [
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
-          ]
-        }
-      ],
+      "layout": {
+        "viewport": 1440,
+        "overflowing": [],
+        "headerHeight": 64
+      },
+      "axe": [],
       "interactions": {}
     },
     {
@@ -154,6 +132,11 @@
         "demoLabels": 3,
         "duplicateIds": []
       },
+      "layout": {
+        "viewport": 1440,
+        "overflowing": [],
+        "headerHeight": 64
+      },
       "axe": [],
       "interactions": {}
     },
@@ -163,7 +146,7 @@
       "url": "http://localhost:8080/expedition-map/",
       "status": 200,
       "screenshot": "docs/screenshots/map-desktop.png",
-      "ok": false,
+      "ok": true,
       "consoleErrors": [],
       "failedRequests": [],
       "basic": {
@@ -177,19 +160,76 @@
         "demoLabels": 2,
         "duplicateIds": []
       },
-      "axe": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "nodes": 4,
-          "sample": [
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
-          ]
-        }
-      ],
+      "layout": {
+        "viewport": 1440,
+        "overflowing": [],
+        "headerHeight": 64
+      },
+      "axe": [],
       "interactions": {
+        "pinPositions": [
+          {
+            "label": "fitted",
+            "zoom": 3.38,
+            "pins": [
+              {
+                "id": "001",
+                "dx": 0.8,
+                "dy": 0.9,
+                "ok": true
+              },
+              {
+                "id": "002",
+                "dx": 1,
+                "dy": 1.1,
+                "ok": true
+              },
+              {
+                "id": "003",
+                "dx": 0.9,
+                "dy": 0.8,
+                "ok": true
+              },
+              {
+                "id": "004",
+                "dx": 1,
+                "dy": 1.4,
+                "ok": true
+              }
+            ]
+          },
+          {
+            "label": "zoom4-lanzhou",
+            "zoom": 4,
+            "pins": [
+              {
+                "id": "001",
+                "dx": 1.2,
+                "dy": 1.2,
+                "ok": true
+              },
+              {
+                "id": "002",
+                "dx": 1.1,
+                "dy": 0.5,
+                "ok": true
+              },
+              {
+                "id": "003",
+                "dx": 0.9,
+                "dy": 1,
+                "ok": true
+              },
+              {
+                "id": "004",
+                "dx": 0.9,
+                "dy": 1,
+                "ok": true
+              }
+            ]
+          }
+        ],
+        "pinsAccurate": true,
         "pinOpensPanel": true,
         "filterCount": "1 expeditions shown"
       }
@@ -200,7 +240,7 @@
       "url": "http://localhost:8080/mission/",
       "status": 200,
       "screenshot": "docs/screenshots/mission-desktop.png",
-      "ok": false,
+      "ok": true,
       "consoleErrors": [],
       "failedRequests": [],
       "basic": {
@@ -214,18 +254,12 @@
         "demoLabels": 2,
         "duplicateIds": []
       },
-      "axe": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "nodes": 7,
-          "sample": [
-            "#roh-how-title",
-            ".roh-how__step:nth-child(1) > h3"
-          ]
-        }
-      ],
+      "layout": {
+        "viewport": 1440,
+        "overflowing": [],
+        "headerHeight": 64
+      },
+      "axe": [],
       "interactions": {}
     },
     {
@@ -234,7 +268,7 @@
       "url": "http://localhost:8080/",
       "status": 200,
       "screenshot": "docs/screenshots/home-mobile.png",
-      "ok": false,
+      "ok": true,
       "consoleErrors": [],
       "failedRequests": [],
       "basic": {
@@ -248,30 +282,19 @@
         "demoLabels": 4,
         "duplicateIds": []
       },
-      "axe": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "nodes": 7,
-          "sample": [
-            "#roh-how-title",
-            ".roh-how__step:nth-child(1) > .roh-how__title"
-          ]
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "nodes": 4,
-          "sample": [
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
-          ]
-        }
-      ],
+      "layout": {
+        "viewport": 390,
+        "overflowing": [],
+        "headerHeight": 61
+      },
+      "axe": [],
       "interactions": {
         "mobileMenuOpens": true,
+        "toggleWhenOpen": {
+          "text": "Close",
+          "expanded": "true",
+          "visible": true
+        },
         "mobileMenuClosesOnEscape": true
       }
     },
@@ -281,7 +304,7 @@
       "url": "http://localhost:8080/expeditions/",
       "status": 200,
       "screenshot": "docs/screenshots/expeditions-mobile.png",
-      "ok": false,
+      "ok": true,
       "consoleErrors": [],
       "failedRequests": [],
       "basic": {
@@ -295,18 +318,12 @@
         "demoLabels": 3,
         "duplicateIds": []
       },
-      "axe": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "nodes": 4,
-          "sample": [
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
-          ]
-        }
-      ],
+      "layout": {
+        "viewport": 390,
+        "overflowing": [],
+        "headerHeight": 61
+      },
+      "axe": [],
       "interactions": {}
     },
     {
@@ -329,6 +346,11 @@
         "demoLabels": 3,
         "duplicateIds": []
       },
+      "layout": {
+        "viewport": 390,
+        "overflowing": [],
+        "headerHeight": 61
+      },
       "axe": [],
       "interactions": {}
     },
@@ -338,7 +360,7 @@
       "url": "http://localhost:8080/expedition-map/",
       "status": 200,
       "screenshot": "docs/screenshots/map-mobile.png",
-      "ok": false,
+      "ok": true,
       "consoleErrors": [],
       "failedRequests": [],
       "basic": {
@@ -352,19 +374,76 @@
         "demoLabels": 2,
         "duplicateIds": []
       },
-      "axe": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "nodes": 4,
-          "sample": [
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
-            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
-          ]
-        }
-      ],
+      "layout": {
+        "viewport": 390,
+        "overflowing": [],
+        "headerHeight": 61
+      },
+      "axe": [],
       "interactions": {
+        "pinPositions": [
+          {
+            "label": "fitted",
+            "zoom": 1.48,
+            "pins": [
+              {
+                "id": "001",
+                "dx": 0.5,
+                "dy": 1.4,
+                "ok": true
+              },
+              {
+                "id": "002",
+                "dx": 1,
+                "dy": 0.6,
+                "ok": true
+              },
+              {
+                "id": "003",
+                "dx": 0.5,
+                "dy": 1.5,
+                "ok": true
+              },
+              {
+                "id": "004",
+                "dx": 1,
+                "dy": 1.1,
+                "ok": true
+              }
+            ]
+          },
+          {
+            "label": "zoom4-lanzhou",
+            "zoom": 4,
+            "pins": [
+              {
+                "id": "001",
+                "dx": 1.2,
+                "dy": 0.7,
+                "ok": true
+              },
+              {
+                "id": "002",
+                "dx": 1.1,
+                "dy": 1,
+                "ok": true
+              },
+              {
+                "id": "003",
+                "dx": 0.9,
+                "dy": 0.5,
+                "ok": true
+              },
+              {
+                "id": "004",
+                "dx": 0.9,
+                "dy": 0.5,
+                "ok": true
+              }
+            ]
+          }
+        ],
+        "pinsAccurate": true,
         "pinOpensPanel": true,
         "filterCount": "1 expeditions shown"
       }
@@ -375,7 +454,7 @@
       "url": "http://localhost:8080/mission/",
       "status": 200,
       "screenshot": "docs/screenshots/mission-mobile.png",
-      "ok": false,
+      "ok": true,
       "consoleErrors": [],
       "failedRequests": [],
       "basic": {
@@ -389,18 +468,12 @@
         "demoLabels": 2,
         "duplicateIds": []
       },
-      "axe": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "nodes": 7,
-          "sample": [
-            "#roh-how-title",
-            ".roh-how__step:nth-child(1) > h3"
-          ]
-        }
-      ],
+      "layout": {
+        "viewport": 390,
+        "overflowing": [],
+        "headerHeight": 61
+      },
+      "axe": [],
       "interactions": {}
     }
   ],

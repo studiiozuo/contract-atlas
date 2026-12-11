@@ -90,7 +90,7 @@ $roh_is_current = static function ( string $url ) use ( $roh_request ): bool {
 			<span class="roh-logo__mark" aria-hidden="true">ROH</span>
 			<span class="roh-logo__name"><?php esc_html_e( 'Relics of Humanity', 'roh-heritage' ); ?></span>
 		</a>
-		<button class="roh-nav-toggle" type="button" aria-expanded="false" aria-controls="roh-primary-nav" hidden>
+		<button class="roh-nav-toggle" type="button" aria-expanded="false" aria-controls="roh-primary-nav" data-label-open="<?php esc_attr_e( 'Menu', 'roh-heritage' ); ?>" data-label-close="<?php esc_attr_e( 'Close', 'roh-heritage' ); ?>" hidden>
 			<span class="roh-nav-toggle__bars" aria-hidden="true"></span>
 			<span class="roh-nav-toggle__text"><?php esc_html_e( 'Menu', 'roh-heritage' ); ?></span>
 		</button>

@@ -64,6 +64,7 @@ function roh_theme_match_route( string $path ): ?array {
 			return null;
 
 		case 'relics':
+		case 'relic-archive':
 			if ( '' === $slug ) {
 				return array( 'template' => 'archive-roh_relic', 'title' => __( 'The Relic Archive', 'roh-heritage' ) );
 			}
