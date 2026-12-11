@@ -301,6 +301,7 @@ function roh_hq_page_floor(): void {
 		$label         = sprintf( '%s %s — %s. Queue %d.', $a['number'], $a['name'], strtoupper( $state ), $a['queue_length'] );
 		echo '<g class="roh-hq-desk is-' . esc_attr( $state ) . '" data-agent="' . esc_attr( $a['key'] ) . '" tabindex="0" role="button" aria-label="' . esc_attr( $label ) . '" transform="translate(' . (int) $x . ',' . (int) $y . ')">';
 		echo '<title>' . esc_html( $label ) . '</title>';
+		echo '<rect class="roh-hq-hit" x="-12" y="0" width="240" height="175"/>';
 		echo '<polygon class="roh-hq-rug" points="-10,95 200,95 225,135 15,135"/>';
 		echo '<polygon class="roh-hq-desktop" points="10,40 190,40 205,70 25,70"/>';
 		echo '<polygon class="roh-hq-deskfront" points="25,70 205,70 205,88 25,88"/>';

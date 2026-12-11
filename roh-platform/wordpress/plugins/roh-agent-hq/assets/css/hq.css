@@ -70,3 +70,5 @@
 .roh-hq-col h2{font-size:.85rem;letter-spacing:.06em;margin:0 0 .5rem}
 .roh-hq-ep{background:#fff;border-left:3px solid var(--b);padding:.4rem;margin-bottom:.4rem;font-size:.75rem;display:flex;flex-direction:column}
 @media (max-width:900px){.roh-hq-levels ol{grid-template-columns:1fr 1fr}.roh-hq-panel{position:static;width:auto;margin-top:.75rem}}
+.roh-hq-floorplate,.roh-hq-floor>polygon,.roh-hq-wall,.roh-hq-shelf,.roh-hq-sign{pointer-events:none}
+.roh-hq-hit{fill:transparent;pointer-events:all}
