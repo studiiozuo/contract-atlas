@@ -1,0 +1,408 @@
+{
+  "base": "http://localhost:8080",
+  "generated": "2026-12-11T02:57:21.136Z",
+  "axe": true,
+  "contrast": [
+    {
+      "fg": "cream",
+      "bg": "obsidian",
+      "ratio": 15.14,
+      "aa": true
+    },
+    {
+      "fg": "parchment",
+      "bg": "obsidian",
+      "ratio": 12.67,
+      "aa": true
+    },
+    {
+      "fg": "cream",
+      "bg": "charcoal",
+      "ratio": 12.57,
+      "aa": true
+    },
+    {
+      "fg": "parchment",
+      "bg": "charcoal",
+      "ratio": 10.51,
+      "aa": true
+    },
+    {
+      "fg": "cream",
+      "bg": "oxide",
+      "ratio": 4.59,
+      "aa": true
+    },
+    {
+      "fg": "cream",
+      "bg": "porcelain",
+      "ratio": 7.35,
+      "aa": true
+    },
+    {
+      "fg": "obsidian",
+      "bg": "parchment",
+      "ratio": 12.67,
+      "aa": true
+    },
+    {
+      "fg": "obsidian",
+      "bg": "cream",
+      "ratio": 15.14,
+      "aa": true
+    }
+  ],
+  "results": [
+    {
+      "page": "home",
+      "viewport": "desktop",
+      "url": "http://localhost:8080/",
+      "status": 200,
+      "screenshot": "docs/screenshots/home-desktop.png",
+      "ok": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "basic": {
+        "lang": "en-US",
+        "title": "ROH — Relics of Humanity (staging)",
+        "h1": 1,
+        "imgNoAlt": 0,
+        "buttonsNoName": [],
+        "linksNoName": [],
+        "skipLink": true,
+        "demoLabels": 4,
+        "duplicateIds": []
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 7,
+          "sample": [
+            "#roh-how-title",
+            ".roh-how__step:nth-child(1) > .roh-how__title"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 4,
+          "sample": [
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
+          ]
+        }
+      ],
+      "interactions": {
+        "submenuOpensWithKeyboard": true,
+        "submenuClosesOnEscape": true
+      }
+    },
+    {
+      "page": "expeditions",
+      "viewport": "desktop",
+      "url": "http://localhost:8080/expeditions/",
+      "status": 200,
+      "screenshot": "docs/screenshots/expeditions-desktop.png",
+      "ok": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "basic": {
+        "lang": "en-US",
+        "title": "Expeditions – ROH — Relics of Humanity (staging)",
+        "h1": 1,
+        "imgNoAlt": 0,
+        "buttonsNoName": [],
+        "linksNoName": [],
+        "skipLink": true,
+        "demoLabels": 3,
+        "duplicateIds": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 4,
+          "sample": [
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
+          ]
+        }
+      ],
+      "interactions": {}
+    },
+    {
+      "page": "expedition-single",
+      "viewport": "desktop",
+      "url": "http://localhost:8080/expeditions/clay-and-fire/",
+      "status": 200,
+      "screenshot": "docs/screenshots/expedition-single-desktop.png",
+      "ok": true,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "basic": {
+        "lang": "en-US",
+        "title": "CLAY & FIRE – ROH — Relics of Humanity (staging)",
+        "h1": 1,
+        "imgNoAlt": 0,
+        "buttonsNoName": [],
+        "linksNoName": [],
+        "skipLink": true,
+        "demoLabels": 3,
+        "duplicateIds": []
+      },
+      "axe": [],
+      "interactions": {}
+    },
+    {
+      "page": "map",
+      "viewport": "desktop",
+      "url": "http://localhost:8080/expedition-map/",
+      "status": 200,
+      "screenshot": "docs/screenshots/map-desktop.png",
+      "ok": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "basic": {
+        "lang": "en-US",
+        "title": "World Expedition Map – ROH — Relics of Humanity (staging)",
+        "h1": 1,
+        "imgNoAlt": 0,
+        "buttonsNoName": [],
+        "linksNoName": [],
+        "skipLink": true,
+        "demoLabels": 2,
+        "duplicateIds": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 4,
+          "sample": [
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
+          ]
+        }
+      ],
+      "interactions": {
+        "pinOpensPanel": true,
+        "filterCount": "1 expeditions shown"
+      }
+    },
+    {
+      "page": "mission",
+      "viewport": "desktop",
+      "url": "http://localhost:8080/mission/",
+      "status": 200,
+      "screenshot": "docs/screenshots/mission-desktop.png",
+      "ok": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "basic": {
+        "lang": "en-US",
+        "title": "Our Mission – ROH — Relics of Humanity (staging)",
+        "h1": 1,
+        "imgNoAlt": 0,
+        "buttonsNoName": [],
+        "linksNoName": [],
+        "skipLink": true,
+        "demoLabels": 2,
+        "duplicateIds": []
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 7,
+          "sample": [
+            "#roh-how-title",
+            ".roh-how__step:nth-child(1) > h3"
+          ]
+        }
+      ],
+      "interactions": {}
+    },
+    {
+      "page": "home",
+      "viewport": "mobile",
+      "url": "http://localhost:8080/",
+      "status": 200,
+      "screenshot": "docs/screenshots/home-mobile.png",
+      "ok": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "basic": {
+        "lang": "en-US",
+        "title": "ROH — Relics of Humanity (staging)",
+        "h1": 1,
+        "imgNoAlt": 0,
+        "buttonsNoName": [],
+        "linksNoName": [],
+        "skipLink": true,
+        "demoLabels": 4,
+        "duplicateIds": []
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 7,
+          "sample": [
+            "#roh-how-title",
+            ".roh-how__step:nth-child(1) > .roh-how__title"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 4,
+          "sample": [
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
+          ]
+        }
+      ],
+      "interactions": {
+        "mobileMenuOpens": true,
+        "mobileMenuClosesOnEscape": true
+      }
+    },
+    {
+      "page": "expeditions",
+      "viewport": "mobile",
+      "url": "http://localhost:8080/expeditions/",
+      "status": 200,
+      "screenshot": "docs/screenshots/expeditions-mobile.png",
+      "ok": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "basic": {
+        "lang": "en-US",
+        "title": "Expeditions – ROH — Relics of Humanity (staging)",
+        "h1": 1,
+        "imgNoAlt": 0,
+        "buttonsNoName": [],
+        "linksNoName": [],
+        "skipLink": true,
+        "demoLabels": 3,
+        "duplicateIds": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 4,
+          "sample": [
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
+          ]
+        }
+      ],
+      "interactions": {}
+    },
+    {
+      "page": "expedition-single",
+      "viewport": "mobile",
+      "url": "http://localhost:8080/expeditions/clay-and-fire/",
+      "status": 200,
+      "screenshot": "docs/screenshots/expedition-single-mobile.png",
+      "ok": true,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "basic": {
+        "lang": "en-US",
+        "title": "CLAY & FIRE – ROH — Relics of Humanity (staging)",
+        "h1": 1,
+        "imgNoAlt": 0,
+        "buttonsNoName": [],
+        "linksNoName": [],
+        "skipLink": true,
+        "demoLabels": 3,
+        "duplicateIds": []
+      },
+      "axe": [],
+      "interactions": {}
+    },
+    {
+      "page": "map",
+      "viewport": "mobile",
+      "url": "http://localhost:8080/expedition-map/",
+      "status": 200,
+      "screenshot": "docs/screenshots/map-mobile.png",
+      "ok": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "basic": {
+        "lang": "en-US",
+        "title": "World Expedition Map – ROH — Relics of Humanity (staging)",
+        "h1": 1,
+        "imgNoAlt": 0,
+        "buttonsNoName": [],
+        "linksNoName": [],
+        "skipLink": true,
+        "demoLabels": 2,
+        "duplicateIds": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 4,
+          "sample": [
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)",
+            ".roh-pin.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(3)"
+          ]
+        }
+      ],
+      "interactions": {
+        "pinOpensPanel": true,
+        "filterCount": "1 expeditions shown"
+      }
+    },
+    {
+      "page": "mission",
+      "viewport": "mobile",
+      "url": "http://localhost:8080/mission/",
+      "status": 200,
+      "screenshot": "docs/screenshots/mission-mobile.png",
+      "ok": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "basic": {
+        "lang": "en-US",
+        "title": "Our Mission – ROH — Relics of Humanity (staging)",
+        "h1": 1,
+        "imgNoAlt": 0,
+        "buttonsNoName": [],
+        "linksNoName": [],
+        "skipLink": true,
+        "demoLabels": 2,
+        "duplicateIds": []
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 7,
+          "sample": [
+            "#roh-how-title",
+            ".roh-how__step:nth-child(1) > h3"
+          ]
+        }
+      ],
+      "interactions": {}
+    }
+  ],
+  "themeLogLines": []
+}

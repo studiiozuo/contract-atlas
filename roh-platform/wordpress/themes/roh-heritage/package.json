@@ -1,0 +1,16 @@
+{
+  "name": "roh-heritage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ROH Heritage block theme — TypeScript sources for assets/js",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "fixtures": "php tools/build-fixtures.php"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/relic-preview",
+	"version": "0.1.0",
+	"title": "ROH — Relic archive preview",
+	"category": "theme",
+	"description": "Planned authentic products with provenance labels.",
+	"textdomain": "roh-heritage",
+	"attributes": {
+		"expeditionId": {
+			"type": "string",
+			"default": ""
+		},
+		"limit": {
+			"type": "number",
+			"default": 8
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php"
+}

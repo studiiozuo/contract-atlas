@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/expedition-map",
+	"version": "0.1.0",
+	"title": "ROH — World expedition map",
+	"category": "theme",
+	"description": "MapLibre map with an offline Natural Earth land layer, filters and expedition detail panel.",
+	"textdomain": "roh-heritage",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"headingLevel": {
+			"type": "string",
+			"default": "h2"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php",
+	"viewScript": "roh-theme-map"
+}

@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/funding-tracker",
+	"version": "0.1.0",
+	"title": "ROH — Funding tracker",
+	"category": "theme",
+	"description": "Platform-wide funding and progress figures from roh_get_platform_stats().",
+	"textdomain": "roh-heritage",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php"
+}

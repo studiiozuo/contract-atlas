@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/shop-catalog",
+	"version": "0.1.0",
+	"title": "ROH — Shop catalog",
+	"category": "theme",
+	"description": "WooCommerce catalog when active; otherwise the draft collection catalog from seed data.",
+	"textdomain": "roh-heritage",
+	"attributes": {
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"expeditionId": {
+			"type": "string",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php"
+}

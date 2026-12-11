@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/episode-acts",
+	"version": "0.1.0",
+	"title": "ROH — Episode acts",
+	"category": "theme",
+	"description": "The six-act documentary structure for an episode.",
+	"textdomain": "roh-heritage",
+	"attributes": {
+		"episodeSlug": {
+			"type": "string",
+			"default": ""
+		},
+		"expeditionId": {
+			"type": "string",
+			"default": ""
+		},
+		"asPage": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php"
+}

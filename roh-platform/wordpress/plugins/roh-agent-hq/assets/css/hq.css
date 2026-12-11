@@ -1,0 +1,72 @@
+/* ROH EXPEDITION HQ — palette: Obsidian #121210, Charcoal #242421, Parchment #E5D2B1, Cream #F0E6D2,
+   Oxide Red #B73C2B, Bronze #8D7653, Porcelain Blue #294A70, Stone #77716A. No decorative motion. */
+.roh-hq{--o:#121210;--c:#242421;--p:#E5D2B1;--cr:#F0E6D2;--r:#B73C2B;--b:#8D7653;--bl:#294A70;--s:#77716A;color:var(--c)}
+.roh-hq-title{font-family:Georgia,serif;letter-spacing:.12em;font-size:1.4rem}
+.roh-hq-title span{background:var(--o);color:var(--p);padding:0 .4rem;margin-right:.3rem}
+.roh-hq-nav{display:flex;flex-wrap:wrap;gap:.25rem;margin:1rem 0;padding:.4rem;background:var(--c);border-radius:6px}
+.roh-hq-nav a{color:var(--p);text-decoration:none;padding:.35rem .7rem;border-radius:4px;font-size:.85rem}
+.roh-hq-nav a.is-current,.roh-hq-nav a:hover,.roh-hq-nav a:focus{background:var(--b);color:var(--o)}
+.roh-hq-levels ol{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;list-style:none;margin:0;padding:0}
+.roh-hq-levels li{background:var(--cr);border:1px solid var(--b);border-radius:6px;padding:.6rem;display:flex;flex-direction:column;gap:.2rem}
+.roh-hq-levels li.is-locked{background:#e9e4da;border-style:dashed;color:var(--s)}
+.roh-hq-levels li.is-unlocked{border-color:var(--r);box-shadow:inset 4px 0 0 var(--r)}
+.roh-hq-level-no{font:700 .75rem monospace;color:var(--r)}
+.roh-hq-levels small{font-size:.75rem;line-height:1.3}
+.roh-hq-floor-wrap{position:relative;margin-top:1rem;background:var(--o);border-radius:10px;padding:.75rem}
+.roh-hq-floor{width:100%;height:auto;display:block}
+.roh-hq-floorplate{fill:var(--p)}
+.roh-hq-wall{fill:none;stroke:var(--c);stroke-width:10}
+.roh-hq-sign{font:700 18px Georgia,serif;letter-spacing:4px;fill:var(--cr)}
+.roh-hq-shelf{fill:var(--b);opacity:.8}
+.roh-hq-rug{fill:var(--cr);opacity:.6}
+.roh-hq-desktop{fill:#6b5a3f}.roh-hq-deskfront{fill:#4f4230}.roh-hq-deskside{fill:#3b3124}
+.roh-hq-monitor{fill:var(--c)}.roh-hq-stand{fill:var(--c)}
+.roh-hq-screen{fill:#3a3a35}
+.roh-hq-lamp{fill:var(--s)}
+.roh-hq-chair{fill:var(--c)}
+.roh-hq-deskno{font:700 16px monospace;fill:var(--r)}
+.roh-hq-deskname{font:700 13px Georgia,serif;letter-spacing:1px;fill:var(--o)}
+.roh-hq-deskstate{font:11px monospace;fill:var(--s)}
+.roh-hq-desk{cursor:pointer;outline:none}
+.roh-hq-desk:focus .roh-hq-rug,.roh-hq-desk:hover .roh-hq-rug,.roh-hq-desk.is-selected .roh-hq-rug{fill:var(--bl);opacity:.35}
+.roh-hq-desk.is-working .roh-hq-screen{fill:var(--bl)}
+.roh-hq-desk.is-working .roh-hq-lamp{fill:var(--cr);stroke:var(--bl);stroke-width:3}
+.roh-hq-desk.is-working .roh-hq-deskstate{fill:var(--bl);font-weight:700}
+.roh-hq-desk.is-blocked .roh-hq-lamp{fill:var(--r)}
+.roh-hq-desk.is-blocked .roh-hq-deskstate{fill:var(--r);font-weight:700}
+.roh-hq-panel{position:absolute;top:.75rem;right:.75rem;width:min(380px,90%);max-height:calc(100% - 1.5rem);overflow:auto;background:var(--cr);border:2px solid var(--b);border-radius:8px;padding:1rem;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.roh-hq-panel h2{margin:.2rem 0;font-family:Georgia,serif;letter-spacing:.08em}
+.roh-hq-panel dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .75rem;font-size:.85rem}
+.roh-hq-panel dt{color:var(--s);text-transform:uppercase;font-size:.7rem;letter-spacing:.1em;padding-top:.15rem}
+.roh-hq-panel dd{margin:0}
+.roh-hq-panel-close{position:absolute;top:.3rem;right:.5rem;border:0;background:none;font-size:1.4rem;cursor:pointer;color:var(--c)}
+.roh-hq-panel pre,.roh-hq pre{white-space:pre-wrap;background:#fff;border:1px solid var(--p);padding:.5rem;max-height:260px;overflow:auto;font-size:.75rem}
+.roh-hq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;margin-top:1rem}
+.roh-hq-card{background:#fff;border:1px solid var(--p);border-top:4px solid var(--b);border-radius:6px;padding:1rem;margin-top:1rem}
+.roh-hq-grid .roh-hq-card{margin-top:0}
+.roh-hq-wide{grid-column:1/-1}
+.roh-hq-card h2{font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.06em;margin-top:0}
+.roh-hq-empty{color:var(--s);font-style:italic}
+.roh-hq-note{color:var(--s);font-size:.8rem}
+.roh-hq-honest{background:var(--cr);border-left:4px solid var(--bl);padding:.5rem .75rem}
+.roh-hq-demo{display:inline-block;background:var(--r);color:var(--cr);padding:.3rem .7rem;font-weight:700;letter-spacing:.1em}
+.roh-hq-pill{display:inline-block;padding:.05rem .5rem;border-radius:999px;background:#ece6da;font-size:.75rem}
+.roh-hq-pill.is-working,.roh-hq-pill.is-running,.roh-hq-pill.is-claimed{background:var(--bl);color:#fff}
+.roh-hq-pill.is-blocked,.roh-hq-pill.is-failed,.roh-hq-pill.is-needs_approval,.roh-hq-pill.is-high{background:var(--r);color:#fff}
+.roh-hq-pill.is-completed{background:#dfe8d8}
+.roh-hq-dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem;font-size:.85rem}.roh-hq-dl dd{margin:0}
+.roh-hq-bar{height:8px;background:#ece6da;border-radius:4px;overflow:hidden}.roh-hq-bar span{display:block;height:100%;background:var(--r)}
+.roh-hq-milestones{font-size:.8rem;padding-left:1.2rem}.roh-hq-milestones .is-locked{color:var(--s)}
+.roh-hq-milestones .is-approved,.roh-hq-milestones .is-in_progress,.roh-hq-milestones .is-completed{color:var(--bl);font-weight:700}
+.roh-hq-approval{border-bottom:1px dashed var(--p);padding:.6rem 0}
+.roh-hq-decide{margin-top:.4rem}
+.roh-hq-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem;align-items:end}
+.roh-hq-form label{display:flex;flex-direction:column;font-size:.8rem;gap:.2rem}
+.roh-hq-full{grid-column:1/-1}
+.roh-hq-inline{margin-top:.75rem}
+.roh-hq-out{max-width:380px}
+.roh-hq-kanban{display:grid;grid-template-columns:repeat(8,minmax(130px,1fr));gap:.5rem;overflow-x:auto;margin-top:1rem}
+.roh-hq-col{background:var(--cr);border:1px solid var(--p);border-radius:6px;padding:.5rem;min-height:200px}
+.roh-hq-col h2{font-size:.85rem;letter-spacing:.06em;margin:0 0 .5rem}
+.roh-hq-ep{background:#fff;border-left:3px solid var(--b);padding:.4rem;margin-bottom:.4rem;font-size:.75rem;display:flex;flex-direction:column}
+@media (max-width:900px){.roh-hq-levels ol{grid-template-columns:1fr 1fr}.roh-hq-panel{position:static;width:auto;margin-top:.75rem}}

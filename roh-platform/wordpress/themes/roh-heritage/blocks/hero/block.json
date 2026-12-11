@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/hero",
+	"version": "0.1.0",
+	"title": "ROH — Cinematic hero",
+	"category": "theme",
+	"description": "Hero with optional video (mute/pause/reduced-motion controls) or a CSS-only typographic title sequence.",
+	"textdomain": "roh-heritage",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"headline": {
+			"type": "string",
+			"default": ""
+		},
+		"slogan": {
+			"type": "string",
+			"default": ""
+		},
+		"videoSrc": {
+			"type": "string",
+			"default": ""
+		},
+		"poster": {
+			"type": "string",
+			"default": ""
+		},
+		"isDocumentary": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php",
+	"viewScript": "roh-theme-hero"
+}

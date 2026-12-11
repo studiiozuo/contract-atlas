@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/site-footer",
+	"version": "0.1.0",
+	"title": "ROH — Site footer",
+	"category": "theme",
+	"description": "Slogans, navigation and trust/policy links (only links pages that exist).",
+	"textdomain": "roh-heritage",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php"
+}

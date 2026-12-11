@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/expedition-header",
+	"version": "0.1.0",
+	"title": "ROH — Expedition header",
+	"category": "theme",
+	"description": "Title, location, status and funding summary for one expedition.",
+	"textdomain": "roh-heritage",
+	"attributes": {
+		"expeditionId": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php"
+}

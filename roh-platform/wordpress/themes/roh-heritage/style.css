@@ -1,0 +1,16 @@
+/*
+Theme Name: ROH Heritage
+Theme URI: https://example.invalid/roh-heritage
+Author: ROH — Relics of Humanity
+Description: Block theme for ROH — Relics of Humanity: cultural streetwear, documentary expeditions and artisan commerce. Museum-exhibition editorial design with honest funding, provenance and media labels.
+Version: 0.1.0
+Requires at least: 6.5
+Tested up to: 6.7
+Requires PHP: 8.1
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: roh-heritage
+Tags: block-theme, full-site-editing, e-commerce, dark, editorial
+*/
+
+/* Theme styles live in assets/css/roh.css (enqueued by functions.php). */

@@ -1,0 +1,36 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"roh-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"roh-main","anchor":"roh-main"} -->
+<main class="wp-block-group roh-main" id="roh-main" tabindex="-1">
+<!-- wp:group {"className":"roh-inner roh-page","layout":{"type":"default"}} -->
+<div class="wp-block-group roh-inner roh-page">
+<!-- wp:roh/page-title {"eyebrow": "Search"} /-->
+<!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"roh-loop"} -->
+<div class="wp-block-query roh-loop">
+<!-- wp:post-template {"className":"roh-loop__list"} -->
+<!-- wp:group {"tagName":"article","className":"roh-loop__item"} -->
+<article class="wp-block-group roh-loop__item">
+<!-- wp:post-date {"className":"roh-eyebrow"} /-->
+<!-- wp:post-title {"isLink":true,"level":2,"className":"roh-loop__title"} /-->
+<!-- wp:post-excerpt {"moreText":"Read more"} /-->
+</article>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-pagination {"className":"roh-pagination"} -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"roh-empty"} -->
+<p class="roh-empty">Nothing has been published here yet.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"roh-site-footer"} /-->

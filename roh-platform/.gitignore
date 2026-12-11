@@ -36,3 +36,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# temporary QA previews (re-generated; not deliverables)
+/docs/screenshots/mobile-preview/

@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/milestone-ladder",
+	"version": "0.1.0",
+	"title": "ROH — Milestone ladder",
+	"category": "theme",
+	"description": "Six funding milestones with status badges.",
+	"textdomain": "roh-heritage",
+	"attributes": {
+		"expeditionId": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php"
+}

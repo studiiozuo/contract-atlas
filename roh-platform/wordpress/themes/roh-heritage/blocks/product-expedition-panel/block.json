@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/product-expedition-panel",
+	"version": "0.1.0",
+	"title": "ROH — Product expedition panel",
+	"category": "theme",
+	"description": "Collection history, funding explanation, size guide, materials, care and shipping estimates.",
+	"textdomain": "roh-heritage",
+	"attributes": {
+		"expeditionId": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php"
+}

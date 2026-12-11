@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/product-detail",
+	"version": "0.1.0",
+	"title": "ROH — Product detail",
+	"category": "theme",
+	"description": "WooCommerce single product when active; otherwise the draft product record.",
+	"textdomain": "roh-heritage",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php"
+}

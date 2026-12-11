@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "roh/site-nav",
+	"version": "0.1.0",
+	"title": "ROH — Site navigation",
+	"category": "theme",
+	"description": "Masthead with skip link, logo and accessible disclosure menu (mobile hamburger, keyboard).",
+	"textdomain": "roh-heritage",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"render": "file:./render.php"
+}
