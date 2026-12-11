@@ -148,7 +148,7 @@ main.roh-main { min-height: 50vh; }
 }
 .roh-nav-toggle[hidden] { display: none; }
 .roh-nav-toggle__bars, .roh-nav-toggle__bars::before, .roh-nav-toggle__bars::after {
-	display: block; width: 20px; height: 2px; background: currentColor; position: relative; content: ""; transition: transform 200ms;
+	display: block; width: 20px; height: 2px; background: currentColor; position: relative; content: "";
 }
 .roh-nav-toggle__bars::before { position: absolute; top: -6px; }
 .roh-nav-toggle__bars::after { position: absolute; top: 6px; }
@@ -375,6 +375,7 @@ html.roh-js .roh-nav.is-collapsible.is-open {
 	position: absolute; top: 0.6rem; right: 0.6rem; width: 44px; height: 44px; background: transparent;
 	color: var(--roh-cream); border: 1px solid rgba(229, 210, 177, 0.5); font-size: 1.5rem; line-height: 1; cursor: pointer;
 }
+.roh-map__panel > .roh-eyebrow { margin-right: 3rem; }
 .roh-map__ptitle { font-size: clamp(1.8rem, 3vw, 2.4rem); text-transform: uppercase; margin: 0 2.8rem 0.3rem 0; }
 .roh-map__region { font-family: var(--roh-serif); font-style: italic; color: var(--roh-parchment); }
 .roh-map__badges { display: flex; gap: 0.4rem; flex-wrap: wrap; }
