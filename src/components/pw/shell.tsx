@@ -103,7 +103,8 @@ function EmergencyStop() {
       title={paused ? "Resume the workforce" : "Pause all agents immediately"}
     >
       <span className={cx("h-2 w-2 rounded-full", paused ? "bg-black" : "bg-white")} style={{ animation: paused ? undefined : "pw-blink 1.4s infinite" }} />
-      {paused ? "Resume" : "Emergency stop"}
+      <span className="sm:hidden">{paused ? "Resume" : "Stop"}</span>
+      <span className="hidden sm:inline">{paused ? "Resume" : "Emergency stop"}</span>
     </button>
   );
 }
@@ -164,7 +165,7 @@ function TopBar({ path }: { path: string }) {
             {connected ? "Realtime" : "Connecting"} · queue {snap ? snap.queue.queued + snap.queue.leased : "—"}
           </span>
         </div>
-        {demo && <Link href="/workforce/settings#live" className={cx(btn.base, "hidden border border-pw-emerald/50 text-pw-emerald hover:bg-pw-emerald/10 sm:inline-flex")}>Enable live workforce</Link>}
+        {demo && <Link href="/workforce/settings#live" className={cx(btn.base, "hidden border border-pw-emerald/50 text-pw-emerald hover:bg-pw-emerald/10 lg:inline-flex")}>Enable live workforce</Link>}
         <EmergencyStop />
         <Bell />
       </div>
