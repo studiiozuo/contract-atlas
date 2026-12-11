@@ -14,7 +14,8 @@ const pages = {
 // copy theme assets (css, js, fonts, data, vendor)
 fs.cpSync(path.join(THEME, 'assets'), path.join(OUT, 'theme/assets'), { recursive: true });
 const banner = `<div style="position:relative;z-index:9999;background:#B73C2B;color:#F0E6D2;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;text-align:center">Static preview of the ROH staging site · figures are DEMO DATA, not real transactions · checkout and sign-up forms are disabled here</div>`;
-const urlRe = /(?:https?:)?(?:\\\/|\/){2}localhost:8080((?:\\\/|\/)[^"'\s)<>]*)?/g;
+// Stops at '&' too, so URLs inside HTML-escaped JSON attributes (&quot;…&quot;) are rewritten one by one.
+const urlRe = /(?:https?:)?(?:\\\/|\/){2}localhost:8080((?:\\\/|\/)[^"'\s)<>&]*)?/g;
 for (const [route, file] of Object.entries(pages)) {
   let html = await (await fetch('http://localhost:8080' + route)).text();
   // strip WordPress head noise that can't work in a static preview
