@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://roh.example/schemas/agent-task-result.schema.json",
+  "title": "ROH agent task result",
+  "description": "Payload an executor (internal or claude_code worker) returns for a roh_agent_tasks row.",
+  "type": "object",
+  "required": [
+    "summary",
+    "outputs",
+    "citations",
+    "requires_approval",
+    "next_tasks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "title"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "markdown",
+              "html",
+              "json",
+              "file",
+              "patch",
+              "data"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "data": {},
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "honesty labels attached to this output"
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "accessed": {
+            "type": "string",
+            "format": "date"
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "requires_approval": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean",
+          "const": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "reason"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "creative_spend",
+                "website_publication",
+                "product_publication",
+                "supplier_outreach",
+                "production_expense",
+                "travel_expense",
+                "public_statement",
+                "milestone_transition"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "amount_minor": {
+              "type": "integer"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "payload": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "next_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "agent",
+          "title"
+        ],
+        "properties": {
+          "agent": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "executor": {
+            "enum": [
+              "internal",
+              "claude_code"
+            ]
+          }
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "tokens_in": {
+          "type": "integer"
+        },
+        "tokens_out": {
+          "type": "integer"
+        },
+        "usd_minor": {
+          "type": "integer"
+        },
+        "credits": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

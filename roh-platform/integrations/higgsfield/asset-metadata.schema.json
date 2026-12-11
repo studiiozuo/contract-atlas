@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://roh.example/schemas/asset-metadata.schema.json",
+  "title": "ROH creative asset metadata",
+  "description": "Recorded in roh_asset_registry for every generated, edited or photographed asset before it may be used publicly.",
+  "type": "object",
+  "required": ["asset_id", "expedition_id", "collection_slug", "plan_item_id", "media_type", "source", "file_path", "ai_generated", "public_label", "review", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": { "type": "string", "minLength": 1 },
+    "expedition_id": { "type": "string", "pattern": "^(\\d{3}|all)$" },
+    "collection_slug": { "type": "string" },
+    "plan_item_id": { "type": "string", "description": "id from integrations/higgsfield/creative-plan.json" },
+    "media_type": { "enum": ["image", "video", "audio"] },
+    "source": { "enum": ["higgsfield", "photography", "videography", "design", "other"] },
+    "file_path": { "type": "string" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "width": { "type": "integer", "minimum": 1 },
+    "height": { "type": "integer", "minimum": 1 },
+    "duration_seconds": { "type": ["number", "null"], "minimum": 0 },
+    "ai_generated": { "type": "boolean" },
+    "public_label": {
+      "type": ["string", "null"],
+      "description": "Must be 'AI-generated concept — not documentary footage' when ai_generated is true."
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "job_id": { "type": "string" },
+        "prompt": { "type": "string" },
+        "negative_prompt": { "type": "string" },
+        "seed": { "type": ["integer", "null"] },
+        "reference_images": { "type": "array", "items": { "type": "string" } },
+        "estimated_credits": { "type": "number", "minimum": 0 },
+        "actual_credits": { "type": "number", "minimum": 0 },
+        "approval_id": { "type": "integer", "minimum": 1, "description": "roh_approvals id of the creative_spend approval" }
+      },
+      "required": ["provider", "model", "prompt", "reference_images", "approval_id"]
+    },
+    "people": {
+      "type": "array",
+      "description": "Identifiable real people. Empty for AI concepts.",
+      "items": {
+        "type": "object",
+        "required": ["name_or_ref", "consent_ref"],
+        "properties": { "name_or_ref": { "type": "string" }, "consent_ref": { "type": "string" } }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["pending", "approved", "rejected"] },
+        "garment_fidelity": {
+          "type": "object",
+          "properties": {
+            "typography": { "type": "boolean" },
+            "print_artwork": { "type": "boolean" },
+            "garment_colour": { "type": "boolean" },
+            "placement": { "type": "boolean" },
+            "front_back": { "type": "boolean" }
+          }
+        },
+        "cultural_review": { "enum": ["not_required", "pending", "passed", "failed"] },
+        "reviewer_user_id": { "type": "integer" },
+        "notes": { "type": "string" },
+        "reviewed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "usage_rights": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "if": { "properties": { "ai_generated": { "const": true } } },
+  "then": {
+    "required": ["generation"],
+    "properties": { "public_label": { "const": "AI-generated concept — not documentary footage" } }
+  }
+}

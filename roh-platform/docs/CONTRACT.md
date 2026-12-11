@@ -115,3 +115,26 @@ Statuses: `pending, approved, rejected, expired`. Nothing external happens befor
 - Post type `roh_production_update` (21 chars) exceeds WordPress's 20-character post type limit
   (register_post_type() rejects it). It is registered as **`roh_prod_update`** (label "Production Updates",
   archive `/updates/`).
+
+## Ledger columns beyond the brief
+
+`idempotency_key` (unique; sha256 of order|line|sequence), `product_id`, `sku`, `quantity`,
+`cost_is_estimate`, `source_event`, `customer_ref` (HMAC of email with the site salt — never exposed
+by any API or export), `is_demo`, `meta` (JSON: customer_id, seq), `settled_at`.
+Monetary columns are immutable. Only `settlement_status`, `settled_at` and `reconciliation_status`
+change, via audited methods (`Ledger::mark_order_settled`, `Ledger::set_reconciliation`).
+`transaction_status` ∈ sale | refund | chargeback | reversal | adjustment.
+
+## available_cash
+
+`allocated_settled − committed_costs`, floored at 0. `committed_costs` already includes spent costs
+(recording a spend raises committed to at least spent), so the code's form
+`settled − spent − (committed − spent)` is the same quantity.
+
+## Additional routes (roh/v1)
+
+Engine: `GET /stats`, `POST /admin/ledger/settle`, `POST /admin/ledger/reconcile`,
+`POST /admin/expeditions/{id}/milestones/{key}`, `POST /admin/budgets/{line}`, `POST /admin/settings`,
+`POST /webhooks/settlement` (header `ROH-Signature: t=<unix>,v1=<hex HMAC-SHA256("t.body")>`,
+300 s tolerance, dedupe on event_id).
+Passport and HQ routes are listed in their plugin READMEs / docs/ARCHITECTURE.md.

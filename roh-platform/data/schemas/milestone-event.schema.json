@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://roh.example/schemas/milestone-event.schema.json",
+  "title": "ROH milestone status event",
+  "description": "Row of roh_milestone_events; payload of roh_milestone_status_changed.",
+  "type": "object",
+  "required": [
+    "expedition_id",
+    "milestone_key",
+    "from_status",
+    "to_status",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "expedition_id": {
+      "type": "string",
+      "pattern": "^\\d{3}$"
+    },
+    "milestone_key": {
+      "enum": [
+        "archive",
+        "artisans",
+        "production",
+        "journey",
+        "field",
+        "discovery"
+      ]
+    },
+    "from_status": {
+      "type": "string"
+    },
+    "to_status": {
+      "type": "string"
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "allocated_settled": {
+      "type": "integer",
+      "description": "settled expedition allocation (minor units) at the time of the transition"
+    },
+    "actor_user_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "approval_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

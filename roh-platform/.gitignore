@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+/vendor/
+**/plugins/*/vendor/
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# WordPress runtime / local staging
+uploads/
+wp-content/uploads/
+*.sqlite
+*.sqlite3
+.ht.sqlite
+debug.log
+*.log
+backups/
+*.sql
+*.sql.gz
+
+# build artefacts
+/*.zip
+/dist/
+
+# raw / unreviewed media (only reviewed assets are committed)
+/assets/**/raw/
+/assets/**/*.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

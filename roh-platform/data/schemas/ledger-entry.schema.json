@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://roh.example/schemas/ledger-entry.schema.json",
+  "title": "ROH funding ledger entry (delta posting)",
+  "description": "One appended row of roh_funding_ledger. Amounts are deltas (target − already posted) and may be negative. See docs/FINANCIAL_MODEL.md.",
+  "type": "object",
+  "required": [
+    "idempotency_key",
+    "order_id",
+    "order_line_id",
+    "expedition_id",
+    "currency",
+    "gross_revenue",
+    "discounts",
+    "refunds",
+    "production_cost",
+    "processing_fee",
+    "fulfillment_cost",
+    "reserve_amount",
+    "net_contribution",
+    "expedition_allocation",
+    "operating_allocation",
+    "cost_is_estimate",
+    "transaction_status",
+    "settlement_status",
+    "created_at"
+  ],
+  "properties": {
+    "ledger_entry_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "order_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "order_line_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expedition_id": {
+      "type": "string",
+      "pattern": "^\\d{3}$"
+    },
+    "product_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sku": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "quantity": {
+      "type": "integer"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "gross_revenue": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "discounts": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "refunds": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "production_cost": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "processing_fee": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "fulfillment_cost": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "reserve_amount": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "net_contribution": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "expedition_allocation": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "operating_allocation": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "cost_is_estimate": {
+      "type": "boolean"
+    },
+    "transaction_status": {
+      "type": "string",
+      "description": "e.g. sale, adjustment, refund, chargeback, cancellation (engine-defined)"
+    },
+    "settlement_status": {
+      "enum": [
+        "pending",
+        "settled"
+      ]
+    },
+    "reconciliation_status": {
+      "type": "string",
+      "description": "engine default 'unreconciled'"
+    },
+    "source_event": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "customer_ref": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "HMAC hash; never an email address"
+    },
+    "is_demo": {
+      "type": "boolean"
+    },
+    "meta": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "settled_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

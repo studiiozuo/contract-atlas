@@ -1,0 +1,924 @@
+{
+  "_notice": "Creative plan DRAFT. Nothing has been generated. Blocked until the four founding garment design boards are uploaded to assets/references/<collection>/ and the owner purchases credits and approves a creative_spend request. Higgsfield balance at plan time: 0 credits (plan 'plus').",
+  "version": 1,
+  "created": "2026-12-11",
+  "balance_at_plan_time": {
+    "credits": 0,
+    "plan": "plus"
+  },
+  "status": "blocked: design boards not uploaded; 0 credits",
+  "items": [
+    {
+      "id": "001-homepage-trailer",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "homepage-trailer",
+      "format": "homepage hero trailer (rotates per collection)",
+      "media_type": "video",
+      "duration_seconds": 30,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "Homepage hero trailer: the garment worn in a calm, cinematic setting, intercut with abstract, non-identifiable craft textures. No real people presented as artisans; no model-generated text overlays (titles added in edit). Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "001-collection-trailer-15s",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "collection-trailer-15s",
+      "format": "collection trailer",
+      "media_type": "video",
+      "duration_seconds": 15,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "15-second collection trailer: model wearing the garment walks through a minimal set evoking the craft; slow push-ins on front print, then a turn to reveal the back print. Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "001-vertical-clip-1",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "vertical-clip-1",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: front print close-up with slow parallax. Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "001-vertical-clip-2",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "vertical-clip-2",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: 360° turn showing front and back placement. Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "001-vertical-clip-3",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "vertical-clip-3",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: texture macro of the craft material dissolving into the garment print. Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "001-editorial-image-1",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "editorial-image-1",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: full-look editorial, neutral backdrop, natural light. Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "001-editorial-image-2",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "editorial-image-2",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: street setting, three-quarter angle, garment hero. Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "001-editorial-image-3",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "editorial-image-3",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: flat-lay with craft-inspired props (no antiques, no real artefacts). Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "001-product-detail-1",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "product-detail-1",
+      "format": "product detail image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "Product detail image: front print detail, true-to-board colour. Plain background suitable for the product page. Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": "Replace with photos of physical samples before sale."
+    },
+    {
+      "id": "001-product-detail-2",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "product-detail-2",
+      "format": "product detail image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "Product detail image: back print detail, true-to-board colour. Plain background suitable for the product page. Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": "Replace with photos of physical samples before sale."
+    },
+    {
+      "id": "001-youtube-thumbnail",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "youtube-thumbnail",
+      "format": "YouTube thumbnail concept",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "YouTube thumbnail concept for the episode: garment silhouette and craft texture, space left for title added in edit. No fake documentary footage look. Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "001-social-carousel",
+      "expedition_id": "001",
+      "collection_slug": "clay-and-fire",
+      "deliverable": "social-carousel",
+      "format": "social carousel (5 frames)",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/clay-and-fire/design-board.png"
+      ],
+      "prompt_draft": "5-frame carousel: 1 cover, 2 front print, 3 back print, 4 craft texture, 5 how expedition funding works (text added in edit). Collection: CLAY & FIRE. Theme: ceramics and porcelain — kilns, blue-and-white painting, workshop textures. Reference: the uploaded CLAY & FIRE garment design board.",
+      "fidelity_instructions": "Use the uploaded clay-and-fire garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "002-homepage-trailer",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "homepage-trailer",
+      "format": "homepage hero trailer (rotates per collection)",
+      "media_type": "video",
+      "duration_seconds": 30,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "Homepage hero trailer: the garment worn in a calm, cinematic setting, intercut with abstract, non-identifiable craft textures. No real people presented as artisans; no model-generated text overlays (titles added in edit). Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "002-collection-trailer-15s",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "collection-trailer-15s",
+      "format": "collection trailer",
+      "media_type": "video",
+      "duration_seconds": 15,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "15-second collection trailer: model wearing the garment walks through a minimal set evoking the craft; slow push-ins on front print, then a turn to reveal the back print. Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "002-vertical-clip-1",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "vertical-clip-1",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: front print close-up with slow parallax. Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "002-vertical-clip-2",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "vertical-clip-2",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: 360° turn showing front and back placement. Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "002-vertical-clip-3",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "vertical-clip-3",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: texture macro of the craft material dissolving into the garment print. Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "002-editorial-image-1",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "editorial-image-1",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: full-look editorial, neutral backdrop, natural light. Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "002-editorial-image-2",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "editorial-image-2",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: street setting, three-quarter angle, garment hero. Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "002-editorial-image-3",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "editorial-image-3",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: flat-lay with craft-inspired props (no antiques, no real artefacts). Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "002-product-detail-1",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "product-detail-1",
+      "format": "product detail image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "Product detail image: front print detail, true-to-board colour. Plain background suitable for the product page. Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": "Replace with photos of physical samples before sale."
+    },
+    {
+      "id": "002-product-detail-2",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "product-detail-2",
+      "format": "product detail image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "Product detail image: back print detail, true-to-board colour. Plain background suitable for the product page. Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": "Replace with photos of physical samples before sale."
+    },
+    {
+      "id": "002-youtube-thumbnail",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "youtube-thumbnail",
+      "format": "YouTube thumbnail concept",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "YouTube thumbnail concept for the episode: garment silhouette and craft texture, space left for title added in edit. No fake documentary footage look. Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "002-social-carousel",
+      "expedition_id": "002",
+      "collection_slug": "mended-history",
+      "deliverable": "social-carousel",
+      "format": "social carousel (5 frames)",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/mended-history/design-board.png"
+      ],
+      "prompt_draft": "5-frame carousel: 1 cover, 2 front print, 3 back print, 4 craft texture, 5 how expedition funding works (text added in edit). Collection: MENDED HISTORY. Theme: Sashiko running-stitch and Boro mending — indigo cloth, repair, layered patches. Reference: the uploaded MENDED HISTORY garment design board.",
+      "fidelity_instructions": "Use the uploaded mended-history garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "003-homepage-trailer",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "homepage-trailer",
+      "format": "homepage hero trailer (rotates per collection)",
+      "media_type": "video",
+      "duration_seconds": 30,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "Homepage hero trailer: the garment worn in a calm, cinematic setting, intercut with abstract, non-identifiable craft textures. No real people presented as artisans; no model-generated text overlays (titles added in edit). Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "003-collection-trailer-15s",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "collection-trailer-15s",
+      "format": "collection trailer",
+      "media_type": "video",
+      "duration_seconds": 15,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "15-second collection trailer: model wearing the garment walks through a minimal set evoking the craft; slow push-ins on front print, then a turn to reveal the back print. Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "003-vertical-clip-1",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "vertical-clip-1",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: front print close-up with slow parallax. Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "003-vertical-clip-2",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "vertical-clip-2",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: 360° turn showing front and back placement. Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "003-vertical-clip-3",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "vertical-clip-3",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: texture macro of the craft material dissolving into the garment print. Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "003-editorial-image-1",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "editorial-image-1",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: full-look editorial, neutral backdrop, natural light. Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "003-editorial-image-2",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "editorial-image-2",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: street setting, three-quarter angle, garment hero. Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "003-editorial-image-3",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "editorial-image-3",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: flat-lay with craft-inspired props (no antiques, no real artefacts). Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "003-product-detail-1",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "product-detail-1",
+      "format": "product detail image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "Product detail image: front print detail, true-to-board colour. Plain background suitable for the product page. Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": "Replace with photos of physical samples before sale."
+    },
+    {
+      "id": "003-product-detail-2",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "product-detail-2",
+      "format": "product detail image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "Product detail image: back print detail, true-to-board colour. Plain background suitable for the product page. Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": "Replace with photos of physical samples before sale."
+    },
+    {
+      "id": "003-youtube-thumbnail",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "youtube-thumbnail",
+      "format": "YouTube thumbnail concept",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "YouTube thumbnail concept for the episode: garment silhouette and craft texture, space left for title added in edit. No fake documentary footage look. Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "003-social-carousel",
+      "expedition_id": "003",
+      "collection_slug": "hand-pulled-heritage",
+      "deliverable": "social-carousel",
+      "format": "social carousel (5 frames)",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/hand-pulled-heritage/design-board.png"
+      ],
+      "prompt_draft": "5-frame carousel: 1 cover, 2 front print, 3 back print, 4 craft texture, 5 how expedition funding works (text added in edit). Collection: HAND-PULLED NOODLES. Theme: hand-pulled noodle craft — flour, dough stretching, steam, bowls. Reference: the uploaded HAND-PULLED NOODLES garment design board.",
+      "fidelity_instructions": "Use the uploaded hand-pulled-heritage garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "004-homepage-trailer",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "homepage-trailer",
+      "format": "homepage hero trailer (rotates per collection)",
+      "media_type": "video",
+      "duration_seconds": 30,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "Homepage hero trailer: the garment worn in a calm, cinematic setting, intercut with abstract, non-identifiable craft textures. No real people presented as artisans; no model-generated text overlays (titles added in edit). Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "004-collection-trailer-15s",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "collection-trailer-15s",
+      "format": "collection trailer",
+      "media_type": "video",
+      "duration_seconds": 15,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "15-second collection trailer: model wearing the garment walks through a minimal set evoking the craft; slow push-ins on front print, then a turn to reveal the back print. Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "004-vertical-clip-1",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "vertical-clip-1",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: front print close-up with slow parallax. Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "004-vertical-clip-2",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "vertical-clip-2",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: 360° turn showing front and back placement. Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "004-vertical-clip-3",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "vertical-clip-3",
+      "format": "vertical social clip",
+      "media_type": "video",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "Vertical clip: texture macro of the craft material dissolving into the garment print. Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "004-editorial-image-1",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "editorial-image-1",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: full-look editorial, neutral backdrop, natural light. Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "004-editorial-image-2",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "editorial-image-2",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: street setting, three-quarter angle, garment hero. Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "004-editorial-image-3",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "editorial-image-3",
+      "format": "editorial image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "Editorial still: flat-lay with craft-inspired props (no antiques, no real artefacts). Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "004-product-detail-1",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "product-detail-1",
+      "format": "product detail image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "Product detail image: front print detail, true-to-board colour. Plain background suitable for the product page. Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": "Replace with photos of physical samples before sale."
+    },
+    {
+      "id": "004-product-detail-2",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "product-detail-2",
+      "format": "product detail image",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "Product detail image: back print detail, true-to-board colour. Plain background suitable for the product page. Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": "Replace with photos of physical samples before sale."
+    },
+    {
+      "id": "004-youtube-thumbnail",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "youtube-thumbnail",
+      "format": "YouTube thumbnail concept",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "YouTube thumbnail concept for the episode: garment silhouette and craft texture, space left for title added in edit. No fake documentary footage look. Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    },
+    {
+      "id": "004-social-carousel",
+      "expedition_id": "004",
+      "collection_slug": "woven-memory",
+      "deliverable": "social-carousel",
+      "format": "social carousel (5 frames)",
+      "media_type": "image",
+      "duration_seconds": null,
+      "aspect_ratio": "4:5",
+      "reference_images": [
+        "assets/references/woven-memory/design-board.png"
+      ],
+      "prompt_draft": "5-frame carousel: 1 cover, 2 front print, 3 back print, 4 craft texture, 5 how expedition funding works (text added in edit). Collection: WOVEN MEMORY. Theme: handwoven rug traditions — wool, looms, knots, natural dyes (remote/diaspora framing only). Reference: the uploaded WOVEN MEMORY garment design board.",
+      "fidelity_instructions": "Use the uploaded woven-memory garment design board as the primary image reference. Preserve exactly: all typography (letterforms, spelling, size, kerning), the print artwork, garment colour, print placement and scale, and which artwork is on the front vs. the back. Do not invent new text, logos or graphics. Do not alter or translate any script.",
+      "required_label": "AI-generated concept — not documentary footage",
+      "estimated_credits": null,
+      "status": "blocked: design boards not uploaded; 0 credits",
+      "notes": ""
+    }
+  ]
+}

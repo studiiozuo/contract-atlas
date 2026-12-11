@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://roh.example/schemas/approval.schema.json",
+  "title": "ROH approval request",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "title",
+    "payload",
+    "status",
+    "requested_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "type": {
+      "enum": [
+        "creative_spend",
+        "website_publication",
+        "product_publication",
+        "supplier_outreach",
+        "production_expense",
+        "travel_expense",
+        "public_statement",
+        "milestone_transition"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object",
+      "description": "exact thing being approved (amount, recipient, page, asset ids); changes need a new approval"
+    },
+    "amount_minor": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expedition_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{3}$"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "expired"
+      ]
+    },
+    "requested_by": {
+      "type": "string",
+      "description": "user id or agent key"
+    },
+    "task_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "decided_by": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "decided_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "decision_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "approved",
+              "rejected"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "decided_by",
+          "decided_at"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://roh.example/schemas/expedition.schema.json",
+  "title": "ROH expedition (public PHP/REST shape)",
+  "description": "Shape returned by roh_get_expedition() and GET /roh/v1/expeditions/{id}; see docs/CONTRACT.md.",
+  "type": "object",
+  "required": [
+    "id",
+    "slug",
+    "number",
+    "title",
+    "country",
+    "status",
+    "allocation_pct",
+    "budget_target",
+    "currency",
+    "travel_authorized"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^\\d{3}$"
+    },
+    "post_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "slug": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string",
+      "pattern": "^\\d{3}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "original_apparel_title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "country": {
+      "type": "string"
+    },
+    "continent": {
+      "type": "string"
+    },
+    "region_label": {
+      "type": "string"
+    },
+    "lat": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "lng": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "location_status": {
+      "type": "string",
+      "default": "provisional"
+    },
+    "craft_category": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "research",
+        "upcoming",
+        "active",
+        "production",
+        "completed",
+        "paused",
+        "cancelled"
+      ]
+    },
+    "palette": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+      }
+    },
+    "documentary_premise": {
+      "type": "string"
+    },
+    "heritage_overview": {
+      "type": "string"
+    },
+    "potential_products": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourcing_plan": {
+      "type": "string"
+    },
+    "risk_level": {
+      "enum": [
+        "standard",
+        "elevated",
+        "high"
+      ]
+    },
+    "risk_notes": {
+      "type": "string"
+    },
+    "travel_authorized": {
+      "type": "boolean",
+      "description": "always false until owner approval"
+    },
+    "documentary_available": {
+      "type": "boolean"
+    },
+    "episode_id": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ]
+    },
+    "collection_slug": {
+      "type": "string"
+    },
+    "allocation_pct": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "basis points, 7000 = 70%"
+    },
+    "budget_target": {
+      "type": "integer",
+      "description": "integer minor units (cents)"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "url": {
+      "type": "string"
+    },
+    "funding": {
+      "type": "object",
+      "description": "optional public funding summary (roh_get_funding_summary shape)"
+    }
+  }
+}
