@@ -1,3 +1,4 @@
+import { realSetAside, submitVia, whoCanBid } from "@/lib/bid-guide";
 import { describe, expect, it } from "vitest";
 import { contactsOf, everydaySupply, statedValueIn } from "@/lib/feed-view";
 
@@ -55,5 +56,15 @@ describe("everydaySupply", () => {
     expect(everydaySupply({ psc: "7510", title: "Office supplies (Secret clearance required)" })).toBe(false);
     expect(everydaySupply({ psc: "8470", title: "Body armor plates" })).toBe(false);
     expect(everydaySupply({ psc: "7510", title: "Office supplies", restricted: true })).toBe(false);
+  });
+});
+
+describe("set-aside helpers", () => {
+  it("treats SAM.gov's 'No Set aside used' as none", () => {
+    expect(realSetAside("No Set aside used")).toBeUndefined();
+    expect(realSetAside("Small Business Set Aside - Total")).toBe("Small Business Set Aside - Total");
+    expect(whoCanBid(realSetAside("No Set aside used"))).toMatch(/Any registered business/);
+    expect(whoCanBid("Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)")).toMatch(/service-disabled/);
+    expect(submitVia({ agency: "Defense Logistics Agency" })).toMatch(/DIBBS/);
   });
 });

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { submitVia, whoCanBid } from "@/lib/bid-guide";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import type { AwardRecord } from "@/lib/types";
@@ -289,6 +290,10 @@ export function FeedClient(props: {
                       {i.restricted && <Badge tone="neg">Restricted: no AI</Badge>}
                     </div>
                     <div className="mt-2 text-[12.5px] text-muted">{[i.sector ? SECTORS[i.sector] : undefined, i.place].filter(Boolean).join(" · ")}</div>
+                    <div className="mt-2 grid gap-0.5 text-[12.5px]">
+                      <div><span className="text-muted">Who can bid: </span>{whoCanBid(i.setAside)}</div>
+                      <div><span className="text-muted">How to submit: </span>{submitVia(i)}</div>
+                    </div>
                     {contact && (
                       <div className="mt-2.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-md bg-panel-2 px-3 py-2 text-[13px]" title={contact.note}>
                         <span className="text-[10px] font-semibold uppercase tracking-wide text-muted">Contact</span>
@@ -350,6 +355,7 @@ export function FeedClient(props: {
                           Past awards: USAspending ↗
                         </a>
                       )}
+                      <Link href="/how-to-bid" className="font-medium text-accent hover:underline">How to bid</Link>
                       {i.solNumber && <span className="hidden truncate text-[11px] text-muted md:inline">#{i.solNumber}</span>}
                     </div>
                     {isTracked ? (

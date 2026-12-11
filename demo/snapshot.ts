@@ -3,6 +3,7 @@
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { normalizeSamNotice, isDefense, type SamNotice } from "@/lib/sources/sam";
 import { searchAwards } from "@/lib/sources/usaspending";
+import { realSetAside, submitVia, whoCanBid } from "@/lib/bid-guide";
 import { contactsOf, everydaySupply, groupOf, kindOf, prettyAgency, sectorOf, sizeOf, statedValueIn } from "@/lib/feed-view";
 
 const [out, ...files] = process.argv.slice(2);
@@ -37,7 +38,7 @@ const items = notices.flatMap((n) => {
     dept: path[0] ? prettyAgency(path[0]) : "Unknown agency",
     sub: path[1] && path[1] !== path[0] ? prettyAgency(path[1]) : undefined,
     office: path.length > 1 ? prettyAgency(path[path.length - 1]) : undefined,
-    group: "Solicitation", setAside: n.typeOfSetAsideDescription ?? n.typeOfSetAside ?? undefined,
+    group: "Solicitation", setAside: realSetAside(n.typeOfSetAsideDescription ?? n.typeOfSetAside),
     naics: n.naicsCode, sector: sectorOf(n.naicsCode), psc: n.classificationCode, kind: kindOf(n.classificationCode),
     size: size.size, sizeWhy: size.why, source: defense ? "defense" : "federal",
     value,
@@ -46,6 +47,8 @@ const items = notices.flatMap((n) => {
     place: [n.placeOfPerformance?.city?.name, n.placeOfPerformance?.state?.code].filter(Boolean).join(", ") || undefined,
     url: `https://sam.gov/opp/${n.noticeId}/view`,
     contacts: contactsOf(n.pointOfContact),
+    whoCanBid: whoCanBid(realSetAside(n.typeOfSetAsideDescription ?? n.typeOfSetAside)),
+    submitVia: submitVia({ agency: (defense && path[1] ? path[1] : path[0]) ?? "", dept: path[0] }),
   }];
 });
 

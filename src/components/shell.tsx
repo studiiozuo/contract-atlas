@@ -7,6 +7,7 @@ import { cn } from "./ui";
 
 export const NAV = [
   ["/feed", "Live Feed"],
+  ["/how-to-bid", "How to Bid"],
   ["/command", "Command Center"],
   ["/radar", "Opportunity Radar"],
   ["/federal", "Federal Contracts"],

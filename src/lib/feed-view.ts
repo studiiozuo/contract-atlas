@@ -411,7 +411,7 @@ export const SUPPLY_GROUPS: Record<string, string> = {
 const EXCLUDED_PSC = new Set(["8470", "8475", "6505", "6508"]); // body armor, specialized flight clothing, drugs and biologicals
 
 /** Title words that point to sensitive or controlled work. */
-const SENSITIVE = /classif|top secret|\bsecret\b|clearance|\bitar\b|export[- ]control|\bcui\b|controlled unclass|noforn|\bjcp\b|joint certification|weapon|ammunition|\bammo\b|munition|explosive|missile|ordnance|\barmor|armour|crypt|tactical|lethal|firearm|rifle|pistol|warhead|nuclear|radioactive|biolog|pathogen|surveillance|intelligence/i;
+const SENSITIVE = /classif|top secret|\bsecret\b|clearance|\bitar\b|export[- ]control|\bcui\b|controlled unclass|noforn|\bjcp\b|joint certification|weapon|ammunition|\bammo\b|munition|explosive|missile|ordnance|\barmor|armour|crypt|tactical|lethal|firearm|rifle|pistol|warhead|nuclear|radioactive|biolog|pathogen|surveillance|intelligence|battle|combat/i;
 
 export function everydaySupply(i: { psc?: string; title: string; restricted?: boolean }): boolean {
   const psc = (i.psc ?? "").toUpperCase();

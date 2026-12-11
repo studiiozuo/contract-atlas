@@ -1,3 +1,4 @@
+import { realSetAside } from "@/lib/bid-guide";
 import { after } from "next/server";
 import { db } from "@/lib/db";
 import { fillBenchmarks, readBenchmarks, type Benchmark } from "@/lib/sources/benchmarks";
@@ -74,7 +75,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rec
       sub: path[1] && path[1] !== path[0] ? prettyAgency(path[1]) : undefined,
       office: path.length > 1 ? prettyAgency(path[path.length - 1]) : undefined,
       group: groupOf(n),
-      setAside: n.typeOfSetAsideDescription ?? n.typeOfSetAside ?? undefined,
+      setAside: realSetAside(n.typeOfSetAsideDescription ?? n.typeOfSetAside),
       naics: n.naicsCode,
       sector: sectorOf(n.naicsCode),
       psc: n.classificationCode,
