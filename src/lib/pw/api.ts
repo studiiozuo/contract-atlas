@@ -18,8 +18,11 @@ export function requirePerm(a: Actor, p: Permission) {
 }
 export function jsonError(e: unknown) {
   if (e instanceof Forbidden) return NextResponse.json({ error: e.message }, { status: 403 });
+  if (e && typeof e === "object" && "issues" in e) return NextResponse.json({ error: `Invalid request: ${JSON.stringify((e as { issues: unknown }).issues)}` }, { status: 400 });
   const msg = e instanceof Error ? e.message : "Server error";
-  const zod = e && typeof e === "object" && "issues" in e;
-  if (!zod) console.error("[workforce api]", e);
-  return NextResponse.json({ error: zod ? `Invalid request: ${JSON.stringify((e as { issues: unknown }).issues)}` : msg }, { status: zod ? 400 : 500 });
+  // Storage/transport failures ([pw] …, network) are server errors; everything else thrown by the engine is a
+  // business-rule rejection (not found, compliance gate, not approved, cap reached…) → 422.
+  const server = !(e instanceof Error) || msg.startsWith("[pw]") || /ECONN|fetch failed|ENOENT|EACCES/.test(msg);
+  if (server) console.error("[workforce api]", e);
+  return NextResponse.json({ error: msg }, { status: server ? 500 : 422 });
 }

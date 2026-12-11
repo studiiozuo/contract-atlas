@@ -7,6 +7,16 @@ async function api(page: Page, action: string, input: Record<string, unknown> = 
   return j.result;
 }
 
+/** Dismiss the promotion / HQ-upgrade celebration if it is showing (tap anywhere, as a user would). */
+async function dismissCelebration(page: Page) {
+  const overlay = page.getByText("Tap anywhere to continue");
+  const shown = await overlay.waitFor({ state: "visible", timeout: 6000 }).then(() => true, () => false);
+  if (shown) {
+    await overlay.click();
+    await expect(overlay).toBeHidden();
+  }
+}
+
 test.describe.configure({ mode: "serial" });
 
 test("demo environment loads through the real engine", async ({ page }) => {
@@ -30,16 +40,16 @@ test("all 16 sections render", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("approval workflow: approving a final delivery moves the project to delivered", async ({ page }) => {
-  const res = await page.request.get("/api/workforce/stream?once=1");
-  expect(res.ok()).toBeTruthy();
-  const before = (await res.json()).pendingApprovals as number;
+test("approval workflow: approving in the Approval Center decides the request", async ({ page }) => {
+  const before = (await (await page.request.get("/api/workforce/stream?once=1")).json()).pendingApprovals as number;
   expect(before).toBeGreaterThan(0);
-  // Decide through the API the UI uses, then confirm the queue shrank.
   await page.goto("/workforce/approvals");
   await expect(page.getByText(/final delivery/i).first()).toBeVisible();
-  const list = await page.request.post("/api/workforce/actions", { data: { action: "live_readiness" } });
-  expect(list.ok()).toBeTruthy();
+  await dismissCelebration(page);
+  await page.getByRole("button", { name: "Approve", exact: true }).first().click();
+  await expect.poll(async () => (await (await page.request.get("/api/workforce/stream?once=1")).json()).pendingApprovals as number, { timeout: 20_000 }).toBeLessThan(before);
+  await page.reload();
+  await expect(page.getByText(/Decision history/i)).toBeVisible();
 });
 
 test("compliance gate: blocked listing cannot be cleared or drafted", async ({ page }) => {
@@ -49,7 +59,7 @@ test("compliance gate: blocked listing cannot be cleared or drafted", async ({ p
   const j = await r.json();
   expect(j.result.opportunity.complianceStatus).toBe("blocked");
   const d = await page.request.post("/api/workforce/actions", { data: { action: "draft_proposal", input: { id: j.result.opportunity.id } } });
-  expect(d.status()).toBe(500);
+  expect(d.status()).toBe(422);
   expect((await d.json()).error).toMatch(/Compliance status is blocked/);
   const o = await page.request.post("/api/workforce/actions", { data: { action: "compliance_override", input: { id: j.result.opportunity.id, status: "cleared", note: "trying to clear" } } });
   expect((await o.json()).error).toMatch(/cannot be cleared/);

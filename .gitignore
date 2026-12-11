@@ -10,3 +10,5 @@ coverage
 .vercel
 demo/out
 .data-e2e
+/test-results
+/playwright-report

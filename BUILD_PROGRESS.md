@@ -5,9 +5,10 @@ browser session; anything else is listed as partial or remaining._
 
 ## Current phase
 
-Phases 1–5 implemented as a functional MVP; **Phase 6 (production readiness) in progress** — automated tests pass,
-deployment documented; live third-party credentials (xAI, Stripe, Supabase, Redis) have not been exercised from
-this build environment (see Integration limitations).
+Phases 1–5 implemented as a functional MVP, and all 16 sections plus the storefront and portal are integrated.
+**Phase 6 (production readiness) is in progress.** Unit, migration and browser end-to-end tests pass, and deployment
+is documented. Live third-party credentials (xAI, Stripe, Supabase, Redis) have not been exercised from this build
+environment (see Integration limitations).
 
 ## Completed features
 
@@ -35,7 +36,25 @@ this build environment (see Integration limitations).
 | Demonstration environment driving the real engine with labelled simulated output | Done | flow tests + browser |
 | UI: workforce shell, realtime SSE, notifications, celebrations, CEO Command Center | Done | browser screenshots |
 
-_The page-level table below is completed after UI integration._
+### Pages
+
+Every page reads the store through `src/lib/pw/views.ts` and writes only through `POST /api/workforce/actions`.
+Every route below returns 200 with an `h1` in `e2e/workforce.spec.ts`. HQ, Approvals, Revenue, Radar and Store were
+also checked in screenshots at 1440 px and 390 px with no console errors.
+
+| Route | What works | Verified by |
+|---|---|---|
+| `/workforce` CEO Command Center | KPIs (verified vs pending vs forecast), queue, approvals, agent states, revenue chart | e2e + screenshot |
+| `/workforce/radar` | Manual import, score breakdown, compliance gate/override (blocked cannot be cleared), draft proposal | e2e (compliance) |
+| `/workforce/hq` | Isometric 2D floor driven by agent state, pan/zoom, agent drawer, HQ level and milestones, optional 3D (beta) | screenshots desktop + mobile |
+| `/workforce/agents`, `/agents/[id]` | Roster, pause/activate requests, custom agents, permission-change requests, XP history | e2e render |
+| `/workforce/fiverr`, `/upwork`, `/direct` | Manual import, 12-stage Upwork pipeline with gates, proposals marked submitted by the operator, contracts | e2e render + engine tests |
+| `/workforce/projects`, `/production`, `/quality` | Project advance, 16-step pipeline, QA scores and revisions | e2e render + flow tests |
+| `/workforce/approvals` | Approve / request changes / reject with side effects and decision history | e2e (approval workflow) |
+| `/workforce/revenue` | Revenue classes, payments/refunds/expenses, attribution, FORECAST-labelled simulator | e2e render + engine tests |
+| `/workforce/training`, `/achievements` | Prompt revisions (validated, test run, deployment approval), badges, promotion replay | e2e render + engine tests |
+| `/workforce/integrations`, `/settings` | Status/test per integration, encrypted secrets, modes, caps, live readiness, enable/disable live | e2e (live gate) |
+| `/store`, `/portal/[token]` | Packages, quote/Stripe checkout, consent required, token-isolated portal, messages, revisions | e2e (storefront → portal) |
 
 ## Remaining tasks
 
@@ -53,6 +72,9 @@ _The page-level table below is completed after UI integration._
 
 - The local JSON driver serialises writes within one process; running the dev server and `pw:worker` against the
   same `.data` directory can race. Use Supabase when running more than one process.
+- `RevenueChart` plots USD only. Count series (e.g. tasks per day) are shown as bars or tables instead.
+- On the HQ floor, status bubbles of agents at neighbouring desks can overlap at 100 % zoom. Zooming in separates them.
+- The repository has no lint script or ESLint config, so lint is not part of the checks below.
 - The SSE stream polls the store every 2.5 s per open tab; with Supabase, Realtime channels would be cheaper.
 
 ## Integration limitations
@@ -68,4 +90,13 @@ _The page-level table below is completed after UI integration._
 
 ## Test results
 
-_Filled in at the end of the build._
+Run on 2026-12-11 in the build container:
+
+| Check | Command | Result |
+|---|---|---|
+| Unit, flow and migration tests (Atlas + PixelSpun) | `npx vitest run` | 5 files, **74 passed** |
+| Postgres migration on PGlite | part of the above (`tests/pw-migration.test.ts`) | passed |
+| Typecheck | `npx tsc --noEmit` | clean |
+| Production build | `npm run build` | succeeds; all workforce, store, portal and Atlas routes compiled |
+| Browser end-to-end (desktop Chromium + Pixel 7) | `npm run test:e2e` | **9 passed**: demo seed, 16 sections, approval workflow, compliance gate, emergency stop, live gate, storefront → portal, mobile overflow (×2) |
+| Railway worker | `npm run pw:worker` (smoke run, local driver) | starts, polls, processes jobs |
