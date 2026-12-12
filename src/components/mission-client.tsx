@@ -187,7 +187,7 @@ function Overview({ s, score, comp, pricing, busy, act, approvals }: { s: Missio
 // ---------------------------------------------------------------- Documents, line items, incumbents
 function Documents() {
   return (
-    <Card title="Solicitation documents" dense>
+    <Card title="Solicitation documents" dense action={<a href={`/how-to-bid?notice=${BEAUMONT.noticeId}`} className="text-[13px] text-accent hover:underline">Step-by-step from the PDF →</a>}>
       <div className="divide-y divide-line/70 text-[14px]">
         {BEAUMONT.documents.map((d) => <div key={d.name} className="px-4 py-3"><a href={d.url} target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">{d.name} ↗</a><div className="text-[12.5px] text-muted">{d.file ? `${d.file} · ` : ""}retrieved {d.retrieved}. {d.note}</div></div>)}
         <div className="px-4 py-3 text-[13.5px]"><b>Amendments:</b> {BEAUMONT.amendments.note}</div>

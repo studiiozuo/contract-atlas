@@ -355,7 +355,7 @@ export function FeedClient(props: {
                           Past awards: USAspending ↗
                         </a>
                       )}
-                      <Link href="/how-to-bid" className="font-medium text-accent hover:underline">How to bid</Link>
+                      <Link href={/^[0-9a-f]{32}$/i.test(i.id) ? `/how-to-bid?notice=${i.id}` : "/how-to-bid"} className="font-medium text-accent hover:underline">How to bid</Link>
                       {i.solNumber && <span className="hidden truncate text-[11px] text-muted md:inline">#{i.solNumber}</span>}
                     </div>
                     {isTracked ? (

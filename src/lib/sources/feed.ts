@@ -52,6 +52,7 @@ function slim(n: SamNotice): SamNotice {
     typeOfSetAsideDescription: n.typeOfSetAsideDescription,
     description: n.description,
     uiLink: n.uiLink,
+    resourceLinks: n.resourceLinks?.length ? n.resourceLinks : undefined,
     placeOfPerformance: n.placeOfPerformance,
     award: n.award,
     pointOfContact: n.pointOfContact?.map((c) => ({ type: c.type, fullName: c.fullName, title: c.title, email: c.email, phone: c.phone })),

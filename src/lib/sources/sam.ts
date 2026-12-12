@@ -23,6 +23,7 @@ export interface SamSearchParams {
   limit?: number;
   /** Page number (0, 1, 2…), not a record count: SAM.gov returns page `offset` of size `limit`. */
   offset?: number;
+  noticeId?: string;
 }
 
 export interface SamNotice {
@@ -70,11 +71,18 @@ export async function searchSam(p: SamSearchParams): Promise<{ total: number; no
   if (p.setAside) qs.set("typeOfSetAside", p.setAside);
   if (p.state) qs.set("state", p.state);
   if (p.title) qs.set("title", p.title);
+  if (p.noticeId) qs.set("noticeid", p.noticeId);
   const res = await fetch(`${BASE}?${qs}`, { headers: { Accept: "application/json" }, cache: "no-store" });
   if (res.status === 429) throw new Error("SAM.gov rate limit reached for this API key");
   if (!res.ok) throw new Error(`SAM.gov ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const json = (await res.json()) as { totalRecords?: number; opportunitiesData?: SamNotice[] };
   return { total: json.totalRecords ?? 0, notices: json.opportunitiesData ?? [] };
+}
+
+/** One notice by its ID (one SAM.gov request). SAM.gov limits a search to a one-year posting window. */
+export async function getSamNotice(noticeId: string): Promise<SamNotice | null> {
+  const r = await searchSam({ postedFrom: new Date(Date.now() - 364 * 86_400_000), postedTo: new Date(), noticeId, limit: 1 });
+  return r.notices.find((n) => n.noticeId === noticeId) ?? null;
 }
 
 /** The description field is a URL to a separate endpoint that also needs the API key. */
