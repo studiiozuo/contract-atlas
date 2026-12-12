@@ -1,0 +1,598 @@
+[
+ {
+  "name": "Flowers Baking Co. of Lafayette, LLC (Evangeline Maid)",
+  "type": "bread plant",
+  "website": "https://flowersfoods.com",
+  "address": "720 W. Simcoe St",
+  "city": "Lafayette",
+  "state": "LA",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "Evangeline Maid bread",
+   "Nature's Own",
+   "Wonder Bread"
+  ],
+  "fit": {
+   "rolls": "likely",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Large capacity close to Beaumont; bun production at this plant not confirmed in sources read. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://64parishes.org/white-bread-evangelist",
+   "https://www.bakingbusiness.com/directories/1316-baking-snack/listing/871-flowers-foods",
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Flowers Baking Co. of Tyler, LLC",
+  "type": "bread plant",
+  "website": "https://flowersfoods.com",
+  "address": "1200 W Erwin St",
+  "city": "Tyler",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "bread (BOP awards)"
+  ],
+  "fit": {
+   "rolls": "likely",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Address from USAspending award record only. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Fidis Solutions Group, LLC",
+  "type": "foodservice distributor",
+  "website": null,
+  "address": "3845 Cypress Creek Pkwy Ste 210",
+  "city": "Houston",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "bread products (government resale)"
+  ],
+  "fit": {
+   "rolls": "likely",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Reseller, not a baker; source bakery unknown. Search excerpt says SAM registration expired 2026-05-15 \u2014 verify active registration. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+   "https://www.govconinabox.com/explore/contractors/profile/fidis-solutions-group-llc-v91mzb",
+   "https://govtribe.com/vendors/fidis-logistics-llc-9fv77"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "BTS Global Supply, LLC",
+  "type": "foodservice distributor",
+  "website": null,
+  "address": "2617 Whitney St",
+  "city": "Houston",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "bread items",
+   "BOP national menu items"
+  ],
+  "fit": {
+   "rolls": "unknown",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Reseller; source bakery and capacity not published. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Fanar 1 Enterprise, LLC",
+  "type": "foodservice distributor",
+  "website": null,
+  "address": "5702 Spring Cypress Rd Ste 700",
+  "city": "Spring",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "bread"
+  ],
+  "fit": {
+   "rolls": "unknown",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Reseller; source bakery not published. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Houston Global Distribution LLC",
+  "type": "foodservice distributor",
+  "website": null,
+  "address": "12422 Pedder Way Dr",
+  "city": "Tomball",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "bread (one BOP award)"
+  ],
+  "fit": {
+   "rolls": "unknown",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Weak fit; bread award shows $0 obligated. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "RCH Dynamic Innovative Solutions LLC",
+  "type": "foodservice distributor",
+  "website": null,
+  "address": "1900 Reston Metro Plz Ste 600",
+  "city": "Reston",
+  "state": "VA",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "bread",
+   "kosher/halal items"
+  ],
+  "fit": {
+   "rolls": "likely",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Reseller; kosher bread specifically not confirmed \u2014 'likely' reflects kosher-item award history only. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "FromTheMill Distributing LLC",
+  "type": "foodservice distributor",
+  "website": null,
+  "address": "166 Fletcher Rd",
+  "city": "Pineville",
+  "state": "LA",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "bread"
+  ],
+  "fit": {
+   "rolls": "likely",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. No recent awards; current activity unknown. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Hill Country Dairies Inc",
+  "type": "foodservice distributor",
+  "website": "https://www.hillcountrydairies.com",
+  "address": "912 Kramer Ln",
+  "city": "Austin",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "dairy",
+   "bread (BOP)"
+  ],
+  "fit": {
+   "rolls": "likely",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Primarily dairy; bread sourcing unknown. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+   "https://squaremeals.org/Portals/8/files/NSLP/LFS/LFS Vendor Resource List Updated Nov 2024.pdf",
+   "https://govconinabox.com/explore/contractors/profile/hill-country-dairies-inc-jm5wyk"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "The New World Bakery, Inc",
+  "type": "wholesale bakery",
+  "website": null,
+  "address": "310 Edwards Dr",
+  "city": "Kyle",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": "(512) 268-3885 (BBB)",
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "artisan breads",
+   "restaurant breads"
+  ],
+  "fit": {
+   "rolls": "likely",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Has BOP bread experience but ~250 mi from Beaumont, outside stated delivery area. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+   "https://www.bbb.org/us/tx/kyle/category/bakery",
+   "https://mapquest.com/us/texas/new-world-bakery-9737407"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Klosterman Baking Co",
+  "type": "bread plant",
+  "website": "https://www.klostermanbakery.com",
+  "address": null,
+  "city": "Cincinnati (HQ)",
+  "state": "OH",
+  "lat": null,
+  "lng": null,
+  "phone": "1-877-301-1004 (distribution questions, per company page exc",
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "100% Whole Wheat Bread 24 oz",
+   "Texas Sliced Honey Wheat 32 oz",
+   "whole grain rich foodservice items",
+   "frozen bread"
+  ],
+  "fit": {
+   "rolls": "unknown",
+   "kosherParveWheat": "likely"
+  },
+  "kosherCert": "Company pages: kosher-certified products accredited by Central Kosher (Cincinnati Kosher); 24 oz 100% Whole Wheat listed Kosher. Parve status not stated.",
+  "notes": "Found through search-result excerpts; pages not opened. Candidate only for kosher loaves via frozen/distributor channel; fresh 48-hr rolls not feasible from Ohio. Check whether 'fresh' requirement permits frozen. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://www.klostermanbakery.com/",
+   "https://klostermanbakery.com/klosterman-100-whole-wheat-24-oz",
+   "https://www.klostermanbakery.com/about-us/capabilities",
+   "https://www.klostermanbakery.com/whole-grain-rich",
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Slow Dough Bread Co.",
+  "type": "wholesale bakery",
+  "website": "https://slowdoughbreadco.com",
+  "address": "9330 W. Airport Blvd",
+  "city": "Houston",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": "(713) 568-5674 (Baking Business directory)",
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "hamburger buns",
+   "artisan breads"
+  ],
+  "fit": {
+   "rolls": "likely",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Proven bun volume; whole wheat pan-baked spec and Beaumont delivery unconfirmed. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://www.bakingbusiness.com/directories/1316-baking-snack/listing/4003-slow-dough-bread-co",
+   "https://houston.culturemap.com/news/restaurants-bars/06-30-14-food-game-changer-houstons-best-bread-company-is-set-to-open-its-first-local-bakery-and-expand-to-austin",
+   "https://brandfetch.com/slowdoughbreadco.com",
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Bread Man Baking Co.",
+  "type": "wholesale bakery",
+  "website": "https://breadmanco.com",
+  "address": "305 Gellhorn Dr",
+  "city": "Houston",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "artisan breads",
+   "loaves"
+  ],
+  "fit": {
+   "rolls": "likely",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Founder Tasos Katsaounis (public press). Artisan focus; pan-baked whole wheat rolls unconfirmed. A 2021 press release gives 9127 Stella Link Rd as production address \u2014 conflicting. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://www.bakingbusiness.com/directories/1316-baking-snack/listing/4002-bread-man-baking-company",
+   "https://www.houstoniamag.com/eat-and-drink/2021/02/bread-man-bigger-space-brings-cherry-block-co-founder-to-team",
+   "https://www.click2houston.com/houston-life/2024/01/25/meet-the-houstonian-who-turned-his-hobby-into-a-booming-business",
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Kraftsmen Baking",
+  "type": "wholesale bakery",
+  "website": null,
+  "address": "2910 McKinney St",
+  "city": "Houston",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "sourdough",
+   "honey wheat loaves",
+   "rolls and buns",
+   "challah"
+  ],
+  "fit": {
+   "rolls": "likely",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Directory-only evidence (MapQuest, YellowPages). Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://phoenix.aws.mapquest.com/us/texas/kraftsmen-baking-788306846",
+   "https://www.yellowpages.com/houston-tx/mip/kraftsmen-baking-468327957",
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Bagel Shop Bakery (Bellaire)",
+  "type": "retail/institutional bakery",
+  "website": null,
+  "address": "5422 Bellaire Blvd",
+  "city": "Bellaire",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "bagels",
+   "kosher baked goods"
+  ],
+  "fit": {
+   "rolls": "unknown",
+   "kosherParveWheat": "likely"
+  },
+  "kosherCert": "Houston Kashruth Association (HKA) and Mehadrin Kashrus of Texas (MKT) \u2014 per CultureMap and Chabad Houston MKT listing (certification limited to Bellaire location).",
+  "notes": "Found through search-result excerpts; pages not opened. Only HKA-certified bakery with wholesale found near Houston; whole wheat sliced-loaf production and volume (~5,200 loaves/week) unconfirmed and probably beyond scale. Parve status of bread not stated. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://houston.culturemap.com/news/restaurants-bars/bagel-shop-bakery-kosher-certification",
+   "https://chabadhouston.com/mkt",
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Three Brothers Bakery",
+  "type": "retail/institutional bakery",
+  "website": "https://3brothersbakery.com",
+  "address": "Braeswood location (street number not confirmed)",
+  "city": "Houston",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": "713-666-2253 (Braeswood, per search excerpt)",
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "eastern European breads",
+   "rye",
+   "pastries"
+  ],
+  "fit": {
+   "rolls": "unknown",
+   "kosherParveWheat": "no"
+  },
+  "kosherCert": "Not currently certified: bakery's site states none of its locations certified Kosher as of May 8, 2019; HKA rescinded license.",
+  "notes": "Found through search-result excerpts; pages not opened. Listed for completeness; weak fit. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://3brothersbakery.com/?p=1155",
+   "https://perishablenews.com/?p=166777",
+   "https://trademarks.justia.com/owners/three-brothers-bakery-756905/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Rao's Bakery",
+  "type": "retail/institutional bakery",
+  "website": null,
+  "address": "2596 Calder Ave (also 3080 College St, 4440 Dowlen Rd; Nederland on Hwy 365)",
+  "city": "Beaumont",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "bakery/caf\u00e9 items",
+   "sandwich bread"
+  ],
+  "fit": {
+   "rolls": "unknown",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Only Beaumont-based bakery found; retail caf\u00e9 chain, almost certainly lacks volume. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://bbb.org/us/tx/beaumont/category/bakery",
+   "https://order.toasttab.com/online/raos-bakery-baptist-hospital-3080-college-street"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Performance Foodservice \u2013 Houston",
+  "type": "foodservice distributor",
+  "website": "https://performancefoodservice.com/Our-Locations/Houston",
+  "address": "1616 Farrell Rd",
+  "city": "Houston",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "broadline foodservice"
+  ],
+  "fit": {
+   "rolls": "unknown",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://performancefoodservice.com/Our-Locations/Houston",
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Gordon Food Service \u2013 Houston DC",
+  "type": "foodservice distributor",
+  "website": "https://gfs.com",
+  "address": "11303 Antoine Dr",
+  "city": "Houston",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "broadline foodservice"
+  ],
+  "fit": {
+   "rolls": "unknown",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://www.tdlr.texas.gov/TABS/Projects/TABS2027006647",
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Labatt Food Service \u2013 Houston",
+  "type": "foodservice distributor",
+  "website": null,
+  "address": "6650 Pine Vista",
+  "city": "Houston",
+  "state": "TX",
+  "lat": null,
+  "lng": null,
+  "phone": null,
+  "email": null,
+  "contactPerson": null,
+  "products": [
+   "broadline foodservice"
+  ],
+  "fit": {
+   "rolls": "unknown",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Labatt_Food_Service",
+   "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2019017953",
+   "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+  ],
+  "verifiedAt": "2026-12-12"
+ },
+ {
+  "name": "Leidenheimer Baking Company",
+  "type": "wholesale bakery",
+  "website": "https://leidenheimer.com",
+  "address": "1501 Simon Bolivar Ave",
+  "city": "New Orleans",
+  "state": "LA",
+  "lat": null,
+  "lng": null,
+  "phone": "(504) 525-1575",
+  "email": "info@leidenheimer.com",
+  "contactPerson": null,
+  "products": [
+   "French bread",
+   "po-boy loaves",
+   "rolls"
+  ],
+  "fit": {
+   "rolls": "no",
+   "kosherParveWheat": "unknown"
+  },
+  "kosherCert": null,
+  "notes": "Found through search-result excerpts; pages not opened. Listed to document coverage gap; route area excludes Texas and product (French bread) does not match spec. Direct page fetching (WebFetch/curl) was blocked by this session's network allowlist; non-USAspending facts come from WebSearch result excerpts of the listed URLs and should be re-verified on the live pages.",
+  "sources": [
+   "https://leidenheimer.com/pages/route-system-and-local-distribution-area",
+   "https://leidenheimer.com/pages/national-distribution"
+  ],
+  "verifiedAt": "2026-12-12"
+ }
+]
