@@ -1,0 +1,28 @@
+:root { --ink: #14121f; --muted: #6b6880; --line: #e7e5ef; --accent: #6d4aff; --bg: #faf9fd; --ok: #15803d; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Inter", "Segoe UI", system-ui, sans-serif; }
+.page { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 10px; letter-spacing: -0.02em; }
+h2 { font-size: 20px; margin: 34px 0 10px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--accent); font-weight: 600; }
+.muted { color: var(--muted); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 12px 0; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 4px; }
+.hint { font-weight: 400; color: var(--muted); font-size: 13px; }
+input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; }
+textarea { min-height: 90px; }
+.btn { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.check input { width: auto; margin-top: 5px; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; padding: 0; list-style: none; }
+.steps li { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #eeecf6; color: var(--muted); }
+.steps li.done { background: #dcfce7; color: var(--ok); }
+.steps li.now { background: var(--accent); color: #fff; }
+.total { font-size: 22px; font-weight: 700; }
+.frames li { margin-bottom: 8px; }
+img.preview { max-width: 100%; border-radius: 12px; margin: 10px 0; }
+video { width: 100%; border-radius: 12px; background: #000; }
+.ok { color: var(--ok); }
+.notice { background: #fff7ed; border: 1px solid #fed7aa; padding: 10px 14px; border-radius: 10px; font-size: 14px; }

@@ -126,29 +126,30 @@ class SqliteStore:
 
 
 class SupabaseStore:
+    """Document tables in Postgres: (id, created_at, updated_at, data jsonb) with generated
+    columns for the fields used in filters and reports (see the migration). Filters use
+    PostgREST JSON operators; updates go through the atomic `studio_patch` RPC."""
+
     def __init__(self, url: str, key: str, timeout: float = 20.0):
         self.base = f"{url}/rest/v1"
-        self.headers = {
-            "apikey": key,
-            "Authorization": f"Bearer {key}",
-            "Content-Type": "application/json",
-            "Prefer": "return=representation",
-        }
-        self.client = httpx.Client(timeout=timeout, headers=self.headers)
+        self.client = httpx.Client(timeout=timeout, headers={
+            "apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json",
+            "Prefer": "return=representation"})
 
     @staticmethod
-    def _filters(where: dict | None) -> dict[str, str]:
-        params: dict[str, str] = {}
+    def _filters(where: dict | None) -> list[tuple[str, str]]:
+        params: list[tuple[str, str]] = []
         for k, v in (where or {}).items():
+            col = f"data->>{k}"
             if v is None:
-                params[k] = "is.null"
+                params.append((col, "is.null"))
             elif isinstance(v, bool):
-                params[k] = f"eq.{str(v).lower()}"
+                params.append((col, f"eq.{str(v).lower()}"))
             elif isinstance(v, (list, tuple, set)):
                 inner = ",".join('"%s"' % str(x).replace('"', '\\"') for x in v)
-                params[k] = f"in.({inner})"
+                params.append((col, f"in.({inner})"))
             else:
-                params[k] = f"eq.{v}"
+                params.append((col, f"eq.{v}"))
         return params
 
     def _raise(self, r: httpx.Response, what: str) -> None:
@@ -158,26 +159,30 @@ class SupabaseStore:
     def insert(self, table: str, row: dict) -> dict:
         row = dict(row)
         row.setdefault("id", new_id())
-        r = self.client.post(f"{self.base}/{table}", content=json.dumps(row, default=str))
+        row.setdefault("created_at", now_iso())
+        row["updated_at"] = now_iso()
+        r = self.client.post(f"{self.base}/{table}", params={"select": "data"},
+                             content=json.dumps({"id": row["id"], "data": row}, default=str))
+        if r.status_code == 409:
+            raise StoreError(f"duplicate id in {table}")
         self._raise(r, f"insert {table}")
-        return r.json()[0]
+        return r.json()[0]["data"]
 
     def get(self, table: str, id: str) -> dict | None:
-        r = self.client.get(f"{self.base}/{table}", params={"id": f"eq.{id}", "select": "*"})
+        r = self.client.get(f"{self.base}/{table}", params={"id": f"eq.{id}", "select": "data"})
         self._raise(r, f"get {table}")
         data = r.json()
-        return data[0] if data else None
+        return data[0]["data"] if data else None
 
     def update(self, table: str, id: str, patch: dict) -> dict:
-        patch = dict(patch)
-        patch["updated_at"] = now_iso()
-        r = self.client.patch(f"{self.base}/{table}", params={"id": f"eq.{id}"},
-                              content=json.dumps(patch, default=str))
+        patch = {**patch, "updated_at": now_iso()}
+        r = self.client.post(f"{self.base}/rpc/studio_patch",
+                             content=json.dumps({"t": table, "rid": id, "patch": patch}, default=str))
         self._raise(r, f"update {table}")
         data = r.json()
         if not data:
             raise StoreError(f"{table}/{id} not found")
-        return data[0]
+        return data
 
     def delete(self, table: str, id: str) -> None:
         r = self.client.delete(f"{self.base}/{table}", params={"id": f"eq.{id}"})
@@ -185,13 +190,13 @@ class SupabaseStore:
 
     def list(self, table: str, where: dict | None = None, order: str = "created_at",
              desc: bool = True, limit: int | None = None) -> list[dict]:
-        params = {"select": "*", **self._filters(where),
-                  "order": f"{order}.{'desc' if desc else 'asc'}.nullslast"}
+        params = [("select", "data"), *self._filters(where),
+                  ("order", f"data->{order}.{'desc' if desc else 'asc'}.nullslast")]
         if limit:
-            params["limit"] = str(limit)
+            params.append(("limit", str(limit)))
         r = self.client.get(f"{self.base}/{table}", params=params)
         self._raise(r, f"list {table}")
-        return r.json()
+        return [x["data"] for x in r.json()]
 
 
 _store: SqliteStore | SupabaseStore | None = None
