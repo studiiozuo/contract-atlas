@@ -79,7 +79,7 @@
       </div>
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <h3 class="grotesk font-semibold text-[17px] leading-tight">${esc(p.name)}</h3>
+          <h3 class="grotesk font-semibold text-[17px] leading-tight"><a href="product.html?id=${esc(p.id)}" class="hover:text-pop" data-pdp-link>${esc(p.name)}</a></h3>
           <p class="text-sm text-muted mt-1" data-color-name>${esc(c.name)} · ${p.colors.length} colour${p.colors.length > 1 ? "s" : ""}</p>
         </div>
         <p class="grotesk font-semibold text-[17px]">${money(p.price)}</p>
@@ -149,6 +149,8 @@
   }
   function bump(sel) { if (reduced || !window.gsap) return; $$(sel).forEach((b) => gsap.fromTo(b, { scale: 1.6 }, { scale: 1, duration: 0.5, ease: "back.out(3)" })); }
   const colorOf = (p, id) => p.colors.find((c) => c.id === id) || p.colors[0];
+  // Shared with pages.js (product page, CEO Tools)
+  window.BC_SHOP = { addToBag, toggleWish, isWished: (pid) => wish.includes(pid), cardHTML, renderProducts, money, bump, toast: (m, i) => toast(m, i) };
 
   function renderBag() {
     const n = bag.reduce((s, l) => s + l.qty, 0);
@@ -157,7 +159,7 @@
     if (!bag.length) { host.innerHTML = `<div class="py-16 text-center"><p class="display text-4xl">Bag's empty.</p><p class="text-muted mt-2">The empire starts with one tee.</p><a href="shop.html" class="btn btn-lime mt-6">Shop Drop 001</a></div>`; }
     else host.innerHTML = bag.map((l, i) => { const p = byId(l.pid), c = colorOf(p, l.color); return `
       <div class="flex gap-4 py-4 border-b hairline">
-        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-surf-700"} p-1.5">${visual(p, c, "front")}</div>
+        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-1.5">${visual(p, c, "front")}</div>
         <div class="flex-1 min-w-0">
           <div class="flex justify-between gap-2"><p class="grotesk font-semibold leading-tight">${esc(p.name)}</p><p class="grotesk font-semibold">${money(p.price * l.qty)}</p></div>
           <p class="text-sm text-muted mt-1">${esc(c.name)} · ${esc(l.size)}</p>
@@ -178,7 +180,7 @@
     const host = $("[data-wish-items]"); if (!host) return;
     host.innerHTML = wish.length ? wish.map((id) => { const p = byId(id), c = p.colors[0]; return `
       <div class="flex gap-4 py-4 border-b hairline items-center">
-        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-surf-700"} p-1.5">${visual(p, c, "front")}</div>
+        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-1.5">${visual(p, c, "front")}</div>
         <div class="flex-1"><p class="grotesk font-semibold">${esc(p.name)}</p><p class="text-sm text-muted">${money(p.price)} · ${esc(p.availability)}</p></div>
         <button class="icon-btn" data-unwish="${id}" aria-label="Remove ${esc(p.name)} from saved"><svg width="18" height="18"><use href="#i-close"/></svg></button>
       </div>`; }).join("")
@@ -320,7 +322,7 @@
       const set = (sel, v) => { $(sel).textContent = v; };
       set("[data-office-status]", `> ${o.status}`); set("[data-office-slogan]", o.slogan); set("[data-office-sub]", o.sub);
       const items = o.outfit.map(byId);
-      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="shop.html" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-surf-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[13px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[13px] text-muted">${money(p.price)}</p></a>`; }).join("");
+      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="product.html?id=${p.id}" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[13px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[13px] text-muted">${money(p.price)}</p></a>`; }).join("");
       set("[data-office-total]", `${items.length} pieces · ${money(items.reduce((s, p) => s + p.price, 0))}`);
       if (!reduced && window.gsap) gsap.fromTo("[data-office-panel] > *", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "expo.out" });
     }
@@ -382,7 +384,7 @@
       $("[data-look-name]").textContent = l.name;
       $("[data-look-note]").textContent = l.note;
       $("[data-look-items]").innerHTML = l.items.map((it, i) => { const p = byId(it.id), c = colorOf(p, it.color); return `<li class="flex items-center gap-3 p-2 rounded-2xl border hairline" data-look-item="${i}">
-        <div class="w-16 h-20 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-surf-700"} p-1">${visual(p, c, "front")}</div>
+        <div class="w-16 h-20 shrink-0 rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-1">${visual(p, c, "front")}</div>
         <div class="flex-1 min-w-0"><p class="grotesk font-semibold leading-tight">${esc(p.name)}</p><p class="text-sm text-muted">${esc(c.name)} · ${esc(defaultSize(p) || p.sizes[0])}</p></div>
         <p class="grotesk font-semibold pr-2">${money(p.price)}</p></li>`; }).join("");
       $("[data-look-total]").textContent = money(l.items.reduce((s, it) => s + byId(it.id).price, 0));
@@ -455,7 +457,7 @@
   }
 
   /* ---------------- nav state ---------------- */
-  $$("[data-nav]").forEach((a) => { if ((page === "shop" && a.dataset.nav === "shop") || (page === "studio" && a.dataset.nav === "studio")) a.setAttribute("aria-current", "page"); });
+  $$("[data-nav]").forEach((a) => { if ((page === "shop" && a.dataset.nav === "shop") || (page === "studio" && a.dataset.nav === "studio") || (page === "tools" && a.dataset.nav === "tools") || (page === "product" && a.dataset.nav === "shop")) a.setAttribute("aria-current", "page"); });
   $$("[data-tab]").forEach((a) => { if (a.dataset.tab === page) a.classList.add("is-active"); });
 
   renderBag(); renderWish();

@@ -4,13 +4,13 @@
 
 This folder holds the BATHTUB CEOs build. It sits on its own inside this repository and does not touch the `contract-atlas` Next.js app.
 
-## Status: Phase One done (visual preview)
+## Status: Phase Two done (product pages + CEO Tools)
 
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Visual homepage and storefront, as a local interactive preview | ✅ Done |
-| 2 | Product pages, CEO ID card generator, outfit builder, full collection pages | ⏳ Next |
-| 3 | Custom WordPress theme and functionality plugin (WooCommerce) | ⏳ |
+| 2 | Product pages, CEO ID card generator, outfit builder, full collection pages | ✅ Done |
+| 3 | Custom WordPress theme and functionality plugin (WooCommerce) | ⏳ Next |
 | 4 | Secure mobile CEO Command Center (admin only) | ⏳ |
 | 5 | MCP integrations (Higgsfield campaign, WooCommerce, POD supplier) | 🟡 Higgsfield imagery done (founder-approved spend); WooCommerce and POD pending |
 | 6 | End-to-end testing and fixes | ⏳ |
@@ -61,7 +61,7 @@ bathtub-ceos/
 ├── src/
 │   ├── styles.css            # design tokens (@theme) + components — Tailwind v4, compiled locally
 │   ├── partials/             # header.html, footer.html  (→ header.php / footer.php in Phase 3)
-│   └── pages/                # index.html, shop.html
+│   └── pages/                # index, shop, product, tools, studio
 ├── preview/                  # BUILT static site (open via npm run serve)
 │   └── assets/
 │       ├── app.css           # compiled
@@ -71,7 +71,9 @@ bathtub-ceos/
 │           ├── data.js       # DEMO catalogue, offices, agents, looks, feed
 │           ├── mockups.js    # print ARTWORK (separate) + garment MOCKUP renderer
 │           ├── scenes.js     # vector editorial scenes (placeholders for campaign photography)
-│           └── app.js        # interactions
+│           ├── app.js        # interactions (exposes BC_SHOP bag/wishlist API)
+│           ├── studio.js     # CEO Studio brand lab
+│           └── pages.js      # product detail page, Founder ID card, outfit builder
 ├── artwork/                  # print-ready artwork per product × colourway (+ manifest.json)
 ├── woocommerce/              # drop-001-products-draft.csv (WooCommerce importer)
 ├── design-system/tokens.json # brand tokens
@@ -162,6 +164,25 @@ Founder feedback: the crown logo felt boring and the site felt too dark and edgy
 
 Everything persists in `localStorage` only. Nothing is published, priced or sent anywhere.
 
+## Phase 2: product pages and CEO Tools
+
+**Product pages** (`product.html?id=<product-id>`, optional `&color=`). Every card title, office fit and "pairs well with" card links here.
+- Large front/back gallery with thumbnails, a flip button and click-to-zoom that follows the pointer.
+- Colour (updates the URL), size, quantity, add to preview bag, save to wishlist, and a sticky add bar on mobile.
+- Status is always visible: *Pre-release · Draft*, *Supplier unconfirmed*, SKU, and a notice that the piece is not manufactured or in stock.
+- Price is labelled *planned retail · may change before approval*. Fabric targets and the size guide are labelled estimates.
+- "Pairs well with" picks the same artwork first, then pieces from the same office fit.
+- Unknown ids show a friendly not-found state.
+
+**CEO Tools** (`tools.html`; the header "CEO Tools" link and the homepage cards now open it).
+1. **Founder ID card.** Display name, company, title, office and an AI-agent count; five card colours; a 3D tilt with shine. **Download PNG** draws the card on a canvas in the browser (1200×750) using the real logo paths. Nothing is uploaded and the name is not stored.
+2. **Outfit builder.** Cycle head / top / layer slots through the drop (or leave head and layer empty) with per-piece colourways. It shows a live layered flat-lay and a running total. You can:
+   - shuffle, or match one of the eight offices;
+   - pick a size, then add the full fit to the bag (the robe and cap map to their own sizes);
+   - save up to six fits on this device.
+
+Tested with Playwright on desktop and iPhone 13: size-required guard, colour and URL sync, quantity, wishlist, related products, 404 state, PNG download, outfit stepping, office matching, save and add-fit, sticky bar and no horizontal overflow. **0 console errors.**
+
 ## Integration status (checked this session)
 
 | Service | Status | Notes |
@@ -198,6 +219,6 @@ Other checks:
 - Photos are AI-generated (Higgsfield), not a real shoot. Every photo is labelled as such in the UI. Product mockups are only photographed in each product's first colourway; other colourways fall back to the vector mockup.
 - Image-to-image mockups reproduce the artwork closely, but print files remain the source of truth (`artwork/`). Mockups are never sent to a supplier.
 - Mockups are flat vector renders, not photographic product mockups.
-- No product detail pages yet (Phase Two). Cards link to the shop grid.
+- Product pages are rendered client-side from `?id=`. The WordPress theme will serve real product URLs (`/product/<slug>/`).
 - The preview builds the catalogue in JavaScript. The WordPress theme will render it on the server for SEO and add Product structured data.
-- Size-guide measurements are placeholders until a supplier blank is chosen.
+- Size-guide measurements and fabric weights on product pages are labelled estimates until a supplier blank is chosen.
