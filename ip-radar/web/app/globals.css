@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Charcoal + radar-green theme. Data colours come from the validated palette in lib/theme.ts. */
+@theme {
+  --color-bg: #0d0f11;
+  --color-surface: #15181c;
+  --color-surface-2: #1b1f24;
+  --color-line: #262b31;
+  --color-line-2: #30363d;
+  --color-ink: #efefef;
+  --color-ink-2: #9c9c9c;
+  --color-ink-3: #6f757c;
+  --color-radar: #3ddc84;
+  --color-radar-dim: #1f6f45;
+  --color-good: #0aac23;
+  --color-warn: #fbb315;
+  --color-serious: #f18a59;
+  --color-crit: #dc3c3d;
+  --font-sans: ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { scrollbar-color: #30363d transparent; scrollbar-width: thin; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(61, 220, 132, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 220, 132, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media (forced-colors: active) {
+  .status-glyph { forced-color-adjust: none; }
+}

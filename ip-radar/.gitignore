@@ -1,0 +1,9 @@
+backend/.venv/
+backend/.env
+backend/data/
+backend/**/__pycache__/
+backend/.pytest_cache/
+web/node_modules/
+web/.next/
+web/.env.local
+web/tsconfig.tsbuildinfo

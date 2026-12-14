@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ip-radar-research": {
+      "command": "bash",
+      "args": ["-c", "cd backend && exec .venv/bin/python -m ipradar.mcp_servers research"]
+    },
+    "ip-radar-production": {
+      "command": "bash",
+      "args": ["-c", "cd backend && exec .venv/bin/python -m ipradar.mcp_servers production"]
+    }
+  }
+}
