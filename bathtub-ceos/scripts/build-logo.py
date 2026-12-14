@@ -11,8 +11,8 @@ Palette (v5, "Boardroom"): carbon tub, electric-cobalt bubble, signal-orange bea
 Everything else (2D symbols, favicon, lockups, the 3D lathe profile in
 logo3d.js) is derived from the numbers in GEOM, so every rendering matches.
 
-The wordmark is set in the theme's own type system (Unbounded + Instrument
-ExtraBold) and converted to outlines with fontTools, so the lockup SVGs
+The wordmark is set in the theme's own type system (Tub Brand = Geist Black,
+straight-sided) and converted to outlines with fontTools, so the lockup SVGs
 need no webfonts.
 
 Usage:  python3 scripts/build-logo.py      (needs: fonttools, brotli)
@@ -92,12 +92,12 @@ def glyph_run(font, text, size, x0, baseline, tracking=0.0):
 
 
 def lockup_svg(ink=INK, accent=VIOLET, mark=None):
-    unb = TTFont(FONTS / "unbounded/files/unbounded-latin-wght-normal.woff2")
-    unb = instantiateVariableFont(unb, {"wght": 800})
+    unb = TTFont(FONTS / "geist/files/geist-latin-wght-normal.woff2")
+    unb = instantiateVariableFont(unb, {"wght": 900})
     mark = mark or (ink, accent, PINK)
     # mark at 0..64, wordmark baseline on the tub's optical centre
-    d1, x = glyph_run(unb, "BATHTUB", 26, 78, 46, tracking=-0.01)
-    d2, x = glyph_run(unb, "CEOs", 26, x + 7, 46, tracking=-0.01)
+    d1, x = glyph_run(unb, "BATHTUB", 28, 78, 45, tracking=-0.02)
+    d2, x = glyph_run(unb, "CEOs", 28, x + 7, 45, tracking=-0.02)
     w = math.ceil(x + 2)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 64" role="img" aria-label="BATHTUB CEOs">'
             f'<path fill="{mark[0]}" d="{TUB}"/><path fill="{mark[1]}" d="{BUBBLE}"/><path fill="{mark[2]}" d="{BEAD}"/>'

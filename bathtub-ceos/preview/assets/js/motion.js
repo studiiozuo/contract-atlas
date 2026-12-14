@@ -187,12 +187,18 @@
     }
     // pop hint on the 3D emblem disappears after the first pop
     document.addEventListener("bc:pop", (e) => e.target.closest?.(".hero-emblem")?.classList.add("is-popped"));
-    // Wordmark letters (animated in by CSS, wave on hover)
+    // Wordmark letters: rise in on load (CSS), roll on hover, and roll once more every few seconds while idle
     $$(".wordmark").forEach((wm) => {
       let i = 0; const walker = document.createTreeWalker(wm, NodeFilter.SHOW_TEXT); const nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach((n) => { const frag = document.createDocumentFragment(); for (const c of n.textContent) { const sp = document.createElement("span"); sp.className = "wl"; sp.style.setProperty("--i", i++); sp.textContent = c; frag.append(sp); } n.replaceWith(frag); });
+      nodes.forEach((n) => { const frag = document.createDocumentFragment(); for (const c of n.textContent) { const sp = document.createElement("span"); sp.className = "wl"; sp.style.setProperty("--i", i++); const inner = document.createElement("i"); inner.textContent = c; sp.append(inner); frag.append(sp); } n.replaceWith(frag); });
     });
+    const roller = $(".site-header .wordmark, header .wordmark");
+    if (roller && !reduced) setInterval(() => {
+      if (document.hidden || roller.closest(".brand")?.matches(":hover")) return;
+      roller.classList.remove("is-roll"); void roller.offsetWidth; roller.classList.add("is-roll");
+      setTimeout(() => roller.classList.remove("is-roll"), 1400);
+    }, 7000);
     // Clip-path reveals for big imagery
     const clipIO = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); clipIO.unobserve(en.target); } }), { threshold: 0.15 });
     $$("[data-clip]").forEach((el) => clipIO.observe(el));

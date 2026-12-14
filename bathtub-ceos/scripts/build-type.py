@@ -34,6 +34,7 @@ FONTS = [
     # css family,   file stem,           source,                                                                     weight axis clamp
     ("Tub Display", "tub-display",       NM / "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2",   (400, 800), "normal"),
     ("Tub Sans",    "tub-sans",          NM / "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",           (300, 700), "normal"),
+    ("Tub Brand",   "tub-brand",         NM / "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",           (800, 900), "normal"),
     ("Tub Mono",    "tub-mono",          NM / "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2", (400, 600), "normal"),
 ]
 LICENSES = {
@@ -106,7 +107,8 @@ def main():
     faces = []
     print(f"charset: {len(chars)} code points")
     for fam, stem, src, wght, style in FONTS:
-        font, n, miss = build_font(src, wght, chars)
+        # the brand face only sets the wordmark: ASCII is plenty
+        font, n, miss = build_font(src, wght, set(range(0x20, 0x7F)) if stem == "tub-brand" else chars)
         dest = OUT / f"{stem}.woff2"
         font.save(dest)
         rng = f"{wght[0]} {wght[1]}" if wght else "400"

@@ -40,6 +40,7 @@
 
   /* Type */
   --font-display: "Tub Display", "Arial Black", system-ui, sans-serif;  /* Unbounded, cut to 300–800 */
+  --font-brand: "Tub Brand", "Arial Black", "Helvetica Neue", system-ui, sans-serif;  /* Geist Black: the wordmark only */
   --font-grotesk: "Tub Sans", system-ui, -apple-system, "Segoe UI", sans-serif; /* Geist */
   --font-sans: "Tub Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Tub Mono", ui-monospace, "SF Mono", Menlo, monospace;    /* Geist Mono */
@@ -108,11 +109,11 @@
   .ch { font-variation-settings: "wght" var(--wght, 700); transition: font-variation-settings .5s var(--ease-out-expo); }
   .ch.is-live { transition-duration: .12s; }
   /* Wordmark: Tub Display ExtraBold caps, "CEOs" in cobalt — bold and legible at 14–18px */
-  .wordmark { display: inline-flex; font: 800 16px/1 var(--font-display); font-variation-settings: "wght" 800; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
-  .wordmark em { font-style: normal; color: var(--color-pop); margin-left: .28em; text-transform: none; }
+  .wordmark { display: inline-flex; font: 900 17px/1 var(--font-brand); font-variation-settings: "wght" 900; letter-spacing: -.025em; text-transform: uppercase; white-space: nowrap; }
+  .wordmark em { font-style: normal; color: var(--color-pop); margin-left: .26em; text-transform: none; }
   .wordmark .wl { display: inline-block; }
-  @media (max-width: 359px) { .wordmark { font-size: 13.5px; } }
-  @media (min-width: 640px) { .wordmark { font-size: 18px; } }
+  @media (max-width: 359px) { .wordmark { font-size: 14.5px; } }
+  @media (min-width: 640px) { .wordmark { font-size: 20px; } }
   .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
   .grotesk { font-family: var(--font-grotesk); }
 
@@ -563,11 +564,25 @@
   @keyframes mk-tub { from { transform: translateY(18%) scaleX(.7); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes mk-rise { from { translate: 0 30%; scale: .15; opacity: 0; } 55% { opacity: 1; } to { translate: 0 0; scale: 1; opacity: 1; } }
   @keyframes mk-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8%; } }
-  /* wordmark letters (motion.js wraps them in .wl with --i) */
-  .js-motion .wordmark .wl { animation: wl-in .8s var(--ease-out-expo) both; animation-delay: calc(.35s + var(--i) * 28ms); }
-  .brand:hover .wordmark .wl { animation: wl-wave .55s var(--ease-out-expo) both; animation-delay: calc(var(--i) * 22ms); }
-  @keyframes wl-in { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes wl-wave { 0% { transform: none; } 40% { transform: translateY(-22%); } 100% { transform: none; } }
+  /* wordmark letters: motion.js wraps each in .wl > i with --i.
+     Each letter sits in a one-line mask; a text-shadow copy waits one line below,
+     so rolling up by one line swaps in an identical letter and snaps back seamlessly.
+     Letters only ever move straight up: no wave, no tilt. */
+  .wordmark .wl { display: inline-block; height: 1.12em; line-height: 1.12; overflow: hidden; vertical-align: top; margin-block: -.06em; }
+  .wordmark .wl > i { display: block; font-style: normal; text-shadow: 0 1.12em currentColor; will-change: transform; }
+  .js-motion .wordmark .wl > i { animation: wl-in .9s var(--ease-out-expo) both; animation-delay: calc(.3s + var(--i) * 45ms); }
+  .js-motion .brand:hover .wordmark .wl > i,
+  .js-motion .wordmark.is-roll .wl > i { animation: wl-roll .7s var(--ease-out-expo) both; animation-delay: calc(var(--i) * 32ms); }
+  @keyframes wl-in { from { transform: translateY(1.12em); } to { transform: none; } }
+  @keyframes wl-roll { from { transform: none; } to { transform: translateY(-1.12em); } }
+  /* CEOs: a cobalt bar swipes under it as the letters land, and again with each roll (never left on, so it doesn't read as a link) */
+  .wordmark em { position: relative; display: inline-flex; }
+  .wordmark em::after { content: ""; position: absolute; left: 0; right: .04em; bottom: -.2em; height: .13em; border-radius: 1em; background: currentColor; transform-origin: left; transform: scaleX(0); }
+  .js-motion .wordmark em::after { animation: wm-bar 1.1s cubic-bezier(.7,0,.2,1) .9s both; }
+  .js-motion .brand:hover .wordmark em::after,
+  .js-motion .wordmark.is-roll em::after { animation: wm-bar2 1.1s cubic-bezier(.7,0,.2,1) .15s both; }
+  @keyframes wm-bar  { 0% { transform: scaleX(0); transform-origin: left; } 48% { transform: scaleX(1); transform-origin: left; } 52% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+  @keyframes wm-bar2 { 0% { transform: scaleX(0); transform-origin: left; } 48% { transform: scaleX(1); transform-origin: left; } 52% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
 
   /* ---- Buttons: fill floods in from the cursor position ---- */
   .btn { position: relative; isolation: isolate; overflow: hidden; }
@@ -615,7 +630,7 @@
   .js-motion [data-clip].is-in { clip-path: inset(0 0 0 0 round 28px); transition: clip-path 1.2s var(--ease-out-expo); }
 
   @media (prefers-reduced-motion: reduce) {
-    .brand-mark *, .wordmark .wl, .curtain-mark * { animation: none !important; transition: none !important; }
+    .brand-mark *, .wordmark .wl, .wordmark .wl > i, .wordmark em::after, .curtain-mark * { animation: none !important; transition: none !important; }
     .btn::before { transition: none; }
     .js-motion [data-clip] { clip-path: none; }
   }

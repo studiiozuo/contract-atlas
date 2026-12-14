@@ -4,6 +4,7 @@
    ========================================================================== */
 @font-face { font-family: "Tub Display"; src: url("fonts/tub-display.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "Tub Sans"; src: url("fonts/tub-sans.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tub Brand"; src: url("fonts/tub-brand.woff2") format("woff2"); font-weight: 800 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Tub Mono"; src: url("fonts/tub-mono.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
 
 :root {
