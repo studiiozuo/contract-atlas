@@ -1,62 +1,140 @@
 #!/usr/bin/env python3
-"""Build the BATHTUB CEOs vector logo (circuit-bubble bathtub) from simple
-geometry, so the 2D SVGs, header symbol and 3D extrusion share exact paths.
-Outputs brand/logo/*.svg and prints path data. Requires shapely."""
-import json
+"""BATHTUB CEOs — "Rising Bubble" mark (v4, condensed abstraction).
+
+Three primitives on a 64-unit grid:
+  • the tub   — lower half of a superellipse, flat rim (the bath, the desk, the base)
+  • the bubble — one circle rising off-centre (the idea / the AI node / the CEO's head above water)
+  • the bead   — a small trailing bubble (momentum; the agent that follows)
+
+Everything else (2D symbols, favicon, lockups, the 3D lathe profile in
+logo3d.js) is derived from the numbers in GEOM, so every rendering matches.
+
+The wordmark is set in the theme's own type system (Unbounded + Instrument
+Serif Italic) and converted to outlines with fontTools, so the lockup SVGs
+need no webfonts.
+
+Usage:  python3 scripts/build-logo.py      (needs: fonttools, brotli)
+Writes: brand/logo/{mark,mark-white,mark-mono,lockup,lockup-white,geometry}.*,
+        preview/favicon.svg, and the #i-mark / #i-glyph symbols in
+        src/partials/header.html.
+"""
+import json, math, re
 from pathlib import Path
-from shapely.geometry import LineString, Point, Polygon
-from shapely.ops import unary_union
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
-W = 2.5  # circuit trace width
+FONTS = ROOT / "node_modules/@fontsource-variable"
+SERIF = ROOT / "node_modules/@fontsource/instrument-serif/files"
 
-def d_of(geom, prec=2):
-    """Polygon/MultiPolygon -> SVG path data (holes included)."""
-    polys = getattr(geom, "geoms", [geom]); out = []
-    def ring(r):
-        pts = list(r.coords)[:-1]
-        return "M" + " L".join(f"{x:.{prec}f} {y:.{prec}f}" for x, y in pts) + "Z"
-    for p in polys:
-        out.append(ring(p.exterior)); out += [ring(i) for i in p.interiors]
-    return "".join(out)
+INK, VIOLET, PINK, CREAM = "#1D1338", "#6C4DFF", "#FF5FA8", "#FFF8F1"
 
-# Tub: rounded "pill bowl" ring + two splayed feet
-def bowl(x0, x1, ytop, ybot, r_top, sag):
+GEOM = {
+    "grid": 64,
+    "tub":    {"cx": 32.0, "rim": 36.0, "a": 27.0, "b": 22.0, "n": 2.6},
+    "bubble": {"cx": 40.5, "cy": 19.0, "r": 9.5},
+    "bead":   {"cx": 23.0, "cy": 25.5, "r": 3.4},
+}
+
+
+def f(v):  # compact number
+    s = f"{v:.2f}".rstrip("0").rstrip(".")
+    return "0" if s in ("-0", "") else s
+
+
+def tub_d(g=GEOM["tub"], steps=40):
+    """Lower half of a superellipse |x/a|^n + |y/b|^n = 1, closed by the flat rim."""
+    cx, rim, a, b, n = g["cx"], g["rim"], g["a"], g["b"], g["n"]
     pts = []
-    import math
-    # top edge with rounded corners
-    for i in range(0, 91, 10):
-        a = math.radians(180 + i); pts.append((x0 + r_top + r_top * math.cos(a), ytop + r_top + r_top * math.sin(a)))
-    for i in range(0, 91, 10):
-        a = math.radians(270 + i); pts.append((x1 - r_top + r_top * math.cos(a), ytop + r_top + r_top * math.sin(a)))
-    # sagging bottom: half-ellipse-ish curve
-    cx = (x0 + x1) / 2; rx = (x1 - x0) / 2; ry = ybot - (ytop + r_top)
-    for i in range(0, 181, 6):
-        a = math.radians(i); x = cx + rx * math.cos(a); y = ytop + r_top + ry * (math.sin(a) ** 0.55)
+    for i in range(steps + 1):
+        t = math.pi * i / steps  # 0 → π  (right rim → bottom → left rim)
+        c, s = math.cos(t), math.sin(t)
+        x = cx + a * math.copysign(abs(c) ** (2 / n), c)
+        y = rim + b * abs(s) ** (2 / n)
         pts.append((x, y))
-    return Polygon(pts).buffer(0)
-tub_outer = bowl(0.8, 63.2, 33.6, 54.8, 4.6, 0)
-tub_inner = bowl(5.9, 58.1, 37.9, 50.6, 2.6, 0)
-tub = tub_outer.difference(tub_inner)
-feet = unary_union([LineString([(15.2, 53.5), (12.9, 59.3)]).buffer(1.55, cap_style=1),
-                    LineString([(48.8, 53.5), (51.1, 59.3)]).buffer(1.55, cap_style=1)]).difference(tub_inner)
-tub_all = unary_union([tub, feet.difference(Polygon([(0, 0), (64, 0), (64, 52), (0, 52)]))])
+    return "M" + " L".join(f"{f(x)} {f(y)}" for x, y in pts) + "Z"
 
-# Circuit traces (rounded corners) + nodes and floating bubbles
-def trace(pts):
-    return LineString(pts).buffer(W / 2, cap_style=2, join_style=1)
-t1 = trace([(22.1, 34.4), (22.1, 30.4), (28.6, 30.4), (28.6, 21.1), (39.1, 21.1), (39.1, 10.5)])
-t2 = trace([(38.4, 34.4), (38.4, 27.2), (44.6, 27.2)])
-nodes = unary_union([Point(39.1, 8.0).buffer(5.1), Point(46.2, 24.2).buffer(2.8)])
-circuit = unary_union([t1, t2, nodes]).difference(tub_outer)
-bubbles = unary_union([Point(*c).buffer(r) for c, r in [((27.4, 13.4), 2.2), ((19.7, 21.4), 3.8), ((12.2, 27.5), 1.75), ((50.0, 15.3), 3.0), ((53.3, 27.4), 2.2)]])
 
-P = {"tub": d_of(tub_all), "circuit": d_of(circuit), "bubbles": d_of(bubbles)}
-INK, POP = "#1D1338", "#6C4DFF"
-icon = f'<path fill="{INK}" fill-rule="evenodd" d="{P["tub"]}"/><path fill="{POP}" d="{P["circuit"]}"/><path fill="{POP}" d="{P["bubbles"]}"/>'
-out = ROOT / "brand/logo"; out.mkdir(parents=True, exist_ok=True)
-(out / "mark.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{icon}</svg>')
-(out / "mark-white.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="#fff"><path fill-rule="evenodd" d="{P["tub"]}"/><path d="{P["circuit"]}"/><path d="{P["bubbles"]}"/></g></svg>')
-(out / "lockup.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64">{icon}<text x="74" y="45" font-family="Bricolage Grotesque, Space Grotesk, sans-serif" font-weight="800" font-size="31" letter-spacing="-0.8" fill="{INK}">BATHTUB <tspan fill="{POP}">CEOs</tspan></text></svg>')
-(out / "paths.json").write_text(json.dumps(P))
-print("ok", {k: len(v) for k, v in P.items()})
+def circle_d(c):
+    x, y, r = c["cx"], c["cy"], c["r"]
+    return f"M{f(x - r)} {f(y)}a{f(r)} {f(r)} 0 1 0 {f(2 * r)} 0a{f(r)} {f(r)} 0 1 0 {f(-2 * r)} 0Z"
+
+
+TUB, BUBBLE, BEAD = tub_d(), circle_d(GEOM["bubble"]), circle_d(GEOM["bead"])
+
+
+def mark_svg(tub=INK, bubble=VIOLET, bead=PINK, size=None):
+    wh = f' width="{size}" height="{size}"' if size else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"{wh}>'
+            f'<path fill="{tub}" d="{TUB}"/><path fill="{bubble}" d="{BUBBLE}"/><path fill="{bead}" d="{BEAD}"/></svg>')
+
+
+# ---------------------------------------------------------------- wordmark → outlines
+def glyph_run(font, text, size, x0, baseline, tracking=0.0):
+    """Return (svg path d, advance) for text set in `font` at `size` px."""
+    upm = font["head"].unitsPerEm
+    cmap, gs, hmtx = font.getBestCmap(), font.getGlyphSet(), font["hmtx"]
+    k = size / upm
+    out, x = [], x0
+    for ch in text:
+        name = cmap.get(ord(ch))
+        if name is None:
+            continue
+        pen = SVGPathPen(gs)
+        gs[name].draw(TransformPen(pen, (k, 0, 0, -k, x, baseline)))
+        out.append(pen.getCommands())
+        x += hmtx[name][0] * k + tracking * size
+    return " ".join(out), x - tracking * size
+
+
+def lockup_svg(ink=INK, accent=VIOLET, mark=None):
+    unb = TTFont(FONTS / "unbounded/files/unbounded-latin-wght-normal.woff2")
+    unb = instantiateVariableFont(unb, {"wght": 560})
+    ser = TTFont(SERIF / "instrument-serif-latin-400-italic.woff2")
+    mark = mark or (ink, accent, PINK)
+    # mark at 0..64, wordmark baseline aligned to tub rim/bottom optical centre
+    d1, x = glyph_run(unb, "BATHTUB", 25, 80, 46, tracking=0.02)
+    d2, x = glyph_run(ser, "CEOs", 33, x + 9, 46)
+    w = math.ceil(x + 2)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 64" role="img" aria-label="BATHTUB CEOs">'
+            f'<path fill="{mark[0]}" d="{TUB}"/><path fill="{mark[1]}" d="{BUBBLE}"/><path fill="{mark[2]}" d="{BEAD}"/>'
+            f'<path fill="{ink}" d="{d1}"/><path fill="{accent}" d="{d2}"/></svg>')
+
+
+def main():
+    out = ROOT / "brand/logo"; out.mkdir(parents=True, exist_ok=True)
+    for old in ("paths.json",):
+        (out / old).unlink(missing_ok=True)
+    (out / "mark.svg").write_text(mark_svg())
+    (out / "mark-white.svg").write_text(mark_svg(CREAM, "#9C86FF", PINK))
+    (out / "mark-mono.svg").write_text(mark_svg(INK, INK, INK))
+    (out / "lockup.svg").write_text(lockup_svg())
+    (out / "lockup-white.svg").write_text(lockup_svg(CREAM, "#B9A8FF", (CREAM, "#9C86FF", PINK)))
+    (out / "geometry.json").write_text(json.dumps({**GEOM, "paths": {"tub": TUB, "bubble": BUBBLE, "bead": BEAD}}, indent=2))
+
+    # Favicon: cream rounded tile so it reads on dark and light browser chrome
+    fav = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="{CREAM}"/>'
+           f'<g transform="translate(6 4) scale(.8125)"><path fill="{INK}" d="{TUB}"/><path fill="{VIOLET}" d="{BUBBLE}"/><path fill="{PINK}" d="{BEAD}"/></g></svg>')
+    (ROOT / "preview/favicon.svg").write_text(fav)
+
+    # Header sprite symbols (colour mark + currentColor glyph)
+    sym = (f'<symbol id="i-mark" viewBox="0 0 64 64"><path fill="var(--mark-tub,{INK})" d="{TUB}"/>'
+           f'<path class="mark-bubble" fill="var(--mark-bubble,{VIOLET})" d="{BUBBLE}"/><path class="mark-bead" fill="var(--mark-bead,{PINK})" d="{BEAD}"/></symbol>'
+           f'<symbol id="i-glyph" viewBox="0 0 64 64"><g fill="currentColor"><path d="{TUB}"/><path d="{BUBBLE}"/><path d="{BEAD}"/></g></symbol>')
+    hdr = ROOT / "src/partials/header.html"
+    html = hdr.read_text()
+    html, n = re.subn(r'<symbol id="i-mark".*?</symbol>\s*<symbol id="i-glyph".*?</symbol>', sym, html, flags=re.S)
+    assert n == 1, "header.html: could not find the #i-mark/#i-glyph symbols"
+    hdr.write_text(html)
+
+    print("tub    ", TUB[:60], "…", len(TUB), "chars")
+    print("bubble ", BUBBLE)
+    print("bead   ", BEAD)
+    for p in sorted(out.iterdir()):
+        print(f"{p.relative_to(ROOT)}  {p.stat().st_size:,} B")
+
+
+if __name__ == "__main__":
+    main()

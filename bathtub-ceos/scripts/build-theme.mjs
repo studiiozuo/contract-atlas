@@ -37,7 +37,7 @@ write(join(theme, "header.php"), banner("src/partials/header.html") + `<!DOCTYPE
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
-<link rel="preload" href="<?php echo esc_url( BC_THEME_URI ); ?>/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?php echo esc_url( BC_THEME_URI ); ?>/assets/fonts/tub-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="<?php echo esc_url( BC_THEME_URI ); ?>/favicon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem('bc.ceo')==='1')document.documentElement.classList.add('ceo-mode')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
 <?php wp_head(); ?>

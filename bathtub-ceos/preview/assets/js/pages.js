@@ -189,7 +189,7 @@
     async function drawPNG() {
       const v = vals(); const t = v.theme;
       const cv = $("[data-id-canvas]"); const W = cv.width, H = cv.height; const g = cv.getContext("2d");
-      try { await Promise.all([document.fonts.load('800 120px "Bricolage Grotesque"'), document.fonts.load('400 24px "JetBrains Mono"')]); } catch { /* fall back to system fonts */ }
+      try { await Promise.all([document.fonts.load('600 120px "Tub Display"'), document.fonts.load('400 24px "Tub Mono"')]); } catch { /* fall back to system fonts */ }
       g.clearRect(0, 0, W, H);
       g.save(); g.beginPath(); g.roundRect(0, 0, W, H, 64); g.clip();
       const grd = g.createRadialGradient(W, 0, 40, W, 0, W * 1.15); grd.addColorStop(0, t.b); grd.addColorStop(0.6, t.a); grd.addColorStop(1, t.a);
@@ -201,7 +201,7 @@
       g.save(); g.translate(78, 70); g.scale(84 / 64, 84 / 64);
       $$("#i-glyph path").forEach((pth) => g.fill(new Path2D(pth.getAttribute("d")), pth.getAttribute("fill-rule") || "nonzero"));
       g.restore();
-      const mono = (s, x, y, align = "left", a = 1) => { g.globalAlpha = a; g.font = '400 24px "JetBrains Mono", ui-monospace, monospace'; g.textAlign = align; g.fillText(s.toUpperCase(), x, y); g.globalAlpha = 1; };
+      const mono = (s, x, y, align = "left", a = 1) => { g.globalAlpha = a; g.font = '400 24px "Tub Mono", ui-monospace, monospace'; g.textAlign = align; g.fillText(s.toUpperCase(), x, y); g.globalAlpha = 1; };
       mono("Bathtub CEOs", 182, 104); mono("Founder ID", 182, 138);
       mono(`No. ${idst.no}`, W - 78, 104, "right"); mono("Drop 001", W - 78, 138, "right");
       // Name: shrink to fit, wrap to two lines if needed
@@ -210,7 +210,7 @@
       const words = v.name.split(/\s+/);
       let lines;
       for (; size > 60; size -= 4) {
-        g.font = `800 ${size}px "Bricolage Grotesque", system-ui, sans-serif`;
+        g.font = `600 ${size}px "Tub Display", system-ui, sans-serif`;
         if (g.measureText(v.name).width <= maxW) { lines = [v.name]; break; }
         if (words.length > 1 && size <= 120) { const mid = Math.ceil(words.length / 2); const l = [words.slice(0, mid).join(" "), words.slice(mid).join(" ")]; if (l.every((s) => g.measureText(s).width <= maxW)) { lines = l; break; } }
       }

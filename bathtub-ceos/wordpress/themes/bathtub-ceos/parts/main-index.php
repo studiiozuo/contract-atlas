@@ -8,8 +8,8 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="intro" data-intro aria-hidden="true">
-  <div class="intro-logo" data-logo3d data-zoom="0.85"></div>
-  <p class="intro-word display">Bathtub <span class="text-pop">CEO</span>s</p>
+  <div class="intro-logo" data-logo3d data-zoom="0.95" data-interactive="0"></div>
+  <p class="intro-word wordmark">Bathtub<em>CEOs</em></p>
   <p class="intro-meta mono"><span>Loading HQ</span><span data-intro-num>000</span></p>
   <p class="intro-skip mono">Tap to skip</p>
 </div>
@@ -21,12 +21,12 @@ defined( 'ABSPATH' ) || exit;
     <div class="wrap relative grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-0 pt-6 sm:pt-10 lg:pt-14 pb-14 lg:min-h-[calc(100svh-100px)] items-center">
       <div class="relative z-10 order-2 lg:order-1 lg:pr-10">
         <p class="kicker mb-5" data-hero-in>Drop 001 · The Office Is Everywhere</p>
-        <h1 id="hero-title" class="display display-hero" data-hero-in>
+        <h1 id="hero-title" class="display display-hero" data-kinetic data-hero-in>
           <span class="block">Run</span>
           <span class="block">empires</span>
           <span class="block"><span class="outline-text">from</span> <span class="whitespace-nowrap"><span class="text-pop">any</span>where.</span></span>
         </h1>
-        <p class="grotesk text-xl sm:text-2xl mt-6 text-soft" data-hero-in>No office. No cubicle. No ceiling.</p>
+        <p class="lede mt-6" data-hero-in>No office. No cubicle. No ceiling.</p>
         <div class="mt-8 flex flex-wrap gap-3" data-hero-in>
           <a href="<?php echo esc_url( bc_url( 'shop', '' ) ); ?>" class="btn btn-lime">Shop Drop 001 <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
           <a href="#culture" class="btn btn-ghost">Discover CEO Culture</a>
@@ -40,7 +40,7 @@ defined( 'ABSPATH' ) || exit;
 
       <div class="relative order-1 lg:order-2" data-hero-art-wrap>
         <div class="hero-art relative aspect-[4/5] sm:aspect-square w-full max-w-[720px] ml-auto rounded-[28px] overflow-hidden border hairline" data-hero-art></div>
-        <div class="hero-emblem absolute -left-3 sm:-left-10 bottom-14 sm:bottom-20 w-28 h-28 sm:w-40 sm:h-40 pointer-events-none" data-logo3d data-bubbles="0" aria-hidden="true"></div>
+        <div class="hero-emblem absolute -left-4 sm:-left-12 bottom-12 sm:bottom-14 w-36 h-36 sm:w-56 sm:h-56" data-logo3d data-zoom="1.05" aria-hidden="true"><span class="pop-hint mono" aria-hidden="true">Tap a bubble</span></div>
         <!-- simulated activity -->
         <div class="absolute left-3 sm:-left-6 top-12 sm:top-10" aria-hidden="true">
           <div class="notif" data-notif="0"></div>

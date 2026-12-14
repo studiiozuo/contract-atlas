@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 <footer class="border-t hairline mt-24 pb-[calc(110px+env(safe-area-inset-bottom))] lg:pb-10">
   <div class="wrap pt-16 grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div>
-      <div class="flex items-center gap-3 mb-5"><svg width="44" height="44" aria-hidden="true"><use href="#i-mark"/></svg><span class="display text-2xl">BATHTUB <span class="text-pop">CEOs</span></span></div>
+      <div class="flex items-center gap-3 mb-5"><svg width="40" height="40" aria-hidden="true"><use href="#i-mark"/></svg><span class="wordmark text-[20px]">Bathtub<em>CEOs</em></span></div>
       <p class="display text-[clamp(3rem,9vw,6rem)] leading-[.85]">The office is<br><span class="text-pop">everywhere.</span></p>
       <p class="mt-5 text-muted max-w-sm">Streetwear for founders who run businesses from a phone, a fleet of AI agents and wherever they happen to be sitting.</p>
     </div>

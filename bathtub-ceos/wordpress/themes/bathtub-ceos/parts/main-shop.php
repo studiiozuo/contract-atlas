@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
       <div>
         <nav class="mono text-muted mb-6" aria-label="Breadcrumb"><a href="<?php echo esc_url( bc_url( 'home', '' ) ); ?>" class="hover:text-pop">Home</a> / <span aria-current="page">Drop 001</span></nav>
         <p class="kicker mb-3">Collection · Drop 001</p>
-        <h1 id="collection-title" class="display display-xl">The office is <span class="text-pop accent-ceo">everywhere.</span></h1>
+        <h1 id="collection-title" class="display display-xl" data-kinetic>The office is <span class="text-pop accent-ceo">everywhere.</span></h1>
       </div>
       <div class="grid gap-4">
         <p class="text-lg text-soft">Fifteen pieces for founders who left the cubicle behind. Heavyweight tees, hoodies built for long sessions, a robe for the real headquarters and a cap that says it for you.</p>

@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
     <div class="wrap pt-10 sm:pt-16 pb-8">
       <nav class="mono text-muted mb-6" aria-label="Breadcrumb"><a href="<?php echo esc_url( bc_url( 'home', '' ) ); ?>" class="hover:text-pop">Home</a> / <span aria-current="page">CEO Tools</span></nav>
       <p class="kicker mb-4">CEO Tools</p>
-      <h1 id="tools-title" class="display display-lg max-w-4xl">Get the ID. <span class="text-pop">Build the fit.</span></h1>
+      <h1 id="tools-title" class="display display-lg max-w-4xl" data-kinetic>Get the ID. <span class="text-pop accent-ceo">Build the fit.</span></h1>
       <p class="mt-5 text-lg text-soft max-w-2xl">Two quick tools for founders running it from anywhere. Everything runs in your browser — nothing you type is uploaded or stored on a server.</p>
       <div class="flex flex-wrap gap-2 mt-6"><a class="chip" href="#id-card">01 · Founder ID</a><a class="chip" href="#outfit">02 · Outfit builder</a><a class="chip" href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>">CEO Studio <span class="new-pill">New</span></a></div>
     </div>

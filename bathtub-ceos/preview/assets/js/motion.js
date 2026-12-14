@@ -101,7 +101,74 @@
       // Parallax depth on [data-depth] elements
       if (window.ScrollTrigger) $$("[data-depth]").forEach((el) => gsap.to(el, { yPercent: -(+el.dataset.depth || 10), ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }));
     };
-    if (document.readyState === "complete") go(); else addEventListener("load", go);
+    /* ---------------- Tub Type: kinetic variable weight ----------------
+       Headlines are set in Tub Display (a variable font, 300–800). Each letter's
+       weight follows the pointer (desktop) or the finger (phones) like a lens,
+       a weight wave sweeps through each headline as it arrives, and the hero
+       headline thins out as you scroll past it. Serif accents are left still. */
+    function splitChars(el) {
+      if (el.dataset.chars) return; el.dataset.chars = "1";
+      if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((n) => {
+        if (!n.textContent.trim() || n.parentElement.closest(".outline-text, .accent-ceo, .serif")) return;
+        const frag = document.createDocumentFragment();
+        for (const c of n.textContent) { if (/\s/.test(c)) frag.append(c); else { const sp = document.createElement("span"); sp.className = "ch"; sp.setAttribute("aria-hidden", "true"); sp.textContent = c; frag.append(sp); } }
+        n.replaceWith(frag);
+      });
+    }
+    function kinetic() {
+      const heads = $$("[data-kinetic], h2.display:not(.no-split)");
+      if (!heads.length) return;
+      const state = new Map();
+      heads.forEach((h) => { splitChars(h); state.set(h, { base: 600, px: -1e4, py: -1e4, chars: $$(".ch", h), on: false }); });
+      const MAX = 800, MIN = 300;
+      const paint = (h) => {
+        const st = state.get(h); const rad = Math.max(80, h.getBoundingClientRect().height * 0.5);
+        const rects = st.chars.map((c) => c.getBoundingClientRect()); // read all, then write
+        st.chars.forEach((c, i) => {
+          const r = rects[i]; const d = Math.hypot(r.left + r.width / 2 - st.px, r.top + r.height / 2 - st.py);
+          const k = Math.max(0, 1 - d / rad); const w = st.base + (MAX - st.base) * k * k * (3 - 2 * k);
+          c.style.setProperty("--wght", Math.round(Math.max(MIN, Math.min(MAX, w))));
+        });
+      };
+      let queued = new Set(), rafId = 0;
+      const schedule = (h) => { queued.add(h); if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0; queued.forEach(paint); queued = new Set(); }); };
+      const visible = new Set();
+      const io = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { visible.add(en.target); sweep(en.target); } else visible.delete(en.target); }), { threshold: 0.6 });
+      heads.forEach((h) => io.observe(h));
+      // pointer / finger lens
+      const follow = (x, y) => visible.forEach((h) => { const st = state.get(h); st.px = x; st.py = y; st.chars.forEach((c) => c.classList.add("is-live")); schedule(h); });
+      if (fine) addEventListener("pointermove", (e) => follow(e.clientX, e.clientY), { passive: true });
+      else {
+        addEventListener("touchmove", (e) => { const t = e.touches[0]; if (t) follow(t.clientX, t.clientY); }, { passive: true });
+        addEventListener("touchend", () => visible.forEach((h) => { const st = state.get(h); st.px = st.py = -1e4; st.chars.forEach((c) => c.classList.remove("is-live")); schedule(h); }), { passive: true });
+      }
+      // arrival sweep: a virtual finger glides across the headline once each time it enters
+      function sweep(h) {
+        const st = state.get(h); if (st.sweeping) return; st.sweeping = true;
+        const r = h.getBoundingClientRect(); const t0 = performance.now(); const dur = 1400;
+        st.chars.forEach((c) => c.classList.add("is-live"));
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / dur); const e = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+          const rr = h.getBoundingClientRect();
+          st.px = rr.left - 60 + (rr.width + 120) * e; st.py = rr.top + rr.height * (0.25 + 0.5 * e);
+          paint(h);
+          if (p < 1) requestAnimationFrame(step);
+          else { st.px = st.py = -1e4; st.chars.forEach((c) => c.classList.remove("is-live")); paint(h); setTimeout(() => (st.sweeping = false), 4000); }
+        };
+        setTimeout(() => requestAnimationFrame(step), h.id === "hero-title" && $("[data-intro]") ? 2300 : 500);
+        void r;
+      }
+      // hero: thin out on scroll
+      const h1 = $("#hero-title[data-kinetic]");
+      if (h1 && window.ScrollTrigger) ScrollTrigger.create({ trigger: h1, start: "top 15%", end: "bottom top", scrub: true, onUpdate: (self) => { state.get(h1).base = 600 - 280 * self.progress; schedule(h1); } });
+    }
+    // pop hint on the 3D emblem disappears after the first pop
+    document.addEventListener("bc:pop", (e) => e.target.closest?.(".hero-emblem")?.classList.add("is-popped"));
+    const boot = () => { go(); kinetic(); };
+    if (document.readyState === "complete") boot(); else addEventListener("load", boot);
 
     if (fine) {
       /* ---------------- custom cursor ---------------- */

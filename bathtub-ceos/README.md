@@ -65,7 +65,7 @@ bathtub-ceos/
 ├── preview/                  # BUILT static site (open via npm run serve)
 │   └── assets/
 │       ├── app.css           # compiled
-│       ├── fonts/            # self-hosted woff2: Bricolage Grotesque, Anton, Space Grotesk, Inter, JetBrains Mono (SIL OFL)
+│       ├── fonts/            # Tub Type woff2 (Unbounded, Instrument Serif, Geist, Geist Mono) + artwork fonts (Anton, Space Grotesk, JetBrains Mono), all SIL OFL
 │       ├── vendor/           # GSAP + ScrollTrigger
 │       └── js/
 │           ├── data.js       # DEMO catalogue, offices, agents, looks, feed
@@ -211,6 +211,26 @@ Full details are in **[wordpress/README.md](wordpress/README.md)**.
   - Mobile has no overflow.
   - No console errors from the site (the only errors are blocked gravatar avatar requests).
 - **Not deployed.** `npm run package:wp` produces upload ZIPs for when the founder approves a host.
+
+## Phase 3.5: Rising Bubble logo, Tub Type and kinetic 3D
+
+Founder feedback: the logo was still too big and busy; the site should feel more dynamic and 3D, with its own typography.
+
+- **Logo: Rising Bubble (v4).** The circuit-bubble tub is reduced to three shapes on a 64-unit grid: a superellipse tub, one rising violet bubble (the idea, the AI node, the CEO's head above water) and a small pink bead. `scripts/build-logo.py` (Python + fontTools) generates every file from one set of numbers: `brand/logo/{mark,mark-white,mark-mono,lockup,lockup-white}.svg`, `geometry.json`, `preview/favicon.svg` and the `#i-mark` / `#i-glyph` header symbols. The lockup wordmark is converted to outlines, so it needs no webfont. The header mark shrank from 34 px to 26 px (mobile) / 30 px (desktop), and the wordmark is now a compact 15–16 px line.
+- **Tub Type.** The theme has its own type system, built by `scripts/build-type.py` (fontTools subsetting and variable-axis clamping):
+
+  | Role | Family (source) | Use |
+  |---|---|---|
+  | Tub Display | Unbounded, variable 300–800 | Headlines |
+  | Tub Serif | Instrument Serif Italic | The "voice": one accent phrase per headline |
+  | Tub Sans | Geist, variable | Body and UI |
+  | Tub Mono | Geist Mono, variable | Status labels, data, ticker |
+
+  It also generates a fluid modular scale (`--step-n2` … `--step-8`, 16 px × 1.2 on phones → 18 px × 1.333 on desktop) in `src/type.css`. Site fonts went from 263 KB to 107 KB. The merch artwork keeps its own fonts (Anton, Space Grotesk, JetBrains Mono), separate from site typography.
+- **Kinetic type.** Headlines are split into letters (with an `aria-label` holding the full text for screen readers). Each letter's weight follows the pointer on desktop and the finger on phones like a lens, a weight wave sweeps through each headline as it arrives, and the hero headline thins out as you scroll past it. Serif accents stay still.
+- **3D tub.** `logo3d.js` lathes the same superellipse into an oval glossy tub with an iridescent water surface, the violet bubble and the pink bead. Soap bubbles rise out of the water. Tap a bubble to pop it, or tap the big bubble to send it bobbing. It tilts with the pointer on desktop and with the phone on mobile (iOS asks for motion access only after a tap). It pauses off-screen and in hidden tabs, caps pixel ratio on phones, and draws a single still frame under reduced motion.
+- **Checked.** No horizontal overflow on all five pages at 320 px and 1280 px, no console errors, PHP lint clean on the regenerated theme templates, and the earlier interaction suites (shop, studio, product/tools) still pass.
+- **WordPress.com.** The WordPress MCP is connected, but the account has no BATHTUB CEOs site. Uploading a custom theme and plugin requires a WordPress.com plan with plugin and theme uploads (the Business/Creator tier), so nothing was created or deployed: that is a purchase and a production deploy, and both need founder approval.
 
 ## Integration status (checked this session)
 

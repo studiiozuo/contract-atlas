@@ -2,8 +2,9 @@
   "name": "bathtub-ceos",
   "version": "0.1.0",
   "private": true,
-  "description": "BATHTUB CEOs \u2014 Drop 001 storefront preview, WordPress theme and core plugin",
+  "description": "BATHTUB CEOs — Drop 001 storefront preview, WordPress theme and core plugin",
   "scripts": {
+    "brand": "python3 scripts/build-logo.py && python3 scripts/build-type.py",
     "build:css": "tailwindcss -i ./src/styles.css -o ./preview/assets/app.css --minify",
     "watch:css": "tailwindcss -i ./src/styles.css -o ./preview/assets/app.css --watch",
     "vendor": "mkdir -p preview/assets/vendor/three && cp node_modules/gsap/dist/gsap.min.js node_modules/gsap/dist/ScrollTrigger.min.js node_modules/lenis/dist/lenis.min.js preview/assets/vendor/ && cp node_modules/three/build/three.module.min.js node_modules/three/examples/jsm/loaders/SVGLoader.js node_modules/three/examples/jsm/environments/RoomEnvironment.js preview/assets/vendor/three/",
@@ -17,10 +18,12 @@
     "wp:down": "docker compose -f wordpress/docker-compose.yml down"
   },
   "devDependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
-    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
     "@fontsource/anton": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@tailwindcss/cli": "^4.1.0",
     "gsap": "^3.12.5",

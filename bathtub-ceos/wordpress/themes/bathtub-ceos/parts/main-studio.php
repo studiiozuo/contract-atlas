@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
       <div>
         <nav class="mono text-muted mb-6" aria-label="Breadcrumb"><a href="<?php echo esc_url( bc_url( 'home', '' ) ); ?>" class="hover:text-pop">Home</a> / <span aria-current="page">CEO Studio</span></nav>
         <p class="kicker mb-4">Brand lab · Founder tool</p>
-        <h1 id="studio-title" class="display display-lg">Build the brand <span class="text-pop">from the tub.</span></h1>
+        <h1 id="studio-title" class="display display-lg" data-kinetic>Build the brand <span class="text-pop accent-ceo">from the tub.</span></h1>
         <p class="mt-6 text-lg text-soft max-w-xl">Four steps from a vibe to the next drop. Train the brand voice, spin slogans in that voice, design the merch live and pin the best concepts for approval.</p>
         <ol class="studio-steps mt-7" aria-label="Studio steps">
           <li><a href="#vibe"><span>01</span>Vibe check</a></li>
