@@ -21,11 +21,11 @@
      PRODUCT DETAIL
      ====================================================================== */
   if (page === "product") {
-    const id = new URLSearchParams(location.search).get("id");
+    const id = document.querySelector("[data-pdp]")?.dataset.pdpId || new URLSearchParams(location.search).get("id");
     const p = byId(id) || null;
     const main = $("[data-pdp]");
     if (!p) {
-      main.innerHTML = `<section class="wrap py-24 text-center"><p class="kicker mb-4">404 · Not in Drop 001</p><h1 class="display display-md">That piece isn't in the drop.</h1><a class="btn btn-lime mt-8" href="shop.html">Back to the shop</a></section>`;
+      main.innerHTML = `<section class="wrap py-24 text-center"><p class="kicker mb-4">404 · Not in Drop 001</p><h1 class="display display-md">That piece isn't in the drop.</h1><a class="btn btn-lime mt-8" href="${esc(BC_URL.shop)}">Back to the shop</a></section>`;
       return;
     }
 
@@ -54,11 +54,15 @@
     $("[data-pdp-tagline]").textContent = p.tagline;
     $("[data-pdp-price]").textContent = money(p.price);
     $("[data-pdp-type]").textContent = TYPE[p.type];
-    $("[data-pdp-badge]").textContent = `${p.availability} · Draft`;
+    const live = p.status === "published", sup = p.supplier === "validated";
+    $("[data-pdp-badge]").textContent = live ? p.availability : `${p.availability} · Draft`;
+    const supTag = $("[data-pdp-supplier]"); supTag.textContent = sup ? "Supplier confirmed" : "Supplier unconfirmed"; supTag.classList.toggle("tag-warn", !sup);
+    if (live) $("[data-pdp-price-note]").textContent = "Approved price";
+    if (live) $("[data-pdp-notice]").innerHTML = "<b>Approved by the founder.</b> Ordering opens soon. The preview bag is local to this browser — nothing is charged or reserved.";
     $("[data-pdp-details]").innerHTML = `<ul>${DETAILS[p.type].map((d) => `<li>${esc(d)}</li>`).join("")}</ul><p class="mono text-muted mt-3">Targets for the supplier brief — not verified specs.</p>`;
     const T = SIZE_ROWS[p.type];
     $("[data-pdp-sizetable]").innerHTML = `<table class="size-table"><thead><tr>${T.cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${T.rows.map((r) => `<tr>${r.map((v, i) => (i ? `<td>${v}${typeof v === "number" ? " cm" : i === 1 && p.type !== "cap" ? " cm" : ""}</td>` : `<th scope="row" class="!text-fg !text-[13px]">${v}</th>`)).join("")}</tr>`).join("")}</tbody></table><p class="mono text-muted mt-3">Estimated garment measurements, ±2 cm. Final chart comes from the confirmed supplier blank.</p>`;
-    $("[data-pdp-meta]").innerHTML = [["SKU", p.sku], ["Status", "Draft — awaiting approval"], ["Supplier", "Unconfirmed"], ["Availability", p.availability]].map(([k, v]) => `<dt>${k}</dt><dd class="text-fg">${esc(v)}</dd>`).join("");
+    $("[data-pdp-meta]").innerHTML = [["SKU", p.sku], ["Status", live ? "Approved · live" : "Draft — awaiting approval"], ["Supplier", sup ? "Confirmed" : "Unconfirmed"], ["Availability", p.availability]].map(([k, v]) => `<dt>${k}</dt><dd class="text-fg">${esc(v)}</dd>`).join("");
     $("[data-pdp-bar-name]").textContent = p.name;
 
     const stage = $("[data-pdp-stage]");
@@ -84,7 +88,7 @@
     $("[data-pdp-sizes]").innerHTML = p.sizes.map((s) => `<button class="size !h-12 !min-w-[56px]" data-s="${esc(s)}" aria-pressed="${st.size === s}">${esc(s)}</button>`).join("");
     renderGallery(); setSide("front");
 
-    $("[data-pdp-colors]").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (!b) return; st.color = b.dataset.c; renderGallery(); history.replaceState(null, "", `?id=${p.id}&color=${st.color}`); });
+    $("[data-pdp-colors]").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (!b) return; st.color = b.dataset.c; renderGallery(); { const u = new URL(location.href); u.searchParams.set("color", st.color); history.replaceState(null, "", u); } });
     $("[data-pdp-sizes]").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; st.size = b.dataset.s; $$("[data-s]").forEach((x) => x.setAttribute("aria-pressed", x === b)); renderGallery(); });
     $("[data-pdp-thumbs]").addEventListener("click", (e) => { const b = e.target.closest("[data-pdp-view]"); if (b) setSide(b.dataset.pdpView); });
     $("[data-pdp-flip]").addEventListener("click", (e) => { e.stopPropagation(); setSide(st.side === "front" ? "back" : "front"); });

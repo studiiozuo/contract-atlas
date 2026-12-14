@@ -1,0 +1,12 @@
+/*
+Theme Name: BATHTUB CEOs
+Theme URI: https://example.com/bathtub-ceos
+Description: Custom storefront theme for BATHTUB CEOs (Drop 001). Mobile-first, WooCommerce-ready. Styles are compiled with Tailwind into assets/app.css; this file only carries the theme header. Pair with the "BATHTUB CEOs Core" plugin, which handles approvals, preview links, the audit log and commerce guards.
+Version: 0.3.0
+Requires at least: 6.5
+Requires PHP: 8.1
+Author: BATHTUB CEOs
+Text Domain: bathtub-ceos
+License: Proprietary
+Tags: e-commerce, custom-colors, custom-menu
+*/

@@ -6,7 +6,8 @@
    - Supplier status is "unconfirmed" until a print-on-demand supplier
      validates each blank, print method and cost.
    - Agent activity shown on the site is ILLUSTRATIVE, never live data.
-   In Phase Three this file is replaced by WooCommerce + WP REST data.
+   In the WordPress theme (Phase Three) the catalogue below is replaced by
+   WooCommerce data that the theme prints into window.BC_WP (same shape).
    ========================================================================== */
 (function (root) {
   "use strict";
@@ -37,7 +38,7 @@
     ...extra,
   });
 
-  const PRODUCTS = [
+  let PRODUCTS = [
     p(1,  "executive-tee",        "The Executive Tee",        "tee",    35, "executive",  ["obsidian", "porcelain", "chrome"], "The uniform for running it from anywhere.", { featured: true }),
     p(2,  "ai-workforce-tee",     "AI Workforce Tee",         "tee",    35, "workforce",  ["obsidian", "porcelain"], "1 human. 100 agents. One org chart.", { featured: true }),
     p(3,  "mobile-mogul-tee",     "Mobile Mogul Tee",         "tee",    35, "mogul",      ["porcelain", "obsidian"], "My phone is my HQ.", { featured: true }),
@@ -106,6 +107,27 @@
     "Artificial intelligence. Real independence.",
     "The office is everywhere.",
   ];
+
+  /* ---- WordPress bridge (Phase Three) ----------------------------------
+     The theme prints window.BC_WP = { products: [...], urls: {...} } from
+     WooCommerce. Only products the viewer may see are included (drafts only
+     for the founder or a valid preview link), so curated sets are pruned. */
+  const WP = root.BC_WP;
+  if (WP && Array.isArray(WP.products)) {
+    PRODUCTS = WP.products
+      .filter((r) => r.colors.every((c) => COLORS[c]))
+      .map((r) => p(r.n, r.id, r.name, r.type, r.price, r.art, r.colors, r.tagline, { featured: !!r.featured, status: r.status, supplier: r.supplier, availability: r.availability, url: r.url }));
+  }
+  const known = (id) => PRODUCTS.some((x) => x.id === id);
+  OFFICES.forEach((o) => { o.outfit = o.outfit.filter(known); });
+  for (let i = LOOKS.length - 1; i >= 0; i--) { LOOKS[i].items = LOOKS[i].items.filter((it) => known(it.id)); if (!LOOKS[i].items.length) LOOKS.splice(i, 1); }
+
+  // Page links. Static preview uses the .html files; WordPress overrides them.
+  const U = (WP && WP.urls) || {};
+  root.BC_URL = {
+    home: U.home || "index.html", shop: U.shop || "shop.html", studio: U.studio || "studio.html", tools: U.tools || "tools.html",
+    product: (id) => { const x = PRODUCTS.find((q) => q.id === id); return (x && x.url) || `product.html?id=${encodeURIComponent(id)}`; },
+  };
 
   root.BC_DATA = { COLORS, PRODUCTS, OFFICES, AGENTS, LOOKS, FEED, TICKER, CEO_MESSAGES,
     byId: (id) => PRODUCTS.find((x) => x.id === id) };

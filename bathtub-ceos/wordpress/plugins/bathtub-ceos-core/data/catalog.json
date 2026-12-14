@@ -1,0 +1,889 @@
+{
+ "generated": "scripts/build-theme.mjs",
+ "note": "Drop 001 draft catalogue. Every product imports as a DRAFT with supplier status 'unconfirmed'. Prices are planned retail, not approved.",
+ "products": [
+  {
+   "n": 1,
+   "id": "executive-tee",
+   "sku": "BC-D001-01",
+   "name": "The Executive Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "executive",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "porcelain",
+     "name": "Porcelain"
+    },
+    {
+     "id": "chrome",
+     "name": "Chrome Heather"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "The uniform for running it from anywhere.",
+   "featured": true,
+   "images": [
+    "assets/img/p/executive-tee-obsidian-front.webp",
+    "assets/img/p/executive-tee-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-01-executive-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-01-executive-tee/obsidian-back.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-01-executive-tee/porcelain-chest.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-01-executive-tee/porcelain-back.svg"
+    },
+    {
+     "colour": "Chrome Heather",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-01-executive-tee/chrome-chest.svg"
+    },
+    {
+     "colour": "Chrome Heather",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-01-executive-tee/chrome-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "id": "ai-workforce-tee",
+   "sku": "BC-D001-02",
+   "name": "AI Workforce Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "workforce",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "porcelain",
+     "name": "Porcelain"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "1 human. 100 agents. One org chart.",
+   "featured": true,
+   "images": [
+    "assets/img/p/ai-workforce-tee-obsidian-front.webp",
+    "assets/img/p/ai-workforce-tee-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-02-ai-workforce-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-02-ai-workforce-tee/obsidian-back.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-02-ai-workforce-tee/porcelain-chest.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-02-ai-workforce-tee/porcelain-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "id": "mobile-mogul-tee",
+   "sku": "BC-D001-03",
+   "name": "Mobile Mogul Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "mogul",
+   "colors": [
+    {
+     "id": "porcelain",
+     "name": "Porcelain"
+    },
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "My phone is my HQ.",
+   "featured": true,
+   "images": [
+    "assets/img/p/mobile-mogul-tee-porcelain-front.webp",
+    "assets/img/p/mobile-mogul-tee-porcelain-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Porcelain",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-03-mobile-mogul-tee/porcelain-chest.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-03-mobile-mogul-tee/porcelain-back.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-03-mobile-mogul-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-03-mobile-mogul-tee/obsidian-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "id": "zero-cubicles-tee",
+   "sku": "BC-D001-04",
+   "name": "Zero Cubicles Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "cubicles",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "chrome",
+     "name": "Chrome Heather"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "The cubicle has been decommissioned.",
+   "featured": false,
+   "images": [
+    "assets/img/p/zero-cubicles-tee-obsidian-front.webp",
+    "assets/img/p/zero-cubicles-tee-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-04-zero-cubicles-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-04-zero-cubicles-tee/obsidian-back.svg"
+    },
+    {
+     "colour": "Chrome Heather",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-04-zero-cubicles-tee/chrome-chest.svg"
+    },
+    {
+     "colour": "Chrome Heather",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-04-zero-cubicles-tee/chrome-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "id": "powered-by-prompts-tee",
+   "sku": "BC-D001-05",
+   "name": "Powered by Prompts Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "prompts",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "porcelain",
+     "name": "Porcelain"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Runs on caffeine and context windows.",
+   "featured": true,
+   "images": [
+    "assets/img/p/powered-by-prompts-tee-obsidian-front.webp",
+    "assets/img/p/powered-by-prompts-tee-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-05-powered-by-prompts-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-05-powered-by-prompts-tee/obsidian-back.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-05-powered-by-prompts-tee/porcelain-chest.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-05-powered-by-prompts-tee/porcelain-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "id": "ceo-mode-tee",
+   "sku": "BC-D001-06",
+   "name": "CEO Mode Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "ceomode",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "porcelain",
+     "name": "Porcelain"
+    },
+    {
+     "id": "lime",
+     "name": "Cyber Lime"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Toggle on. Stay on.",
+   "featured": false,
+   "images": [
+    "assets/img/p/ceo-mode-tee-obsidian-front.webp",
+    "assets/img/p/ceo-mode-tee-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-06-ceo-mode-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-06-ceo-mode-tee/obsidian-back.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-06-ceo-mode-tee/porcelain-chest.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-06-ceo-mode-tee/porcelain-back.svg"
+    },
+    {
+     "colour": "Cyber Lime",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-06-ceo-mode-tee/lime-chest.svg"
+    },
+    {
+     "colour": "Cyber Lime",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-06-ceo-mode-tee/lime-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "id": "automate-the-hustle-tee",
+   "sku": "BC-D001-07",
+   "name": "Automate the Hustle Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "automate",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "bone",
+     "name": "Bone"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Work the system. Let the system work.",
+   "featured": false,
+   "images": [
+    "assets/img/p/automate-the-hustle-tee-obsidian-front.webp",
+    "assets/img/p/automate-the-hustle-tee-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-07-automate-the-hustle-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-07-automate-the-hustle-tee/obsidian-back.svg"
+    },
+    {
+     "colour": "Bone",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-07-automate-the-hustle-tee/bone-chest.svg"
+    },
+    {
+     "colour": "Bone",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-07-automate-the-hustle-tee/bone-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "id": "maximum-leverage-tee",
+   "sku": "BC-D001-08",
+   "name": "Maximum Leverage Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "leverage",
+   "colors": [
+    {
+     "id": "porcelain",
+     "name": "Porcelain"
+    },
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Maximum leverage. Minimum overhead.",
+   "featured": false,
+   "images": [
+    "assets/img/p/maximum-leverage-tee-porcelain-front.webp",
+    "assets/img/p/maximum-leverage-tee-porcelain-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Porcelain",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-08-maximum-leverage-tee/porcelain-chest.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-08-maximum-leverage-tee/porcelain-back.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-08-maximum-leverage-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-08-maximum-leverage-tee/obsidian-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "id": "bathtub-to-boardroom-tee",
+   "sku": "BC-D001-09",
+   "name": "Bathtub to Boardroom Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "boardroom",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "porcelain",
+     "name": "Porcelain"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Same CEO. Different water pressure.",
+   "featured": true,
+   "images": [
+    "assets/img/p/bathtub-to-boardroom-tee-obsidian-front.webp",
+    "assets/img/p/bathtub-to-boardroom-tee-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-09-bathtub-to-boardroom-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-09-bathtub-to-boardroom-tee/obsidian-back.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-09-bathtub-to-boardroom-tee/porcelain-chest.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-09-bathtub-to-boardroom-tee/porcelain-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "id": "digital-founder-tee",
+   "sku": "BC-D001-10",
+   "name": "The Digital Founder Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "founder",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "chrome",
+     "name": "Chrome Heather"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Founder ID #0001. Verified by nobody.",
+   "featured": false,
+   "images": [
+    "assets/img/p/digital-founder-tee-obsidian-front.webp",
+    "assets/img/p/digital-founder-tee-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-10-digital-founder-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-10-digital-founder-tee/obsidian-back.svg"
+    },
+    {
+     "colour": "Chrome Heather",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-10-digital-founder-tee/chrome-chest.svg"
+    },
+    {
+     "colour": "Chrome Heather",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-10-digital-founder-tee/chrome-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "id": "ai-workforce-hoodie",
+   "sku": "BC-D001-11",
+   "name": "AI Workforce Hoodie",
+   "type": "hoodie",
+   "category": "Hoodies",
+   "price": 65,
+   "art": "workforce",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "bone",
+     "name": "Bone"
+    }
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Heavyweight org chart. Zero HR meetings.",
+   "featured": true,
+   "images": [
+    "assets/img/p/ai-workforce-hoodie-obsidian-front.webp",
+    "assets/img/p/ai-workforce-hoodie-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-11-ai-workforce-hoodie/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-11-ai-workforce-hoodie/obsidian-back.svg"
+    },
+    {
+     "colour": "Bone",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-11-ai-workforce-hoodie/bone-chest.svg"
+    },
+    {
+     "colour": "Bone",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-11-ai-workforce-hoodie/bone-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "id": "ceo-mode-hoodie",
+   "sku": "BC-D001-12",
+   "name": "CEO Mode Hoodie",
+   "type": "hoodie",
+   "category": "Hoodies",
+   "price": 65,
+   "art": "ceomode",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "chrome",
+     "name": "Chrome Heather"
+    }
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "The flagship. Switch it on.",
+   "featured": true,
+   "images": [
+    "assets/img/p/ceo-mode-hoodie-obsidian-front.webp",
+    "assets/img/p/ceo-mode-hoodie-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-12-ceo-mode-hoodie/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-12-ceo-mode-hoodie/obsidian-back.svg"
+    },
+    {
+     "colour": "Chrome Heather",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-12-ceo-mode-hoodie/chrome-chest.svg"
+    },
+    {
+     "colour": "Chrome Heather",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-12-ceo-mode-hoodie/chrome-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "id": "executive-hoodie",
+   "sku": "BC-D001-13",
+   "name": "The Executive Hoodie",
+   "type": "hoodie",
+   "category": "Hoodies",
+   "price": 65,
+   "art": "executive",
+   "colors": [
+    {
+     "id": "bone",
+     "name": "Bone"
+    },
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    }
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Board meeting? Wear this to it.",
+   "featured": false,
+   "images": [
+    "assets/img/p/executive-hoodie-bone-front.webp",
+    "assets/img/p/executive-hoodie-bone-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Bone",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-13-executive-hoodie/bone-chest.svg"
+    },
+    {
+     "colour": "Bone",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-13-executive-hoodie/bone-back.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-13-executive-hoodie/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-13-executive-hoodie/obsidian-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "id": "signature-ceo-robe",
+   "sku": "BC-D001-14",
+   "name": "Signature CEO Bathrobe",
+   "type": "robe",
+   "category": "Robes",
+   "price": 95,
+   "art": "robe",
+   "colors": [
+    {
+     "id": "porcelain",
+     "name": "Porcelain"
+    },
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    }
+   ],
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "tagline": "Where the empire actually gets run.",
+   "featured": true,
+   "images": [
+    "assets/img/p/signature-ceo-robe-porcelain-front.webp",
+    "assets/img/p/signature-ceo-robe-porcelain-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Porcelain",
+     "placement": "pocket (embroidery)",
+     "file": "drop-001/BC-D001-14-signature-ceo-robe/porcelain-chest.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-14-signature-ceo-robe/porcelain-back.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "pocket (embroidery)",
+     "file": "drop-001/BC-D001-14-signature-ceo-robe/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-14-signature-ceo-robe/obsidian-back.svg"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "id": "ceo-mode-cap",
+   "sku": "BC-D001-15",
+   "name": "CEO Mode Cap",
+   "type": "cap",
+   "category": "Caps",
+   "price": 30,
+   "art": "capceo",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    },
+    {
+     "id": "porcelain",
+     "name": "Porcelain"
+    },
+    {
+     "id": "lime",
+     "name": "Cyber Lime"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "tagline": "Status: activated.",
+   "featured": true,
+   "images": [
+    "assets/img/p/ceo-mode-cap-obsidian-front.webp",
+    "assets/img/p/ceo-mode-cap-obsidian-back.webp"
+   ],
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front panel (embroidery)",
+     "file": "drop-001/BC-D001-15-ceo-mode-cap/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "back (embroidery)",
+     "file": "drop-001/BC-D001-15-ceo-mode-cap/obsidian-back.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "front panel (embroidery)",
+     "file": "drop-001/BC-D001-15-ceo-mode-cap/porcelain-chest.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "back (embroidery)",
+     "file": "drop-001/BC-D001-15-ceo-mode-cap/porcelain-back.svg"
+    },
+    {
+     "colour": "Cyber Lime",
+     "placement": "front panel (embroidery)",
+     "file": "drop-001/BC-D001-15-ceo-mode-cap/lime-chest.svg"
+    },
+    {
+     "colour": "Cyber Lime",
+     "placement": "back (embroidery)",
+     "file": "drop-001/BC-D001-15-ceo-mode-cap/lime-back.svg"
+    }
+   ]
+  }
+ ]
+}

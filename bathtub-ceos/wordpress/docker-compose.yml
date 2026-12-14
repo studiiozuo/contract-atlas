@@ -1,0 +1,45 @@
+# Local test site only — never a production deployment.
+#   npm run build && npm run wp:up
+#   then follow wordpress/README.md ("Local test site").
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: local-only
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: local-only
+    volumes: [db:/var/lib/mysql]
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports: ["127.0.0.1:8080:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: local-only
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_DEBUG: "1"
+    volumes:
+      - wp:/var/www/html
+      - ./themes/bathtub-ceos:/var/www/html/wp-content/themes/bathtub-ceos
+      - ./plugins/bathtub-ceos-core:/var/www/html/wp-content/plugins/bathtub-ceos-core
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: [cli]
+    user: "33:33"
+    depends_on: [db]
+    entrypoint: ["php", "-d", "memory_limit=512M", "/usr/local/bin/wp"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: local-only
+      WORDPRESS_DB_NAME: wp
+      HOME: /tmp
+    volumes:
+      - wp:/var/www/html
+      - ./themes/bathtub-ceos:/var/www/html/wp-content/themes/bathtub-ceos
+      - ./plugins/bathtub-ceos-core:/var/www/html/wp-content/plugins/bathtub-ceos-core
+volumes:
+  db:
+  wp:

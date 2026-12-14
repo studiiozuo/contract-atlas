@@ -4,14 +4,14 @@
 
 This folder holds the BATHTUB CEOs build. It sits on its own inside this repository and does not touch the `contract-atlas` Next.js app.
 
-## Status: Phase Two done (product pages + CEO Tools)
+## Status: Phase Three done (WordPress theme + core plugin, tested locally, not deployed)
 
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Visual homepage and storefront, as a local interactive preview | ✅ Done |
 | 2 | Product pages, CEO ID card generator, outfit builder, full collection pages | ✅ Done |
-| 3 | Custom WordPress theme and functionality plugin (WooCommerce) | ⏳ Next |
-| 4 | Secure mobile CEO Command Center (admin only) | ⏳ |
+| 3 | Custom WordPress theme and functionality plugin (WooCommerce) | ✅ Done (local) |
+| 4 | Secure mobile CEO Command Center (admin only) | ⏳ Next |
 | 5 | MCP integrations (Higgsfield campaign, WooCommerce, POD supplier) | 🟡 Higgsfield imagery done (founder-approved spend); WooCommerce and POD pending |
 | 6 | End-to-end testing and fixes | ⏳ |
 
@@ -76,9 +76,10 @@ bathtub-ceos/
 │           └── pages.js      # product detail page, Founder ID card, outfit builder
 ├── artwork/                  # print-ready artwork per product × colourway (+ manifest.json)
 ├── woocommerce/              # drop-001-products-draft.csv (WooCommerce importer)
+├── wordpress/                # Phase 3: theme + core plugin + docker-compose (see wordpress/README.md)
 ├── design-system/tokens.json # brand tokens
 ├── docs/screenshots/         # desktop + mobile captures
-└── scripts/                  # build-pages, serve, export-artwork, export-woocommerce-csv
+└── scripts/                  # build-pages, build-theme, package-wp, serve, export-artwork, export-woocommerce-csv
 ```
 
 ## Merchandise: Drop 001 "The Office Is Everywhere"
@@ -182,6 +183,34 @@ Everything persists in `localStorage` only. Nothing is published, priced or sent
    - save up to six fits on this device.
 
 Tested with Playwright on desktop and iPhone 13: size-required guard, colour and URL sync, quantity, wishlist, related products, 404 state, PNG download, outfit stepping, office matching, save and add-fit, sticky bar and no horizontal overflow. **0 console errors.**
+
+## Phase 3: WordPress theme and core plugin
+
+Full details are in **[wordpress/README.md](wordpress/README.md)**.
+
+- **Theme** (`wordpress/themes/bathtub-ceos`). `npm run build:theme` generates it from the same `src/` pages and partials as the preview.
+  - Scripts are enqueued in the same order as the preview, and three.js loads through the Script Modules import map.
+  - WooCommerce products reach the front end as `window.BC_WP`, in the preview's data shape. `data.js` switches to it automatically, so every feature works unchanged: shop, product pages, tools and Studio.
+- **Core plugin** (`wordpress/plugins/bathtub-ceos-core`).
+  - Products stay drafts until the founder ticks the approval checklist. Every other publish route is blocked and logged.
+  - Price changes on live products become approval requests.
+  - Three founder-only launch switches (site public, ordering, payments), each with preconditions.
+  - A coming-soon page for visitors until launch.
+  - Secure, revocable preview links (hashed tokens, HttpOnly cookies).
+  - An append-only audit log with CSV export.
+  - A Tapstitch **manual** export ZIP (no API exists, so nothing is sent).
+  - WP-CLI `wp bathtub setup|import|status|audit`. There is deliberately no approve or launch command.
+- **Local test** (Docker: WordPress 7.2, WooCommerce 11.3.2, PHP 8.3):
+  - Import of 15 drafts and 197 variations.
+  - The founder sees drafts; visitors see coming-soon.
+  - An incomplete checklist is refused; a full checklist publishes.
+  - Three bypass routes are blocked.
+  - A live price change becomes a request, and approving it applies the price.
+  - A preview link grants access, and revoking it removes access (reusing it returns 403).
+  - Supplier ZIP and audit CSV downloads work.
+  - Mobile has no overflow.
+  - No console errors from the site (the only errors are blocked gravatar avatar requests).
+- **Not deployed.** `npm run package:wp` produces upload ZIPs for when the founder approves a host.
 
 ## Integration status (checked this session)
 

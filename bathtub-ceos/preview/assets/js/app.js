@@ -59,7 +59,7 @@
         <div class="face face-front" data-face="front">${visual(p, c, "front")}</div>
         <div class="face face-back" data-face="back">${visual(p, c, "back")}</div>
         <div class="pcard-top">
-          <span class="tag">${esc(p.availability)} · Draft</span>
+          <span class="tag">${esc(p.availability)}${p.status === "published" ? "" : " · Draft"}</span>
           <button class="wish" data-wish aria-pressed="${saved}" aria-label="Save ${esc(p.name)}">${heart}</button>
         </div>
         <div class="pcard-bottom">
@@ -79,7 +79,7 @@
       </div>
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <h3 class="grotesk font-semibold text-[17px] leading-tight"><a href="product.html?id=${esc(p.id)}" class="hover:text-pop" data-pdp-link>${esc(p.name)}</a></h3>
+          <h3 class="grotesk font-semibold text-[17px] leading-tight"><a href="${esc(BC_URL.product(p.id))}" class="hover:text-pop" data-pdp-link>${esc(p.name)}</a></h3>
           <p class="text-sm text-muted mt-1" data-color-name>${esc(c.name)} · ${p.colors.length} colour${p.colors.length > 1 ? "s" : ""}</p>
         </div>
         <p class="grotesk font-semibold text-[17px]">${money(p.price)}</p>
@@ -156,7 +156,7 @@
     const n = bag.reduce((s, l) => s + l.qty, 0);
     $$("[data-bag-count]").forEach((b) => { b.textContent = n; b.hidden = n === 0; });
     const host = $("[data-bag-items]"); if (!host) return;
-    if (!bag.length) { host.innerHTML = `<div class="py-16 text-center"><p class="display text-4xl">Bag's empty.</p><p class="text-muted mt-2">The empire starts with one tee.</p><a href="shop.html" class="btn btn-lime mt-6">Shop Drop 001</a></div>`; }
+    if (!bag.length) { host.innerHTML = `<div class="py-16 text-center"><p class="display text-4xl">Bag's empty.</p><p class="text-muted mt-2">The empire starts with one tee.</p><a href="${esc(BC_URL.shop)}" class="btn btn-lime mt-6">Shop Drop 001</a></div>`; }
     else host.innerHTML = bag.map((l, i) => { const p = byId(l.pid), c = colorOf(p, l.color); return `
       <div class="flex gap-4 py-4 border-b hairline">
         <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-1.5">${visual(p, c, "front")}</div>
@@ -322,7 +322,7 @@
       const set = (sel, v) => { $(sel).textContent = v; };
       set("[data-office-status]", `> ${o.status}`); set("[data-office-slogan]", o.slogan); set("[data-office-sub]", o.sub);
       const items = o.outfit.map(byId);
-      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="product.html?id=${p.id}" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[13px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[13px] text-muted">${money(p.price)}</p></a>`; }).join("");
+      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="${esc(BC_URL.product(p.id))}" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[13px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[13px] text-muted">${money(p.price)}</p></a>`; }).join("");
       set("[data-office-total]", `${items.length} pieces · ${money(items.reduce((s, p) => s + p.price, 0))}`);
       if (!reduced && window.gsap) gsap.fromTo("[data-office-panel] > *", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "expo.out" });
     }
