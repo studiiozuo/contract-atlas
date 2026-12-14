@@ -254,6 +254,14 @@ Founder feedback: make the header logo bold and easy to read, make the site look
   - Under reduced motion, all of it is off.
 - **Checked.** No sideways scroll on any page at 320–1440 px. No console errors, including with reduced motion. The shop, studio and product/tools interaction suites pass, and cursor states were verified in a desktop browser.
 
+**Wordmark update (Phase 3.6b).** The wordmark moved off Unbounded, whose rounded letters read as "wavy", to **Tub Brand**: Geist Black (900), a straight-sided grotesk subset to 12.6 KB. It is used only for the wordmark.
+
+Its motion:
+- Letters rise out of a one-line mask on load.
+- On hover, and once every 7 s while idle, each letter rolls straight up to an identical copy. A text-shadow duplicate makes the roll seamless, and no letter leaves its baseline.
+- A cobalt bar swipes under "CEOs" and clears.
+- The lockup SVGs are regenerated in the same face.
+
 ## Integration status (checked this session)
 
 | Service | Status | Notes |
