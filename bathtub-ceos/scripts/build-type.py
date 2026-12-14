@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """BATHTUB CEOs — "Tub Type", the theme's own typography system.
 
-Four roles, four open-source (SIL OFL 1.1, no Reserved Font Names) families,
+Three roles, three open-source (SIL OFL 1.1, no Reserved Font Names) families,
 re-cut for this site with fontTools:
 
   Tub Display  ← Unbounded (variable)      headlines, wordmark, numerals
-  Tub Serif    ← Instrument Serif Italic   the "voice": one or two words per headline
   Tub Sans     ← Geist (variable)          UI and body copy
   Tub Mono     ← Geist Mono (variable)     data, labels, status chips, the ticker
 
@@ -33,17 +32,14 @@ CSS = ROOT / "src/type.css"
 
 FONTS = [
     # css family,   file stem,           source,                                                                     weight axis clamp
-    ("Tub Display", "tub-display",       NM / "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2",   (300, 800), "normal"),
+    ("Tub Display", "tub-display",       NM / "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2",   (400, 800), "normal"),
     ("Tub Sans",    "tub-sans",          NM / "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",           (300, 700), "normal"),
     ("Tub Mono",    "tub-mono",          NM / "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2", (400, 600), "normal"),
-    ("Tub Serif",   "tub-serif-italic",  NM / "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", None,     "italic"),
-    ("Tub Serif",   "tub-serif",         NM / "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", None,     "normal"),
 ]
 LICENSES = {
     "Unbounded": NM / "@fontsource-variable/unbounded/LICENSE",
     "Geist": NM / "@fontsource-variable/geist/LICENSE",
     "Geist-Mono": NM / "@fontsource-variable/geist-mono/LICENSE",
-    "Instrument-Serif": NM / "@fontsource/instrument-serif/LICENSE",
 }
 FEATURES = ["kern", "liga", "calt", "clig", "case", "tnum", "lnum", "pnum", "ss01", "ss02", "zero", "frac", "sups", "mark", "mkmk", "ccmp", "locl"]
 
@@ -119,7 +115,7 @@ def main():
         print(f"  {stem:18} {src.stat().st_size:>8,} B → {dest.stat().st_size:>7,} B   {n} glyphs mapped, {miss} not in font")
     lic = OUT / "LICENSES.txt"
     lic.write_text("Fonts in this folder are subset/axis-clamped builds made by scripts/build-type.py.\n"
-                   "Tub Display = Unbounded · Tub Sans = Geist · Tub Mono = Geist Mono · Tub Serif = Instrument Serif\n"
+                   "Tub Display = Unbounded · Tub Sans = Geist · Tub Mono = Geist Mono\n"
                    "All are licensed under the SIL Open Font License 1.1; full texts follow.\n\n" +
                    "\n\n".join(f"===== {k} =====\n{v.read_text()}" for k, v in LICENSES.items()))
 

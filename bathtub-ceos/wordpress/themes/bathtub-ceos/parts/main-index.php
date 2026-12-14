@@ -81,7 +81,7 @@ defined( 'ABSPATH' ) || exit;
         <h2 id="office-title" class="display display-lg">Where's your <span class="text-pop accent-ceo">office?</span></h2>
       </div>
       <div class="chip-rail mb-5" role="tablist" aria-label="Office environments" data-office-tabs></div>
-      <div class="office-stage grain" data-office-stage>
+      <div class="office-stage grain" data-office-stage data-clip>
         <div class="office-scene" data-office-scene></div>
         <div class="absolute inset-0 -z-[1] bg-gradient-to-t from-canvas via-canvas/40 to-transparent lg:bg-gradient-to-r lg:from-canvas/95 lg:via-canvas/25 lg:to-transparent"></div>
         <div class="relative grid lg:grid-cols-[1fr_440px] gap-8 p-5 sm:p-10 min-h-[600px] lg:min-h-[640px] items-end" role="tabpanel" data-office-panel aria-live="polite">
@@ -104,7 +104,7 @@ defined( 'ABSPATH' ) || exit;
   </section>
 
   <!-- ===== F · AI ENTREPRENEUR CULTURE ===== -->
-  <section class="py-16 sm:py-24 border-t hairline relative overflow-hidden" aria-labelledby="agents-title" id="culture">
+  <section class="section-ink py-16 sm:py-28 relative overflow-hidden" aria-labelledby="agents-title" id="culture">
     <div class="wrap">
       <div class="grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-start">
         <div class="lg:sticky lg:top-28" data-reveal>
@@ -124,7 +124,7 @@ defined( 'ABSPATH' ) || exit;
               <span class="tag tag-demo">Illustrative · not live data</span>
             </div>
             <div class="relative grid place-items-center py-4">
-              <div class="relative z-10 grid place-items-center w-28 h-28 rounded-full bg-fg text-canvas text-center shadow-[0_0_0_10px_rgba(108,77,255,.12),0_0_0_22px_rgba(255,95,168,.08)]">
+              <div class="relative z-10 grid place-items-center w-28 h-28 rounded-full bg-fg text-canvas text-center shadow-[0_0_0_10px_rgba(46,91,255,.12),0_0_0_22px_rgba(46,91,255,.08)]">
                 <span class="mono !text-[10px]">Founder</span>
                 <span class="display text-3xl leading-none">YOU</span>
                 <span class="mono !text-[10px]">final say</span>
@@ -235,7 +235,7 @@ defined( 'ABSPATH' ) || exit;
   <section class="py-16 sm:py-24 border-t hairline" aria-labelledby="about-title" id="about">
     <div class="wrap grid lg:grid-cols-[1fr_1fr] gap-10 items-end">
       <div data-reveal>
-        <span class="grid place-items-center w-20 h-20 sm:w-24 sm:h-24 mb-6 rounded-[26px] bg-pop text-canvas shadow-[0_20px_40px_-18px_rgba(108,77,255,.7)]" aria-hidden="true"><svg class="w-14 h-14 sm:w-16 sm:h-16"><use href="#i-glyph"/></svg></span>
+        <span class="grid place-items-center w-20 h-20 sm:w-24 sm:h-24 mb-6 rounded-[26px] bg-pop text-canvas shadow-[0_20px_40px_-18px_rgba(46,91,255,.7)]" aria-hidden="true"><svg class="w-14 h-14 sm:w-16 sm:h-16"><use href="#i-glyph"/></svg></span>
         <h2 id="about-title" class="display display-lg">Artificial intelligence.<br><span class="text-pop accent-ceo">Real independence.</span></h2>
       </div>
       <div class="grid gap-5 text-lg text-soft" data-reveal>

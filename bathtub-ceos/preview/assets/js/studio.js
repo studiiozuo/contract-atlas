@@ -26,10 +26,10 @@
 
   /* ---------------- phrase bank ---------------- */
   const TONES = {
-    savage:    { label: "Savage",    color: "#FF5FA8", archetype: "The Disruptor",        line: "Sharp, funny and a little rude to the status quo.", layout: "poster" },
+    savage:    { label: "Savage",    color: "#FF5A1F", archetype: "The Disruptor",        line: "Sharp, funny and a little rude to the status quo.", layout: "poster" },
     wholesome: { label: "Soft-life", color: "#FFB23F", archetype: "The Soft-Life Founder", line: "Calm, kind and quietly unstoppable.",                 layout: "badge" },
-    techy:     { label: "Techy",     color: "#6C4DFF", archetype: "The Operator",          line: "Terminal-native. Ships at 2am. Talks in commands.",  layout: "terminal" },
-    luxe:      { label: "Luxe",      color: "#1D1338", archetype: "The Quiet Mogul",       line: "Understated flex. Bath salts and balance sheets.",  layout: "minimal" },
+    techy:     { label: "Techy",     color: "#2E5BFF", archetype: "The Operator",          line: "Terminal-native. Ships at 2am. Talks in commands.",  layout: "terminal" },
+    luxe:      { label: "Luxe",      color: "#0C0D10", archetype: "The Quiet Mogul",       line: "Understated flex. Bath salts and balance sheets.",  layout: "minimal" },
     absurd:    { label: "Absurd",    color: "#2BBFD1", archetype: "The Chaos Captain",     line: "Pure meme energy. Rubber duck on the cap table.",   layout: "poster" },
   };
   const BANK = {

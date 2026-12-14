@@ -222,8 +222,7 @@ Founder feedback: the logo was still too big and busy; the site should feel more
   | Role | Family (source) | Use |
   |---|---|---|
   | Tub Display | Unbounded, variable 300–800 | Headlines |
-  | Tub Serif | Instrument Serif Italic | The "voice": one accent phrase per headline |
-  | Tub Sans | Geist, variable | Body and UI |
+    | Tub Sans | Geist, variable | Body and UI |
   | Tub Mono | Geist Mono, variable | Status labels, data, ticker |
 
   It also generates a fluid modular scale (`--step-n2` … `--step-8`, 16 px × 1.2 on phones → 18 px × 1.333 on desktop) in `src/type.css`. Site fonts went from 263 KB to 107 KB. The merch artwork keeps its own fonts (Anton, Space Grotesk, JetBrains Mono), separate from site typography.
@@ -231,6 +230,29 @@ Founder feedback: the logo was still too big and busy; the site should feel more
 - **3D tub.** `logo3d.js` lathes the same superellipse into an oval glossy tub with an iridescent water surface, the violet bubble and the pink bead. Soap bubbles rise out of the water. Tap a bubble to pop it, or tap the big bubble to send it bobbing. It tilts with the pointer on desktop and with the phone on mobile (iOS asks for motion access only after a tap). It pauses off-screen and in hidden tabs, caps pixel ratio on phones, and draws a single still frame under reduced motion.
 - **Checked.** No horizontal overflow on all five pages at 320 px and 1280 px, no console errors, PHP lint clean on the regenerated theme templates, and the earlier interaction suites (shop, studio, product/tools) still pass.
 - **WordPress.com.** The WordPress MCP is connected, but the account has no BATHTUB CEOs site. Uploading a custom theme and plugin requires a WordPress.com plan with plugin and theme uploads (the Business/Creator tier), so nothing was created or deployed: that is a purchase and a production deploy, and both need founder approval.
+
+## Phase 3.6: Boardroom makeover (bold logo, liquid cursor, immersive UI)
+
+Founder feedback: make the header logo bold and easy to read, make the site look less feminine, animate the logo, and give it a smooth, immersive feel with an animated desktop cursor.
+
+- **Palette, "Boardroom".** Bone canvas `#F2F1EC`, carbon ink `#0C0D10`, electric cobalt `#2E5BFF`, a volt ticker `#D4FF3A`, and signal orange `#FF5A1F` used sparingly. Pink, lilac and cream surfaces are gone. Contrast: ink on canvas 17.2:1, cobalt on canvas 4.6:1, muted text 5.6:1.
+- **Type.** Headlines are Tub Display at weight 700. Accent phrases use the same bold face in cobalt, and "from" in the hero is hollow, outlined type. The serif-italic accent is removed (Tub Type is now three families). Headlines auto-fit so no word is ever wider than a phone screen.
+- **Logo.** The wordmark is **BATHTUB CEOs** in Unbounded ExtraBold capitals at 16 px (mobile) / 18 px (desktop), with "CEOs" in cobalt. The mark is carbon tub, cobalt bubble, orange bead. It is drawn inline and animated: the tub settles, the bubble and bead rise out of it and keep floating, and the letters slide in. On hover the bubble hops, the tub tips and the letters wave. The page-transition curtain is a carbon panel where the mark blows a bubble.
+- **Photography.** `scripts/optimize-images.py` now applies a "Boardroom grade" to campaign photos. Pink and magenta walls, tiles and backdrops fade to cool concrete grey, while skin, lips and small details keep their colour, and a gentle contrast curve is added. Pink content dropped from 34–61% to under 5% on the pinkest images. The Higgsfield originals in `higgsfield/raw/` are untouched, and product mockups are not graded.
+- **Liquid cursor (desktop only).**
+  - Inverts whatever is beneath it and stretches with speed.
+  - Wraps itself around buttons, icon buttons, nav links and the logo.
+  - Becomes a cobalt "View" bubble over products, "Drag" over rails and "Pop" over the 3D tub, and an I-beam over text fields.
+  - Leaves a light bubble trail and bursts into bubbles on click.
+- **Immersive layer.**
+  - Buttons fill from the exact point the cursor enters.
+  - A soft cobalt spotlight follows the pointer.
+  - The "1 human. 100 agents." section is now a carbon band with a cursor-tracked glow.
+  - The hero frame eases back as you scroll.
+  - The office stage reveals with a clip-path wipe.
+  - The 3D tub is recoloured carbon, cobalt and orange.
+  - Under reduced motion, all of it is off.
+- **Checked.** No sideways scroll on any page at 320–1440 px. No console errors, including with reduced motion. The shop, studio and product/tools interaction suites pass, and cursor states were verified in a desktop browser.
 
 ## Integration status (checked this session)
 

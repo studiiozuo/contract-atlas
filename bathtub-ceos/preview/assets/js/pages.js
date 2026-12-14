@@ -132,11 +132,11 @@
      CEO TOOLS — 01 Founder ID card
      ====================================================================== */
   const THEMES = [
-    { id: "violet", name: "Violet", a: "#6C4DFF", b: "#A68CFF", fg: "#FFFFFF" },
-    { id: "bubble", name: "Bubblegum", a: "#FF5FA8", b: "#FF9BC9", fg: "#1D1338" },
-    { id: "sun", name: "Sunshine", a: "#FFD84D", b: "#FFB547", fg: "#1D1338" },
-    { id: "aqua", name: "Aqua", a: "#4FD8E8", b: "#8BF0C9", fg: "#1D1338" },
-    { id: "night", name: "Midnight", a: "#1D1338", b: "#4A3A80", fg: "#FFFFFF" },
+    { id: "violet", name: "Violet", a: "#2E5BFF", b: "#A68CFF", fg: "#FFFFFF" },
+    { id: "bubble", name: "Bubblegum", a: "#FF5A1F", b: "#FF9BC9", fg: "#0C0D10" },
+    { id: "sun", name: "Sunshine", a: "#D4FF3A", b: "#FFB547", fg: "#0C0D10" },
+    { id: "aqua", name: "Aqua", a: "#4FD8E8", b: "#8BF0C9", fg: "#0C0D10" },
+    { id: "night", name: "Midnight", a: "#0C0D10", b: "#4A3A80", fg: "#FFFFFF" },
   ];
   const form = $("[data-id-form]");
   if (form) {

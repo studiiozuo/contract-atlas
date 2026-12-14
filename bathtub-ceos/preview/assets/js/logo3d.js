@@ -69,14 +69,14 @@ export function mountLogo3D(host, { bubbles = true, spin = 0.22, zoom = 1, inter
   camera.position.set(0, 0.2, 12.5 / zoom);
   camera.lookAt(0, 0, 0);
 
-  const key = new THREE.PointLight(0xb9a8ff, 40, 30); key.position.set(-4, 3, 5); scene.add(key);
+  const key = new THREE.PointLight(0x8fa6ff, 40, 30); key.position.set(-4, 3, 5); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffffff, 2); rim.position.set(3, 5, -4); scene.add(rim);
   scene.add(new THREE.AmbientLight(0xffffff, 0.5));
 
   const pivot = new THREE.Group(); scene.add(pivot);
 
   // Tub — glossy grape ink, the 2D silhouette when seen front-on
-  const tubMat = new THREE.MeshPhysicalMaterial({ color: 0x2a1d52, roughness: 0.18, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04, sheen: 0.25, sheenColor: 0x9c86ff, side: THREE.DoubleSide });
+  const tubMat = new THREE.MeshPhysicalMaterial({ color: 0x15171c, roughness: 0.2, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.03, sheen: 0.3, sheenColor: 0x6f8bff, side: THREE.DoubleSide });
   pivot.add(new THREE.Mesh(tubGeometry(), tubMat));
 
   // Water — pale aqua with a thin-film sheen
@@ -90,8 +90,8 @@ export function mountLogo3D(host, { bubbles = true, spin = 0.22, zoom = 1, inter
     const m = new THREE.Mesh(new THREE.SphereGeometry(c.r * U, 48, 32), new THREE.MeshPhysicalMaterial({ color, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.45, iridescenceIOR: 1.4, emissive, emissiveIntensity: 0.25 }));
     m.position.set(gx(c.cx), gy(c.cy), 0); m.userData.home = m.position.clone(); return m;
   };
-  const bubble = mkBall(GEOM.bubble, 0x6c4dff, 0x2a10a0);
-  const bead = mkBall(GEOM.bead, 0xff5fa8, 0x80204a);
+  const bubble = mkBall(GEOM.bubble, 0x2e5bff, 0x0a2080);
+  const bead = mkBall(GEOM.bead, 0xff5a1f, 0x802008);
   pivot.add(bubble, bead);
 
   // Foam: a pool of soap bubbles that rise out of the water, wobble and pop
@@ -138,7 +138,7 @@ export function mountLogo3D(host, { bubbles = true, spin = 0.22, zoom = 1, inter
     const hit = ray.intersectObjects([bubble, bead, ...foam], false)[0];
     if (!hit) return;
     const o = hit.object;
-    if (o === bubble || o === bead) { boop = 1; o.userData.kick = 1; burst(o.position.clone(), o === bubble ? 0x9c86ff : 0xff8cc2); }
+    if (o === bubble || o === bead) { boop = 1; o.userData.kick = 1; burst(o.position.clone(), o === bubble ? 0x6f8bff : 0xff8a5c); }
     else if (!o.userData.pop) { o.userData.pop = 0.001; burst(o.position.clone()); }
     host.dispatchEvent(new CustomEvent("bc:pop", { bubbles: true }));
     if (reduced) render();

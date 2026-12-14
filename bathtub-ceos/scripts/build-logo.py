@@ -6,11 +6,13 @@ Three primitives on a 64-unit grid:
   • the bubble — one circle rising off-centre (the idea / the AI node / the CEO's head above water)
   • the bead   — a small trailing bubble (momentum; the agent that follows)
 
+Palette (v5, "Boardroom"): carbon tub, electric-cobalt bubble, signal-orange bead.
+
 Everything else (2D symbols, favicon, lockups, the 3D lathe profile in
 logo3d.js) is derived from the numbers in GEOM, so every rendering matches.
 
 The wordmark is set in the theme's own type system (Unbounded + Instrument
-Serif Italic) and converted to outlines with fontTools, so the lockup SVGs
+ExtraBold) and converted to outlines with fontTools, so the lockup SVGs
 need no webfonts.
 
 Usage:  python3 scripts/build-logo.py      (needs: fonttools, brotli)
@@ -29,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "node_modules/@fontsource-variable"
 SERIF = ROOT / "node_modules/@fontsource/instrument-serif/files"
 
-INK, VIOLET, PINK, CREAM = "#1D1338", "#6C4DFF", "#FF5FA8", "#FFF8F1"
+INK, VIOLET, PINK, CREAM = "#0C0D10", "#2E5BFF", "#FF5A1F", "#F2F1EC"  # carbon, cobalt, signal orange, bone
 
 GEOM = {
     "grid": 64,
@@ -91,12 +93,11 @@ def glyph_run(font, text, size, x0, baseline, tracking=0.0):
 
 def lockup_svg(ink=INK, accent=VIOLET, mark=None):
     unb = TTFont(FONTS / "unbounded/files/unbounded-latin-wght-normal.woff2")
-    unb = instantiateVariableFont(unb, {"wght": 560})
-    ser = TTFont(SERIF / "instrument-serif-latin-400-italic.woff2")
+    unb = instantiateVariableFont(unb, {"wght": 800})
     mark = mark or (ink, accent, PINK)
-    # mark at 0..64, wordmark baseline aligned to tub rim/bottom optical centre
-    d1, x = glyph_run(unb, "BATHTUB", 25, 80, 46, tracking=0.02)
-    d2, x = glyph_run(ser, "CEOs", 33, x + 9, 46)
+    # mark at 0..64, wordmark baseline on the tub's optical centre
+    d1, x = glyph_run(unb, "BATHTUB", 26, 78, 46, tracking=-0.01)
+    d2, x = glyph_run(unb, "CEOs", 26, x + 7, 46, tracking=-0.01)
     w = math.ceil(x + 2)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 64" role="img" aria-label="BATHTUB CEOs">'
             f'<path fill="{mark[0]}" d="{TUB}"/><path fill="{mark[1]}" d="{BUBBLE}"/><path fill="{mark[2]}" d="{BEAD}"/>'
@@ -108,10 +109,10 @@ def main():
     for old in ("paths.json",):
         (out / old).unlink(missing_ok=True)
     (out / "mark.svg").write_text(mark_svg())
-    (out / "mark-white.svg").write_text(mark_svg(CREAM, "#9C86FF", PINK))
+    (out / "mark-white.svg").write_text(mark_svg(CREAM, "#6F8BFF", PINK))
     (out / "mark-mono.svg").write_text(mark_svg(INK, INK, INK))
     (out / "lockup.svg").write_text(lockup_svg())
-    (out / "lockup-white.svg").write_text(lockup_svg(CREAM, "#B9A8FF", (CREAM, "#9C86FF", PINK)))
+    (out / "lockup-white.svg").write_text(lockup_svg(CREAM, "#8FA6FF", (CREAM, "#6F8BFF", PINK)))
     (out / "geometry.json").write_text(json.dumps({**GEOM, "paths": {"tub": TUB, "bubble": BUBBLE, "bead": BEAD}}, indent=2))
 
     # Favicon: cream rounded tile so it reads on dark and light browser chrome
@@ -125,6 +126,12 @@ def main():
            f'<symbol id="i-glyph" viewBox="0 0 64 64"><g fill="currentColor"><path d="{TUB}"/><path d="{BUBBLE}"/><path d="{BEAD}"/></g></symbol>')
     hdr = ROOT / "src/partials/header.html"
     html = hdr.read_text()
+    # Inline, animatable mark (header + page curtain): separate tub / bubble / bead so CSS can move them
+    bb, bd = GEOM["bubble"], GEOM["bead"]
+    inline = (f'<path class="mk-tub" d="{TUB}"/><g class="mk-bg"><circle class="mk-bubble" cx="{f(bb["cx"])}" cy="{f(bb["cy"])}" r="{f(bb["r"])}"/></g>'
+              f'<g class="mk-dg"><circle class="mk-bead" cx="{f(bd["cx"])}" cy="{f(bd["cy"])}" r="{f(bd["r"])}"/></g>')
+    html, k = re.subn(r'(<svg[^>]*class="[^"]*mark-anim[^"]*"[^>]*>).*?(</svg>)', lambda m: m.group(1) + inline + m.group(2), html, flags=re.S)
+    print("inline animated marks:", k)
     html, n = re.subn(r'<symbol id="i-mark".*?</symbol>\s*<symbol id="i-glyph".*?</symbol>', sym, html, flags=re.S)
     assert n == 1, "header.html: could not find the #i-mark/#i-glyph symbols"
     hdr.write_text(html)

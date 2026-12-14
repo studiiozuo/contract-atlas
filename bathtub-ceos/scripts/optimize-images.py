@@ -5,19 +5,48 @@ under preview/assets/img/ and write preview/assets/js/images.js (window.BC_IMG).
 Naming convention in higgsfield/raw/:
   hero.png  (the logo is vector: brand/logo/*.svg) · office-<id>.png · look-<id>.png · feed-<n>.png
   mk-<product-id>-<colour>-<front|back>.png   (product mockups)
-Requires Pillow (pip install pillow).
+Campaign photos (hero, office, look, feed) get the "Boardroom grade": pinks and
+magentas shift to cool concrete-slate, small features such as lips and skin keep
+their colour, then a gentle contrast curve. Product mockups are not graded.
+Requires Pillow and numpy (pip install pillow numpy).
 """
 import json, re, shutil, subprocess
 from pathlib import Path
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW, OUT = ROOT / "higgsfield/raw", ROOT / "preview/assets/img"
 COLOURS = ("obsidian", "porcelain", "chrome", "bone", "lime")
 (OUT / "p").mkdir(parents=True, exist_ok=True)
 
-def save(src, dst, width, q=80, alpha=False):
+def grade(im):
+    """Boardroom grade: pinks/magentas fade to cool concrete grey; skin, lips and other
+    small features keep their colour; then a gentle contrast curve with cool shadows.
+    Colour is pulled toward its own luminance (no hue rotation), so gradients stay smooth."""
+    rgb = np.asarray(im.convert("RGB")).astype(np.float32) / 255
+    hsv = np.asarray(im.convert("RGB").convert("HSV")).astype(np.float32) / 255
+    h, s = hsv[..., 0], hsv[..., 1]
+    hh = np.where(h < 0.3, h + 1.0, h)                      # unwrap: deep pinks past red sit just above 1.0
+    w = np.clip((hh - 0.66) / 0.06, 0, 1) * np.clip((0.995 - hh) / 0.03, 0, 1)   # violet → magenta → pink; stops before red so skin keeps its warmth
+    w *= np.clip((s - 0.05) / 0.12, 0, 1)
+    # spatial guard: keep only broad areas (walls, tiles, backdrops)
+    rad = max(8, int(min(im.size) * 0.03))
+    wb = np.asarray(Image.fromarray((w * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(rad))).astype(np.float32) / 255
+    w = (w * np.clip(wb * 2.2 - 0.15, 0, 1))[..., None]
+    lum = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2])[..., None]
+    concrete = lum + np.array([-0.012, 0.0, 0.022])          # neutral grey with a cool cast
+    b = rgb * (1 - 0.88 * w) + concrete * (0.88 * w)
+    b = b + 0.03 * np.sin((b - 0.5) * np.pi)                 # gentle S-curve
+    lum2 = (0.299 * b[..., 0] + 0.587 * b[..., 1] + 0.114 * b[..., 2])[..., None]
+    b = b + (1 - lum2) * np.array([-0.01, 0.0, 0.015])       # cool the shadows
+    return Image.fromarray((b.clip(0, 1) * 255).round().astype(np.uint8))
+
+
+def save(src, dst, width, q=80, alpha=False, graded=False):
     im = Image.open(src).convert("RGBA" if alpha else "RGB")
+    if graded:
+        im = grade(im)
     if alpha:  # trim transparent padding
         box = im.split()[-1].point(lambda v: 255 if v > 20 else 0).getbbox()
         if box: im = im.crop(box)
@@ -30,13 +59,13 @@ m = {"hero": None, "heroVideo": None, "office": {}, "look": {}, "feed": {}, "pro
 for f in sorted(RAW.glob("*.png")):
     n = f.stem
     if n == "hero":
-        m["hero"] = save(f, OUT / "hero.webp", 1500, 78)
+        m["hero"] = save(f, OUT / "hero.webp", 1500, 78, graded=True)
     elif n.startswith("office-"):
-        m["office"][n[7:]] = save(f, OUT / f"{n}.webp", 1300, 76)
+        m["office"][n[7:]] = save(f, OUT / f"{n}.webp", 1300, 76, graded=True)
     elif n.startswith("look-"):
-        m["look"][n] = save(f, OUT / f"{n}.webp", 1300, 78)
+        m["look"][n] = save(f, OUT / f"{n}.webp", 1300, 78, graded=True)
     elif n.startswith("feed-"):
-        m["feed"][n[5:]] = save(f, OUT / f"{n}.webp", 1100, 74)
+        m["feed"][n[5:]] = save(f, OUT / f"{n}.webp", 1100, 74, graded=True)
     elif n.startswith("mk-"):
         g = re.match(r"mk-(.+)-(%s)-(front|back)$" % "|".join(COLOURS), n)
         if g:
