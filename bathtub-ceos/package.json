@@ -1,0 +1,23 @@
+{
+  "name": "bathtub-ceos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BATHTUB CEOs — Drop 001 storefront preview (Phase One)",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/styles.css -o ./preview/assets/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/styles.css -o ./preview/assets/app.css --watch",
+    "vendor": "cp node_modules/gsap/dist/gsap.min.js node_modules/gsap/dist/ScrollTrigger.min.js preview/assets/vendor/",
+    "build": "npm run build:pages && npm run build:css && npm run vendor",
+    "serve": "node scripts/serve.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@tailwindcss/cli": "^4.1.0",
+    "gsap": "^3.12.5",
+    "tailwindcss": "^4.1.0"
+  }
+}

@@ -1,0 +1,530 @@
+[
+  {
+    "sku": "BC-D001-01",
+    "product": "The Executive Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-01-executive-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-01",
+    "product": "The Executive Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-01-executive-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-01",
+    "product": "The Executive Tee",
+    "colour": "Porcelain",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-01-executive-tee/porcelain-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-01",
+    "product": "The Executive Tee",
+    "colour": "Porcelain",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-01-executive-tee/porcelain-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-01",
+    "product": "The Executive Tee",
+    "colour": "Chrome Heather",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-01-executive-tee/chrome-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-01",
+    "product": "The Executive Tee",
+    "colour": "Chrome Heather",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-01-executive-tee/chrome-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-02",
+    "product": "AI Workforce Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-02-ai-workforce-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-02",
+    "product": "AI Workforce Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-02-ai-workforce-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-02",
+    "product": "AI Workforce Tee",
+    "colour": "Porcelain",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-02-ai-workforce-tee/porcelain-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-02",
+    "product": "AI Workforce Tee",
+    "colour": "Porcelain",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-02-ai-workforce-tee/porcelain-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-03",
+    "product": "Mobile Mogul Tee",
+    "colour": "Porcelain",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-03-mobile-mogul-tee/porcelain-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-03",
+    "product": "Mobile Mogul Tee",
+    "colour": "Porcelain",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-03-mobile-mogul-tee/porcelain-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-03",
+    "product": "Mobile Mogul Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-03-mobile-mogul-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-03",
+    "product": "Mobile Mogul Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-03-mobile-mogul-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-04",
+    "product": "Zero Cubicles Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-04-zero-cubicles-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-04",
+    "product": "Zero Cubicles Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-04-zero-cubicles-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-04",
+    "product": "Zero Cubicles Tee",
+    "colour": "Chrome Heather",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-04-zero-cubicles-tee/chrome-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-04",
+    "product": "Zero Cubicles Tee",
+    "colour": "Chrome Heather",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-04-zero-cubicles-tee/chrome-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-05",
+    "product": "Powered by Prompts Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-05-powered-by-prompts-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-05",
+    "product": "Powered by Prompts Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-05-powered-by-prompts-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-05",
+    "product": "Powered by Prompts Tee",
+    "colour": "Porcelain",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-05-powered-by-prompts-tee/porcelain-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-05",
+    "product": "Powered by Prompts Tee",
+    "colour": "Porcelain",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-05-powered-by-prompts-tee/porcelain-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-06",
+    "product": "CEO Mode Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-06-ceo-mode-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-06",
+    "product": "CEO Mode Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-06-ceo-mode-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-06",
+    "product": "CEO Mode Tee",
+    "colour": "Porcelain",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-06-ceo-mode-tee/porcelain-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-06",
+    "product": "CEO Mode Tee",
+    "colour": "Porcelain",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-06-ceo-mode-tee/porcelain-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-06",
+    "product": "CEO Mode Tee",
+    "colour": "Cyber Lime",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-06-ceo-mode-tee/lime-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-06",
+    "product": "CEO Mode Tee",
+    "colour": "Cyber Lime",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-06-ceo-mode-tee/lime-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-07",
+    "product": "Automate the Hustle Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-07-automate-the-hustle-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-07",
+    "product": "Automate the Hustle Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-07-automate-the-hustle-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-07",
+    "product": "Automate the Hustle Tee",
+    "colour": "Bone",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-07-automate-the-hustle-tee/bone-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-07",
+    "product": "Automate the Hustle Tee",
+    "colour": "Bone",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-07-automate-the-hustle-tee/bone-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-08",
+    "product": "Maximum Leverage Tee",
+    "colour": "Porcelain",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-08-maximum-leverage-tee/porcelain-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-08",
+    "product": "Maximum Leverage Tee",
+    "colour": "Porcelain",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-08-maximum-leverage-tee/porcelain-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-08",
+    "product": "Maximum Leverage Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-08-maximum-leverage-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-08",
+    "product": "Maximum Leverage Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-08-maximum-leverage-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-09",
+    "product": "Bathtub to Boardroom Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-09-bathtub-to-boardroom-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-09",
+    "product": "Bathtub to Boardroom Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-09-bathtub-to-boardroom-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-09",
+    "product": "Bathtub to Boardroom Tee",
+    "colour": "Porcelain",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-09-bathtub-to-boardroom-tee/porcelain-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-09",
+    "product": "Bathtub to Boardroom Tee",
+    "colour": "Porcelain",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-09-bathtub-to-boardroom-tee/porcelain-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-10",
+    "product": "The Digital Founder Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-10-digital-founder-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-10",
+    "product": "The Digital Founder Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-10-digital-founder-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-10",
+    "product": "The Digital Founder Tee",
+    "colour": "Chrome Heather",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-10-digital-founder-tee/chrome-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-10",
+    "product": "The Digital Founder Tee",
+    "colour": "Chrome Heather",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-10-digital-founder-tee/chrome-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-11",
+    "product": "AI Workforce Hoodie",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-11-ai-workforce-hoodie/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-11",
+    "product": "AI Workforce Hoodie",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-11-ai-workforce-hoodie/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-11",
+    "product": "AI Workforce Hoodie",
+    "colour": "Bone",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-11-ai-workforce-hoodie/bone-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-11",
+    "product": "AI Workforce Hoodie",
+    "colour": "Bone",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-11-ai-workforce-hoodie/bone-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-12",
+    "product": "CEO Mode Hoodie",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-12-ceo-mode-hoodie/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-12",
+    "product": "CEO Mode Hoodie",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-12-ceo-mode-hoodie/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-12",
+    "product": "CEO Mode Hoodie",
+    "colour": "Chrome Heather",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-12-ceo-mode-hoodie/chrome-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-12",
+    "product": "CEO Mode Hoodie",
+    "colour": "Chrome Heather",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-12-ceo-mode-hoodie/chrome-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-13",
+    "product": "The Executive Hoodie",
+    "colour": "Bone",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-13-executive-hoodie/bone-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-13",
+    "product": "The Executive Hoodie",
+    "colour": "Bone",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-13-executive-hoodie/bone-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-13",
+    "product": "The Executive Hoodie",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-13-executive-hoodie/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-13",
+    "product": "The Executive Hoodie",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-13-executive-hoodie/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-14",
+    "product": "Signature CEO Bathrobe",
+    "colour": "Porcelain",
+    "placement": "pocket (embroidery)",
+    "file": "drop-001/BC-D001-14-signature-ceo-robe/porcelain-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-14",
+    "product": "Signature CEO Bathrobe",
+    "colour": "Porcelain",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-14-signature-ceo-robe/porcelain-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-14",
+    "product": "Signature CEO Bathrobe",
+    "colour": "Obsidian",
+    "placement": "pocket (embroidery)",
+    "file": "drop-001/BC-D001-14-signature-ceo-robe/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-14",
+    "product": "Signature CEO Bathrobe",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-14-signature-ceo-robe/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-15",
+    "product": "CEO Mode Cap",
+    "colour": "Obsidian",
+    "placement": "front panel (embroidery)",
+    "file": "drop-001/BC-D001-15-ceo-mode-cap/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-15",
+    "product": "CEO Mode Cap",
+    "colour": "Obsidian",
+    "placement": "back (embroidery)",
+    "file": "drop-001/BC-D001-15-ceo-mode-cap/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-15",
+    "product": "CEO Mode Cap",
+    "colour": "Porcelain",
+    "placement": "front panel (embroidery)",
+    "file": "drop-001/BC-D001-15-ceo-mode-cap/porcelain-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-15",
+    "product": "CEO Mode Cap",
+    "colour": "Porcelain",
+    "placement": "back (embroidery)",
+    "file": "drop-001/BC-D001-15-ceo-mode-cap/porcelain-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-15",
+    "product": "CEO Mode Cap",
+    "colour": "Cyber Lime",
+    "placement": "front panel (embroidery)",
+    "file": "drop-001/BC-D001-15-ceo-mode-cap/lime-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-15",
+    "product": "CEO Mode Cap",
+    "colour": "Cyber Lime",
+    "placement": "back (embroidery)",
+    "file": "drop-001/BC-D001-15-ceo-mode-cap/lime-back.svg",
+    "status": "draft"
+  }
+]
