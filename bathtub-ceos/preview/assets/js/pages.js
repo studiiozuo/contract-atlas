@@ -6,7 +6,7 @@
    ========================================================================== */
 (() => {
   const page = document.body.dataset.page;
-  if (page !== "product" && page !== "tools") return;
+  if (page !== "product" && !document.querySelector("[data-id-form]")) return;
   const { PRODUCTS, OFFICES, byId } = window.BC_DATA;
   const { visual, mockupSVG, esc } = window.BC_MOCKUPS;
   const SHOP = window.BC_SHOP;

@@ -29,6 +29,7 @@ add_action(
 			'bc-motion'  => array( 'js/motion.js', array( 'bc-app' ) ),
 			'bc-studio'  => array( 'js/studio.js', array( 'bc-app' ) ),
 			'bc-pages'   => array( 'js/pages.js', array( 'bc-app' ) ),
+			'bc-console' => array( 'js/console.js', array( 'bc-app' ) ),
 		);
 		foreach ( $js as $handle => $def ) {
 			wp_enqueue_script( $handle, $uri . $def[0], $def[1], $v, array( 'in_footer' => true ) );

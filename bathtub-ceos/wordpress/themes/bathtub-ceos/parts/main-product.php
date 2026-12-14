@@ -63,7 +63,7 @@ defined( 'ABSPATH' ) || exit;
     <div class="wrap">
       <div class="flex items-end justify-between gap-4 mb-8">
         <div><p class="kicker mb-3">Complete the fit</p><h2 id="fit-title" class="display display-md">Pairs well with</h2></div>
-        <a href="<?php echo esc_url( bc_url( 'tools', '#outfit' ) ); ?>" class="btn btn-ghost btn-sm">Outfit builder →</a>
+        <a href="<?php echo esc_url( bc_url( 'home', '#outfit' ) ); ?>" class="btn btn-ghost btn-sm">Outfit builder →</a>
       </div>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10" data-pdp-related></div>
     </div>

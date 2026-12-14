@@ -29,7 +29,7 @@ function toPHP(html) {
     // static assets → theme URI
     .replace(/(href|src)="assets\//g, `$1="<?php echo esc_url( BC_THEME_URI ); ?>/assets/`);
 }
-const body = (html) => html.split("<!-- @include header -->")[1].split("<!-- @include footer -->")[0].trim();
+const body = (html) => html.split("<!-- @include header -->")[1].split("<!-- @include footer -->")[0].trim().replace(/<!-- @include (\w+) -->/g, (_, n) => read(`src/partials/${n}.html`));
 
 // header.php: our <head> (title/meta from WordPress) + sprite/header partial
 const headerPartial = toPHP(read("src/partials/header.html"));

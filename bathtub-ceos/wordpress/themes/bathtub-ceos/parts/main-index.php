@@ -54,6 +54,132 @@ defined( 'ABSPATH' ) || exit;
     </div>
   </section>
 
+  <!-- ===== CEO TOOLS · Field Console (shared by index + tools) ===== -->
+  <section class="console" id="tools" aria-labelledby="console-title" data-console>
+    <div class="console-glow" aria-hidden="true"></div>
+    <div class="wrap relative">
+      <div class="console-head">
+        <div>
+          <p class="console-code mono"><span class="console-dot" aria-hidden="true"></span>Field console · Clearance: CEO</p>
+          <h2 id="console-title" class="display display-md console-title"><span data-decrypt>Your tools,</span> <span class="console-gold" data-decrypt>for your eyes only.</span></h2>
+        </div>
+        <div class="console-hud mono" aria-hidden="true">
+          <p><span>Link</span><b>Local only</b></p>
+          <p><span>Uplink</span><b>None. Nothing leaves this device</b></p>
+          <p><span>Local time</span><b data-console-clock>--:--:--</b></p>
+        </div>
+      </div>
+
+      <div class="console-tabs" role="tablist" aria-label="CEO tools" data-console-tabs>
+        <button type="button" role="tab" id="tab-dossier" aria-controls="id-card" aria-selected="true" data-tab="id-card"><span class="ct-code mono">CX-01</span><span class="ct-name">Dossier</span><span class="ct-sub">Founder ID</span></button>
+        <button type="button" role="tab" id="tab-kit" aria-controls="outfit" aria-selected="false" tabindex="-1" data-tab="outfit"><span class="ct-code mono">CX-02</span><span class="ct-name">Field kit</span><span class="ct-sub">Outfit builder</span></button>
+        <button type="button" role="tab" id="tab-protocol" aria-controls="protocol" aria-selected="false" tabindex="-1" data-tab="protocol"><span class="ct-code mono">CX-03</span><span class="ct-name">Protocol</span><span class="ct-sub">CEO Mode</span></button>
+        <button type="button" role="tab" id="tab-briefing" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing"><span class="ct-code mono">CX-04</span><span class="ct-name">Briefing</span><span class="ct-sub">Brand studio</span></button>
+        <span class="ct-ink" aria-hidden="true" data-tab-ink></span>
+      </div>
+
+      <div class="console-screen" data-console-screen>
+        <span class="cs-corner tl" aria-hidden="true"></span><span class="cs-corner tr" aria-hidden="true"></span><span class="cs-corner bl" aria-hidden="true"></span><span class="cs-corner br" aria-hidden="true"></span>
+        <span class="cs-scan" aria-hidden="true" data-console-scan></span>
+
+        <!-- CX-01 Dossier: Founder ID -->
+        <div class="console-panel" role="tabpanel" id="id-card" aria-labelledby="tab-dossier" tabindex="0">
+          <div class="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-start">
+            <div>
+              <p class="cp-stamp mono">Eyes only</p>
+              <h3 class="cp-title" data-decrypt>Your CEO card, minted.</h3>
+              <p class="cp-lede">Four fields, no email, no account. Download it as a PNG for your story, bio or group chat.</p>
+              <form class="grid gap-4 mt-6" data-id-form autocomplete="off">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <label class="grid gap-1.5"><span class="mono cp-label">Display name</span><input class="field" name="name" maxlength="22" placeholder="Your name" data-id-in></label>
+                  <label class="grid gap-1.5"><span class="mono cp-label">Company</span><input class="field" name="company" maxlength="26" placeholder="Your company" data-id-in></label>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <label class="grid gap-1.5"><span class="mono cp-label">Title</span><select class="field" name="title" data-id-in>
+                    <option>Founder &amp; CEO</option><option>Chief Prompt Officer</option><option>Solo Founder</option><option>Head of Vibes</option><option>Agent Wrangler</option><option>Bathtub Chairperson</option></select></label>
+                  <label class="grid gap-1.5"><span class="mono cp-label">Office</span><select class="field" name="office" data-id-in data-id-offices></select></label>
+                </div>
+                <label class="grid gap-1.5"><span class="mono cp-label flex justify-between">AI agents on payroll <output data-id-agents-out>4</output></span><input type="range" name="agents" min="0" max="50" value="4" class="range" data-id-in></label>
+                <div><p class="mono cp-label mb-2">Card colour</p><div class="flex gap-3" role="radiogroup" aria-label="Card colour" data-id-themes></div></div>
+                <div class="flex flex-wrap gap-3 mt-2">
+                  <button type="button" class="btn btn-gold" data-id-download><svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg>Download PNG</button>
+                  <button type="button" class="btn btn-console" data-id-reroll>New ID number</button>
+                </div>
+                <p class="mono cp-note">Fun novelty card. Not an identity document. Agent count is whatever you say it is.</p>
+              </form>
+            </div>
+            <div class="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+              <div class="idcard-wrap" data-id-tilt><div class="idcard" data-id-card></div></div>
+              <canvas width="1200" height="750" class="hidden" data-id-canvas></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- CX-02 Field kit: Outfit builder -->
+        <div class="console-panel" role="tabpanel" id="outfit" aria-labelledby="tab-kit" tabindex="0" hidden>
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+            <div><p class="cp-stamp mono">Kit issue</p><h3 class="cp-title" data-decrypt>Build the full fit.</h3></div>
+            <div class="flex gap-2"><button class="btn btn-console btn-sm" data-fit-shuffle>Shuffle</button><button class="btn btn-console btn-sm" data-fit-office>Match an office</button></div>
+          </div>
+          <div class="grid lg:grid-cols-[1.2fr_1fr] gap-8 items-start">
+            <div class="fit-stage" data-fit-stage aria-live="polite"></div>
+            <div class="grid gap-4">
+              <div data-fit-slots class="grid gap-3"></div>
+              <div class="surface p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <label class="flex items-center gap-3"><span class="mono text-muted">Size</span><select class="field !min-h-[44px] !w-auto !py-0" data-fit-size><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option></select></label>
+                  <p class="text-right"><span class="mono text-muted block">Fit total</span><span class="display text-3xl" data-fit-total>$0</span></p>
+                </div>
+                <div class="flex flex-wrap gap-3 mt-4"><button class="btn btn-lime flex-1" data-fit-add>Add full fit to bag</button><button class="btn btn-ghost" data-fit-save>Save fit</button></div>
+                <p class="mono text-muted mt-3">Robe and cap use their own sizes (L/XL robe if you pick L or up). Pre-release drafts: the bag is a local preview.</p>
+              </div>
+              <div><p class="mono cp-label mb-2">Saved fits <span data-fit-saved-count>0</span></p><ul class="grid gap-2 cp-saved" data-fit-saved></ul></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CX-03 Protocol: CEO Mode -->
+        <div class="console-panel" role="tabpanel" id="protocol" aria-labelledby="tab-protocol" tabindex="0" hidden>
+          <div class="grid lg:grid-cols-[1fr_1fr] gap-10 items-center">
+            <div>
+              <p class="cp-stamp mono">Protocol</p>
+              <h3 class="cp-title" data-decrypt>One switch. Whole HQ.</h3>
+              <p class="cp-lede">CEO Mode turns the whole site into executive mode: status bar, workforce view, rotating directives. It's saved on this device and you can switch it off any time.</p>
+              <button type="button" class="protocol-switch mt-7" role="switch" aria-checked="false" data-ceo-toggle>
+                <span class="ps-track" aria-hidden="true"><span class="ps-knob"></span></span>
+                <span class="ps-label"><span class="mono">CEO Mode</span><b data-protocol-state>Standby</b></span>
+              </button>
+            </div>
+            <div class="protocol-term mono" aria-live="polite" data-protocol-term>
+              <p><span class="pt-k">$</span> ceo --status</p>
+              <p data-protocol-line>Mode: standby. Interface: civilian.</p>
+              <p class="pt-dim">Runs in this browser only.</p>
+              <p class="pt-cursor">&gt; flip the switch_</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CX-04 Briefing: Studio -->
+        <div class="console-panel" role="tabpanel" id="briefing" aria-labelledby="tab-briefing" tabindex="0" hidden>
+          <div class="grid lg:grid-cols-[1fr_1fr] gap-10 items-center">
+            <div>
+              <p class="cp-stamp mono">Briefing</p>
+              <h3 class="cp-title" data-decrypt>Help write the next drop.</h3>
+              <p class="cp-lede">Spin a slogan here, then head into CEO Studio to swipe lines, find your brand archetype and vote on what gets printed. Slogans are made by a rule-based generator in your browser, not an AI service.</p>
+              <a class="btn btn-gold mt-7" href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>">Open CEO Studio <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="brief-card">
+              <p class="mono cp-label">Slogan machine · decrypting</p>
+              <p class="brief-out" data-brief-out>Ship. Sleep. Repeat.</p>
+              <button type="button" class="btn btn-console w-full" data-spin-slogan="[data-brief-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- ===== D · FEATURED COLLECTION ===== -->
   <section class="py-16 sm:py-24" aria-labelledby="uniform-title">
     <div class="wrap">
@@ -158,42 +284,6 @@ defined( 'ABSPATH' ) || exit;
             <button class="btn btn-lime" data-look-add>Add full look</button>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CEO TOOLS ===== -->
-  <section class="py-16 sm:py-24 border-t hairline" aria-labelledby="tools-title" id="tools">
-    <div class="wrap">
-      <div class="mb-8" data-reveal>
-        <p class="kicker mb-3">CEO Tools</p>
-        <h2 id="tools-title" class="display display-lg">Build your <span class="text-pop accent-ceo">executive</span> identity</h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-4">
-        <article class="surface p-6 flex flex-col gap-4" data-reveal>
-          <div class="aspect-[1.6] rounded-2xl bg-pop text-canvas p-5 flex flex-col justify-between">
-            <div class="flex justify-between mono !text-[10px]"><span>BATHTUB CEOs · FOUNDER ID</span><span>#0001</span></div>
-            <div><p class="display text-4xl leading-none">YOUR NAME</p><p class="mono mt-1">Your company · AI studio</p></div>
-            <div class="flex justify-between items-end mono !text-[10px]"><span>OFFICE: BATHTUB</span><span>CEO MODE ✓</span></div>
-          </div>
-          <h3 class="grotesk text-xl font-semibold">CEO ID card generator</h3>
-          <p class="text-muted">Make a shareable founder ID and download it as a PNG. Name, company, title and office only — made in your browser.</p>
-          <a class="btn btn-lime btn-sm self-start" href="<?php echo esc_url( bc_url( 'tools', '#id-card' ) ); ?>">Make your ID →</a>
-        </article>
-        <article class="surface p-6 flex flex-col gap-4" data-reveal>
-          <div class="aspect-[1.6] rounded-2xl bg-surf-700 grid grid-cols-3 gap-2 p-4" data-tools-outfit></div>
-          <h3 class="grotesk text-xl font-semibold">Outfit builder</h3>
-          <p class="text-muted">Mix tees, hoodies, robe and cap across colourways, see the total and add the full fit in one tap.</p>
-          <a class="btn btn-lime btn-sm self-start" href="<?php echo esc_url( bc_url( 'tools', '#outfit' ) ); ?>">Build a fit →</a>
-        </article>
-        <article class="surface p-6 flex flex-col gap-4" data-reveal>
-          <div class="aspect-[1.6] rounded-2xl bg-canvas border hairline p-4 mono text-[12px] leading-relaxed text-muted overflow-hidden">
-            <p><span class="text-pop">$</span> ceo --mode=on</p><p>✓ status elements online</p><p>✓ workforce visualisation</p><p>✓ rotating directives</p><p class="text-fg">&gt; flip the switch up top_</p>
-          </div>
-          <h3 class="grotesk text-xl font-semibold">CEO Mode</h3>
-          <p class="text-muted">Live now — toggle it in the header or tab bar to switch the whole interface into executive mode.</p>
-          <button class="btn btn-lime btn-sm self-start" data-ceo-toggle role="switch" aria-checked="false">Toggle CEO Mode</button>
-        </article>
       </div>
     </div>
   </section>

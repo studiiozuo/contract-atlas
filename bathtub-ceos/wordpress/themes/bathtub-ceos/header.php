@@ -61,7 +61,7 @@ defined( 'ABSPATH' ) || exit;
       <a class="nav-link" href="<?php echo esc_url( bc_url( 'shop', '' ) ); ?>" data-nav="shop">Shop</a>
       <a class="nav-link" href="<?php echo esc_url( bc_url( 'shop', '#collections' ) ); ?>" data-nav="collections">Collections</a>
       <a class="nav-link" href="<?php echo esc_url( bc_url( 'home', '#culture' ) ); ?>" data-nav="culture">CEO Culture</a>
-      <a class="nav-link" href="<?php echo esc_url( bc_url( 'tools', '' ) ); ?>" data-nav="tools">CEO Tools</a>
+      <a class="nav-link" href="<?php echo esc_url( bc_url( 'home', '#tools' ) ); ?>" data-nav="tools">CEO Tools</a>
       <a class="nav-link" href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>" data-nav="studio">Studio <span class="new-pill">New</span></a>
       <a class="nav-link" href="<?php echo esc_url( bc_url( 'home', '#about' ) ); ?>" data-nav="about">About</a>
     </nav>
@@ -86,7 +86,7 @@ defined( 'ABSPATH' ) || exit;
     <a href="<?php echo esc_url( bc_url( 'shop', '' ) ); ?>" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">Shop</a>
     <a href="<?php echo esc_url( bc_url( 'shop', '#collections' ) ); ?>" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">Collections</a>
     <a href="<?php echo esc_url( bc_url( 'home', '#culture' ) ); ?>" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Culture</a>
-    <a href="<?php echo esc_url( bc_url( 'tools', '' ) ); ?>" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Tools</a>
+    <a href="<?php echo esc_url( bc_url( 'home', '#tools' ) ); ?>" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Tools</a>
     <a href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Studio</a>
     <a href="<?php echo esc_url( bc_url( 'home', '#about' ) ); ?>" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">About</a>
   </nav>
