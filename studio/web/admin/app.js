@@ -414,8 +414,21 @@ VIEWS.settings = async () => {
       <p class="small muted">Targets are operating goals, not guaranteed results.</p></div>
     <div class="card" style="margin-top:12px"><h3>Production rates</h3><p class="small muted">From your own plans — the studio refuses to estimate render costs until these are set.</p><div class="form-grid">
       ${Object.entries(r).map(([k, val]) => f("rate_" + k, k.replaceAll("_", " "), val, "0.0001")).join("")}</div></div>
-    ${founder() ? `<div class="row" style="margin-top:12px"><button class="btn primary">Save settings</button></div>` : ""}</form>`);
+    ${founder() ? `<div class="row" style="margin-top:12px"><button class="btn primary">Save settings</button></div>` : ""}</form>
+    <form id="spend" class="card" style="margin-top:12px"><h3>Request a new subscription or credit purchase</h3>
+      <p class="small muted">Goes to the approval queue. Nothing is bought automatically — after approval, purchase it with the vendor and record the cost under Finance.</p>
+      <div class="form-grid"><div><label>Vendor</label><input name="vendor" required maxlength="120"></div>
+      <div><label>Amount (USD)</label><input name="amount_usd" type="number" step="0.01" min="0.01" required></div></div>
+      <label>What and why</label><input name="description" required maxlength="1000">
+      <label class="row" style="color:var(--text)"><input type="checkbox" name="recurring" checked> Recurring monthly</label>
+      <div class="row" style="margin-top:8px"><button class="btn">Request approval</button></div></form>`);
   setTitle("Settings");
+  document.getElementById("spend").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const fd = new FormData(ev.target);
+    const body = { vendor: fd.get("vendor"), description: fd.get("description"), amount_usd: Number(fd.get("amount_usd")), recurring: fd.has("recurring") };
+    if (await run(() => api("POST", "/api/spend-requests", body), "Queued for approval")) ev.target.reset();
+  });
   document.getElementById("settings").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const fd = new FormData(ev.target);

@@ -1,0 +1,218 @@
+{
+  "_note": "Reference configuration. Prices are editable in the Command Center (Catalog) and pushed with 'Sync to WooCommerce', which matches products by SKU. All products are virtual. The Monthly package is sold one month at a time unless WooCommerce Subscriptions is installed.",
+  "packages": [
+    {
+      "name": "Starter",
+      "type": "simple",
+      "virtual": true,
+      "status": "publish",
+      "regular_price": "149.00",
+      "description": "<ul><li>15-second animation</li><li>Branded visuals</li><li>Licensed background music</li><li>One revision</li></ul>",
+      "short_description": "15-second animation",
+      "sku": "studio-package-starter",
+      "meta_data": [
+        {
+          "key": "_studio_kind",
+          "value": "package"
+        },
+        {
+          "key": "_studio_code",
+          "value": "starter"
+        }
+      ]
+    },
+    {
+      "name": "Growth",
+      "type": "simple",
+      "virtual": true,
+      "status": "publish",
+      "regular_price": "399.00",
+      "description": "<ul><li>30-second animated commercial</li><li>Custom character or product visuals</li><li>Voiceover</li><li>Subtitles</li><li>Two revisions</li></ul>",
+      "short_description": "30-second animation",
+      "sku": "studio-package-growth",
+      "meta_data": [
+        {
+          "key": "_studio_kind",
+          "value": "package"
+        },
+        {
+          "key": "_studio_code",
+          "value": "growth"
+        }
+      ]
+    },
+    {
+      "name": "Premium",
+      "type": "simple",
+      "virtual": true,
+      "status": "publish",
+      "regular_price": "799.00",
+      "description": "<ul><li>60-second animated brand story</li><li>Custom storyboard</li><li>Cinematic animation</li><li>Voiceover and sound design</li><li>Three revisions</li></ul>",
+      "short_description": "60-second animation",
+      "sku": "studio-package-premium",
+      "meta_data": [
+        {
+          "key": "_studio_kind",
+          "value": "package"
+        },
+        {
+          "key": "_studio_code",
+          "value": "premium"
+        }
+      ]
+    },
+    {
+      "name": "Monthly Content",
+      "type": "simple",
+      "virtual": true,
+      "status": "publish",
+      "regular_price": "999.00",
+      "description": "<ul><li>Four 15-second animations</li><li>Two 30-second commercials</li><li>Monthly campaign strategy</li><li>Vertical and horizontal formatting as appropriate</li></ul>",
+      "short_description": "30-second animation",
+      "sku": "studio-package-monthly",
+      "meta_data": [
+        {
+          "key": "_studio_kind",
+          "value": "package"
+        },
+        {
+          "key": "_studio_code",
+          "value": "monthly"
+        },
+        {
+          "key": "_studio_billing",
+          "value": "monthly"
+        }
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "name": "Add-on: Additional revision",
+      "type": "simple",
+      "virtual": true,
+      "status": "publish",
+      "regular_price": "49.00",
+      "description": "One more round of changes after your included revisions.",
+      "short_description": "per revision",
+      "sku": "studio-upgrade-extra_revision",
+      "meta_data": [
+        {
+          "key": "_studio_kind",
+          "value": "upgrade"
+        },
+        {
+          "key": "_studio_code",
+          "value": "extra_revision"
+        }
+      ]
+    },
+    {
+      "name": "Add-on: Custom mascot development",
+      "type": "simple",
+      "virtual": true,
+      "status": "publish",
+      "regular_price": "199.00",
+      "description": "An original character with a reference sheet you can reuse in future videos.",
+      "short_description": "one-time",
+      "sku": "studio-upgrade-custom_mascot",
+      "meta_data": [
+        {
+          "key": "_studio_kind",
+          "value": "upgrade"
+        },
+        {
+          "key": "_studio_code",
+          "value": "custom_mascot"
+        }
+      ]
+    },
+    {
+      "name": "Add-on: Additional video format",
+      "type": "simple",
+      "virtual": true,
+      "status": "publish",
+      "regular_price": "39.00",
+      "description": "Another aspect ratio (for example 1:1 for feeds or 9:16 for Stories and Reels).",
+      "short_description": "per format",
+      "sku": "studio-upgrade-extra_format",
+      "meta_data": [
+        {
+          "key": "_studio_kind",
+          "value": "upgrade"
+        },
+        {
+          "key": "_studio_code",
+          "value": "extra_format"
+        }
+      ]
+    },
+    {
+      "name": "Add-on: Multilingual voiceover",
+      "type": "simple",
+      "virtual": true,
+      "status": "publish",
+      "regular_price": "79.00",
+      "description": "A licensed voiceover and subtitles in another language.",
+      "short_description": "per language",
+      "sku": "studio-upgrade-multilingual_vo",
+      "meta_data": [
+        {
+          "key": "_studio_kind",
+          "value": "upgrade"
+        },
+        {
+          "key": "_studio_code",
+          "value": "multilingual_vo"
+        }
+      ]
+    },
+    {
+      "name": "Add-on: Additional animation scene",
+      "type": "simple",
+      "virtual": true,
+      "status": "publish",
+      "regular_price": "59.00",
+      "description": "One more animated scene of up to 5 seconds.",
+      "short_description": "per scene",
+      "sku": "studio-upgrade-extra_scene",
+      "meta_data": [
+        {
+          "key": "_studio_kind",
+          "value": "upgrade"
+        },
+        {
+          "key": "_studio_code",
+          "value": "extra_scene"
+        }
+      ]
+    },
+    {
+      "name": "Add-on: Expedited delivery",
+      "type": "simple",
+      "virtual": true,
+      "status": "publish",
+      "regular_price": "99.00",
+      "description": "Delivery in half the standard turnaround, subject to production capacity. We confirm availability before charging.",
+      "short_description": "per project",
+      "sku": "studio-upgrade-expedited",
+      "meta_data": [
+        {
+          "key": "_studio_kind",
+          "value": "upgrade"
+        },
+        {
+          "key": "_studio_code",
+          "value": "expedited"
+        }
+      ]
+    }
+  ],
+  "webhook": {
+    "name": "Studio order updates",
+    "topic": "order.updated",
+    "delivery_url": "https://YOUR-STUDIO-API/webhooks/woocommerce",
+    "secret": "same value as WC_WEBHOOK_SECRET",
+    "api_version": "wp_api_v3"
+  }
+}

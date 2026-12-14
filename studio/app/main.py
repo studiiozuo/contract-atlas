@@ -670,6 +670,29 @@ def add_ledger(body: LedgerIn, role: str = Depends(require_founder)):
     return row
 
 
+class SpendRequestIn(BaseModel):
+    vendor: str = Field(min_length=1, max_length=120)
+    description: str = Field(min_length=1, max_length=1000)
+    amount_usd: float = Field(gt=0, le=100000)
+    recurring: bool = True
+
+
+@app.post("/api/spend-requests")
+def spend_request(body: SpendRequestIn, role: str = Depends(require_user)):
+    """Queue a new subscription or credit purchase for founder approval. The studio never buys
+    anything itself: after approval the founder purchases it with the vendor and the cost is
+    recorded in the ledger (POST /api/ledger, kind cost_subscription)."""
+    from .core import request_approval
+    from .db import new_id
+    rid = new_id()
+    row = request_approval("new_subscription",
+                           f"{body.vendor}: {body.description}" + (" (monthly)" if body.recurring else ""),
+                           entity="spend_request", entity_id=rid, requested_by=role, amount_usd=body.amount_usd,
+                           payload=body.model_dump())
+    audit(role, "spend.requested", "studio_approvals", row["id"], body.model_dump())
+    return row
+
+
 @app.get("/api/catalog")
 def api_catalog(_: str = Depends(require_user)):
     return {"packages": packages(active_only=False), "upgrades": upgrades(active_only=False)}

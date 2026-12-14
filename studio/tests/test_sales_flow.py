@@ -288,3 +288,14 @@ def test_catalog_price_edit_is_founder_only(founder, store):
     r = founder.patch("/api/catalog/packages/starter", json={"price_usd": 179, "production_budget_pct": 20})
     assert r.status_code == 200 and r.json()["price_usd"] == 179 and r.json()["woo_synced"] is False
     assert founder.get("/api/public/catalog").json()["packages"][0]["price_usd"] == 179
+
+
+def test_new_subscription_is_only_an_approval_request(founder, store):
+    """A spend request queues an approval; approving it buys nothing and records no cost."""
+    r = founder.post("/api/spend-requests", json={"vendor": "Voice vendor", "description": "Starter plan for VO",
+                                                   "amount_usd": 22, "recurring": True})
+    assert r.status_code == 200, r.text
+    a = r.json()
+    assert a["kind"] == "new_subscription" and a["status"] == "pending" and a["amount_usd"] == 22
+    assert founder.post(f"/api/approvals/{a['id']}/decide", json={"approve": True}).status_code == 200
+    assert store.list("studio_ledger") == []

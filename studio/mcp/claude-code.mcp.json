@@ -1,0 +1,24 @@
+{
+  "_comment": "Template for the founder's own Claude Code session (.mcp.json). These MCP servers give the operator interactive access to vendors (e.g. running a Higgsfield render by hand during the manual production workflow). The Command Center does not depend on them: it talks to vendors through its own server-side adapters. Copy each server's URL from the vendor's own MCP setup page; the values below are placeholders. Authorize each server through Claude Code's /mcp OAuth flow rather than pasting tokens here.",
+  "mcpServers": {
+    "supabase": {
+      "type": "http",
+      "url": "${SUPABASE_MCP_URL}",
+      "_note": "Use read-only mode scoped to the studio project."
+    },
+    "wordpress": {
+      "type": "http",
+      "url": "${WORDPRESS_MCP_URL}"
+    },
+    "higgsfield": {
+      "type": "http",
+      "url": "${HIGGSFIELD_MCP_URL}",
+      "_note": "Generation spends credits: only run renders the dashboard shows as approved."
+    },
+    "gmail": {
+      "type": "http",
+      "url": "${GMAIL_MCP_URL}",
+      "_note": "Optional. Outreach is sent by the Command Center after approval; use this for reading replies."
+    }
+  }
+}

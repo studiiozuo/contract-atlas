@@ -1,0 +1,4 @@
+# Daily workflow at 14:07 UTC (any scheduler works: cron, Render Cron Job, GitHub Actions, Fly machines).
+# The workflow does nothing until it is enabled in Settings, and it never sends email or spends
+# beyond the operating budget; it only queues drafts and approvals.
+7 14 * * * curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" https://studio-api.example.com/api/cron/daily

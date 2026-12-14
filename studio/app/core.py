@@ -31,7 +31,6 @@ APPROVAL_KINDS = {
     "budget_overrun": "Spending above project budget",
     "production_budget": "Project production budget",
     "storyboard": "Storyboard sign-off before rendering",
-    "catalog_publish": "Publish catalog changes to WooCommerce",
 }
 
 # kind -> callable(approval_row, actor) executed when the founder approves.
