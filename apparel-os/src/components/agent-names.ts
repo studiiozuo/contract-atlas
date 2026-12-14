@@ -1,0 +1,2 @@
+const N: Record<string, string> = { coo: "COO", trend_radar: "Trend Radar", collection_strategist: "Collection Strategist", design_studio: "Design Studio", quality_control: "Quality Control", mockup_studio: "Mockup Studio", merchandising: "Merchandising", publishing: "Publishing", fulfillment: "Fulfillment", marketing: "Marketing", sales_intel: "Sales Intelligence", customer_experience: "Customer Experience" };
+export const agentName = (id: string) => N[id] ?? id;

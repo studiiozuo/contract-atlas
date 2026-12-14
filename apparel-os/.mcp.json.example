@@ -1,0 +1,27 @@
+{
+  "$comment": "Template for Claude Code operator sessions (copy to .mcp.json and fill in). These MCP servers are for the HUMAN OPERATOR working in Claude Code — the deployed app never calls MCP servers and never receives these credentials. Verify each server's current URL and auth method in its official docs before use.",
+  "mcpServers": {
+    "higgsfield": {
+      "type": "http",
+      "url": "https://<higgsfield-mcp-url-from-your-higgsfield-account>"
+    },
+    "wordpress": {
+      "type": "http",
+      "url": "https://<wordpress-mcp-url-from-wordpress.com-or-your-jetpack-site>"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": { "Authorization": "Bearer ${GITHUB_PAT}" }
+    },
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=<your-project-ref>&read_only=true"
+    }
+  }
+}
