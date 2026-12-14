@@ -43,7 +43,7 @@ node scripts/export-woocommerce-csv.mjs   # draft import → woocommerce/
   - CEO Culture feed
   - Manifesto, community signup and footer with policy drawers
 - **Shop / Drop 001** (`preview/shop.html`): collection banner, plus filters by type and colour, sorting, and hash links (`#tee`, `#hoodie`, `#robe`, `#cap`).
-- **CEO Mode**: a switch in the header, tab bar and tools card. It adds lime effects and scanlines, rotates directives, and shows a 100-agent visualisation HUD. The HUD starts minimised on phones.
+- **CEO Mode**: a switch in the header, tab bar and tools card. It adds violet glow effects and scanlines, rotates directives, and shows a 100-agent visualisation HUD. The HUD starts minimised on phones.
 - **Preview bag and saved items**: drawers with quantity controls. They live in `localStorage` only. Checkout is disabled.
 
 ### Honesty rules built into the UI
@@ -65,7 +65,7 @@ bathtub-ceos/
 ├── preview/                  # BUILT static site (open via npm run serve)
 │   └── assets/
 │       ├── app.css           # compiled
-│       ├── fonts/            # self-hosted woff2: Anton, Space Grotesk, Inter, JetBrains Mono (SIL OFL)
+│       ├── fonts/            # self-hosted woff2: Bricolage Grotesque, Anton, Space Grotesk, Inter, JetBrains Mono (SIL OFL)
 │       ├── vendor/           # GSAP + ScrollTrigger
 │       └── js/
 │           ├── data.js       # DEMO catalogue, offices, agents, looks, feed
@@ -122,11 +122,32 @@ There are 15 draft products: 10 tees at $35, 3 hoodies at $65, 1 robe at $95 and
   - Campaign images are captioned "AI-generated".
   - Mockup alt text says "AI-rendered draft mockup".
 
+## Phase 1.6: Gen Z refresh (light theme, new mascot logo)
+
+Founder feedback: the crown logo felt boring and the site felt too dark and edgy.
+
+- **Logo, no crown.** Three Gen Z concepts were generated (`higgsfield/raw/logo-gz-{a,b,c}.png`).
+  - **Primary:** concept A, a smiling bathtub mascot in sunglasses holding a phone, with aqua bubbles and sunshine feet. It is used as a sticker (`assets/img/logo.webp`) in About.
+  - It is also redrawn as the `#i-mark` SVG in the header and the page curtain.
+  - In 3D it is a glossy vinyl-toy extrusion with per-part materials (`logo3d.js`).
+  - **Secondary:** concept B, the bubble-letter wordmark (`assets/img/wordmark.webp`), used in the footer.
+- **Palette.** The old palette is replaced by a light, playful one.
+  - Warm cream canvas `#FFF8F1` and deep grape ink `#1D1338`.
+  - Electric violet `#6C4DFF` for actions.
+  - Bubblegum `#FF5FA8`, sunshine `#FFD84D` and aqua `#4FD8E8` as accents. The ticker is sunshine and the community panel is bubblegum.
+  - Tailwind tokens were renamed to their roles: `canvas`, `fg`, `pop`, `muted`, `surf-*`, `bubble`, `sun`, `aqua`.
+  - Text contrast: ink on cream is 16.6:1 and violet on cream is 4.8:1.
+  - Garment colour ids (obsidian, porcelain, lime…) are product data and are unchanged.
+- **Type.** Display type is now Bricolage Grotesque ExtraBold in sentence case (SIL OFL, self-hosted) instead of Anton all-caps.
+- **Photography.** 15 campaign images were re-shot in bright daylight pastel sets: hero, 6 offices, 3 looks and 5 feed images (30 credits).
+  - The night versions are kept in `higgsfield/raw/night/`.
+  - The dark hero video loop was retired, so the hero is now the still photo.
+
 ## Integration status (checked this session)
 
 | Service | Status | Notes |
 |---|---|---|
-| Higgsfield MCP | **Used** (founder topped up credits and asked for it) | GPT Image 2.6 (high, 2k) for the logo, campaign and mockups, plus Seedance 2.5 for the hero loop. About 140 credits. See *Higgsfield assets* below. |
+| Higgsfield MCP | **Used** (founder topped up credits and asked for it) | GPT Image 2.6 (high, 2k) for the logo, campaign and mockups, plus Seedance 2.5 for the hero loop. About 140 credits in Phase 1.5 and about 37 in Phase 1.6. See *Higgsfield assets* below. |
 | WordPress MCP | Connected | It is the **WordPress.com** server: sites, plugins, themes, posts. It can host the Phase Three theme on a WordPress.com Business/Commerce plan. A self-hosted WooCommerce site is the cheaper route and uses the theme and plugin ZIPs instead. |
 | Playwright | Used | Local Playwright powered the screenshots and the interaction tests. |
 | GitHub | Used via git | The GitHub MCP server failed to connect; plain git push works. |

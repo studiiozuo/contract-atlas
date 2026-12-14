@@ -67,7 +67,7 @@
         </div>
         <div class="pcard-quick" data-quick>
           <div class="flex items-center justify-between mb-2">
-            <p class="mono text-chrome">${oneSize ? "One size" : "Select size"}</p>
+            <p class="mono text-muted">${oneSize ? "One size" : "Select size"}</p>
             <button class="icon-btn !w-9 !h-9 md:hidden" data-quick-close aria-label="Close quick add"><svg width="16" height="16"><use href="#i-close"/></svg></button>
           </div>
           <div class="flex flex-wrap gap-1.5" role="group" aria-label="Size">
@@ -79,7 +79,7 @@
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
           <h3 class="grotesk font-semibold text-[17px] leading-tight">${esc(p.name)}</h3>
-          <p class="text-sm text-chrome mt-1" data-color-name>${esc(c.name)} · ${p.colors.length} colour${p.colors.length > 1 ? "s" : ""}</p>
+          <p class="text-sm text-muted mt-1" data-color-name>${esc(c.name)} · ${p.colors.length} colour${p.colors.length > 1 ? "s" : ""}</p>
         </div>
         <p class="grotesk font-semibold text-[17px]">${money(p.price)}</p>
       </div>
@@ -153,20 +153,20 @@
     const n = bag.reduce((s, l) => s + l.qty, 0);
     $$("[data-bag-count]").forEach((b) => { b.textContent = n; b.hidden = n === 0; });
     const host = $("[data-bag-items]"); if (!host) return;
-    if (!bag.length) { host.innerHTML = `<div class="py-16 text-center"><p class="display text-4xl">Bag's empty.</p><p class="text-chrome mt-2">The empire starts with one tee.</p><a href="shop.html" class="btn btn-lime mt-6">Shop Drop 001</a></div>`; }
+    if (!bag.length) { host.innerHTML = `<div class="py-16 text-center"><p class="display text-4xl">Bag's empty.</p><p class="text-muted mt-2">The empire starts with one tee.</p><a href="shop.html" class="btn btn-lime mt-6">Shop Drop 001</a></div>`; }
     else host.innerHTML = bag.map((l, i) => { const p = byId(l.pid), c = colorOf(p, l.color); return `
       <div class="flex gap-4 py-4 border-b hairline">
-        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-1.5">${visual(p, c, "front")}</div>
+        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-surf-700"} p-1.5">${visual(p, c, "front")}</div>
         <div class="flex-1 min-w-0">
           <div class="flex justify-between gap-2"><p class="grotesk font-semibold leading-tight">${esc(p.name)}</p><p class="grotesk font-semibold">${money(p.price * l.qty)}</p></div>
-          <p class="text-sm text-chrome mt-1">${esc(c.name)} · ${esc(l.size)}</p>
+          <p class="text-sm text-muted mt-1">${esc(c.name)} · ${esc(l.size)}</p>
           <div class="flex items-center justify-between mt-3">
             <div class="inline-flex items-center border hairline rounded-full">
               <button class="icon-btn !w-10 !h-10" data-qty="-1" data-line="${i}" aria-label="Decrease quantity"><svg width="16" height="16"><use href="#i-minus"/></svg></button>
               <span class="w-6 text-center grotesk" aria-live="polite">${l.qty}</span>
               <button class="icon-btn !w-10 !h-10" data-qty="1" data-line="${i}" aria-label="Increase quantity"><svg width="16" height="16"><use href="#i-plus"/></svg></button>
             </div>
-            <button class="text-sm text-chrome underline underline-offset-4 hover:text-porcelain min-h-[44px]" data-remove="${i}">Remove</button>
+            <button class="text-sm text-muted underline underline-offset-4 hover:text-fg min-h-[44px]" data-remove="${i}">Remove</button>
           </div>
         </div>
       </div>`; }).join("");
@@ -177,11 +177,11 @@
     const host = $("[data-wish-items]"); if (!host) return;
     host.innerHTML = wish.length ? wish.map((id) => { const p = byId(id), c = p.colors[0]; return `
       <div class="flex gap-4 py-4 border-b hairline items-center">
-        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-1.5">${visual(p, c, "front")}</div>
-        <div class="flex-1"><p class="grotesk font-semibold">${esc(p.name)}</p><p class="text-sm text-chrome">${money(p.price)} · ${esc(p.availability)}</p></div>
+        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-surf-700"} p-1.5">${visual(p, c, "front")}</div>
+        <div class="flex-1"><p class="grotesk font-semibold">${esc(p.name)}</p><p class="text-sm text-muted">${money(p.price)} · ${esc(p.availability)}</p></div>
         <button class="icon-btn" data-unwish="${id}" aria-label="Remove ${esc(p.name)} from saved"><svg width="18" height="18"><use href="#i-close"/></svg></button>
       </div>`; }).join("")
-      : `<div class="py-16 text-center"><p class="display text-4xl">Nothing saved.</p><p class="text-chrome mt-2">Tap the heart on any piece to keep it here.</p></div>`;
+      : `<div class="py-16 text-center"><p class="display text-4xl">Nothing saved.</p><p class="text-muted mt-2">Tap the heart on any piece to keep it here.</p></div>`;
   }
   document.addEventListener("click", (e) => {
     const q = e.target.closest("[data-qty]");
@@ -227,14 +227,14 @@
   const DRAFT = `<p class="tag tag-demo self-start">Draft — finalise with counsel and supplier before launch</p>`;
   const INFO = {
     size: ["Size guide", `${DRAFT}<p>Placeholder measurements for a classic-fit heavyweight tee. Replace with the chosen supplier blank's spec sheet before publishing.</p>
-      <div class="overflow-x-auto"><table class="w-full text-sm grotesk"><thead><tr class="text-chrome text-left"><th class="py-2">Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead><tbody>
+      <div class="overflow-x-auto"><table class="w-full text-sm grotesk"><thead><tr class="text-muted text-left"><th class="py-2">Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead><tbody>
       ${[["XS", 34, 27], ["S", 37, 28], ["M", 40, 29], ["L", 43, 30], ["XL", 46, 31], ["2XL", 49, 32], ["3XL", 52, 33]].map((r) => `<tr class="border-t hairline"><td class="py-2">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`],
     shipping: ["Shipping", `${DRAFT}<p>Items are printed on demand by our fulfilment partner once supplier availability is confirmed. Production and shipping times will be published per region before checkout opens.</p>`],
     returns: ["Returns", `${DRAFT}<p>Print-on-demand items are made to order. Our returns and exchange policy (including damaged or misprinted items) will be published before the first sale.</p>`],
     tracking: ["Order tracking", `${DRAFT}<p>Every order will get a confirmation email and a tracking link from WooCommerce once it ships. No orders exist yet — this is a preview.</p>`],
     privacy: ["Privacy", `${DRAFT}<p>This preview stores your bag, saved items and CEO Mode setting only in your own browser. Nothing is sent to a server. The email form does not transmit or store anything in this build.</p>`],
     terms: ["Terms", `${DRAFT}<p>Terms and conditions will be finalised before launch. Products shown are draft concepts and are not offered for sale.</p>`],
-    account: ["Account", `<p>Customer accounts arrive with the WooCommerce build (Phase Three). Guest checkout will always be available.</p><p class="text-chrome">Founder? The secure CEO Command Center is Phase Four — administrator-only.</p>`],
+    account: ["Account", `<p>Customer accounts arrive with the WooCommerce build (Phase Three). Guest checkout will always be available.</p><p class="text-muted">Founder? The secure CEO Command Center is Phase Four — administrator-only.</p>`],
   };
   function showInfo(key) {
     const [t, b] = INFO[key]; $("[data-info-title]").textContent = t; $("[data-info-body]").innerHTML = b;
@@ -293,7 +293,7 @@
       ["$", "Finance Agent", "Margin estimate updated (estimate)"],
       ["01", "Design Agent", "3 Drop 002 concepts drafted"],
     ];
-    const notifHTML = ([i, t, b]) => `<span class="notif-icon">${esc(i)}</span><span class="min-w-0"><span class="flex items-center gap-2"><b class="grotesk">${esc(t)}</b><span class="mono !text-[9px] text-lime">Demo</span></span><span class="block text-chrome">${esc(b)}</span></span>`;
+    const notifHTML = ([i, t, b]) => `<span class="notif-icon">${esc(i)}</span><span class="min-w-0"><span class="flex items-center gap-2"><b class="grotesk">${esc(t)}</b><span class="mono !text-[9px] text-pop">Demo</span></span><span class="block text-muted">${esc(b)}</span></span>`;
     const slots = $$("[data-notif]"); let ni = 0;
     slots.forEach((s, k) => { s.innerHTML = notifHTML(NOTIFS[k]); });
     if (!reduced) setInterval(() => {
@@ -319,7 +319,7 @@
       const set = (sel, v) => { $(sel).textContent = v; };
       set("[data-office-status]", `> ${o.status}`); set("[data-office-slogan]", o.slogan); set("[data-office-sub]", o.sub);
       const items = o.outfit.map(byId);
-      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="shop.html" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[13px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[13px] text-chrome">${money(p.price)}</p></a>`; }).join("");
+      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="shop.html" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-surf-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[13px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[13px] text-muted">${money(p.price)}</p></a>`; }).join("");
       set("[data-office-total]", `${items.length} pieces · ${money(items.reduce((s, p) => s + p.price, 0))}`);
       if (!reduced && window.gsap) gsap.fromTo("[data-office-panel] > *", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "expo.out" });
     }
@@ -338,8 +338,8 @@
     // Agents
     $("[data-agents]").innerHTML = AGENTS.map((a) => `<div class="agent-node" data-agent="${a.id}">
       <div class="flex items-center justify-between gap-2 mb-2">
-        <span class="flex items-center gap-2.5"><span class="grid place-items-center w-9 h-9 rounded-[10px] bg-lime text-obsidian font-bold">${esc(a.glyph)}</span><span><span class="block mono !text-[10px] text-chrome">Agent ${a.n}</span><span class="block grotesk font-semibold leading-tight">${esc(a.name)}</span></span></span>
-        <span class="mono !text-[10px] text-lime flex items-center gap-1.5"><span class="dot"></span>demo</span>
+        <span class="flex items-center gap-2.5"><span class="grid place-items-center w-9 h-9 rounded-[10px] bg-pop text-canvas font-bold">${esc(a.glyph)}</span><span><span class="block mono !text-[10px] text-muted">Agent ${a.n}</span><span class="block grotesk font-semibold leading-tight">${esc(a.name)}</span></span></span>
+        <span class="mono !text-[10px] text-pop flex items-center gap-1.5"><span class="dot"></span>demo</span>
       </div>
       <p class="agent-log" data-log>› ${a.logs[0]}</p>
     </div>`).join("");
@@ -368,21 +368,21 @@
       const pos = (it) => (lp && it.px != null ? [it.px, it.py] : [it.x, it.y]);
       $("[data-look-stage]").innerHTML = lp ? `
         ${photo(lp, `${l.name} (AI-generated lookbook image)`, "absolute inset-0 look-photo")}
-        <span class="absolute left-4 bottom-4 mono text-porcelain/80 bg-obsidian/50 backdrop-blur px-2 py-1 rounded-md">${esc(l.name)} · AI lookbook render · draft</span>
+        <span class="absolute left-4 bottom-4 mono text-fg/80 bg-canvas/50 backdrop-blur px-2 py-1 rounded-md">${esc(l.name)} · AI lookbook render · draft</span>
         ${l.items.map((it, i) => `<button class="hotspot" style="left:${pos(it)[0]}%;top:${pos(it)[1]}%" data-hot="${i}" aria-expanded="false" aria-label="Show ${esc(byId(it.id).name)}"><span>+</span></button>`).join("")}
-        <div class="absolute z-10 hidden w-[min(260px,80%)] p-3 rounded-2xl bg-obsidian/90 backdrop-blur border hairline" data-pop></div>` : `
+        <div class="absolute z-10 hidden w-[min(260px,80%)] p-3 rounded-2xl bg-canvas/90 backdrop-blur border hairline" data-pop></div>` : `
         <div class="absolute inset-0" style="background:radial-gradient(80% 60% at 35% 40%,#efeee8,transparent 70%),repeating-linear-gradient(0deg,rgba(9,9,9,.04) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(9,9,9,.04) 0 1px,transparent 1px 56px)"></div>
         ${piece(main, "left-[2%] top-[7%] w-[60%] drop-shadow-[0_30px_30px_rgba(0,0,0,.35)] -rotate-3")}
         ${piece(rest[0], "right-[4%] top-[3%] w-[36%] drop-shadow-[0_20px_20px_rgba(0,0,0,.3)] rotate-6")}
         ${rest[1] ? piece(rest[1], "right-[2%] bottom-[2%] w-[40%] drop-shadow-[0_20px_20px_rgba(0,0,0,.3)] rotate-[-4deg]") : ""}
-        <span class="absolute left-4 bottom-4 mono text-obsidian/70">${esc(l.name)} · flat lay · draft mockups</span>
+        <span class="absolute left-4 bottom-4 mono text-canvas/70">${esc(l.name)} · flat lay · draft mockups</span>
         ${l.items.map((it, i) => `<button class="hotspot" style="left:${it.x}%;top:${it.y}%" data-hot="${i}" aria-expanded="false" aria-label="Show ${esc(byId(it.id).name)}"><span>+</span></button>`).join("")}
-        <div class="absolute z-10 hidden w-[min(260px,80%)] p-3 rounded-2xl bg-obsidian/90 backdrop-blur border hairline" data-pop></div>`;
+        <div class="absolute z-10 hidden w-[min(260px,80%)] p-3 rounded-2xl bg-canvas/90 backdrop-blur border hairline" data-pop></div>`;
       $("[data-look-name]").textContent = l.name;
       $("[data-look-note]").textContent = l.note;
       $("[data-look-items]").innerHTML = l.items.map((it, i) => { const p = byId(it.id), c = colorOf(p, it.color); return `<li class="flex items-center gap-3 p-2 rounded-2xl border hairline" data-look-item="${i}">
-        <div class="w-16 h-20 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-1">${visual(p, c, "front")}</div>
-        <div class="flex-1 min-w-0"><p class="grotesk font-semibold leading-tight">${esc(p.name)}</p><p class="text-sm text-chrome">${esc(c.name)} · ${esc(defaultSize(p) || p.sizes[0])}</p></div>
+        <div class="w-16 h-20 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-surf-700"} p-1">${visual(p, c, "front")}</div>
+        <div class="flex-1 min-w-0"><p class="grotesk font-semibold leading-tight">${esc(p.name)}</p><p class="text-sm text-muted">${esc(c.name)} · ${esc(defaultSize(p) || p.sizes[0])}</p></div>
         <p class="grotesk font-semibold pr-2">${money(p.price)}</p></li>`; }).join("");
       $("[data-look-total]").textContent = money(l.items.reduce((s, it) => s + byId(it.id).price, 0));
     }
@@ -391,26 +391,26 @@
       const h = e.target.closest("[data-hot]"); const pop = $("[data-pop]");
       if (e.target.closest("[data-pop-add]")) { const it = look.items[+e.target.closest("[data-pop-add]").dataset.popAdd]; const p = byId(it.id); addToBag(it.id, it.color, defaultSize(p) || p.sizes[0]); return; }
       $$("[data-hot]").forEach((b) => b.setAttribute("aria-expanded", b === h && b.getAttribute("aria-expanded") !== "true"));
-      $$("[data-look-item]").forEach((li) => li.classList.remove("!border-lime"));
+      $$("[data-look-item]").forEach((li) => li.classList.remove("!border-pop"));
       if (!h || h.getAttribute("aria-expanded") !== "true") { pop.classList.add("hidden"); return; }
       const it = look.items[+h.dataset.hot]; const p = byId(it.id), c = colorOf(p, it.color);
-      pop.innerHTML = `<p class="mono text-chrome">${esc(c.name)}</p><p class="grotesk font-semibold mt-1">${esc(p.name)}</p><p class="text-sm text-chrome">${esc(p.tagline)}</p><div class="flex items-center justify-between mt-3"><span class="grotesk font-semibold">${money(p.price)}</span><button class="btn btn-lime btn-sm" data-pop-add="${h.dataset.hot}">Add · ${esc(defaultSize(p) || p.sizes[0])}</button></div>`;
+      pop.innerHTML = `<p class="mono text-muted">${esc(c.name)}</p><p class="grotesk font-semibold mt-1">${esc(p.name)}</p><p class="text-sm text-muted">${esc(p.tagline)}</p><div class="flex items-center justify-between mt-3"><span class="grotesk font-semibold">${money(p.price)}</span><button class="btn btn-lime btn-sm" data-pop-add="${h.dataset.hot}">Add · ${esc(defaultSize(p) || p.sizes[0])}</button></div>`;
       const [hx, hy] = IMG.look[look.id] && it.px != null ? [it.px, it.py] : [it.x, it.y]; pop.style.left = `${Math.min(hx, 55)}%`; pop.style.top = `${Math.min(hy + 6, 62)}%`; pop.classList.remove("hidden");
-      $(`[data-look-item="${h.dataset.hot}"]`).classList.add("!border-lime");
+      $(`[data-look-item="${h.dataset.hot}"]`).classList.add("!border-pop");
     });
     $("[data-look-add]").addEventListener("click", () => { look.items.forEach((it) => { const p = byId(it.id); addToBag(it.id, it.color, defaultSize(p) || p.sizes[0], 1, true); }); toast(`${look.name.split(" — ")[0]} added · size M where available`); bump("[data-bag-count]"); });
     renderLook(LOOKS[0]);
 
     // Tools teaser outfit preview
     const to = $("[data-tools-outfit]");
-    if (to) to.innerHTML = ["ceo-mode-hoodie", "powered-by-prompts-tee", "ceo-mode-cap"].map((id, i) => { const p = byId(id); const c = i === 2 ? COLORS.lime : p.colors[0]; return `<div class="rounded-xl bg-ink-800 p-1.5 grid place-items-center">${visual(p, c, "front")}</div>`; }).join("");
+    if (to) to.innerHTML = ["ceo-mode-hoodie", "powered-by-prompts-tee", "ceo-mode-cap"].map((id, i) => { const p = byId(id); const c = i === 2 ? COLORS.lime : p.colors[0]; return `<div class="rounded-xl bg-surf-800 p-1.5 grid place-items-center">${visual(p, c, "front")}</div>`; }).join("");
 
     // Feed
     $("[data-feed]").innerHTML = FEED.map((f, i) => `<article class="feed-card ${f.feature ? "md:col-span-2 lg:row-span-2" : i >= 5 ? "lg:col-span-2" : ""}" data-reveal>
       <a href="#feed" class="feed-cover block ${f.feature ? "lg:aspect-[4/3.6]" : i >= 5 ? "lg:aspect-[2/1]" : ""}" aria-label="${esc(f.title)} (concept)" data-feed-link>${IMG.feed[i + 1] ? photo(IMG.feed[i + 1], `${f.cat} (AI-generated illustration)`, "feed-photo") : SC.cover(f.art, f.cat)}<span class="tag absolute left-3 top-3">${esc(f.cat)}</span></a>
-      <div><p class="mono text-chrome">${f.mins} min read · Concept</p>
+      <div><p class="mono text-muted">${f.mins} min read · Concept</p>
       <h3 class="grotesk font-semibold mt-2 ${f.feature ? "text-3xl sm:text-4xl leading-[1.05]" : "text-xl leading-tight"}">${esc(f.title)}</h3>
-      <p class="text-chrome mt-2 ${f.feature ? "text-lg" : ""}">${esc(f.dek)}</p></div>
+      <p class="text-muted mt-2 ${f.feature ? "text-lg" : ""}">${esc(f.dek)}</p></div>
     </article>`).join("");
     document.addEventListener("click", (e) => { if (e.target.closest("[data-feed-link]")) { e.preventDefault(); toast("Story in development — CEO Culture launches with Drop 001", "i-bolt"); } });
 
@@ -442,7 +442,7 @@
       if (st.sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
       renderProducts(host, list, st.color);
       $("[data-result-count]").textContent = `${list.length} draft piece${list.length === 1 ? "" : "s"}${st.color ? ` in ${COLORS[st.color].name}` : ""}`;
-      if (!list.length) host.innerHTML = `<p class="col-span-full text-chrome">Nothing in that combination yet.</p>`;
+      if (!list.length) host.innerHTML = `<p class="col-span-full text-muted">Nothing in that combination yet.</p>`;
       revealCards();
     }
     typeBox.addEventListener("click", (e) => { const b = e.target.closest("[data-type]"); if (!b) return; st.type = b.dataset.type; history.replaceState(null, "", st.type === "all" ? location.pathname : `#${st.type}`); apply(); });

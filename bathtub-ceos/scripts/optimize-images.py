@@ -3,7 +3,7 @@
 under preview/assets/img/ and write preview/assets/js/images.js (window.BC_IMG).
 
 Naming convention in higgsfield/raw/:
-  hero.png · logo-b.png · office-<id>.png · look-<id>.png · feed-<n>.png
+  hero.png · logo-gz-a.png · logo-gz-b.png · office-<id>.png · look-<id>.png · feed-<n>.png
   mk-<product-id>-<colour>-<front|back>.png   (product mockups)
 Requires Pillow (pip install pillow).
 """
@@ -16,20 +16,25 @@ RAW, OUT = ROOT / "higgsfield/raw", ROOT / "preview/assets/img"
 COLOURS = ("obsidian", "porcelain", "chrome", "bone", "lime")
 (OUT / "p").mkdir(parents=True, exist_ok=True)
 
-def save(src, dst, width, q=80):
-    im = Image.open(src).convert("RGB")
+def save(src, dst, width, q=80, alpha=False):
+    im = Image.open(src).convert("RGBA" if alpha else "RGB")
+    if alpha:  # trim transparent padding
+        box = im.split()[-1].point(lambda v: 255 if v > 20 else 0).getbbox()
+        if box: im = im.crop(box)
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     im.save(dst, "WEBP", quality=q, method=6)
     return dst.relative_to(ROOT / "preview").as_posix()
 
-m = {"hero": None, "heroVideo": None, "logo": None, "office": {}, "look": {}, "feed": {}, "product": {}}
+m = {"hero": None, "heroVideo": None, "logo": None, "wordmark": None, "office": {}, "look": {}, "feed": {}, "product": {}}
 for f in sorted(RAW.glob("*.png")):
     n = f.stem
     if n == "hero":
         m["hero"] = save(f, OUT / "hero.webp", 1500, 78)
-    elif n == "logo-b":
-        m["logo"] = save(f, OUT / "logo.webp", 900, 86)
+    elif n == "logo-gz-a":   # mascot sticker (primary logo, transparent)
+        m["logo"] = save(f, OUT / "logo.webp", 900, 88, alpha=True)
+    elif n == "logo-gz-b":   # bubble wordmark (secondary lockup, transparent)
+        m["wordmark"] = save(f, OUT / "wordmark.webp", 1000, 88, alpha=True)
     elif n.startswith("office-"):
         m["office"][n[7:]] = save(f, OUT / f"{n}.webp", 1300, 76)
     elif n.startswith("look-"):

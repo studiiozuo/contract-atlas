@@ -1,6 +1,6 @@
 /* ==========================================================================
-   BATHTUB CEOs — 3D chrome logo (Three.js, WebGL)
-   The brand mark (crowned clawfoot tub) is extruded from the same SVG path
+   BATHTUB CEOs — 3D vinyl-toy logo (Three.js, WebGL)
+   The brand mark (sunglasses bathtub mascot) is extruded from the same SVG path
    used in the 2D header logo, so 2D and 3D stay identical.
    - Lazy: starts only when its host scrolls into view, pauses off-screen.
    - Pointer/gyro reactive tilt, slow idle spin, orbiting foam bubbles.
@@ -12,12 +12,14 @@ import { SVGLoader } from "./../vendor/three/SVGLoader.js";
 import { RoomEnvironment } from "./../vendor/three/RoomEnvironment.js";
 
 export const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M19 21 L21 11 L27 16 L32 9 L37 16 L43 11 L45 21 Z"/>
-  <path d="M21 8.5 A2.4 2.4 0 1 1 20.99 8.5 Z M32 6.2 A2.6 2.6 0 1 1 31.99 6.2 Z M43 8.5 A2.4 2.4 0 1 1 42.99 8.5 Z"/>
-  <path d="M5 26 C5 23 8 23 11 24 C24 26 40 26 53 24 C56 23 59 23 59 26 C59 29 56 30 54 30 H10 C8 30 5 29 5 26 Z"/>
-  <path d="M10 30 H54 C54 41 47 48 37 48 H27 C17 48 10 41 10 30 Z"/>
-  <path d="M17 46 C14 50 12 54 11 57 H15 C16 55 18 54 19 55 C20 53 21 50 23 48 Z"/>
-  <path d="M47 46 C50 50 52 54 53 57 H49 C48 55 46 54 45 55 C44 53 43 50 41 48 Z"/>
+  <path data-mat="aqua" data-z="-2" d="M10 20 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 Z M19.0 16.5 a7.5 7.5 0 1 0 15.0 0 a7.5 7.5 0 1 0 -15.0 0 Z M31.0 18.5 a6.5 6.5 0 1 0 13.0 0 a6.5 6.5 0 1 0 -13.0 0 Z M42 21.5 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z"/>
+  <path data-mat="aqua" data-z="2" d="M49.4 11 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 Z M43.2 7 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0 Z M7 13 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 Z"/>
+  <path data-mat="sun" data-z="-1" d="M17.5 46.5 L14 56 H21 L23.5 48.5 Z M46.5 46.5 L50 56 H43 L40.5 48.5 Z"/>
+  <path data-mat="body" data-z="0" d="M10 31 H54 C54 42 47 49 37 49 H27 C17 49 10 42 10 31 Z"/>
+  <path data-mat="pink" data-z="1" d="M5 27 C5 24 8 24 11 25 C24 27 40 27 53 25 C56 24 59 24 59 27 C59 30 56 31 54 31 H10 C8 31 5 30 5 27 Z"/>
+  <path data-mat="ink" data-z="7" data-d="2" d="M18.5 34 H30 V36.5 C30 40 28 41 24.5 41 C21 41 18.5 40 18.5 36.5 Z M34 34 H45.5 V36.5 C45.5 40 43 41 39.5 41 C36 41 34 40 34 36.5 Z M29.5 34.6 H34.5 V36.2 H29.5 Z"/>
+  <path data-mat="ink" data-z="7" data-d="1.5" d="M26.5 43 H37.5 C36.5 47 27.5 47 26.5 43 Z"/>
+  <path data-mat="pink" data-z="5" data-d="3" d="M50.5 8.5 L57.5 7 L60.5 19.5 L53.5 21 Z"/>
 </svg>`;
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -33,7 +35,7 @@ export function mountLogo3D(host, { bubbles = true, spin = 0.25, zoom = 1 } = {}
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.15;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const canvas = renderer.domElement;
   canvas.setAttribute("aria-hidden", "true");
@@ -49,20 +51,31 @@ export function mountLogo3D(host, { bubbles = true, spin = 0.25, zoom = 1 } = {}
   camera.position.set(0, 0, 9.5 / zoom);
 
   // Lights: lime key from the "phone screen", cool rim from behind
-  const lime = new THREE.PointLight(0xc4ff00, 40, 20); lime.position.set(-3, 2, 4); scene.add(lime);
+  const lime = new THREE.PointLight(0xff8fc4, 30, 20); lime.position.set(-3, 2, 4); scene.add(lime);
   const rim = new THREE.DirectionalLight(0xffffff, 2.2); rim.position.set(3, 4, -4); scene.add(rim);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
 
   // Extrude the mark
   const data = new SVGLoader().parse(MARK_SVG);
   const group = new THREE.Group();
-  const chrome = new THREE.MeshPhysicalMaterial({ color: 0xf4f4f0, metalness: 1, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08 });
-  const limeMat = new THREE.MeshPhysicalMaterial({ color: 0xc4ff00, metalness: 0.35, roughness: 0.28, clearcoat: 1, emissive: 0x4a6600, emissiveIntensity: 0.35 });
-  data.paths.forEach((path, i) => {
+  // Glossy "vinyl toy" materials — one per brand colour
+  const toy = (color, extra = {}) => new THREE.MeshPhysicalMaterial({ color, metalness: 0, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12, ...extra });
+  const MATS = {
+    body: toy(0xffffff, { roughness: 0.22 }),
+    pink: toy(0xff5fa8),
+    aqua: toy(0x4fd8e8, { roughness: 0.12, sheen: 1, sheenColor: new THREE.Color(0xffffff) }),
+    sun: toy(0xffd84d),
+    ink: toy(0x1d1338, { roughness: 0.08 }),
+  };
+  data.paths.forEach((path) => {
+    const node = path.userData.node;
+    const mat = MATS[node.getAttribute("data-mat")] || MATS.body;
+    const z = +(node.getAttribute("data-z") || 0);
+    const depth = +(node.getAttribute("data-d") || 6);
     SVGLoader.createShapes(path).forEach((shape) => {
-      const geo = new THREE.ExtrudeGeometry(shape, { depth: 6, bevelEnabled: true, bevelThickness: 1.4, bevelSize: 0.9, bevelSegments: 6, curveSegments: 24 });
-      const mesh = new THREE.Mesh(geo, i <= 1 ? limeMat : chrome); // crown + crown tips = lime
-      group.add(mesh);
+      const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: depth > 3 ? 1.4 : 0.6, bevelSize: depth > 3 ? 0.9 : 0.35, bevelSegments: 6, curveSegments: 24 });
+      geo.translate(0, 0, z - depth / 2);
+      group.add(new THREE.Mesh(geo, mat));
     });
   });
   // Centre, flip (SVG y-down), scale
@@ -75,7 +88,7 @@ export function mountLogo3D(host, { bubbles = true, spin = 0.25, zoom = 1 } = {}
   const foam = new THREE.Group();
   if (bubbles) {
     const bubbleMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.05, transmission: 0.92, thickness: 0.4, ior: 1.33, clearcoat: 1 });
-    const limeBubble = new THREE.MeshStandardMaterial({ color: 0xc4ff00, emissive: 0xc4ff00, emissiveIntensity: 0.6 });
+    const limeBubble = new THREE.MeshPhysicalMaterial({ color: 0xff5fa8, roughness: 0.15, clearcoat: 1 });
     for (let i = 0; i < 16; i++) {
       const r = 0.06 + Math.random() * 0.16;
       const m = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), i % 5 === 0 ? limeBubble : bubbleMat);

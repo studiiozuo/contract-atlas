@@ -3,8 +3,9 @@
    unapproved artwork, not photos of manufactured stock. */
 window.BC_IMG = {
  "hero": "assets/img/hero.webp",
- "heroVideo": "assets/img/hero.mp4",
+ "heroVideo": null,
  "logo": "assets/img/logo.webp",
+ "wordmark": "assets/img/wordmark.webp",
  "office": {
   "airport": "assets/img/office-airport.webp",
   "bathtub": "assets/img/office-bathtub.webp",

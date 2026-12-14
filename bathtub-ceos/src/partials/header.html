@@ -15,7 +15,7 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4 10-10"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 12h12"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 12h12M12 6v12"/></symbol>
-<symbol id="i-mark" viewBox="0 0 64 64"><g fill="#C4FF00"><path d="M19 21 L21 11 L27 16 L32 9 L37 16 L43 11 L45 21 Z"/><circle cx="21" cy="10.9" r="2.4"/><circle cx="32" cy="8.8" r="2.6"/><circle cx="43" cy="10.9" r="2.4"/></g><g fill="currentColor"><path d="M5 26 C5 23 8 23 11 24 C24 26 40 26 53 24 C56 23 59 23 59 26 C59 29 56 30 54 30 H10 C8 30 5 29 5 26 Z"/><path d="M10 30 H54 C54 41 47 48 37 48 H27 C17 48 10 41 10 30 Z"/><path d="M17 46 C14 50 12 54 11 57 H15 C16 55 18 54 19 55 C20 53 21 50 23 48 Z"/><path d="M47 46 C50 50 52 54 53 57 H49 C48 55 46 54 45 55 C44 53 43 50 41 48 Z"/></g></symbol>
+<symbol id="i-mark" viewBox="0 0 64 64"><path fill="#4FD8E8" stroke="#1D1338" stroke-width="1.8" stroke-linejoin="round" d="M10 20 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 Z M19.0 16.5 a7.5 7.5 0 1 0 15.0 0 a7.5 7.5 0 1 0 -15.0 0 Z M31.0 18.5 a6.5 6.5 0 1 0 13.0 0 a6.5 6.5 0 1 0 -13.0 0 Z M42 21.5 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z"/><path fill="#4FD8E8" d="M49.4 11 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 Z M43.2 7 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0 Z M7 13 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 Z"/><path fill="#FFD84D" stroke="#1D1338" stroke-width="1.8" stroke-linejoin="round" d="M17.5 46.5 L14 56 H21 L23.5 48.5 Z M46.5 46.5 L50 56 H43 L40.5 48.5 Z"/><path fill="#fff" stroke="#1D1338" stroke-width="1.8" stroke-linejoin="round" d="M10 31 H54 C54 42 47 49 37 49 H27 C17 49 10 42 10 31 Z"/><path fill="#FF5FA8" stroke="#1D1338" stroke-width="1.8" stroke-linejoin="round" d="M5 27 C5 24 8 24 11 25 C24 27 40 27 53 25 C56 24 59 24 59 27 C59 30 56 31 54 31 H10 C8 31 5 30 5 27 Z"/><path fill="#1D1338" d="M18.5 34 H30 V36.5 C30 40 28 41 24.5 41 C21 41 18.5 40 18.5 36.5 Z M34 34 H45.5 V36.5 C45.5 40 43 41 39.5 41 C36 41 34 40 34 36.5 Z M29.5 34.6 H34.5 V36.2 H29.5 Z"/><path fill="#1D1338" d="M26.5 43 H37.5 C36.5 47 27.5 47 26.5 43 Z"/><path fill="#FF5FA8" stroke="#1D1338" stroke-width="1.8" stroke-linejoin="round" d="M50.5 8.5 L57.5 7 L60.5 19.5 L53.5 21 Z"/></symbol>
 </svg>
 
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] btn btn-lime">Skip to content</a>
@@ -29,10 +29,10 @@
 <!-- ===== B · Navigation ===== -->
 <header class="site-header" data-header>
   <div class="wrap h-full flex items-center gap-4">
-    <button class="icon-btn lg:hidden -ml-2" data-menu-open aria-label="Open menu" aria-controls="menu-sheet" aria-expanded="false"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
+    <button class="icon-btn shrink-0 lg:hidden -ml-2" data-menu-open aria-label="Open menu" aria-controls="menu-sheet" aria-expanded="false"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
     <a href="index.html" class="flex items-center gap-2.5 shrink-0" aria-label="BATHTUB CEOs — home">
-      <svg class="brand-mark text-porcelain" width="34" height="34" aria-hidden="true"><use href="#i-mark"/></svg>
-      <span class="display text-[26px] leading-none tracking-[.01em]">BATHTUB <span class="text-lime accent-ceo">CEO</span>s</span>
+      <svg class="brand-mark shrink-0 text-fg" width="34" height="34" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="display text-[20px] sm:text-[26px] leading-none tracking-[-.02em] whitespace-nowrap">BATHTUB <span class="text-pop accent-ceo">CEO</span>s</span>
     </a>
     <nav class="hidden lg:flex items-center gap-7 ml-8" aria-label="Primary">
       <a class="nav-link" href="shop.html" data-nav="shop">Shop</a>
@@ -55,20 +55,20 @@
 <!-- Mobile full-screen menu -->
 <div class="menu-sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden>
   <div class="wrap flex items-center justify-between h-[64px] border-b hairline">
-    <span class="mono text-chrome">Menu · Drop 001</span>
+    <span class="mono text-muted">Menu · Drop 001</span>
     <button class="icon-btn -mr-2" data-menu-close aria-label="Close menu"><svg width="24" height="24"><use href="#i-close"/></svg></button>
   </div>
   <nav class="wrap flex-1 flex flex-col justify-center gap-1 py-8" aria-label="Mobile">
-    <a href="shop.html" class="display text-[15vw] sm:text-7xl hover:text-lime transition-colors">Shop</a>
-    <a href="shop.html#collections" class="display text-[15vw] sm:text-7xl hover:text-lime transition-colors">Collections</a>
-    <a href="index.html#culture" class="display text-[15vw] sm:text-7xl hover:text-lime transition-colors">CEO Culture</a>
-    <a href="index.html#tools" class="display text-[15vw] sm:text-7xl hover:text-lime transition-colors">CEO Tools</a>
-    <a href="index.html#about" class="display text-[15vw] sm:text-7xl hover:text-lime transition-colors">About</a>
+    <a href="shop.html" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">Shop</a>
+    <a href="shop.html#collections" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">Collections</a>
+    <a href="index.html#culture" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Culture</a>
+    <a href="index.html#tools" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Tools</a>
+    <a href="index.html#about" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">About</a>
   </nav>
   <div class="wrap pb-[calc(110px+env(safe-area-inset-bottom))] flex items-center justify-between gap-4">
     <button class="ceo-switch" role="switch" aria-checked="false" data-ceo-toggle>CEO Mode <span class="track" aria-hidden="true"></span></button>
     <button class="btn btn-ghost btn-sm" data-account><svg width="18" height="18"><use href="#i-user"/></svg> Account</button>
   </div>
 </div>
-<div class="page-curtain" data-curtain aria-hidden="true"><svg width="96" height="96" class="text-porcelain"><use href="#i-mark"/></svg></div>
+<div class="page-curtain" data-curtain aria-hidden="true"><svg width="96" height="96" class="text-fg"><use href="#i-mark"/></svg></div>
 <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
