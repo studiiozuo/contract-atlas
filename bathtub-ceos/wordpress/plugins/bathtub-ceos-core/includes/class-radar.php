@@ -6,7 +6,7 @@
  * radar.json is imported with `wp bathtub radar-import <file>`. It is stored in a
  * non-autoloaded option, not in uploads, so founder research is never reachable by URL.
  * The screen shows exactly what the scan recorded, including each source's real
- * status. It never contacts investors or competitors.
+ * status. It never contacts investors or other brands.
  *
  * @package BathtubCEOsCore
  */
@@ -43,12 +43,11 @@ final class BC_Radar {
 	 */
 	public static function import( string $json ) {
 		$data = json_decode( $json, true );
-		if ( ! is_array( $data ) || 1 !== ( $data['schema'] ?? null ) || ! isset( $data['run'], $data['investors'], $data['signals'], $data['competitors'], $data['market'] ) ) {
-			return new WP_Error( 'bc_radar_schema', 'Not a Bathtub Radar file (schema 1).' );
+		if ( ! is_array( $data ) || 2 !== ( $data['schema'] ?? null ) || ! isset( $data['run'], $data['investors'], $data['funds'], $data['similar'] ) ) {
+			return new WP_Error( 'bc_radar_schema', 'Not a Bathtub Radar file (schema 2).' );
 		}
-		unset( $data['products'] ); // per-product rows stay in the scan history; the screen needs the summaries.
 		update_option( self::OPTION, $data, false );
-		$summary = sprintf( '%s scan from %s: %d investor leads, %d funding signals, %d competitors', $data['mode'], $data['generated_at'], count( $data['investors'] ), count( $data['signals'] ), count( $data['competitors'] ) );
+		$summary = sprintf( '%s scan from %s: %d scored leads, %d new venture funds, %d similar services', $data['mode'], $data['generated_at'], count( $data['investors'] ), count( $data['funds'] ), count( $data['similar'] ) );
 		BC_Audit_Log::record( 'radar.imported', 'radar', 0, array( 'mode' => $data['mode'], 'generated_at' => $data['generated_at'] ) );
 		return $summary;
 	}
@@ -85,7 +84,7 @@ final class BC_Radar {
 		$demo = 'demo' === $d['mode'];
 		printf( '<p>%s <strong>%s</strong>. %s</p>', esc_html__( 'Snapshot from', 'bathtub-ceos-core' ), esc_html( $d['generated_at'] ), esc_html__( 'Scores are estimates; facts link to their source. The radar never contacts anyone.', 'bathtub-ceos-core' ) );
 		if ( $demo ) {
-			echo '<div class="notice notice-warning inline"><p><strong>' . esc_html__( 'Demonstration data.', 'bathtub-ceos-core' ) . '</strong> ' . esc_html__( 'Every organisation, filing and price here is fictional.', 'bathtub-ceos-core' ) . '</p></div>';
+			echo '<div class="notice notice-warning inline"><p><strong>' . esc_html__( 'Demonstration data.', 'bathtub-ceos-core' ) . '</strong> ' . esc_html__( 'Every organisation and filing here is fictional.', 'bathtub-ceos-core' ) . '</p></div>';
 		}
 
 		echo '<h2>' . esc_html__( 'Sources', 'bathtub-ceos-core' ) . '</h2><table class="widefat striped"><thead><tr><th>Source</th><th>Status</th><th>Records</th><th>Message</th></tr></thead><tbody>';
@@ -110,29 +109,26 @@ final class BC_Radar {
 			);
 		}
 		if ( ! $d['investors'] ) {
-			echo '<tr><td colspan="7">' . esc_html__( 'No leads yet: add verified rows to scripts/radar/inputs/investors.csv.', 'bathtub-ceos-core' ) . '</td></tr>';
+			echo '<tr><td colspan="7">' . esc_html__( 'No scored leads yet: add verified rows to scripts/radar/inputs/investors.csv.', 'bathtub-ceos-core' ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
 
-		echo '<h2>' . esc_html__( 'Funding signals (SEC Form D / C)', 'bathtub-ceos-core' ) . '</h2><table class="widefat striped"><thead><tr><th>Company</th><th>Form</th><th>Offered</th><th>Sold</th><th>Filed</th><th>Filing</th></tr></thead><tbody>';
-		foreach ( $d['signals'] as $s ) {
-			printf( '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>', esc_html( $s['company'] ), esc_html( $s['form'] ), esc_html( self::money( $s['offering_usd'] ?? null ) ), esc_html( self::money( $s['sold_usd'] ?? null ) ), esc_html( $s['filed'] ), self::link( $s['source_url'] ?? null, 'EDGAR' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<h2>' . esc_html__( 'New venture funds (SEC Form D)', 'bathtub-ceos-core' ) . '</h2><p>' . esc_html__( 'Unscored: a Form D does not say what a fund invests in. Check each fund before adding it to investors.csv.', 'bathtub-ceos-core' ) . '</p><table class="widefat striped"><thead><tr><th>Fund</th><th>Type</th><th>Target</th><th>Closed</th><th>State</th><th>Filed</th><th>Filing</th></tr></thead><tbody>';
+		foreach ( $d['funds'] as $f ) {
+			printf( '<tr><td>%s%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>', esc_html( $f['name'] ), ! empty( $f['new'] ) ? ' · <strong>new</strong>' : '', ! empty( $f['spv'] ) ? 'Single-deal SPV' : 'Venture fund', esc_html( self::money( $f['offering_usd'] ?? null ) ), esc_html( self::money( $f['sold_usd'] ?? null ) ), esc_html( $f['state'] ?? '' ), esc_html( $f['filed'] ?? '' ), self::link( $f['source_url'] ?? null, 'EDGAR' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in link().
 		}
-		if ( ! $d['signals'] ) {
-			echo '<tr><td colspan="6">' . esc_html__( 'No filings yet: see the SEC source status above.', 'bathtub-ceos-core' ) . '</td></tr>';
+		if ( ! $d['funds'] ) {
+			echo '<tr><td colspan="7">' . esc_html__( 'No new fund filings: see the SEC source status above.', 'bathtub-ceos-core' ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
 
-		echo '<h2>' . esc_html__( 'Competitors', 'bathtub-ceos-core' ) . '</h2><table class="widefat striped"><thead><tr><th>Brand</th><th>Overlap (estimate)</th><th>Products</th><th>On sale</th><th>New · 30d</th><th>Median by category (yours)</th></tr></thead><tbody>';
-		foreach ( $d['competitors'] as $c ) {
-			$cats = array();
-			foreach ( $c['categories'] as $k => $v ) {
-				$cats[] = $k . ' ' . self::money( $v['median'] ) . ( null !== $v['ours'] ? ' (' . self::money( $v['ours'] ) . ')' : '' );
-			}
-			printf( '<tr><td>%s</td><td>%d/100</td><td>%d</td><td>%d%%</td><td>%d</td><td>%s</td></tr>', esc_html( $c['brand'] ), (int) $c['overlap']['score'], (int) $c['skus'], (int) round( $c['on_sale_share'] * 100 ), (int) $c['new_30d'], esc_html( implode( ' · ', $cats ) ) );
+		echo '<h2>' . esc_html__( 'Similar services', 'bathtub-ceos-core' ) . '</h2><table class="widefat striped"><thead><tr><th>Brand</th><th>Channel</th><th>Similarity (estimate)</th><th>Matched</th><th>Raising</th><th>Date</th><th>Links</th></tr></thead><tbody>';
+		foreach ( $d['similar'] as $s ) {
+			$links = trim( ( ! empty( $s['website'] ) ? self::link( $s['website'], (string) wp_parse_url( $s['website'], PHP_URL_HOST ) ) . ' ' : '' ) . ( 'manual' !== ( $s['source'] ?? '' ) && ! empty( $s['source_url'] ) ? self::link( $s['source_url'], 'EDGAR' ) : '' ) );
+			printf( '<tr><td>%s%s%s</td><td>%s</td><td><strong>%d</strong>/100</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>', esc_html( $s['name'] ), ! empty( $s['new'] ) ? ' · <strong>new</strong>' : '', ! empty( $s['what'] ) ? '<br><em>' . esc_html( $s['what'] ) . '</em>' : '', esc_html( $s['channel'] ?? '' ), (int) ( $s['similarity']['score'] ?? 0 ), esc_html( implode( ', ', (array) ( $s['similarity']['matched'] ?? array() ) ) ), esc_html( self::money( $s['offering_usd'] ?? null ) ), esc_html( $s['filed'] ?? '' ), $links ? $links : '—' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in link().
 		}
-		if ( ! $d['competitors'] ) {
-			echo '<tr><td colspan="6">' . esc_html__( 'No competitors yet: list domains in scripts/radar/config.json or add rows to inputs/competitors.csv.', 'bathtub-ceos-core' ) . '</td></tr>';
+		if ( ! $d['similar'] ) {
+			echo '<tr><td colspan="7">' . esc_html__( 'No similar services yet: add any you spot to scripts/radar/inputs/similar.csv.', 'bathtub-ceos-core' ) . '</td></tr>';
 		}
 		echo '</tbody></table></div>';
 	}

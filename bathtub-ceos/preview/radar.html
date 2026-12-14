@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bathtub Radar — BATHTUB CEOs</title>
-<meta name="claude:search" content="Bathtub Radar: a founder dashboard that scores investor leads for fit, tracks funding filings in apparel, and compares competitor pricing, launches and sales against the Drop 001 catalog. Shows each data source's real status; demo data is labelled.">
-<meta name="description" content="Founder dashboard: investor fit, funding signals and competitor tracking.">
+<meta name="claude:search" content="Bathtub Radar: a founder dashboard listing venture funds that just raised (from SEC Form D filings), scoring your own investor leads for fit, and a feed of similar apparel brands raising money (from SEC Form C crowdfunding filings). Shows each source's real status; demo data is labelled.">
+<meta name="description" content="Founder dashboard: new venture funds, investor fit and a feed of similar brands.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F2F1EC">
 <link rel="preload" href="assets/fonts/tub-display.woff2" as="font" type="font/woff2" crossorigin>
@@ -98,7 +98,7 @@
       <nav class="mono text-muted mb-6" aria-label="Breadcrumb"><a href="index.html" class="hover:text-pop">Home</a> / <a href="tools.html" class="hover:text-pop">CEO Tools</a> / <span aria-current="page">Radar</span></nav>
       <p class="kicker mb-4">Founder intel · internal tool</p>
       <h1 id="radar-title" class="display display-lg max-w-4xl" data-kinetic>Bathtub <span class="text-pop accent-ceo">Radar.</span></h1>
-      <p class="mt-5 text-lg text-soft max-w-2xl">Who might fund you, who's raising in your lane, and what competitors charge and launch. Every score is an estimate with its working shown. Every fact links to where it came from.</p>
+      <p class="mt-5 text-lg text-soft max-w-2xl">Venture funds that just raised, how your own investor leads fit, and a feed of similar brands raising money, all from public SEC filings. Every score is an estimate with its working shown. Every fact links to the filing it came from.</p>
       <div class="radar-controls mt-7">
         <div class="seg" role="group" aria-label="Data shown">
           <button type="button" data-radar-mode="live" aria-pressed="false">Live scan</button>
@@ -119,17 +119,17 @@
           <div class="radar-filter" role="group" aria-label="Show on scope">
             <button type="button" data-radar-layer="all" aria-pressed="true">All</button>
             <button type="button" data-radar-layer="inv" aria-pressed="false">Investors</button>
-            <button type="button" data-radar-layer="sig" aria-pressed="false">Raises</button>
-            <button type="button" data-radar-layer="comp" aria-pressed="false">Competitors</button>
+            <button type="button" data-radar-layer="fund" aria-pressed="false">Funds</button>
+            <button type="button" data-radar-layer="sim" aria-pressed="false">Similar</button>
           </div>
         </div>
         <div class="radar-scope" data-radar-scope>
           <div class="radar-sweep" aria-hidden="true"></div>
         </div>
         <ul class="radar-legend mono" aria-label="Legend">
-          <li><i class="k-inv"></i>Investor lead · closer = better fit</li>
-          <li><i class="k-sig"></i>Funding filing · closer = more recent</li>
-          <li><i class="k-comp"></i>Competitor · closer = more overlap</li>
+          <li><i class="k-inv"></i>Your lead · closer = better fit</li>
+          <li><i class="k-fund"></i>New VC fund · closer = more recent</li>
+          <li><i class="k-sim"></i>Similar brand · closer = more similar</li>
         </ul>
         <div class="radar-detail" data-radar-detail aria-live="polite">
           <p class="mono">Select a blip to see the details.</p>
@@ -140,7 +140,7 @@
       <div class="grid gap-5 lg:gap-6">
         <div class="radar-kpis" data-radar-kpis></div>
         <div class="surface radar-panel">
-          <div class="radar-panel-head"><h2 class="display display-sm">What changed</h2><span class="mono text-muted" data-radar-changes-meta></span></div>
+          <div class="radar-panel-head"><h2 class="display display-sm" data-radar-changes-title>New since last scan</h2><span class="mono text-muted" data-radar-changes-meta></span></div>
           <ol class="radar-changes" data-radar-changes></ol>
         </div>
       </div>
@@ -150,37 +150,50 @@
   <!-- Investors -->
   <section id="investors" class="py-14 sm:py-20 border-t hairline" aria-labelledby="inv-title">
     <div class="wrap">
+      <p class="kicker mb-3">01 · Investor opportunities</p>
+      <h2 id="inv-title" class="display display-md">Fresh money, <span class="text-pop">real fits.</span></h2>
+      <p class="radar-rule mono"><strong>The radar never contacts anyone.</strong> Pipeline stages are saved on this device only. Reaching out stays a founder decision.</p>
+
+      <div class="radar-sub">
+        <div class="radar-sec-head">
+          <div>
+            <h3 class="display display-sm">New venture funds</h3>
+            <p class="text-soft mt-2 max-w-2xl" data-radar-funds-intro></p>
+          </div>
+          <label class="radar-toggle mono"><input type="checkbox" data-hide-spv checked> Hide single-deal SPVs</label>
+        </div>
+        <ol class="radar-list mt-5" data-radar-funds></ol>
+        <button type="button" class="btn btn-ghost mt-4" data-funds-more hidden>Show all</button>
+      </div>
+
+      <div class="radar-sub">
+        <div class="radar-sec-head">
+          <div>
+            <h3 class="display display-sm">Your scored leads</h3>
+            <p class="text-soft mt-2 max-w-2xl" data-radar-target></p>
+          </div>
+          <div class="flex flex-wrap gap-2" data-radar-kinds role="group" aria-label="Filter by type"></div>
+        </div>
+        <ol class="radar-list mt-5" data-radar-investors></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Similar services -->
+  <section id="similar" class="py-14 sm:py-20 border-t hairline" aria-labelledby="sim-title">
+    <div class="wrap">
       <div class="radar-sec-head">
         <div>
-          <p class="kicker mb-3">01 · Investor opportunities</p>
-          <h2 id="inv-title" class="display display-md">Who fits <span class="text-pop">the round.</span></h2>
-          <p class="text-soft mt-3 max-w-2xl" data-radar-target></p>
+          <p class="kicker mb-3">02 · Similar services</p>
+          <h2 id="sim-title" class="display display-md">Who else is <span class="text-pop">in your lane.</span></h2>
+          <p class="text-soft mt-3 max-w-2xl">Apparel and streetwear brands that raised money through crowdfunding (SEC Form C) or private rounds (Form D), plus any you add yourself. Newest first.</p>
         </div>
-        <div class="flex flex-wrap gap-2" data-radar-kinds role="group" aria-label="Filter by type"></div>
+        <div class="seg" role="group" aria-label="Sort feed">
+          <button type="button" data-sim-sort="date" aria-pressed="true">Newest</button>
+          <button type="button" data-sim-sort="score" aria-pressed="false">Most similar</button>
+        </div>
       </div>
-      <p class="radar-rule mono"><strong>The radar never contacts anyone.</strong> Pipeline stages are saved on this device only. Reaching out stays a founder decision.</p>
-      <ol class="radar-list" data-radar-investors></ol>
-    </div>
-  </section>
-
-  <!-- Funding signals -->
-  <section id="signals" class="py-14 sm:py-20 border-t hairline" aria-labelledby="sig-title">
-    <div class="wrap">
-      <p class="kicker mb-3">02 · Funding signals</p>
-      <h2 id="sig-title" class="display display-md">Who's raising <span class="text-pop">in your lane.</span></h2>
-      <p class="text-soft mt-3 max-w-2xl">Apparel and consumer companies that filed SEC Form D (private raise) or Form C (public crowdfunding). This is proof money is moving in the category, a read on competitor war chests, and a crowdfunding route you could take too.</p>
-      <div class="radar-signals mt-8" data-radar-signals></div>
-    </div>
-  </section>
-
-  <!-- Competitors -->
-  <section id="competitors" class="py-14 sm:py-20 border-t hairline" aria-labelledby="comp-title">
-    <div class="wrap">
-      <p class="kicker mb-3">03 · Competitor tracking</p>
-      <h2 id="comp-title" class="display display-md">Where Drop 001 <span class="text-pop">sits.</span></h2>
-      <p class="text-soft mt-3 max-w-2xl">Listed prices from competitors' public stores against your draft prices. Grey dots are competitor products, the shaded band is the middle half of the market, and the blue marker is you.</p>
-      <div class="surface radar-panel mt-8"><div class="radar-bands" data-radar-bands></div></div>
-      <div class="radar-brands mt-6" data-radar-brands></div>
+      <ol class="radar-feed mt-8" data-radar-similar></ol>
     </div>
   </section>
 

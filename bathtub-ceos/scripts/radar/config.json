@@ -1,29 +1,75 @@
 {
-  "$comment": "Bathtub Radar settings. The SEC requires every automated client to declare a contact in its User-Agent; set it with the RADAR_CONTACT environment variable (never commit it here).",
+  "$comment": "Bathtub Radar settings. The SEC requires automated clients to declare a contact: set RADAR_CONTACT in the environment (never commit it here).",
   "target": {
     "raise_usd": 250000,
-    "stages": ["pre-seed", "seed"],
-    "focus": ["apparel", "streetwear", "dtc", "consumer", "creator economy", "ai", "commerce"],
-    "core_focus": ["apparel", "streetwear", "dtc"],
-    "geo": ["US", "remote"]
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "focus": [
+      "apparel",
+      "streetwear",
+      "dtc",
+      "consumer",
+      "creator economy",
+      "ai",
+      "commerce"
+    ],
+    "core_focus": [
+      "apparel",
+      "streetwear",
+      "dtc"
+    ],
+    "geo": [
+      "US",
+      "remote"
+    ]
   },
   "sources": {
     "sec_edgar": {
       "enabled": true,
-      "forms": ["D", "C"],
-      "keywords": ["apparel", "clothing", "streetwear", "fashion", "merch", "garment", "wear", "brand"],
-      "max_filings_per_form": 100,
-      "delay_s": 0.25
+      "$comment": "Latest Form D / Form C filings: new venture funds (investor leads) and similar companies raising.",
+      "forms": [
+        "D",
+        "C"
+      ],
+      "pages_per_form": 4,
+      "delay_s": 0.25,
+      "fund_days": 60
     },
-    "storefronts": {
+    "sec_fts": {
       "enabled": true,
-      "$comment": "Competitor storefront domains you choose, e.g. \"brand.example\". Only public catalog data is read, robots.txt is respected, one request every delay_s seconds.",
-      "domains": [],
-      "max_pages": 4,
-      "delay_s": 2.0
+      "$comment": "EDGAR full-text search of Form C crowdfunding filings: brands in the same lane.",
+      "forms": [
+        "C"
+      ],
+      "lookback_days": 730,
+      "max_companies": 40,
+      "delay_s": 0.3,
+      "phrases": {
+        "core": [
+          "streetwear",
+          "apparel brand",
+          "clothing brand",
+          "clothing line",
+          "apparel company",
+          "graphic tees",
+          "hoodies",
+          "merch brand"
+        ],
+        "near": [
+          "apparel entrepreneurs",
+          "clothing artificial intelligence",
+          "founders apparel"
+        ]
+      }
     },
-    "manual_investors": { "path": "scripts/radar/inputs/investors.csv" },
-    "manual_competitors": { "path": "scripts/radar/inputs/competitors.csv" }
+    "manual_investors": {
+      "path": "scripts/radar/inputs/investors.csv"
+    },
+    "manual_similar": {
+      "path": "scripts/radar/inputs/similar.csv"
+    }
   },
   "catalog": "wordpress/plugins/bathtub-ceos-core/data/catalog.json",
   "out": "preview/assets/data/radar.json",

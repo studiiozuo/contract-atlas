@@ -7,7 +7,6 @@ from pathlib import Path
 from .net import SourceError
 
 KINDS = {"angel-group", "vc", "accelerator", "crowdfunding", "grant", "strategic"}
-CATS = {"tee", "hoodie", "cap", "robe", "other"}
 
 
 def _list(v: str) -> list[str]:
@@ -48,20 +47,19 @@ def investors(path: Path, log) -> list[dict]:
     return out
 
 
-def competitors(path: Path, log) -> list[dict]:
+def similar(path: Path, log) -> list[dict]:
+    """inputs/similar.csv: brands or services you spotted yourself (name,url,what,tags,noted_on,notes)."""
     out = []
     for i, r in enumerate(_rows(path), 2):
-        price = _num(r.get("price_usd", ""))
-        if not (r.get("brand") or "").strip() or price is None:
-            log(f"  {path.name}:{i} skipped (needs brand and price)")
+        name = (r.get("name") or "").strip()
+        if not name:
+            log(f"  {path.name}:{i} skipped (no name)")
             continue
-        cat = (r.get("category") or "").strip().lower()
+        url = (r.get("url") or "").strip() or None
         out.append({
-            "brand": r["brand"].strip(), "domain": (r.get("domain") or "").strip() or None, "product": (r.get("product") or "").strip(),
-            "category": cat if cat in CATS else "other", "price_usd": price, "compare_at_usd": _num(r.get("compare_at_usd", "")),
-            "available": {"yes": True, "no": False}.get((r.get("available") or "").strip().lower()),
-            "launched": None, "url": (r.get("url") or "").strip() or None,
-            "source": "manual", "verified": bool((r.get("url") or "").strip()), "captured_on": (r.get("captured_on") or "").strip() or None,
+            "id": f"man-{i}", "kind": "similar", "name": name, "website": url, "what": (r.get("what") or "").strip(),
+            "tags": _list(r.get("tags")), "filed": (r.get("noted_on") or "").strip() or None, "channel": "spotted",
+            "notes": (r.get("notes") or "").strip(), "source": "manual", "source_url": url, "verified": bool(url),
         })
-    log(f"  {path.name}: {len(out)} products")
+    log(f"  {path.name}: {len(out)} entries")
     return out

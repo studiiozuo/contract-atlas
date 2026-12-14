@@ -1,24 +1,23 @@
-"""SEC EDGAR funding signals: recent Form D (private placements) and Form C (Reg CF crowdfunding).
+"""SEC EDGAR: new venture funds (investor leads) and similar companies raising money.
 
-What it reads (public, free, no key):
-  * the EDGAR "latest filings" Atom feed per form type
-      https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=D&count=100&output=atom
-  * each matching filing's primary XML document
+Reads, public and free:
+  * EDGAR's "latest filings" Atom feed for Form D and Form C (it covers about the last
+    few business days, so every scan pages through it and the radar keeps a rolling store)
+      https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=D&start=0&count=100&output=atom
+  * each original filing's primary XML document
       https://www.sec.gov/Archives/edgar/data/<cik>/<accession-no-dashes>/primary_doc.xml
 
-Why it matters for a streetwear founder:
-  * Form D shows which consumer / apparel companies just raised, how much was offered
-    and sold: competitor funding, and proof that money is moving in the category.
-  * Form C shows brands raising from the public through crowdfunding portals: a real,
-    founder-accessible route to capital.
+Classified as:
+  * "fund":    Form D where industryGroupType is "Pooled Investment Fund" and
+               investmentFundType is "Venture Capital Fund": a VC fund that just raised.
+  * "similar": Form D or Form C companies whose name, website or industry matches
+               the brand's lane (see SIMILAR_CORE / SIMILAR_NEAR).
+Field names were checked against real filings (Form D: entityName, industryGroupType,
+investmentFundType, totalOfferingAmount, totalAmountSold; Form C: nameOfIssuer,
+issuerWebsite, offeringAmount, maximumOfferingAmount, deadlineDate, companyName = portal).
 
-SEC's fair-access policy requires a declared User-Agent with a contact and at most
-10 requests a second. The contact comes from the RADAR_CONTACT environment variable;
-without it this adapter does not run (status "needs_config").
-
-The XML field names follow SEC's published Form D schema; anything not found is
-left out rather than guessed. Only company-level facts are kept: the names of
-people listed in filings are never stored.
+SEC fair access: declared User-Agent with contact (RADAR_CONTACT), well under 10 requests/s.
+Only company-level facts are kept; people named in filings are never stored.
 """
 from __future__ import annotations
 
@@ -29,11 +28,15 @@ from datetime import datetime, timezone
 
 from .net import Fetcher, SourceError
 
-FEED = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type={form}&company=&dateb=&owner=include&start=0&count={count}&output=atom"
+FEED = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type={form}&company=&dateb=&owner=include&start={start}&count=100&output=atom"
 DOC = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/primary_doc.xml"
 ATOM = "{http://www.w3.org/2005/Atom}"
-TITLE = re.compile(r"^(?P<form>[\w/-]+) - (?P<name>.+?) \((?P<cik>\d{10})\)")
+TITLE = re.compile(r"^(?P<form>[\w/ -]+?) - (?P<name>.+?) \((?P<cik>\d{10})\)")
 ACC = re.compile(r"(\d{10}-\d{2}-\d{6})")
+
+# What "similar" means for BATHTUB CEOs: apparel / merch brands, and brands for founders & creators.
+SIMILAR_CORE = ["apparel", "clothing", "streetwear", "fashion", "merch", "merchandise", "garment", "wear", "tees", "t-shirt", "hoodie", "threads", "outfitters", "loungewear"]
+SIMILAR_NEAR = ["brand", "brands", "lifestyle", "goods", "collective", "club", "creator", "creators", "founder", "founders", "entrepreneur", "culture", "studio", "drip", "supply"]
 
 
 def _local(tag: str) -> str:
@@ -49,67 +52,98 @@ def _first(root: ET.Element, *names: str) -> str | None:
 
 def _num(v: str | None) -> float | None:
     try:
-        return float(v) if v not in (None, "", "Indefinite") else None
+        return float(v) if v not in (None, "", "Indefinite", "None") else None
     except ValueError:
         return None
 
 
 def parse_feed(xml: bytes) -> list[dict]:
     out = []
-    root = ET.fromstring(xml)
-    for e in root.iter(ATOM + "entry"):
-        title = (e.findtext(ATOM + "title") or "").strip()
-        m = TITLE.match(title)
+    for e in ET.fromstring(xml).iter(ATOM + "entry"):
+        m = TITLE.match((e.findtext(ATOM + "title") or "").strip())
         link = e.find(ATOM + "link")
         href = link.get("href") if link is not None else ""
         acc = ACC.search(href or "") or ACC.search(e.findtext(ATOM + "id") or "")
-        if not m or not acc:
-            continue
-        out.append({"form": m["form"], "name": m["name"].strip(), "cik": m["cik"], "accession": acc[1],
-                    "filed": (e.findtext(ATOM + "updated") or "")[:10], "index_url": href})
+        if m and acc:
+            out.append({"form": m["form"].strip(), "name": m["name"].strip(), "cik": m["cik"], "accession": acc[1],
+                        "filed": (e.findtext(ATOM + "updated") or "")[:10], "index_url": href})
     return out
 
 
+def website(v: str | None) -> str | None:
+    """Filings carry websites as typed ("www.Brand.com", "brand.com/x"): normalise to https://host/path."""
+    if not v:
+        return None
+    v = v.strip()
+    m = re.match(r"^(?:https?://)?([^/\s]+)(/\S*)?$", v, re.I)
+    if not m or "." not in m[1]:
+        return None
+    return f"https://{m[1].lower()}{m[2] or ''}"
+
+
 def parse_doc(xml: bytes) -> dict:
-    root = ET.fromstring(xml)
-    return {k: v for k, v in {
-        "state": _first(root, "stateOrCountry"),
-        "industry": _first(root, "industryGroupType"),
-        "offering_usd": _num(_first(root, "totalOfferingAmount")),
-        "sold_usd": _num(_first(root, "totalAmountSold")),
-        "intermediary": _first(root, "nameOfIntermediary", "intermediaryName"),  # Form C portals
-    }.items() if v not in (None, "")}
+    r = ET.fromstring(xml)
+    d = {
+        "state": _first(r, "stateOrCountry"),
+        "industry": _first(r, "industryGroupType"),
+        "fund_type": _first(r, "investmentFundType"),
+        "offering_usd": _num(_first(r, "totalOfferingAmount", "maximumOfferingAmount")),
+        "minimum_usd": _num(_first(r, "offeringAmount")),           # Form C target
+        "sold_usd": _num(_first(r, "totalAmountSold")),
+        "website": website(_first(r, "issuerWebsite")),
+        "portal": _first(r, "companyName"),                          # Form C: the funding portal
+        "deadline": _first(r, "deadlineDate"),
+        "revenue_usd": _num(_first(r, "revenueMostRecentFiscalYear")),
+        "employees": _num(_first(r, "currentEmployees")),
+    }
+    return {k: v for k, v in d.items() if v not in (None, "")}
+
+
+def similarity(name: str, doc: dict) -> dict | None:
+    hay = f"{name} {doc.get('website', '')}".lower()
+    words = set(re.findall(r"[a-z][a-z-]+", hay.replace(".", " ").replace("/", " ")))
+    core = [w for w in SIMILAR_CORE if w in words]
+    near = [w for w in SIMILAR_NEAR if w in words]
+    retail = doc.get("industry") == "Retailing"
+    if not core and not retail and len(near) < 2:
+        return None
+    score = min(100, 55 * bool(core) + 10 * max(0, len(core) - 1) + 15 * len(near) + 20 * retail)
+    return {"score": score, "matched": core + near + (["industry: Retailing"] if retail else []), "estimate": True}
 
 
 def run(cfg: dict, log) -> list[dict]:
     contact = os.environ.get("RADAR_CONTACT", "").strip()
     if not contact:
-        raise SourceError("needs_config", "SEC requires a declared contact in the User-Agent: set RADAR_CONTACT, e.g. \"Bathtub CEOs research you@yourdomain\"")
-    f = Fetcher(agent=f"BathtubRadar/0.1 {contact}", delay_s=max(0.12, cfg.get("delay_s", 0.25)))
-    words = [w.lower() for w in cfg.get("keywords", [])]
-    signals = []
-    for form in cfg.get("forms", ["D"]):
-        entries = parse_feed(f.get(FEED.format(form=form, count=cfg.get("max_filings_per_form", 100)), "application/atom+xml", robots=False))
-        log(f"  {form}: {len(entries)} filings in the latest feed")
-        for en in entries:
-            if not en["form"].startswith(form):
+        raise SourceError("needs_config", "SEC requires a declared contact in the User-Agent: set RADAR_CONTACT")
+    f = Fetcher(agent=contact if "@" in contact else f"BathtubRadar/0.1 {contact}", delay_s=max(0.15, cfg.get("delay_s", 0.25)))
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    out, seen_cik = [], set()
+    for form in cfg.get("forms", ["D", "C"]):
+        entries = []
+        for page in range(cfg.get("pages_per_form", 4)):
+            batch = parse_feed(f.get(FEED.format(form=form, start=page * 100), "application/atom+xml", robots=False))
+            entries += batch
+            if len(batch) < 100:
+                break
+        mine = [e for e in entries if e["form"] in (form, f"{form}/A")]   # exact match: "D" must not pull in "DEF 14A"
+        originals = [e for e in mine if e["form"] == form]
+        log(f"  Form {form}: {len(entries)} feed entries, {len(mine)} Form {form} filings ({len(originals)} new offerings), {mine[-1]['filed'] if mine else '—'} → {mine[0]['filed'] if mine else '—'}")
+        for en in originals:
+            if en["cik"] in seen_cik:
                 continue
+            seen_cik.add(en["cik"])
             try:
                 doc = parse_doc(f.get(DOC.format(cik=int(en["cik"]), acc=en["accession"].replace("-", "")), "application/xml", robots=False))
             except (SourceError, ET.ParseError):
-                doc = {}
-            hay = f"{en['name']} {doc.get('industry', '')}".lower()
-            hits = [w for w in words if w in hay]
-            if not hits and doc.get("industry") != "Retailing":
                 continue
-            signals.append({
-                "id": f"sec-{en['accession']}",
-                "kind": "crowdfunding" if form == "C" else "private-raise",
-                "company": en["name"], "form": en["form"], "filed": en["filed"], **doc,
-                "matched": hits or ["industry: Retailing"],
-                "source": "SEC EDGAR", "source_url": en["index_url"],
-                "verified": True,
-                "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            })
-    log(f"  {len(signals)} matching signals, {f.requests} requests")
-    return signals
+            base = {"id": f"sec-{en['accession']}", "name": en["name"], "form": form, "filed": en["filed"], "source": "SEC EDGAR",
+                    "source_url": en["index_url"], "verified": True, "retrieved_at": now, **doc}
+            if form == "D" and doc.get("fund_type") == "Venture Capital Fund":
+                spv = bool(re.search(r"\b(spv|series|co-?invest|a series of)\b", en["name"].lower()))
+                out.append({**base, "kind": "fund", "spv": spv})
+            else:
+                sim = similarity(en["name"], doc)
+                if sim:
+                    out.append({**base, "kind": "similar", "channel": "crowdfunding" if form == "C" else "private raise", "similarity": sim})
+    log(f"  {sum(r['kind'] == 'fund' for r in out)} venture funds, {sum(r['kind'] == 'similar' for r in out)} similar companies, {f.requests} requests")
+    return out

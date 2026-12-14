@@ -262,45 +262,46 @@ Its motion:
 - A cobalt bar swipes under "CEOs" and clears.
 - The lockup SVGs are regenerated in the same face.
 
-## Phase 3.7: Bathtub Radar (investor fit + competitor tracking)
+## Phase 3.7: Bathtub Radar (investor opportunities + similar services)
 
-`radar.html` (linked from CEO Tools) is a founder dashboard. A real Python scan feeds it, and every source shows its true status. It never contacts anyone.
+`radar.html` (linked from CEO Tools) is a founder dashboard. A real Python scan of public SEC filings feeds it, and every source shows its true status. It never contacts anyone. Government contracts are deliberately out of scope.
 
 **What's on the dashboard**
-- **Radar scope.** Investor leads, funding filings and competitors are plotted as blips. Closer to the centre means better fit, more recent, or more overlap. Tap a blip for its details. The sweep is decoration: the data is a snapshot from the last scan.
-- **KPI tiles** and a **"What changed" feed** of competitor price moves, new products, sales and removals between scans.
-- **Investor opportunities.** Leads are ranked by a 0–100 fit estimate with a visible breakdown, and stale or unsourced leads are flagged. A pipeline dropdown (stored on this device only) tracks each lead. Outreach stays a founder decision.
-- **Funding signals.** SEC Form D (private raises) and Form C (crowdfunding) filings from apparel and consumer companies, with amount offered and sold, linked to EDGAR.
-- **Competitor tracking.** Price bands per category (tees, hoodies, caps, robes) with your draft price marked and its percentile. Brand cards show overlap score, SKU count, on-sale share, stock share, 30-day launches, and median price per category against yours.
-- **Scan log.** Each source's real status (Live / No rows yet / Blocked / Needs setup / Error) and the steps to switch it on.
+- **Radar scope.** Three sectors: your scored leads (closer = better fit), new venture funds (closer = filed more recently) and similar brands (closer = more similar). Tap a blip for details. The sweep is decoration; the data is a snapshot of the last scan.
+- **KPI tiles** and a **"New since last scan"** panel. On the first scan there's nothing to compare against, so it shows the latest filings and says so.
+- **Investor opportunities.**
+  - *New venture funds:* VC funds that filed SEC Form D in the last 60 days, with target size, amount closed, state and the EDGAR filing. Single-deal SPVs are hidden by default. Funds are **unscored**, because a Form D doesn't say what a fund invests in.
+  - *Your scored leads:* organisations you've checked, from `inputs/investors.csv`, ranked by a 0–100 fit estimate with a visible breakdown. A pipeline dropdown (saved on this device only) tracks each one. Outreach stays a founder decision.
+- **Similar services feed.** Apparel and streetwear brands that raised through crowdfunding (Form C) or private rounds (Form D), plus any you add in `inputs/similar.csv`. Each shows date, channel, website, funding portal, raise target, last-year revenue and staff as filed, the phrases that matched, and a similarity estimate. Sort by newest or most similar. Competitor price tracking was removed at the founder's request.
+- **Scan log.** Each source's real status (Live / No rows yet / Blocked / Needs setup / Error) and how to switch it on.
 
 **Pipeline (`scripts/radar/`, Python standard library only)**
 
-| Source | How | Status in this environment |
+| Source | How | Status |
 |---|---|---|
-| SEC EDGAR Form D & C | Latest-filings Atom feed + each filing's `primary_doc.xml`; keyword/industry filter; company-level facts only (people named in filings are never stored) | **Blocked**: `www.sec.gov` is not on the network allowlist, and SEC requires a declared contact (`RADAR_CONTACT`) |
-| Competitor storefronts | Public Shopify `/products.json` for domains you list; robots.txt respected; 1 request / 2 s | **Needs setup**: no domains listed yet |
-| `inputs/investors.csv` | Manual workflow: organisations you verified, with source link and date | Empty template |
-| `inputs/competitors.csv` | Manual workflow for non-Shopify stores | Empty template |
+| SEC EDGAR latest filings (Form D & C) | Latest-filings Atom feed (about 2–3 days) + each filing's `primary_doc.xml`. VC funds come from Form D's fund type; similar brands are matched on phrases. | **Live** |
+| SEC EDGAR full-text search (Form C, 2 years) | `efts.sec.gov` phrase search: core phrases (streetwear, apparel brand, clothing line…) must match; adjacent phrases only add score. Newest Form C read for company facts. | **Live** |
+| `inputs/investors.csv` | Manual: organisations you verified, with source link and date | Empty template |
+| `inputs/similar.csv` | Manual: brands you spotted off-EDGAR | Empty template |
+
+SEC requires a declared contact in the User-Agent. The scan reads it from `RADAR_CONTACT` (set on this cloud environment for future sessions). Requests are throttled, and people named in filings are never stored.
 
 Commands:
-- `npm run radar` scans and writes `preview/assets/data/radar.json` (a dated product snapshot goes to `scripts/radar/history/`, which is gitignored).
-- `npm run radar:demo` writes `radar.demo.json`: fictional names ending "(demo)" on `.example` domains, scored by the same code.
+- `npm run radar` scans and writes `preview/assets/data/radar.json`. A rolling store in `scripts/radar/history/` (gitignored) remembers what was seen, so the next scan can mark what's new.
+- `npm run radar:demo` writes `radar.demo.json`: fictional names ending "(demo)" on `.example` sites, scored by the same code.
 - `npm run radar:status` prints each source's status.
 
-When there are no live records, the dashboard opens the demo sample with a banner saying so. Government contracts are deliberately out of scope.
-
 **Scores (estimates, shown with their working)**
-- **Investor fit.** Stage 30; cheque 25 (full marks when their range covers 10–25% of the round); focus 30 (core tags apparel/streetwear/DTC count double); geography 5; warm intro 10. High fit is 80+. Leads checked more than 180 days ago are flagged to re-verify.
-- **Competitor overlap.** Shared categories 50, plus price proximity in those categories 50.
+- **Investor fit.** Stage 30; cheque 25 (full marks when the range covers 10–25% of the round); focus 30 (core tags apparel/streetwear/DTC count double); geography 5; warm intro 10. High fit is 80+. Leads checked more than 180 days ago are flagged to re-verify.
+- **Similarity.** 45 for any core phrase, +15 per further core phrase, +20 per adjacent phrase, capped at 100. Filing facts (amounts, dates, websites) are as filed, not estimates.
 
-**WordPress.** The core plugin adds **BATHTUB CEOs → Radar**, a read-only screen for administrators (`manage_options`). Load a scan with `wp bathtub radar-import <radar.json>`. It is validated, stored in a non-autoloaded option (not in public uploads), and recorded in the audit log.
+**WordPress.** The core plugin adds **BATHTUB CEOs → Radar**, a read-only screen for administrators (`manage_options`). Load a scan with `wp bathtub radar-import <radar.json>`. It is validated (schema 2), stored in a non-autoloaded option (not in public uploads), and recorded in the audit log. Radar data and its script are never copied into the public theme.
 
 **Checked**
-- Parsers tested against SEC Atom, Form D XML and Shopify JSON samples.
-- A hostile CSV row (HTML tag injection and a `javascript:` link) renders as text and never executes.
+- Live SEC scan: 34 new VC funds and 11 similar brands, with links resolving to EDGAR.
+- A hostile CSV row (HTML injection and a `javascript:` link) renders as text and never executes.
 - Dashboard tested on desktop and iPhone widths: no errors, no sideways scroll.
-- The PHP admin screen was rendered in a stub harness for both empty and demo scans, and rejects non-radar files.
+- PHP admin screen rendered in a stub harness for the live and demo scans; it rejects old or foreign files.
 
 ## Integration status (checked this session)
 
