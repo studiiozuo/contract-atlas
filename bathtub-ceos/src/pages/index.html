@@ -15,6 +15,12 @@
 </head>
 <body data-page="home">
 <!-- @include header -->
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro-logo" data-logo3d data-zoom="0.85"></div>
+  <p class="intro-word display">Bathtub <span class="text-lime">CEO</span>s</p>
+  <p class="intro-meta mono"><span>Loading HQ</span><span data-intro-num>000</span></p>
+  <p class="intro-skip mono">Tap to skip</p>
+</div>
 
 <main id="main">
 
@@ -26,7 +32,7 @@
         <h1 id="hero-title" class="display display-hero" data-hero-in>
           <span class="block">Run</span>
           <span class="block">empires</span>
-          <span class="block"><span class="outline-text">from</span> <span class="text-lime">any</span>where.</span>
+          <span class="block"><span class="outline-text">from</span> <span class="whitespace-nowrap"><span class="text-lime">any</span>where.</span></span>
         </h1>
         <p class="grotesk text-xl sm:text-2xl mt-6 text-bone" data-hero-in>No office. No cubicle. No ceiling.</p>
         <div class="mt-8 flex flex-wrap gap-3" data-hero-in>
@@ -41,7 +47,8 @@
       </div>
 
       <div class="relative order-1 lg:order-2" data-hero-art-wrap>
-        <div class="relative aspect-square w-full max-w-[720px] ml-auto rounded-[28px] overflow-hidden border hairline" data-hero-art></div>
+        <div class="hero-art relative aspect-[4/5] sm:aspect-square w-full max-w-[720px] ml-auto rounded-[28px] overflow-hidden border hairline" data-hero-art></div>
+        <div class="hero-emblem absolute -left-3 sm:-left-10 bottom-14 sm:bottom-20 w-28 h-28 sm:w-40 sm:h-40 pointer-events-none" data-logo3d data-bubbles="0" aria-hidden="true"></div>
         <!-- simulated activity -->
         <div class="absolute left-3 sm:-left-6 top-12 sm:top-10" aria-hidden="true">
           <div class="notif" data-notif="0"></div>
@@ -50,7 +57,7 @@
           <div class="notif" data-notif="1"></div>
         </div>
         <span class="tag tag-demo absolute right-3 top-3 sm:right-4 sm:top-4"><span class="dot"></span>Simulated activity · demo</span>
-        <span class="tag absolute left-3 bottom-3 sm:left-4 sm:bottom-4">Illustration · campaign shoot pending</span>
+        <span class="tag absolute left-3 bottom-3 sm:left-4 sm:bottom-4">AI-generated campaign · Higgsfield</span>
       </div>
     </div>
   </section>
@@ -149,7 +156,7 @@
         <div class="chip-rail" role="tablist" aria-label="Looks" data-look-tabs></div>
       </div>
       <div class="grid lg:grid-cols-[1.3fr_1fr] gap-6">
-        <div class="relative rounded-[28px] overflow-hidden bg-[#d9d8d1] aspect-[4/5] sm:aspect-square grain" data-look-stage></div>
+        <div class="relative rounded-[28px] overflow-hidden bg-[#d9d8d1] aspect-square grain" data-look-stage></div>
         <div class="surface p-5 sm:p-6 flex flex-col">
           <p class="mono text-chrome" data-look-name></p>
           <p class="grotesk text-2xl font-semibold mt-2" data-look-note></p>

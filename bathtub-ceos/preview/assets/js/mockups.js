@@ -255,5 +255,18 @@
     </svg>`;
   }
 
-  root.BC_MOCKUPS = { mockupSVG, artworkSVG, ART, CANVAS, shade, esc };
+  /** Photo for a product/colour/side if one has been rendered (window.BC_IMG), else null. */
+  function photoOf(product, color, side = "front") {
+    const P = (root.BC_IMG && root.BC_IMG.product) || {};
+    return P[`${product.id}:${color.id}:${side}`] || null;
+  }
+  /** Realistic Higgsfield render when available; otherwise the vector mockup. */
+  function visual(product, color, side = "front", { eager = false } = {}) {
+    const src = photoOf(product, color, side);
+    if (!src) return mockupSVG(product, color, side);
+    const alt = `${product.name} — ${color.name}, ${side} (AI-rendered draft mockup)`;
+    return `<img class="mk-photo" src="${esc(src)}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">`;
+  }
+
+  root.BC_MOCKUPS = { mockupSVG, artworkSVG, visual, photoOf, ART, CANVAS, shade, esc };
 })(typeof window !== "undefined" ? window : globalThis);

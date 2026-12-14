@@ -79,11 +79,11 @@
 
   const LOOKS = [
     { id: "look-01", name: "Look 01 — Boardroom Bath", note: "Robe over tee. Cap optional. Meetings declined.", items: [
-      { id: "signature-ceo-robe", color: "porcelain", x: 38, y: 46 }, { id: "ceo-mode-cap", color: "obsidian", x: 76, y: 18 }, { id: "ceo-mode-tee", color: "obsidian", x: 78, y: 70 } ] },
+      { id: "signature-ceo-robe", color: "porcelain", x: 38, y: 46, px: 54, py: 56 }, { id: "ceo-mode-cap", color: "obsidian", x: 76, y: 18, px: 47, py: 5 }, { id: "ceo-mode-tee", color: "obsidian", x: 78, y: 70, px: 47, py: 24 } ] },
     { id: "look-02", name: "Look 02 — Night Shift Founder", note: "All obsidian. One lime signal.", items: [
-      { id: "ceo-mode-hoodie", color: "obsidian", x: 36, y: 44 }, { id: "powered-by-prompts-tee", color: "obsidian", x: 78, y: 66 }, { id: "ceo-mode-cap", color: "lime", x: 78, y: 18 } ] },
+      { id: "ceo-mode-hoodie", color: "obsidian", x: 36, y: 44, px: 62, py: 36 }, { id: "powered-by-prompts-tee", color: "obsidian", x: 78, y: 66, px: 46, py: 24 }, { id: "ceo-mode-cap", color: "lime", x: 78, y: 18, px: 46, py: 4 } ] },
     { id: "look-03", name: "Look 03 — Gate B12", note: "Carry-on only. Phone at 100%.", items: [
-      { id: "executive-hoodie", color: "bone", x: 36, y: 44 }, { id: "digital-founder-tee", color: "obsidian", x: 78, y: 66 }, { id: "ceo-mode-cap", color: "porcelain", x: 78, y: 18 } ] },
+      { id: "executive-hoodie", color: "bone", x: 36, y: 44, px: 64, py: 40 }, { id: "digital-founder-tee", color: "obsidian", x: 78, y: 66, px: 53, py: 28 }, { id: "ceo-mode-cap", color: "porcelain", x: 78, y: 18, px: 52, py: 4 } ] },
   ];
 
   const FEED = [

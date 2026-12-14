@@ -31,6 +31,7 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4 10-10"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 12h12"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 12h12M12 6v12"/></symbol>
+<symbol id="i-mark" viewBox="0 0 64 64"><g fill="#C4FF00"><path d="M19 21 L21 11 L27 16 L32 9 L37 16 L43 11 L45 21 Z"/><circle cx="21" cy="10.9" r="2.4"/><circle cx="32" cy="8.8" r="2.6"/><circle cx="43" cy="10.9" r="2.4"/></g><g fill="currentColor"><path d="M5 26 C5 23 8 23 11 24 C24 26 40 26 53 24 C56 23 59 23 59 26 C59 29 56 30 54 30 H10 C8 30 5 29 5 26 Z"/><path d="M10 30 H54 C54 41 47 48 37 48 H27 C17 48 10 41 10 30 Z"/><path d="M17 46 C14 50 12 54 11 57 H15 C16 55 18 54 19 55 C20 53 21 50 23 48 Z"/><path d="M47 46 C50 50 52 54 53 57 H49 C48 55 46 54 45 55 C44 53 43 50 41 48 Z"/></g></symbol>
 </svg>
 
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] btn btn-lime">Skip to content</a>
@@ -46,7 +47,7 @@
   <div class="wrap h-full flex items-center gap-4">
     <button class="icon-btn lg:hidden -ml-2" data-menu-open aria-label="Open menu" aria-controls="menu-sheet" aria-expanded="false"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
     <a href="index.html" class="flex items-center gap-2.5 shrink-0" aria-label="BATHTUB CEOs — home">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#C4FF00"/><path d="M6 15h20v2c0 4.4-3 7-7.5 7h-5C9 24 6 21.4 6 17z" fill="#090909"/><rect x="5" y="13" width="22" height="3" rx="1.5" fill="#090909"/><path d="M9 13V8.5C9 7 10 6 11.5 6S14 7 14 8.5" fill="none" stroke="#090909" stroke-width="2"/></svg>
+      <svg class="brand-mark text-porcelain" width="34" height="34" aria-hidden="true"><use href="#i-mark"/></svg>
       <span class="display text-[26px] leading-none tracking-[.01em]">BATHTUB <span class="text-lime accent-ceo">CEO</span>s</span>
     </a>
     <nav class="hidden lg:flex items-center gap-7 ml-8" aria-label="Primary">
@@ -85,7 +86,15 @@
     <button class="btn btn-ghost btn-sm" data-account><svg width="18" height="18"><use href="#i-user"/></svg> Account</button>
   </div>
 </div>
+<div class="page-curtain" data-curtain aria-hidden="true"><svg width="96" height="96" class="text-porcelain"><use href="#i-mark"/></svg></div>
+<div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
 
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro-logo" data-logo3d data-zoom="0.85"></div>
+  <p class="intro-word display">Bathtub <span class="text-lime">CEO</span>s</p>
+  <p class="intro-meta mono"><span>Loading HQ</span><span data-intro-num>000</span></p>
+  <p class="intro-skip mono">Tap to skip</p>
+</div>
 
 <main id="main">
 
@@ -97,7 +106,7 @@
         <h1 id="hero-title" class="display display-hero" data-hero-in>
           <span class="block">Run</span>
           <span class="block">empires</span>
-          <span class="block"><span class="outline-text">from</span> <span class="text-lime">any</span>where.</span>
+          <span class="block"><span class="outline-text">from</span> <span class="whitespace-nowrap"><span class="text-lime">any</span>where.</span></span>
         </h1>
         <p class="grotesk text-xl sm:text-2xl mt-6 text-bone" data-hero-in>No office. No cubicle. No ceiling.</p>
         <div class="mt-8 flex flex-wrap gap-3" data-hero-in>
@@ -112,7 +121,8 @@
       </div>
 
       <div class="relative order-1 lg:order-2" data-hero-art-wrap>
-        <div class="relative aspect-square w-full max-w-[720px] ml-auto rounded-[28px] overflow-hidden border hairline" data-hero-art></div>
+        <div class="hero-art relative aspect-[4/5] sm:aspect-square w-full max-w-[720px] ml-auto rounded-[28px] overflow-hidden border hairline" data-hero-art></div>
+        <div class="hero-emblem absolute -left-3 sm:-left-10 bottom-14 sm:bottom-20 w-28 h-28 sm:w-40 sm:h-40 pointer-events-none" data-logo3d data-bubbles="0" aria-hidden="true"></div>
         <!-- simulated activity -->
         <div class="absolute left-3 sm:-left-6 top-12 sm:top-10" aria-hidden="true">
           <div class="notif" data-notif="0"></div>
@@ -121,7 +131,7 @@
           <div class="notif" data-notif="1"></div>
         </div>
         <span class="tag tag-demo absolute right-3 top-3 sm:right-4 sm:top-4"><span class="dot"></span>Simulated activity · demo</span>
-        <span class="tag absolute left-3 bottom-3 sm:left-4 sm:bottom-4">Illustration · campaign shoot pending</span>
+        <span class="tag absolute left-3 bottom-3 sm:left-4 sm:bottom-4">AI-generated campaign · Higgsfield</span>
       </div>
     </div>
   </section>
@@ -220,7 +230,7 @@
         <div class="chip-rail" role="tablist" aria-label="Looks" data-look-tabs></div>
       </div>
       <div class="grid lg:grid-cols-[1.3fr_1fr] gap-6">
-        <div class="relative rounded-[28px] overflow-hidden bg-[#d9d8d1] aspect-[4/5] sm:aspect-square grain" data-look-stage></div>
+        <div class="relative rounded-[28px] overflow-hidden bg-[#d9d8d1] aspect-square grain" data-look-stage></div>
         <div class="surface p-5 sm:p-6 flex flex-col">
           <p class="mono text-chrome" data-look-name></p>
           <p class="grotesk text-2xl font-semibold mt-2" data-look-note></p>
@@ -432,11 +442,16 @@
 <div class="toast-stack" data-toasts aria-live="polite"></div>
 
 <script src="assets/js/data.js"></script>
+<script src="assets/js/images.js"></script>
 <script src="assets/js/mockups.js"></script>
 <script src="assets/js/scenes.js"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/app.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="assets/js/logo3d.js"></script>
 
 </body>
 </html>

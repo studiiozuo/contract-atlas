@@ -12,7 +12,7 @@ This folder holds the BATHTUB CEOs build. It sits on its own inside this reposit
 | 2 | Product pages, CEO ID card generator, outfit builder, full collection pages | ⏳ Next |
 | 3 | Custom WordPress theme and functionality plugin (WooCommerce) | ⏳ |
 | 4 | Secure mobile CEO Command Center (admin only) | ⏳ |
-| 5 | MCP integrations (Higgsfield campaign, WooCommerce, POD supplier) | ⏳ Needs founder approval: spends credits |
+| 5 | MCP integrations (Higgsfield campaign, WooCommerce, POD supplier) | 🟡 Higgsfield imagery done (founder-approved spend); WooCommerce and POD pending |
 | 6 | End-to-end testing and fixes | ⏳ |
 
 Nothing is deployed to production. Nothing can be bought.
@@ -92,11 +92,41 @@ There are 15 draft products: 10 tees at $35, 3 hoodies at $65, 1 robe at $95 and
   - Each product carries the meta fields `_bc_supplier_status=unconfirmed` and `_bc_approval_status=draft`.
   - Import it under **Products → Import** in WooCommerce.
 
+## Phase 1.5: 3D, motion and Higgsfield imagery
+
+- **New logo.** Three concepts were generated with Higgsfield (`higgsfield/raw/logo-{a,b,c}.png`). Concept B, the porcelain clawfoot tub with a lime ball-tipped crown, was selected. It is redrawn as an SVG symbol (`#i-mark`) and as an extruded three.js mark (`assets/js/logo3d.js`): chrome tub, lime crown, orbiting foam bubbles, pointer and gyro tilt.
+- **3D / motion** (`assets/js/motion.js`), all progressive enhancement:
+  - a one-time 3D intro, skippable;
+  - Lenis smooth scroll;
+  - a lime page-transition curtain;
+  - kinetic 3D headline reveals;
+  - scroll-velocity ticker and progress bar;
+  - custom cursor with "Flip"/"Drag" labels;
+  - magnetic CTAs;
+  - pointer 3D tilt with glare on product cards;
+  - a real rotateY front/back card flip;
+  - hero depth parallax.
+
+  `prefers-reduced-motion` disables all of it. Touch devices get only the touch-safe parts.
+- **Imagery.** 52 Higgsfield renders:
+  - the hero photo and hero video loop;
+  - 8 office environments;
+  - 3 lookbook shots;
+  - 7 editorial feed images;
+  - 30 product mockups: front and back for all 15 products.
+
+  Mockups were made image-to-image from our own vector mockups, so print text and placement match the separate artwork files.
+- **Pipeline.** Raw 2k PNGs go in `higgsfield/raw/` (git-ignored; the originals stay in the Higgsfield library). Run `npm run images` to compress them into `preview/assets/img/*.webp` and regenerate `assets/js/images.js`. Any slot without a photo falls back to the vector art automatically.
+- **Safety and honesty.**
+  - The hero and bathtub shots use a fully clothed founder in a *dry, empty* tub with a phone only: nothing near water.
+  - Campaign images are captioned "AI-generated".
+  - Mockup alt text says "AI-rendered draft mockup".
+
 ## Integration status (checked this session)
 
 | Service | Status | Notes |
 |---|---|---|
-| Higgsfield MCP | Connected; **not used** | Campaign photo and video generation spends credits. That needs founder approval under the brief's rules. Planned for Phase Five. Real imagery replaces `scenes.js`. |
+| Higgsfield MCP | **Used** (founder topped up credits and asked for it) | GPT Image 2.6 (high, 2k) for the logo, campaign and mockups, plus Seedance 2.5 for the hero loop. About 140 credits. See *Higgsfield assets* below. |
 | WordPress MCP | Connected | It is the **WordPress.com** server: sites, plugins, themes, posts. It can host the Phase Three theme on a WordPress.com Business/Commerce plan. A self-hosted WooCommerce site is the cheaper route and uses the theme and plugin ZIPs instead. |
 | Playwright | Used | Local Playwright powered the screenshots and the interaction tests. |
 | GitHub | Used via git | The GitHub MCP server failed to connect; plain git push works. |
@@ -125,7 +155,8 @@ Other checks:
 
 ## Known limitations
 
-- The imagery is original vector illustration standing in for photography. A Higgsfield campaign shoot is pending approval.
+- Photos are AI-generated (Higgsfield), not a real shoot. Every photo is labelled as such in the UI. Product mockups are only photographed in each product's first colourway; other colourways fall back to the vector mockup.
+- Image-to-image mockups reproduce the artwork closely, but print files remain the source of truth (`artwork/`). Mockups are never sent to a supplier.
 - Mockups are flat vector renders, not photographic product mockups.
 - No product detail pages yet (Phase Two). Cards link to the shop grid.
 - The preview builds the catalogue in JavaScript. The WordPress theme will render it on the server for SEO and add Product structured data.

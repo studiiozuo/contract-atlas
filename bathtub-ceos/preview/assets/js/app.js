@@ -8,8 +8,10 @@
    ========================================================================== */
 {
   const { PRODUCTS, OFFICES, AGENTS, LOOKS, FEED, TICKER, CEO_MESSAGES, COLORS, byId } = window.BC_DATA;
-  const { mockupSVG, esc } = window.BC_MOCKUPS;
+  const { mockupSVG, visual, esc } = window.BC_MOCKUPS;
   const SC = window.BC_SCENES;
+  const IMG = window.BC_IMG || { office: {}, look: {}, feed: {}, product: {} };
+  const photo = (src, alt, cls = "", eager = false) => `<img src="${esc(src)}" alt="${esc(alt)}" class="w-full h-full object-cover ${cls}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">`;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -53,8 +55,8 @@
     const oneSize = p.sizes.length === 1;
     return `<article class="pcard" data-card data-pid="${p.id}" data-color="${c.id}" data-tone="${c.tone}" ${oneSize ? `data-size="${esc(p.sizes[0])}"` : ""}>
       <div class="pcard-media" data-side="front">
-        <div class="face face-front" data-face="front">${mockupSVG(p, c, "front")}</div>
-        <div class="face face-back" data-face="back">${mockupSVG(p, c, "back")}</div>
+        <div class="face face-front" data-face="front">${visual(p, c, "front")}</div>
+        <div class="face face-back" data-face="back">${visual(p, c, "back")}</div>
         <div class="pcard-top">
           <span class="tag">${esc(p.availability)} · Draft</span>
           <button class="wish" data-wish aria-pressed="${saved}" aria-label="Save ${esc(p.name)}">${heart}</button>
@@ -104,8 +106,8 @@
     if (sw) {
       const c = p.colors.find((x) => x.id === sw.dataset.swatch);
       card.dataset.color = c.id; card.dataset.tone = c.tone;
-      $('[data-face="front"]', card).innerHTML = mockupSVG(p, c, "front");
-      $('[data-face="back"]', card).innerHTML = mockupSVG(p, c, "back");
+      $('[data-face="front"]', card).innerHTML = visual(p, c, "front");
+      $('[data-face="back"]', card).innerHTML = visual(p, c, "back");
       $$("[data-swatch]", card).forEach((b) => b.setAttribute("aria-pressed", b === sw));
       $("[data-color-name]", card).textContent = `${c.name} · ${p.colors.length} colour${p.colors.length > 1 ? "s" : ""}`;
       return;
@@ -154,7 +156,7 @@
     if (!bag.length) { host.innerHTML = `<div class="py-16 text-center"><p class="display text-4xl">Bag's empty.</p><p class="text-chrome mt-2">The empire starts with one tee.</p><a href="shop.html" class="btn btn-lime mt-6">Shop Drop 001</a></div>`; }
     else host.innerHTML = bag.map((l, i) => { const p = byId(l.pid), c = colorOf(p, l.color); return `
       <div class="flex gap-4 py-4 border-b hairline">
-        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-1.5">${mockupSVG(p, c, "front")}</div>
+        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-1.5">${visual(p, c, "front")}</div>
         <div class="flex-1 min-w-0">
           <div class="flex justify-between gap-2"><p class="grotesk font-semibold leading-tight">${esc(p.name)}</p><p class="grotesk font-semibold">${money(p.price * l.qty)}</p></div>
           <p class="text-sm text-chrome mt-1">${esc(c.name)} · ${esc(l.size)}</p>
@@ -175,7 +177,7 @@
     const host = $("[data-wish-items]"); if (!host) return;
     host.innerHTML = wish.length ? wish.map((id) => { const p = byId(id), c = p.colors[0]; return `
       <div class="flex gap-4 py-4 border-b hairline items-center">
-        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-1.5">${mockupSVG(p, c, "front")}</div>
+        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-1.5">${visual(p, c, "front")}</div>
         <div class="flex-1"><p class="grotesk font-semibold">${esc(p.name)}</p><p class="text-sm text-chrome">${money(p.price)} · ${esc(p.availability)}</p></div>
         <button class="icon-btn" data-unwish="${id}" aria-label="Remove ${esc(p.name)} from saved"><svg width="18" height="18"><use href="#i-close"/></svg></button>
       </div>`; }).join("")
@@ -279,7 +281,10 @@
   /* ======================= HOME-ONLY MODULES ============================ */
   if (page === "home") {
     // Hero art + simulated notifications
-    $("[data-hero-art]").innerHTML = SC.hero();
+    const saveData = navigator.connection && navigator.connection.saveData;
+    $("[data-hero-art]").innerHTML = IMG.heroVideo && IMG.hero && !reduced && !saveData
+      ? `<video class="w-full h-full object-cover" src="${esc(IMG.heroVideo)}" poster="${esc(IMG.hero)}" autoplay muted loop playsinline preload="metadata" aria-label="Founder in a robe sitting in an empty clawfoot bathtub, smiling at a smartphone (AI-generated campaign loop)"></video>`
+      : IMG.hero ? photo(IMG.hero, "Founder in a robe and cap sitting in an empty clawfoot bathtub, checking a smartphone (AI-generated campaign image)", "hero-photo", true) : SC.hero();
     const NOTIFS = [
       ["▲", "New order", "Executive Tee · Obsidian · M · $35"],
       ["02", "Marketing Agent", "12 hook variations ready for review"],
@@ -307,14 +312,14 @@
       $$("[data-office]", tabs).forEach((t) => { const on = t.dataset.office === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
       $("[data-office-panel]").setAttribute("aria-labelledby", `tab-${id}`);
       const host = $("[data-office-stage]"); const old = $$(".office-scene", host);
-      const scene = document.createElement("div"); scene.className = "office-scene"; scene.style.opacity = "0"; scene.innerHTML = SC.office(id);
+      const scene = document.createElement("div"); scene.className = "office-scene"; scene.style.opacity = "0"; scene.innerHTML = IMG.office[id] ? photo(IMG.office[id], `${o.label} office (AI-generated campaign image)`) : SC.office(id);
       old[old.length - 1].after(scene);
       requestAnimationFrame(() => requestAnimationFrame(() => { scene.style.opacity = "1"; }));
       setTimeout(() => old.forEach((x) => x.remove()), 750);
       const set = (sel, v) => { $(sel).textContent = v; };
       set("[data-office-status]", `> ${o.status}`); set("[data-office-slogan]", o.slogan); set("[data-office-sub]", o.sub);
       const items = o.outfit.map(byId);
-      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="shop.html" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-2 transition-transform group-hover:-translate-y-1">${mockupSVG(p, c, "front")}</div><p class="text-[13px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[13px] text-chrome">${money(p.price)}</p></a>`; }).join("");
+      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="shop.html" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[13px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[13px] text-chrome">${money(p.price)}</p></a>`; }).join("");
       set("[data-office-total]", `${items.length} pieces · ${money(items.reduce((s, p) => s + p.price, 0))}`);
       if (!reduced && window.gsap) gsap.fromTo("[data-office-panel] > *", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "expo.out" });
     }
@@ -358,8 +363,14 @@
       look = l;
       $$("[data-look]", lookTabs).forEach((t) => t.setAttribute("aria-selected", t.dataset.look === l.id));
       const [main, ...rest] = l.items;
-      const piece = (it, cls) => { const p = byId(it.id), c = colorOf(p, it.color); return `<div class="absolute ${cls}">${mockupSVG(p, c, "front")}</div>`; };
-      $("[data-look-stage]").innerHTML = `
+      const piece = (it, cls) => { const p = byId(it.id), c = colorOf(p, it.color); return `<div class="absolute ${cls}">${visual(p, c, "front")}</div>`; };
+      const lp = IMG.look[l.id];
+      const pos = (it) => (lp && it.px != null ? [it.px, it.py] : [it.x, it.y]);
+      $("[data-look-stage]").innerHTML = lp ? `
+        ${photo(lp, `${l.name} (AI-generated lookbook image)`, "absolute inset-0 look-photo")}
+        <span class="absolute left-4 bottom-4 mono text-porcelain/80 bg-obsidian/50 backdrop-blur px-2 py-1 rounded-md">${esc(l.name)} · AI lookbook render · draft</span>
+        ${l.items.map((it, i) => `<button class="hotspot" style="left:${pos(it)[0]}%;top:${pos(it)[1]}%" data-hot="${i}" aria-expanded="false" aria-label="Show ${esc(byId(it.id).name)}"><span>+</span></button>`).join("")}
+        <div class="absolute z-10 hidden w-[min(260px,80%)] p-3 rounded-2xl bg-obsidian/90 backdrop-blur border hairline" data-pop></div>` : `
         <div class="absolute inset-0" style="background:radial-gradient(80% 60% at 35% 40%,#efeee8,transparent 70%),repeating-linear-gradient(0deg,rgba(9,9,9,.04) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(9,9,9,.04) 0 1px,transparent 1px 56px)"></div>
         ${piece(main, "left-[2%] top-[7%] w-[60%] drop-shadow-[0_30px_30px_rgba(0,0,0,.35)] -rotate-3")}
         ${piece(rest[0], "right-[4%] top-[3%] w-[36%] drop-shadow-[0_20px_20px_rgba(0,0,0,.3)] rotate-6")}
@@ -370,7 +381,7 @@
       $("[data-look-name]").textContent = l.name;
       $("[data-look-note]").textContent = l.note;
       $("[data-look-items]").innerHTML = l.items.map((it, i) => { const p = byId(it.id), c = colorOf(p, it.color); return `<li class="flex items-center gap-3 p-2 rounded-2xl border hairline" data-look-item="${i}">
-        <div class="w-16 h-20 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-1">${mockupSVG(p, c, "front")}</div>
+        <div class="w-16 h-20 shrink-0 rounded-xl ${c.tone === "light" ? "bg-[#d9d8d1]" : "bg-ink-700"} p-1">${visual(p, c, "front")}</div>
         <div class="flex-1 min-w-0"><p class="grotesk font-semibold leading-tight">${esc(p.name)}</p><p class="text-sm text-chrome">${esc(c.name)} · ${esc(defaultSize(p) || p.sizes[0])}</p></div>
         <p class="grotesk font-semibold pr-2">${money(p.price)}</p></li>`; }).join("");
       $("[data-look-total]").textContent = money(l.items.reduce((s, it) => s + byId(it.id).price, 0));
@@ -384,7 +395,7 @@
       if (!h || h.getAttribute("aria-expanded") !== "true") { pop.classList.add("hidden"); return; }
       const it = look.items[+h.dataset.hot]; const p = byId(it.id), c = colorOf(p, it.color);
       pop.innerHTML = `<p class="mono text-chrome">${esc(c.name)}</p><p class="grotesk font-semibold mt-1">${esc(p.name)}</p><p class="text-sm text-chrome">${esc(p.tagline)}</p><div class="flex items-center justify-between mt-3"><span class="grotesk font-semibold">${money(p.price)}</span><button class="btn btn-lime btn-sm" data-pop-add="${h.dataset.hot}">Add · ${esc(defaultSize(p) || p.sizes[0])}</button></div>`;
-      pop.style.left = `${Math.min(it.x, 55)}%`; pop.style.top = `${Math.min(it.y + 6, 62)}%`; pop.classList.remove("hidden");
+      const [hx, hy] = IMG.look[look.id] && it.px != null ? [it.px, it.py] : [it.x, it.y]; pop.style.left = `${Math.min(hx, 55)}%`; pop.style.top = `${Math.min(hy + 6, 62)}%`; pop.classList.remove("hidden");
       $(`[data-look-item="${h.dataset.hot}"]`).classList.add("!border-lime");
     });
     $("[data-look-add]").addEventListener("click", () => { look.items.forEach((it) => { const p = byId(it.id); addToBag(it.id, it.color, defaultSize(p) || p.sizes[0], 1, true); }); toast(`${look.name.split(" — ")[0]} added · size M where available`); bump("[data-bag-count]"); });
@@ -392,11 +403,11 @@
 
     // Tools teaser outfit preview
     const to = $("[data-tools-outfit]");
-    if (to) to.innerHTML = ["ceo-mode-hoodie", "powered-by-prompts-tee", "ceo-mode-cap"].map((id, i) => { const p = byId(id); const c = i === 2 ? COLORS.lime : p.colors[0]; return `<div class="rounded-xl bg-ink-800 p-1.5 grid place-items-center">${mockupSVG(p, c, "front")}</div>`; }).join("");
+    if (to) to.innerHTML = ["ceo-mode-hoodie", "powered-by-prompts-tee", "ceo-mode-cap"].map((id, i) => { const p = byId(id); const c = i === 2 ? COLORS.lime : p.colors[0]; return `<div class="rounded-xl bg-ink-800 p-1.5 grid place-items-center">${visual(p, c, "front")}</div>`; }).join("");
 
     // Feed
     $("[data-feed]").innerHTML = FEED.map((f, i) => `<article class="feed-card ${f.feature ? "md:col-span-2 lg:row-span-2" : i >= 5 ? "lg:col-span-2" : ""}" data-reveal>
-      <a href="#feed" class="feed-cover block ${f.feature ? "lg:aspect-[4/3.6]" : i >= 5 ? "lg:aspect-[2/1]" : ""}" aria-label="${esc(f.title)} (concept)" data-feed-link>${SC.cover(f.art, f.cat)}<span class="tag absolute left-3 top-3">${esc(f.cat)}</span></a>
+      <a href="#feed" class="feed-cover block ${f.feature ? "lg:aspect-[4/3.6]" : i >= 5 ? "lg:aspect-[2/1]" : ""}" aria-label="${esc(f.title)} (concept)" data-feed-link>${IMG.feed[i + 1] ? photo(IMG.feed[i + 1], `${f.cat} (AI-generated illustration)`, "feed-photo") : SC.cover(f.art, f.cat)}<span class="tag absolute left-3 top-3">${esc(f.cat)}</span></a>
       <div><p class="mono text-chrome">${f.mins} min read · Concept</p>
       <h3 class="grotesk font-semibold mt-2 ${f.feature ? "text-3xl sm:text-4xl leading-[1.05]" : "text-xl leading-tight"}">${esc(f.title)}</h3>
       <p class="text-chrome mt-2 ${f.feature ? "text-lg" : ""}">${esc(f.dek)}</p></div>
@@ -456,11 +467,11 @@
   function motion() {
     if (reduced || !window.gsap) { root.classList.remove("js-motion"); return; }
     if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-    gsap.from("[data-hero-in]", { y: 40, opacity: 0, duration: 1.1, stagger: 0.09, ease: "expo.out", delay: 0.05 });
-    gsap.from("[data-hero-art]", { scale: 1.06, opacity: 0, duration: 1.4, ease: "expo.out" });
+    if (page === "home") gsap.from("[data-hero-in]:not(h1)", { y: 40, opacity: 0, duration: 1.1, stagger: 0.09, ease: "expo.out", delay: 0.05 });
+    if (page === "home") gsap.from("[data-hero-art]", { scale: 1.06, opacity: 0, duration: 1.4, ease: "expo.out" });
     if (window.ScrollTrigger) {
       ScrollTrigger.batch("[data-reveal]", { start: "top 88%", once: true, onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: "expo.out" }) });
-      const art = $("[data-hero-art] svg");
+      const art = $("[data-hero-art] img, [data-hero-art] video, [data-hero-art] svg");
       if (art) gsap.to(art, { yPercent: 6, ease: "none", scrollTrigger: { trigger: "[data-hero-art]", start: "top top", end: "bottom top", scrub: true } });
     } else root.classList.remove("js-motion");
     revealCards();
