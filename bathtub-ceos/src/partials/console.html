@@ -7,7 +7,7 @@
           <p class="kicker mb-3">CEO Tools · runs in your browser</p>
           <h2 id="hub-title" class="display display-lg">Build your <span class="text-pop accent-ceo">executive</span> identity</h2>
         </div>
-        <p class="hub-intro">Four tools, one tap apart. Nothing you type is uploaded or stored on a server.</p>
+        <p class="hub-intro">Your tools, one tap apart. Nothing you type is uploaded or stored on a server.</p>
       </div>
 
       <div class="hub-tabs" role="tablist" aria-label="CEO tools" data-console-tabs>
@@ -28,6 +28,12 @@
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-star"/></svg></span>
           <span class="ht-text"><span class="ht-name">Slogan machine</span><span class="ht-live" data-live="slogan">Ship. Sleep. Repeat.</span></span>
         </button>
+        <!-- @founder -->
+        <button type="button" role="tab" id="tab-radar" aria-controls="radar" aria-selected="false" tabindex="-1" data-tab="radar" style="--acc:#0AA5C2">
+          <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-radar"/></svg></span>
+          <span class="ht-text"><span class="ht-name">Radar <span class="ht-badge">Founder</span></span><span class="ht-live" data-live="radar">Loading scan…</span></span>
+        </button>
+        <!-- /@founder -->
       </div>
 
       <div class="hub-stage" data-console-screen>
@@ -123,6 +129,24 @@
             </div>
           </div>
         </div>
+
+        <!-- @founder -->
+        <!-- Radar (founder only) -->
+        <div class="hub-panel" role="tabpanel" id="radar" aria-labelledby="tab-radar" tabindex="0" hidden data-radar-tab>
+          <!-- @radar-summary -->
+          <div class="grid lg:grid-cols-[1.15fr_1fr] gap-10 items-center">
+            <div data-stagger>
+              <h3 class="hub-title">Who's raising. <span class="hub-acc">Who's in your lane.</span></h3>
+              <p class="hub-lede">From public SEC filings: venture funds that just filed to raise, and apparel brands like yours raising money. Only you see this; the radar never contacts anyone.</p>
+              <p class="rt-stamp mono" data-rt-stamp>Loading the last scan…</p>
+              <div class="rt-stats" data-rt-stats></div>
+              <ol class="rt-latest" data-rt-latest></ol>
+              <a class="btn btn-lime mt-6" href="radar.html">Open the full radar <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="rt-scope" data-rt-scope aria-hidden="true"><div class="rt-sweep"></div></div>
+          </div>
+        </div>
+        <!-- /@founder -->
       </div>
     </div>
   </section>

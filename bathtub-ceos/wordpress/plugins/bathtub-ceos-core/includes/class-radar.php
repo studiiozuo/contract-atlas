@@ -52,6 +52,59 @@ final class BC_Radar {
 		return $summary;
 	}
 
+	/**
+	 * Compact summary for the founder-only Radar tab on the home page.
+	 * Only administrators reach it (the theme wraps the tab in a capability check).
+	 *
+	 * @return array|null
+	 */
+	public static function summary() {
+		if ( ! current_user_can( self::CAP ) ) {
+			return null;
+		}
+		$d = get_option( self::OPTION );
+		if ( ! is_array( $d ) || 2 !== ( $d['schema'] ?? null ) ) {
+			return null;
+		}
+		$days    = (int) ( $d['method']['fund_days'] ?? 60 );
+		$base    = strtotime( substr( (string) $d['generated_at'], 0, 10 ) );
+		$funds   = array_values( array_filter( (array) $d['funds'], static fn( $f ) => empty( $f['spv'] ) ) );
+		$similar = (array) $d['similar'];
+		$newest  = static function ( array $list ): array {
+			$rows = array();
+			foreach ( $list as $r ) {
+				$rows[] = array(
+					'kind'  => 'fund' === ( $r['kind'] ?? '' ) ? 'fund' : 'similar',
+					'name'  => (string) $r['name'],
+					'filed' => (string) ( $r['filed'] ?? '' ),
+					'usd'   => isset( $r['offering_usd'] ) ? (float) $r['offering_usd'] : null,
+				);
+			}
+			usort( $rows, static fn( $a, $b ) => strcmp( $b['filed'], $a['filed'] ) );
+			return array_slice( $rows, 0, 2 );
+		};
+		$latest  = array_merge( $newest( $funds ), $newest( $similar ) );
+		$blips = array();
+		foreach ( array_slice( $funds, 0, 16 ) as $f ) {
+			$age     = $base && ! empty( $f['filed'] ) ? max( 0, ( $base - strtotime( $f['filed'] ) ) / DAY_IN_SECONDS ) : $days;
+			$blips[] = array( 'k' => 'fund', 'c' => max( 0, 1 - $age / max( 1, $days ) ), 'n' => (string) $f['name'] );
+		}
+		foreach ( array_slice( $similar, 0, 16 ) as $m ) {
+			$blips[] = array( 'k' => 'sim', 'c' => ( (int) ( $m['similarity']['score'] ?? 0 ) ) / 100, 'n' => (string) $m['name'] );
+		}
+		return array(
+			'mode'         => (string) $d['mode'],
+			'generated_at' => (string) $d['generated_at'],
+			'fund_days'    => $days,
+			'funds'        => count( $funds ),
+			'funds_usd'    => array_sum( array_map( static fn( $f ) => (float) ( $f['offering_usd'] ?? 0 ), $funds ) ),
+			'similar'      => count( $similar ),
+			'new'          => count( (array) ( $d['new'] ?? array() ) ),
+			'latest'       => $latest,
+			'blips'        => $blips,
+		);
+	}
+
 	private static function money( $n ): string {
 		if ( null === $n || '' === $n ) {
 			return '—';
