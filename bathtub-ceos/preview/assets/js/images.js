@@ -4,8 +4,6 @@
 window.BC_IMG = {
  "hero": "assets/img/hero.webp",
  "heroVideo": null,
- "logo": "assets/img/logo.webp",
- "wordmark": "assets/img/wordmark.webp",
  "office": {
   "airport": "assets/img/office-airport.webp",
   "bathtub": "assets/img/office-bathtub.webp",

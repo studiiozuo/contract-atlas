@@ -143,11 +143,30 @@ Founder feedback: the crown logo felt boring and the site felt too dark and edgy
   - The night versions are kept in `higgsfield/raw/night/`.
   - The dark hero video loop was retired, so the hero is now the still photo.
 
+## Phase 1.7: AI logo and CEO Studio
+
+**Logo.** The mascot read as childish, so four modern, AI-themed directions were generated (`higgsfield/raw/logo-ai-{a,b,c,d}.png`, about 5 credits). The founder picked concept C, the circuit-bubble bathtub.
+- It is rebuilt as exact vector geometry in `scripts/build-logo.py` (requires shapely). The script writes `brand/logo/mark.svg`, `mark-white.svg` and `lockup.svg`, plus `paths.json`.
+- The same paths drive the header symbols, the favicon, the page curtain, the badge print layout and the 3D logo (`logo3d.js`). In 3D, the ink tub is extruded and the violet node bubbles float.
+- The mascot sticker and the bubble wordmark are retired.
+
+**CEO Studio** (`studio.html`, `assets/js/studio.js`) is a four-step brand lab. The homepage teaser links to it and has its own slogan spinner.
+1. **Vibe check.** Swipe a deck of brand lines by drag, buttons or ← →. Swipes train a five-tone Brand DNA (savage, soft-life, techy, luxe, absurd) and reveal a brand archetype.
+2. **Slogan machine.** Remixes a BATHTUB CEOs phrase bank, weighted by the DNA, with an optional keyword ("I don't do meetings. I do candles."). Results appear with a scramble effect. It is a deterministic in-browser remixer, not an AI service.
+3. **Drop designer.** Live tee, hoodie or cap mockup using the existing mockup engine, with four print styles (poster, terminal, badge, minimal), five blanks and front/back. You can:
+   - download the **separate print-ready SVG**;
+   - copy a **Higgsfield mockup prompt** (copied only, never run automatically).
+
+   The suggested retail price is labelled as an estimate.
+4. **Pitch board.** Pinned concepts with hype votes, **founder Approve/Revoke**, an **audit log** of every pin, approval and export, and a JSON brief export.
+
+Everything persists in `localStorage` only. Nothing is published, priced or sent anywhere.
+
 ## Integration status (checked this session)
 
 | Service | Status | Notes |
 |---|---|---|
-| Higgsfield MCP | **Used** (founder topped up credits and asked for it) | GPT Image 2.6 (high, 2k) for the logo, campaign and mockups, plus Seedance 2.5 for the hero loop. About 140 credits in Phase 1.5 and about 37 in Phase 1.6. See *Higgsfield assets* below. |
+| Higgsfield MCP | **Used** (founder topped up credits and asked for it) | GPT Image 2.6 (high, 2k) for the logo, campaign and mockups, plus Seedance 2.5 for the hero loop. About 140 credits in Phase 1.5 and about 37 in Phase 1.6 and about 5 in Phase 1.7. See *Higgsfield assets* below. |
 | WordPress MCP | Connected | It is the **WordPress.com** server: sites, plugins, themes, posts. It can host the Phase Three theme on a WordPress.com Business/Commerce plan. A self-hosted WooCommerce site is the cheaper route and uses the theme and plugin ZIPs instead. |
 | Playwright | Used | Local Playwright powered the screenshots and the interaction tests. |
 | GitHub | Used via git | The GitHub MCP server failed to connect; plain git push works. |

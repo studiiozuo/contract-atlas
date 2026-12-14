@@ -36,6 +36,7 @@
     $("[data-toasts]").append(el);
     setTimeout(() => { el.style.transition = "opacity .3s"; el.style.opacity = "0"; setTimeout(() => el.remove(), 320); }, 2600);
   }
+  window.BC_TOAST = toast;
 
   /* ---------------- ticker ---------------- */
   const tick = $("[data-ticker]");
@@ -454,7 +455,7 @@
   }
 
   /* ---------------- nav state ---------------- */
-  $$("[data-nav]").forEach((a) => { if ((page === "shop" && a.dataset.nav === "shop")) a.setAttribute("aria-current", "page"); });
+  $$("[data-nav]").forEach((a) => { if ((page === "shop" && a.dataset.nav === "shop") || (page === "studio" && a.dataset.nav === "studio")) a.setAttribute("aria-current", "page"); });
   $$("[data-tab]").forEach((a) => { if (a.dataset.tab === page) a.classList.add("is-active"); });
 
   renderBag(); renderWish();
