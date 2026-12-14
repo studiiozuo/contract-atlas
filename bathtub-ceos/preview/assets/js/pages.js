@@ -175,18 +175,21 @@
     $("[data-fit-add]").textContent = `Add full fit · ${items.length} piece${items.length === 1 ? "" : "s"}`;
   }
   const render = (changed = "all") => { renderSlots(); renderStage(changed); };
+  const agentSay = (id, text) => window.BC_AGENT_SAY && window.BC_AGENT_SAY(id, text);
+  const fitTotal = () => $("[data-fit-total]").textContent;
 
   slotsHost.addEventListener("click", (e) => {
     const row = e.target.closest("[data-slot]"); if (!row) return; const sid = row.dataset.slot; const s = SLOTS.find((x) => x.id === sid);
     const st = e.target.closest("[data-fit-step]");
-    if (st) { fit[sid] = { i: (fit[sid].i + +st.dataset.fitStep + s.opts.length) % s.opts.length, c: 0 }; render(sid); $(`[data-slot="${sid}"] [data-fit-step="${st.dataset.fitStep}"]`)?.focus(); return; }
+    if (st) { fit[sid] = { i: (fit[sid].i + +st.dataset.fitStep + s.opts.length) % s.opts.length, c: 0 }; render(sid); const np = pick(sid); agentSay("stylist", np ? `Swapped the ${s.label.toLowerCase()} to ${np.p.name} · fit ${fitTotal()}` : `Left the ${s.label.toLowerCase()} empty · fit ${fitTotal()}`); $(`[data-slot="${sid}"] [data-fit-step="${st.dataset.fitStep}"]`)?.focus(); return; }
     const sw = e.target.closest("[data-fit-color]");
-    if (sw) { fit[sid].c = +sw.dataset.fitColor; render(sid); $(`[data-slot="${sid}"] [data-fit-color="${sw.dataset.fitColor}"]`)?.focus(); }
+    if (sw) { fit[sid].c = +sw.dataset.fitColor; render(sid); const cp = pick(sid); if (cp) agentSay("stylist", `Recoloured the ${cp.p.name} to ${cp.c.name}`); $(`[data-slot="${sid}"] [data-fit-color="${sw.dataset.fitColor}"]`)?.focus(); }
   });
   $("[data-fit-shuffle]").addEventListener("click", () => {
     SLOTS.forEach((s) => { const i = Math.floor(Math.random() * s.opts.length); const p = s.opts[i]; fit[s.id] = { i, c: p ? Math.floor(Math.random() * p.colors.length) : 0 }; });
     if (!pick("top")) fit.top.i = 0;
     render("all");
+    agentSay("stylist", `Shuffled a new fit · ${["head", "top", "layer"].map(pick).filter(Boolean).length} pieces · ${fitTotal()}`);
   });
   let officeIx = 0;
   $("[data-fit-office]").addEventListener("click", () => {
@@ -201,6 +204,7 @@
     if (!topSet) fit.top = { i: fit.top.i, c: 0 };
     render("all");
     $("[data-fit-office]").textContent = `Office: ${o.label} ↻`;
+    agentSay("stylist", `Matched a fit to the ${o.label.toLowerCase()} office · ${fitTotal()}`);
     SHOP.toast(`${o.label} office fit — “${o.slogan}”`, "i-pin");
   });
   const sizeFor = (p) => {
@@ -213,6 +217,7 @@
     const items = ["head", "top", "layer"].map(pick).filter(Boolean);
     items.forEach((x) => SHOP.addToBag(x.p.id, x.c.id, sizeFor(x.p), 1, true));
     SHOP.toast(`Full fit added · ${items.length} pieces · ${$("[data-fit-total]").textContent}`); SHOP.bump("[data-bag-count]");
+    agentSay("stylist", `Handed ${items.length} pieces to your bag · ${fitTotal()}`);
   });
 
   function renderSaved() {

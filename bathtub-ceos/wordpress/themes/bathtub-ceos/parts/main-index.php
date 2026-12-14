@@ -79,8 +79,8 @@ defined( 'ABSPATH' ) || exit;
         <div class="hub-panel" role="tabpanel" id="protocol" aria-labelledby="tab-mode" tabindex="0" hidden>
           <div class="grid lg:grid-cols-2 gap-10 items-center">
             <div data-stagger>
-              <h3 class="hub-title">One switch. <span class="hub-acc">Whole HQ.</span></h3>
-              <p class="hub-lede">CEO Mode turns the whole site into executive mode: status bar, workforce view, rotating directives. It's saved on this device and you can switch it off any time.</p>
+              <h3 class="hub-title">One switch. <span class="hub-acc">Meet the crew.</span></h3>
+              <p class="hub-lede">CEO Mode opens the Agent Floor: the engines behind every tab, shown as agents. Use a tool and watch the agent that does the work light up and hand you the result. It's saved on this device and you can switch it off any time.</p>
               <button type="button" class="mode-switch mt-7" role="switch" aria-checked="false" data-ceo-toggle>
                 <span class="ms-track" aria-hidden="true"><span class="ms-knob"></span></span>
                 <span class="ms-label"><span class="mono text-muted">CEO Mode</span><b data-protocol-state>Off</b></span>
@@ -89,7 +89,7 @@ defined( 'ABSPATH' ) || exit;
             <div class="mode-preview" aria-hidden="true" data-mode-preview>
               <div class="mp-bar"><span></span><span></span><span></span><b class="mono" data-mode-chip>civilian</b></div>
               <div class="mp-body">
-                <p class="mp-line" data-protocol-line>Flip the switch to see the site change.</p>
+                <p class="mp-line" data-protocol-line>Flip the switch to open the Agent Floor.</p>
                 <div class="mp-grid" data-mode-grid></div>
               </div>
             </div>

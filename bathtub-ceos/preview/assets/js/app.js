@@ -134,6 +134,7 @@
 
   /* ---------------- bag & wishlist ---------------- */
   function addToBag(pid, color, size, qty = 1, silent = false) {
+    { const ap = byId(pid); if (ap && window.BC_AGENT_SAY) window.BC_AGENT_SAY("clerk", `Checked ${ap.name}: still a draft, supplier unconfirmed, nothing charged`); }
     const line = bag.find((l) => l.pid === pid && l.color === color && l.size === size);
     if (line) line.qty += qty; else bag.push({ pid, color, size, qty });
     store.set("bag", bag); renderBag();
@@ -246,31 +247,16 @@
 
   /* ---------------- CEO MODE ---------------- */
   const root = document.documentElement;
-  let hudTimer = null, msgTimer = null;
-  const hudGrid = $("[data-hud-grid]");
-  if (hudGrid) hudGrid.innerHTML = Array.from({ length: 100 }, (_, i) => `<span class="${i === 0 ? "human" : ""}"></span>`).join("");
+  // CEO Mode opens the Agent Floor (agents.js). Nothing here simulates activity.
   function setCeo(on, announce = true) {
     root.classList.toggle("ceo-mode", on);
     $$("[data-ceo-toggle]").forEach((b) => b.setAttribute("aria-checked", on));
     store.set("ceo", on ? 1 : 0);
     try { localStorage.setItem("bc.ceo", on ? "1" : "0"); } catch { /* ignore */ }
-    clearInterval(hudTimer); clearInterval(msgTimer);
-    if (on) {
-      let m = 0;
-      const msgEl = $("[data-hud-msg]");
-      if (!reduced) msgTimer = setInterval(() => { m = (m + 1) % CEO_MESSAGES.length; msgEl.textContent = CEO_MESSAGES[m]; }, 3200);
-      const cells = $$("span", hudGrid);
-      const step = () => { let n = 0; cells.forEach((c, i) => { if (i && Math.random() < 0.08) c.classList.toggle("on"); if (c.classList.contains("on")) n++; }); $("[data-hud-active]").textContent = n; };
-      step(); if (!reduced) hudTimer = setInterval(step, 700);
-      if (announce) toast("CEO MODE ACTIVATED", "i-bolt");
-    }
+    if (on && announce) toast("CEO MODE ON · Agent Floor open", "i-bolt");
   }
+  window.BC_SET_CEO = setCeo;
   document.addEventListener("click", (e) => { if (e.target.closest("[data-ceo-toggle]")) setCeo(!root.classList.contains("ceo-mode")); });
-  const hudMinBtn = $("[data-hud-min]");
-  const setHudMin = (min) => { $("[data-hud]")?.classList.toggle("is-min", min); hudMinBtn?.setAttribute("aria-expanded", !min); hudMinBtn?.setAttribute("aria-label", min ? "Expand CEO Mode panel" : "Minimise CEO Mode panel"); hudMinBtn?.querySelector("use")?.setAttribute("href", min ? "#i-plus" : "#i-minus"); };
-  // Compact by default on phones/tablets so the HUD never covers the shop.
-  setHudMin(innerWidth < 1024);
-  hudMinBtn?.addEventListener("click", () => setHudMin(!$("[data-hud]").classList.contains("is-min")));
   setCeo(root.classList.contains("ceo-mode"), false);
 
   /* ---------------- rails ---------------- */

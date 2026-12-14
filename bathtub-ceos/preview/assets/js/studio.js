@@ -103,6 +103,7 @@
   }
   const topTones = () => Object.entries(dna).sort((a, b) => b[1] - a[1]).map(([k]) => k);
   window.BC_STUDIO = { generate, TONES, TOTAL, BANK };
+  const agentSay = (id, text) => window.BC_AGENT_SAY && window.BC_AGENT_SAY(id, text);
 
   /* Word reel: the old line rolls up and out, the new one rolls in word by word.
      Every frame shows real words (no random letters), and a newer spin cancels an older one. */
@@ -147,6 +148,7 @@
     btn.addEventListener("click", () => {
       const [s] = generate(1); current = s.text;
       reveal(out, s.text); paint(s); burst();
+      agentSay("copywriter", `Wrote “${s.text}” · ${TONES[s.tone].label} · ${seen.size} of ${TOTAL} lines seen`);
       btn.classList.remove("is-spun"); void btn.offsetWidth; btn.classList.add("is-spun");
     });
     if (copy) copy.addEventListener("click", () => {
@@ -222,6 +224,7 @@
         <div class="flex gap-2 mt-auto"><button class="btn btn-lime btn-sm" data-design="${esc(s.text)}" data-tone="${s.tone}">Design it <span class="arrow">→</span></button><button class="btn btn-ghost btn-sm" data-quick-pin="${esc(s.text)}" data-tone="${s.tone}">Pin</button></div>
       </li>`).join("");
     $$(".slogan-text", slotList).forEach((p, i) => setTimeout(() => reveal(p, p.dataset.text), i * 90));
+    agentSay("copywriter", `Wrote ${res.length} lines${kw.trim() ? ` around “${kw.trim().slice(0, 24)}”` : ""} for the Studio machine`);
     const lever = $("[data-lever]"); lever.classList.remove("is-pulled"); void lever.offsetWidth; lever.classList.add("is-pulled");
   }
   $("[data-machine]").addEventListener("submit", (e) => { e.preventDefault(); runMachine(); });
@@ -350,7 +353,7 @@
     const l = t.closest("[data-layout]"); if (l) { st.layout = l.dataset.layout; return render(); }
     const s = t.closest("[data-side]"); if (s) { st.side = s.dataset.side; return render(); }
     const c = t.closest("[data-scolor]"); if (c) { st.color = c.dataset.scolor; return render(); }
-    if (t.closest("[data-remix]")) { const [r] = generate(1, $("[data-keyword]").value); st.text = r.text; st.tone = r.tone; render(); reveal($("[data-design-input]"), r.text); return; }
+    if (t.closest("[data-remix]")) { const [r] = generate(1, $("[data-keyword]").value); st.text = r.text; st.tone = r.tone; render(); reveal($("[data-design-input]"), r.text); agentSay("copywriter", `Remixed your design line to “${r.text}”`); return; }
     if (t.closest("[data-pin-design]")) return pin({ text: st.text, tone: st.tone, garment: st.garment, color: st.color, layout: st.layout, side: st.side });
     if (t.closest("[data-dl-print]")) { download(`bathtub-ceos-${slug(st.text)}-${st.side === "back" ? "back" : "chest"}.svg`, printSVG(st.side === "back" ? "back" : "chest"), "image/svg+xml"); log("Exported print artwork (SVG)", { text: st.text, id: "" }); saveAll(); renderBoard(); return toast("Print artwork downloaded (separate from mockup)", "i-check"); }
     if (t.closest("[data-copy-prompt]")) { const p = higgsPrompt(); (navigator.clipboard ? navigator.clipboard.writeText(p) : Promise.reject()).then(() => toast("Higgsfield mockup prompt copied", "i-check"), () => { $("[data-prompt-out]").hidden = false; $("[data-prompt-out]").value = p; }); $("[data-prompt-out]").value = p; return; }

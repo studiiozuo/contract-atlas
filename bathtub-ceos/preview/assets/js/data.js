@@ -129,6 +129,15 @@
     product: (id) => { const x = PRODUCTS.find((q) => q.id === id); return (x && x.url) || `product.html?id=${encodeURIComponent(id)}`; },
   };
 
+  /* Agent Floor event bus (CEO Mode). Modules call this only when something
+     really happened on the page; the floor never invents activity. */
+  root.BC_AGENT_SAY = (id, text) => {
+    const ev = { id, text: String(text), t: Date.now() };
+    (root.BC_AGENT_Q = root.BC_AGENT_Q || []).push(ev);
+    if (root.BC_AGENT_Q.length > 40) root.BC_AGENT_Q.shift();
+    if (root.document && root.CustomEvent) root.document.dispatchEvent(new root.CustomEvent("bc:agent", { detail: ev }));
+  };
+
   root.BC_DATA = { COLORS, PRODUCTS, OFFICES, AGENTS, LOOKS, FEED, TICKER, CEO_MESSAGES,
     byId: (id) => PRODUCTS.find((x) => x.id === id) };
 })(typeof window !== "undefined" ? window : globalThis);

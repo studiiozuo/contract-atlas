@@ -89,23 +89,37 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- ===== CEO Mode HUD ===== -->
 <div class="scanlines" aria-hidden="true"></div>
-<section class="ceo-hud" aria-label="CEO Mode status" data-hud>
-  <div class="flex items-center justify-between gap-3">
-    <span class="mono text-pop flex items-center gap-2"><span class="dot"></span>CEO_MODE=ON</span>
-    <div class="flex items-center gap-1">
-      <span class="tag !py-0.5">Simulated</span>
-      <button class="icon-btn !w-9 !h-9" data-hud-min aria-label="Minimise CEO Mode panel" aria-expanded="true"><svg width="18" height="18"><use href="#i-minus"/></svg></button>
+<section class="agent-floor" data-floor aria-label="CEO Mode: Agent Floor" aria-hidden="true" inert>
+  <header class="af-head">
+    <button type="button" class="af-mini" data-floor-mini-open aria-label="Open Agent Floor"><span class="af-mini-avs" data-floor-mini></span><b>Agent Floor</b></button>
+    <span class="af-title"><span class="af-dot" aria-hidden="true"></span><b>Agent Floor</b><span class="mono" data-floor-count>No jobs yet this visit</span></span>
+    <div class="af-actions">
+      <button type="button" class="icon-btn af-btn af-expand" data-floor-expand aria-label="Expand Agent Floor" aria-expanded="false"><svg width="16" height="16" aria-hidden="true"><use href="#i-grid"/></svg></button>
+      <button type="button" class="icon-btn af-btn" data-floor-min aria-label="Minimise Agent Floor" aria-expanded="true"><svg width="16" height="16" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <button type="button" class="icon-btn af-btn" data-floor-off aria-label="Turn CEO Mode off"><svg width="16" height="16" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-  </div>
-  <div class="hud-body">
-    <p class="grotesk text-lg font-semibold mt-3 min-h-[2.6em] leading-tight" data-hud-msg aria-live="polite">I don't clock in. I log in.</p>
-    <div class="grid-100 mt-3" data-hud-grid aria-hidden="true"></div>
-    <div class="mt-3 grid grid-cols-3 gap-2 mono text-[10px] text-muted">
-      <span>AGENTS<br><b class="text-fg text-sm" data-hud-active>0</b>/100</span>
-      <span>HUMANS<br><b class="text-fg text-sm">1</b></span>
-      <span>CUBICLES<br><b class="text-fg text-sm">0</b></span>
+  </header>
+  <div class="af-body">
+    <div class="af-stage" data-floor-stage>
+      <svg class="af-wires" data-floor-wires aria-hidden="true"></svg>
+      <div class="af-hub" data-floor-hub>
+        <svg class="af-hub-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mark"/></svg>
+        <b>You</b><span>1 human · approves everything</span>
+      </div>
+      <div class="af-detail" data-floor-detail hidden></div>
     </div>
-    <p class="mt-3 text-[11px] text-muted leading-snug">Visualisation only — not real agent activity. Live job status lives in the CEO Command Center.</p>
+    <div class="af-feed">
+      <p class="mono text-muted">Live feed · this visit</p>
+      <div class="af-empty" data-floor-empty>
+        <p>Nothing has happened yet. Use a tool and the agent that does the work lights up.</p>
+        <div class="af-try">
+          <a class="btn btn-light btn-sm" href="#" data-floor-try="[data-spin-slogan]" data-tab="briefing">Spin a slogan</a>
+          <a class="btn btn-light btn-sm" href="#" data-floor-try="[data-fit-shuffle]" data-tab="outfit">Shuffle a fit</a>
+        </div>
+      </div>
+      <ol class="af-log" data-floor-log aria-live="polite"></ol>
+    </div>
+    <p class="af-note">These agents are this site's real engines: rule-based code in your browser, plus Python jobs that run when the site is built. None of it is an AI service. An agent lights up only when you use its tool. Nothing here is simulated. <span data-floor-built></span></p>
   </div>
 </section>
 

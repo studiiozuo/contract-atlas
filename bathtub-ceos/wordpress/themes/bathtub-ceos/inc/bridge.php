@@ -41,5 +41,7 @@ function bc_bridge_payload(): array {
 			'ordering' => function_exists( 'bc_core_ordering_enabled' ) && bc_core_ordering_enabled(),
 		),
 		'preview'  => bc_viewer_in_preview(),
+		// Founder-only agents (Radar's Scout) appear on the Agent Floor for administrators only.
+		'founder'  => current_user_can( 'manage_options' ),
 	);
 }

@@ -39,10 +39,14 @@
       void p.offsetWidth; p.classList.add("is-in");
     }
   }
-  tabs.forEach((t, i) => t.addEventListener("click", () => { select(i); history.replaceState(null, "", `#${ids[i]}`); }));
+  const agentSay = (id, text) => window.BC_AGENT_SAY && window.BC_AGENT_SAY(id, text);
+  const tabName = (i) => tabs[i].querySelector(".ht-name")?.textContent.trim() || ids[i];
+  let lastSaid = -1;
+  const announce = (how) => { if (current === lastSaid) return; lastSaid = current; agentSay("dispatch", `${how} ${tabName(current)}`); };
+  tabs.forEach((t, i) => t.addEventListener("click", () => { select(i); history.replaceState(null, "", `#${ids[i]}`); announce("Opened"); }));
   $("[data-console-tabs]", root).addEventListener("keydown", (e) => {
     const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (k) { e.preventDefault(); select(current + k, { focus: true }); }
+    if (k) { e.preventDefault(); select(current + k, { focus: true }); announce("Opened"); }
     else if (e.key === "Home") { e.preventDefault(); select(0, { focus: true }); }
     else if (e.key === "End") { e.preventDefault(); select(tabs.length - 1, { focus: true }); }
   });
@@ -71,7 +75,7 @@
     const h = location.hash.slice(1);
     if (h !== "tools" && !ids.includes(h)) return;
     if (ids.includes(h)) select(ids.indexOf(h), { animate: false });
-    if (scroll) scrollToHub();
+    if (scroll) { scrollToHub(); if (ids.includes(h)) announce("Followed a link to"); }
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[href*='#']");
@@ -107,11 +111,13 @@
   /* ---------- CEO Mode mirror ---------- */
   const html = document.documentElement;
   const grid = $("[data-mode-grid]", root);
-  if (grid) grid.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join("");
+  const crew = (window.BC_AGENT_MANIFEST?.agents || []).filter((a) => !a.founder || !window.BC_WP || window.BC_WP.founder);
+  if (grid && crew.length) { grid.classList.add("mp-crew"); grid.innerHTML = crew.map((a, i) => `<span class="mp-ag" style="--i:${i};--c:${a.color}">${a.avatar}<b>${a.name}</b></span>`).join(""); }
+  else if (grid) grid.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join("");
   const syncMode = () => {
     const on = html.classList.contains("ceo-mode");
     const state = $("[data-protocol-state]", root); if (state) state.textContent = on ? "On" : "Off";
-    const line = $("[data-protocol-line]", root); if (line) line.textContent = on ? "Executive mode is on across the whole site." : "Flip the switch to see the site change.";
+    const line = $("[data-protocol-line]", root); if (line) line.textContent = on ? "Agent Floor is open. Use any tab and watch who does the work." : "Flip the switch to open the Agent Floor.";
     const chip = $("[data-mode-chip]", root); if (chip) chip.textContent = on ? "executive" : "civilian";
     setLive("mode", on ? "On" : "Off");
     root.classList.toggle("is-engaged", on);
@@ -170,6 +176,7 @@
       })).join("");
       $("[data-rt-scope]", rtab).insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 200 200">${[.33, .66, 1].map((f) => `<circle class="rt-ring" cx="${C}" cy="${C}" r="${R * f}"/>`).join("")}<text x="${C + 58}" y="${C + 4}" class="rt-lab">BRANDS</text><text x="${C - 58}" y="${C + 4}" class="rt-lab" text-anchor="end">FUNDS</text>${dots}<circle cx="${C}" cy="${C}" r="3" class="rt-core"/></svg><p class="rt-legend mono"><i class="is-fund"></i>New VC funds <i class="is-sim"></i>Similar brands</p>`);
       setLive("radar", demo ? "Demo sample" : `${r.funds} funds · ${r.similar} brands`);
+      agentSay("scout", demo ? "Loaded the demo sample scan (not real data)" : `Loaded the ${r.generated_at.slice(0, 10)} scan · ${r.funds} funds · ${r.similar} similar brands · ${r.new} new`);
     });
   }
 })();

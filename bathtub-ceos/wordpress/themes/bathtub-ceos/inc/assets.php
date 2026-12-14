@@ -29,12 +29,19 @@ add_action(
 			'bc-motion'  => array( 'js/motion.js', array( 'bc-app' ) ),
 			'bc-studio'  => array( 'js/studio.js', array( 'bc-app' ) ),
 			'bc-pages'   => array( 'js/pages.js', array( 'bc-app' ) ),
-			'bc-console' => array( 'js/console.js', array( 'bc-app' ) ),
+			'bc-agents-manifest' => array( 'js/agents-manifest.js', array() ),
+			'bc-console' => array( 'js/console.js', array( 'bc-app', 'bc-agents-manifest' ) ),
+			'bc-agents'  => array( 'js/agents.js', array( 'bc-console', 'bc-agents-manifest' ) ),
 		);
 		foreach ( $js as $handle => $def ) {
 			wp_enqueue_script( $handle, $uri . $def[0], $def[1], $v, array( 'in_footer' => true ) );
 		}
 
+		// Founder-only agents join the Agent Floor for administrators only.
+		$founder_agents = is_readable( __DIR__ . '/agents-founder.php' ) && current_user_can( 'manage_options' ) ? include __DIR__ . '/agents-founder.php' : array();
+		if ( is_array( $founder_agents ) && $founder_agents ) {
+			wp_add_inline_script( 'bc-agents-manifest', 'window.BC_AGENT_MANIFEST&&Array.prototype.push.apply(window.BC_AGENT_MANIFEST.agents,' . wp_json_encode( $founder_agents, JSON_HEX_TAG | JSON_HEX_AMP ) . ');', 'after' );
+		}
 		wp_add_inline_script( 'bc-data', 'window.BC_WP = ' . wp_json_encode( bc_bridge_payload() ) . ';', 'before' );
 		// images.js holds paths relative to the preview root; make them absolute.
 		wp_add_inline_script(

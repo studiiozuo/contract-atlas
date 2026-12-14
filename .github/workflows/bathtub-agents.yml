@@ -1,0 +1,63 @@
+# BATHTUB CEOs · Agent Floor
+# Rebuilds the Agent Floor manifest with Python, checks that every agent the
+# front end talks to is described (and vice versa), and builds the preview.
+# It only reads the repository: nothing is published, deployed or committed.
+name: Bathtub CEOs agents
+
+on:
+  push:
+    paths: ["bathtub-ceos/**", ".github/workflows/bathtub-agents.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bathtub-agents-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  agents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: bathtub-ceos
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history so each agent's "code last changed" is right
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: bathtub-ceos/package-lock.json
+      - name: Check the agents
+        run: python3 scripts/agents/build_agents.py --check
+      - name: Build the agent manifest
+        run: python3 scripts/agents/build_agents.py
+      - name: Build the site
+        run: |
+          npm ci
+          npm run build
+      - name: Agent summary
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s = open("preview/assets/js/agents-manifest.js").read()
+          m = json.loads(s[s.index("{"):s.rindex("}") + 1])
+          print("### Agent Floor\n")
+          print("| Agent | Runs in | Lines | Code last changed |")
+          print("|---|---|---|---|")
+          for a in m["agents"]:
+              c = a["code"] or {}
+              print(f"| {a['name']} | {a['runs']} | {a['lines']} | {c.get('sha', '-')} {c.get('at', '')[:10]} |")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bathtub-preview
+          path: bathtub-ceos/preview
+          retention-days: 7

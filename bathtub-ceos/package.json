@@ -8,7 +8,7 @@
     "build:css": "tailwindcss -i ./src/styles.css -o ./preview/assets/app.css --minify",
     "watch:css": "tailwindcss -i ./src/styles.css -o ./preview/assets/app.css --watch",
     "vendor": "mkdir -p preview/assets/vendor/three && cp node_modules/gsap/dist/gsap.min.js node_modules/gsap/dist/ScrollTrigger.min.js node_modules/lenis/dist/lenis.min.js preview/assets/vendor/ && cp node_modules/three/build/three.module.min.js node_modules/three/examples/jsm/loaders/SVGLoader.js node_modules/three/examples/jsm/environments/RoomEnvironment.js preview/assets/vendor/three/",
-    "build": "npm run build:pages && npm run build:css && npm run vendor && npm run build:theme",
+    "build": "npm run build:agents && npm run build:pages && npm run build:css && npm run vendor && npm run build:theme",
     "serve": "node scripts/serve.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "images": "python3 scripts/optimize-images.py",
@@ -18,7 +18,8 @@
     "wp:down": "docker compose -f wordpress/docker-compose.yml down",
     "radar": "python3 scripts/radar/radar.py scan",
     "radar:demo": "python3 scripts/radar/radar.py demo",
-    "radar:status": "python3 scripts/radar/radar.py status"
+    "radar:status": "python3 scripts/radar/radar.py status",
+    "build:agents": "python3 scripts/agents/build_agents.py"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "^5.3.1",
