@@ -16,44 +16,6 @@ defined( 'ABSPATH' ) || exit;
 
 <main id="main">
 
-  <!-- ===== C · HERO ===== -->
-  <section class="relative overflow-hidden grain" aria-labelledby="hero-title">
-    <div class="wrap relative grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-0 pt-6 sm:pt-10 lg:pt-14 pb-14 lg:min-h-[calc(100svh-100px)] items-center">
-      <div class="relative z-10 order-2 lg:order-1 lg:pr-10">
-        <p class="kicker mb-5" data-hero-in>Drop 001 · The Office Is Everywhere</p>
-        <h1 id="hero-title" class="display display-hero" data-kinetic data-hero-in>
-          <span class="block">Run</span>
-          <span class="block">empires</span>
-          <span class="block"><span class="outline-text">from</span> <span class="whitespace-nowrap"><span class="text-pop">any</span>where.</span></span>
-        </h1>
-        <p class="lede mt-6" data-hero-in>No office. No cubicle. No ceiling.</p>
-        <div class="mt-8 flex flex-wrap gap-3" data-hero-in>
-          <a href="<?php echo esc_url( bc_url( 'shop', '' ) ); ?>" class="btn btn-lime">Shop Drop 001 <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
-          <a href="#culture" class="btn btn-ghost">Discover CEO Culture</a>
-        </div>
-        <dl class="mt-10 grid grid-cols-3 max-w-md gap-4 mono text-muted" data-hero-in>
-          <div><dt>Humans</dt><dd class="display text-4xl text-fg mt-1">1</dd></div>
-          <div><dt>Agents</dt><dd class="display text-4xl text-fg mt-1">100</dd></div>
-          <div><dt>Cubicles</dt><dd class="display text-4xl text-pop mt-1">0</dd></div>
-        </dl>
-      </div>
-
-      <div class="relative order-1 lg:order-2" data-hero-art-wrap>
-        <div class="hero-art relative aspect-[4/5] sm:aspect-square w-full max-w-[720px] ml-auto rounded-[28px] overflow-hidden border hairline" data-hero-art></div>
-        <div class="hero-emblem absolute -left-4 sm:-left-12 bottom-12 sm:bottom-14 w-36 h-36 sm:w-56 sm:h-56" data-logo3d data-zoom="1.05" aria-hidden="true"><span class="pop-hint mono" aria-hidden="true">Tap a bubble</span></div>
-        <!-- simulated activity -->
-        <div class="absolute left-3 sm:-left-6 top-12 sm:top-10" aria-hidden="true">
-          <div class="notif" data-notif="0"></div>
-        </div>
-        <div class="absolute right-3 bottom-4 sm:-right-2 sm:bottom-16 hidden sm:block" aria-hidden="true">
-          <div class="notif" data-notif="1"></div>
-        </div>
-        <span class="tag tag-demo absolute right-3 top-3 sm:right-4 sm:top-4"><span class="dot"></span>Simulated activity · demo</span>
-        <span class="tag absolute left-3 bottom-3 sm:left-4 sm:bottom-4">AI-generated campaign · Higgsfield</span>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== CEO TOOLS · tabbed hub (shared by index + tools) ===== -->
   <section class="hub" id="tools" aria-labelledby="hub-title" data-console data-active="outfit">
     <div class="hub-blob" aria-hidden="true"></div>
@@ -142,10 +104,14 @@ defined( 'ABSPATH' ) || exit;
               <p class="hub-lede">Spin a slogan here, then head into CEO Studio to swipe lines, find your brand archetype and vote on what gets printed. Slogans come from a rule-based generator in your browser, not an AI service.</p>
               <a class="btn btn-ghost mt-7" href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>">Open CEO Studio <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
-            <div class="brief-card">
-              <p class="mono text-muted">Slogan machine</p>
-              <p class="brief-out" data-brief-out>Ship. Sleep. Repeat.</p>
-              <button type="button" class="btn btn-lime w-full" data-spin-slogan="[data-brief-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
+            <div class="brief-card slogan-card" data-slogan-card>
+              <div class="flex items-center justify-between gap-3"><p class="mono text-muted">Slogan machine</p><span class="tag tone-tag" data-spin-tone>Techy</span></div>
+              <p class="brief-out slogan-out" data-brief-out aria-live="polite">Ship. Sleep. Repeat.</p>
+              <div class="flex gap-2">
+                <button type="button" class="btn btn-lime flex-1 spin-btn" data-spin-slogan="[data-brief-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
+                <button type="button" class="btn btn-ghost spin-copy" data-spin-copy aria-label="Copy slogan"><svg width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+              <p class="mono text-muted spin-count" data-spin-count></p>
             </div>
           </div>
         </div>
@@ -167,6 +133,45 @@ defined( 'ABSPATH' ) || exit;
           </div>
         </div>
         <?php endif; ?>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== C · HERO ===== -->
+  <section class="relative overflow-hidden grain" aria-labelledby="hero-title">
+    <div class="wrap relative grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-0 pt-6 sm:pt-10 lg:pt-14 pb-14 lg:min-h-[calc(100svh-100px)] items-center">
+      <div class="relative z-10 order-2 lg:order-1 lg:pr-10">
+        <p class="kicker mb-5" data-hero-in>Drop 001 · The Office Is Everywhere</p>
+        <h1 id="hero-title" class="display display-hero" data-kinetic data-hero-in>
+          <span class="block">Run</span>
+          <span class="block">empires</span>
+          <span class="block"><span class="outline-text">from</span> <span class="whitespace-nowrap"><span class="text-pop">any</span>where.</span></span>
+        </h1>
+        <p class="lede mt-6" data-hero-in>No office. No cubicle. No ceiling.</p>
+        <div class="mt-8 flex flex-wrap gap-3" data-hero-in>
+          <a href="<?php echo esc_url( bc_url( 'shop', '' ) ); ?>" class="btn btn-lime">Shop Drop 001 <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
+          <a href="#culture" class="btn btn-ghost">Discover CEO Culture</a>
+        </div>
+        <dl class="mt-10 grid grid-cols-3 max-w-md gap-4 mono text-muted" data-hero-in>
+          <div><dt>Humans</dt><dd class="display text-4xl text-fg mt-1">1</dd></div>
+          <div><dt>Agents</dt><dd class="display text-4xl text-fg mt-1">100</dd></div>
+          <div><dt>Cubicles</dt><dd class="display text-4xl text-pop mt-1">0</dd></div>
+        </dl>
+      </div>
+
+      <div class="relative order-1 lg:order-2" data-hero-art-wrap>
+        <div class="hero-art relative aspect-[4/5] sm:aspect-square w-full max-w-[720px] ml-auto rounded-[28px] overflow-hidden border hairline" data-hero-art></div>
+        <div class="hero-emblem absolute -left-4 sm:-left-12 bottom-12 sm:bottom-14 w-36 h-36 sm:w-56 sm:h-56" data-logo3d data-zoom="1.05" aria-hidden="true"><span class="pop-hint mono" aria-hidden="true">Tap a bubble</span></div>
+        <!-- simulated activity -->
+        <div class="absolute left-3 sm:-left-6 top-12 sm:top-10" aria-hidden="true">
+          <div class="notif" data-notif="0"></div>
+        </div>
+        <div class="absolute right-3 bottom-4 sm:-right-2 sm:bottom-16 hidden sm:block" aria-hidden="true">
+          <div class="notif" data-notif="1"></div>
+        </div>
+        <span class="tag tag-demo absolute right-3 top-3 sm:right-4 sm:top-4"><span class="dot"></span>Simulated activity · demo</span>
+        <span class="tag absolute left-3 bottom-3 sm:left-4 sm:bottom-4">AI-generated campaign · Higgsfield</span>
       </div>
     </div>
   </section>
@@ -305,10 +310,14 @@ defined( 'ABSPATH' ) || exit;
           <p class="mt-4 text-lg text-soft max-w-lg">Swipe to train the brand voice, spin a slogan machine, design the next drop live and pin your favourites to the pitch board.</p>
           <div class="flex flex-wrap gap-3 mt-7"><a href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>" class="btn btn-lime">Open CEO Studio <span class="arrow">→</span></a><a href="<?php echo esc_url( bc_url( 'studio', '#designer' ) ); ?>" class="btn btn-ghost">Jump to the designer</a></div>
         </div>
-        <div class="relative z-10 spin-card" aria-live="polite">
-          <div class="flex items-center justify-between"><span class="mono text-muted">Slogan machine</span><span class="tag" data-spin-tone>Techy</span></div>
-          <p class="display text-[clamp(1.9rem,4vw,3rem)] leading-[1] min-h-[2.2em] mt-4" data-spin-out>Ship. Sleep. Repeat.</p>
-          <button class="btn btn-light w-full mt-5" data-spin-slogan="[data-spin-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
+        <div class="relative z-10 spin-card slogan-card" data-slogan-card>
+          <div class="flex items-center justify-between"><span class="mono text-muted">Slogan machine</span><span class="tag tone-tag" data-spin-tone>Techy</span></div>
+          <p class="display slogan-out text-[clamp(1.9rem,4vw,3rem)] leading-[1] min-h-[2.2em] mt-4" data-spin-out aria-live="polite">Ship. Sleep. Repeat.</p>
+          <div class="flex gap-2 mt-5">
+            <button type="button" class="btn btn-light flex-1 spin-btn" data-spin-slogan="[data-spin-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
+            <button type="button" class="btn btn-ghost spin-copy" data-spin-copy aria-label="Copy slogan"><svg width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          </div>
+          <p class="mono text-muted spin-count mt-3" data-spin-count></p>
         </div>
       </div>
     </div>

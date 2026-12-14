@@ -86,10 +86,14 @@
               <p class="hub-lede">Spin a slogan here, then head into CEO Studio to swipe lines, find your brand archetype and vote on what gets printed. Slogans come from a rule-based generator in your browser, not an AI service.</p>
               <a class="btn btn-ghost mt-7" href="studio.html">Open CEO Studio <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
-            <div class="brief-card">
-              <p class="mono text-muted">Slogan machine</p>
-              <p class="brief-out" data-brief-out>Ship. Sleep. Repeat.</p>
-              <button type="button" class="btn btn-lime w-full" data-spin-slogan="[data-brief-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
+            <div class="brief-card slogan-card" data-slogan-card>
+              <div class="flex items-center justify-between gap-3"><p class="mono text-muted">Slogan machine</p><span class="tag tone-tag" data-spin-tone>Techy</span></div>
+              <p class="brief-out slogan-out" data-brief-out aria-live="polite">Ship. Sleep. Repeat.</p>
+              <div class="flex gap-2">
+                <button type="button" class="btn btn-lime flex-1 spin-btn" data-spin-slogan="[data-brief-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
+                <button type="button" class="btn btn-ghost spin-copy" data-spin-copy aria-label="Copy slogan"><svg width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+              <p class="mono text-muted spin-count" data-spin-count></p>
             </div>
           </div>
         </div>

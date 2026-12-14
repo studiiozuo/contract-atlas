@@ -32,14 +32,46 @@
     luxe:      { label: "Luxe",      color: "#0C0D10", archetype: "The Quiet Mogul",       line: "Understated flex. Bath salts and balance sheets.",  layout: "minimal" },
     absurd:    { label: "Absurd",    color: "#2BBFD1", archetype: "The Chaos Captain",     line: "Pure meme energy. Rubber duck on the cap table.",   layout: "poster" },
   };
+  /* 65 complete, proofread lines (US spelling), 13 per tone. No blanks to fill. */
   const BANK = {
-    savage: ["Fired my boss. Hired 100 agents.", "My commute is a hallway.", "{X}: automated. Excuses: deprecated.", "Your 9–5 is my side quest.", "Cubicles are a choice.", "I don't do meetings. I do {X}.", "Out-shipped your whole department."],
-    wholesome: ["Soft life. Hard KPIs.", "Bubbles first. Board meeting second.", "Building {X} in my pyjamas.", "Rest is a growth strategy.", "Slow mornings. Big empires.", "Kind founder, loud results."],
-    techy: ["> sudo run --empire", "Prompted, not managed.", "{X}.exe is running", "Ship. Sleep. Repeat.", "1 human // 100 agents", "while(true) { build(); }", "Deployed from the deep end."],
-    luxe: ["Board meetings, bath salts.", "Quiet money. Loud bubbles.", "The penthouse is a state of mind.", "{X} House — Est. Anywhere", "Private office. Public tub.", "Leverage looks good on me."],
-    absurd: ["CEO of the deep end.", "Rubber duck, chief of staff.", "I take calls from the tub.", "Splash damage: intentional.", "Wet ink. Dry humour.", "Bubble-backed {X} empire."],
+    savage: [
+      "Fired my boss. Hired 100 agents.", "My commute is a hallway.", "Your 9-to-5 is my side quest.", "Cubicles are a choice.",
+      "Out-shipped your whole department.", "I don't do meetings. I do launches.", "Corner office? I have a corner tub.", "Clocked out of clocking in.",
+      "Your boss called. I'm the boss.", "Retired from the open-plan office.", "No dress code. No commute. No ceiling.",
+      "Performance review: excellent. Reviewer: me.", "Two weeks' notice was my best launch.",
+    ],
+    wholesome: [
+      "Soft life. Hard KPIs.", "Bubbles first. Board meeting second.", "Rest is a growth strategy.", "Slow mornings. Big empires.",
+      "Kind founder, loud results.", "Hydrated, focused, funded.", "Building it in my pajamas.", "Bath bombs and business plans.",
+      "Self-care is on the roadmap.", "Logged off at five. Still scaling.", "Warm water, clear head.", "Gentle hustle. Serious growth.",
+      "Protect your peace. Ship anyway.",
+    ],
+    techy: [
+      "> sudo run --empire", "Prompted, not managed.", "Ship. Sleep. Repeat.", "1 human // 100 agents", "while (true) { build(); }",
+      "Deployed from the deep end.", "My team runs on tokens.", "git commit -m \"empire\"", "Zero bugs. Some bubbles.",
+      "Automate the boring. Own the rest.", "Shipped it from my phone.", "My org chart is an API.", "Latency: low. Ambition: high.",
+    ],
+    luxe: [
+      "Board meetings, bath salts.", "Quiet money. Loud bubbles.", "The penthouse is a state of mind.", "Private office. Public tub.",
+      "Leverage looks good on me.", "Old money energy, new money tools.", "Marble tub. Margin focus.", "Exclusively remote.",
+      "Robe by day. Equity by night.", "Taste is the moat.", "Owned, not rented.", "Silk robe, sharp numbers.", "Fine print, finer bubbles.",
+    ],
+    absurd: [
+      "CEO of the deep end.", "Rubber duck, chief of staff.", "I take calls from the tub.", "Splash damage: intentional.",
+      "Wet ink. Dry humor.", "My duck has a seat on the board.", "Pruney fingers, strong quarter.", "Foam is a business model.",
+      "Board of directors: three ducks.", "I raised a round. Of bubbles.", "Shampoo, rinse, IPO.", "Tub first. Questions later.",
+      "Bubbles are my love language.",
+    ],
   };
-  const FALLBACK_X = ["the empire", "my startup", "the brand", "the side quest", "the whole thing"];
+  /* Keyword lines, used only when you type a keyword in the Studio (it fills {X}). */
+  const KW_BANK = {
+    savage: ["{X}: automated. Excuses: deprecated.", "I don't do meetings. I do {X}."],
+    wholesome: ["Building {X} in my pajamas.", "Soft life. Serious {X}."],
+    techy: ["> deploy {X} --prod", "{X}, now running on agents."],
+    luxe: ["{X} House. Est. anywhere.", "Quiet money. Loud {X}."],
+    absurd: ["{X}, bubble-backed.", "CEO of {X} and the deep end."],
+  };
+  const TOTAL = Object.values(BANK).reduce((n, l) => n + l.length, 0);
 
   let dna = store.get("dna", { savage: 1, wholesome: 1, techy: 1, luxe: 1, absurd: 1 });
   let swipes = store.get("swipes", 0);
@@ -48,36 +80,80 @@
   const saveAll = () => { store.set("dna", dna); store.set("swipes", swipes); store.set("board", board); store.set("audit", audit); };
 
   const pickWeighted = (w) => { const tot = Object.values(w).reduce((a, b) => a + b, 0); let r = Math.random() * tot; for (const [k, v] of Object.entries(w)) { if ((r -= v) <= 0) return k; } return "techy"; };
-  const fillX = (t, kw) => t.replace(/\{X\}/g, kw || FALLBACK_X[Math.floor(Math.random() * FALLBACK_X.length)]);
+  /* No repeats: every line is shown once before any comes back (remembered on this device). */
+  let seen = new Set(store.get("seen", []));
+  const markSeen = (t) => { seen.add(t); if (seen.size >= TOTAL) seen = new Set([t]); store.set("seen", [...seen]); };
+  function draw() {
+    const fresh = (tone) => BANK[tone].filter((t) => !seen.has(t));
+    let tone = pickWeighted(dna);
+    if (!fresh(tone).length) tone = Object.keys(BANK).find((k) => fresh(k).length) || tone;
+    const pool = fresh(tone).length ? fresh(tone) : BANK[tone];
+    const text = pool[Math.floor(Math.random() * pool.length)];
+    markSeen(text);
+    return { tone, text };
+  }
   function generate(n = 6, kw = "") {
-    const out = [], seen = new Set(); let guard = 0; const want = kw.trim() ? Math.min(2, n) : 0;
-    while (out.length < n && guard++ < 300) {
-      const tone = pickWeighted(dna); const pool = out.length < want ? BANK[tone].filter((x) => x.includes("{X}")) : BANK[tone];
-      if (!pool.length) continue; const t = pool[Math.floor(Math.random() * pool.length)];
-      if (seen.has(t)) continue; seen.add(t);
-      out.push({ tone, text: fillX(t, kw.trim().slice(0, 18)) });
+    const out = [], word = kw.trim().replace(/\s+/g, " ").slice(0, 24);
+    if (word) {
+      const lines = Object.entries(KW_BANK).flatMap(([tone, l]) => l.map((t) => ({ tone, text: t.replace(/\{X\}/g, word) })));
+      for (let i = 0; i < Math.min(2, n); i++) out.push(lines.splice(Math.floor(Math.random() * lines.length), 1)[0]);
     }
+    while (out.length < n) { const s = draw(); if (!out.some((o) => o.text === s.text)) out.push(s); }
     return out;
   }
   const topTones = () => Object.entries(dna).sort((a, b) => b[1] - a[1]).map(([k]) => k);
-  window.BC_STUDIO = { generate, TONES };
+  window.BC_STUDIO = { generate, TONES, TOTAL, BANK };
 
-  /* Text scramble — the "machine is thinking" effect (pure UI, no AI call). */
-  function scramble(el, text, dur = 700) {
-    if (reduced) { el.textContent = text; return; }
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+<>/01"; const start = performance.now();
-    (function step(now) {
-      const p = Math.min(1, (now - start) / dur); const keep = Math.floor(text.length * p);
-      el.textContent = text.slice(0, keep) + text.slice(keep).replace(/[^\s]/g, () => chars[Math.floor(Math.random() * chars.length)]);
-      if (p < 1) requestAnimationFrame(step); else el.textContent = text;
-    })(start);
+  /* Word reel: the old line rolls up and out, the new one rolls in word by word.
+     Every frame shows real words (no random letters), and a newer spin cancels an older one. */
+  function reveal(el, text) {
+    if (!el) return;
+    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") { el.value = text; return; }
+    const token = (el._reel = (el._reel || 0) + 1);
+    el.setAttribute("aria-label", text);
+    const build = () => {
+      if (token !== el._reel) return;
+      el.classList.remove("is-out");
+      el.innerHTML = text.split(" ").map((w, i) => `<span class="reel-w" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
+      el.classList.remove("is-in"); void el.offsetWidth; el.classList.add("is-in");
+    };
+    if (reduced || !el.querySelector(".reel-w")) return build();
+    el.classList.add("is-out");
+    setTimeout(build, 200);
   }
 
-  /* ---------------- homepage teaser (also used on studio page hero) ---------------- */
+  /* ---------------- slogan cards: home teaser + CEO Tools tab ---------------- */
   $$("[data-spin-slogan]").forEach((btn) => {
     const out = $(btn.dataset.spinSlogan);
-    const spin = () => { const [s] = generate(1); scramble(out, s.text); const tag = $("[data-spin-tone]"); if (tag) tag.textContent = TONES[s.tone].label; };
-    btn.addEventListener("click", spin);
+    const card = btn.closest("[data-slogan-card]") || btn.parentElement;
+    const tag = $("[data-spin-tone]", card), count = $("[data-spin-count]", card), copy = $("[data-spin-copy]", card);
+    let current = out.textContent.trim();
+    const paint = (s) => {
+      if (tag) tag.textContent = TONES[s.tone].label;
+      card.style.setProperty("--tone", TONES[s.tone].color);
+      if (count) count.textContent = `${seen.size} of ${TOTAL} lines seen`;
+    };
+    const burst = () => {
+      if (reduced) return;
+      const r = btn.getBoundingClientRect(), cr = card.getBoundingClientRect();
+      for (let i = 0; i < 9; i++) {
+        const bub = document.createElement("i"); bub.className = "spin-bubble"; bub.setAttribute("aria-hidden", "true");
+        const sz = 6 + Math.random() * 14;
+        bub.style.cssText = `left:${r.left - cr.left + r.width * (0.15 + Math.random() * 0.7)}px;top:${r.top - cr.top}px;width:${sz}px;height:${sz}px;--dx:${(Math.random() - 0.5) * 80}px;--dy:${-(60 + Math.random() * 120)}px;animation-delay:${i * 30}ms`;
+        card.append(bub);
+        bub.addEventListener("animationend", () => bub.parentNode && bub.parentNode.removeChild(bub));
+      }
+    };
+    btn.addEventListener("click", () => {
+      const [s] = generate(1); current = s.text;
+      reveal(out, s.text); paint(s); burst();
+      btn.classList.remove("is-spun"); void btn.offsetWidth; btn.classList.add("is-spun");
+    });
+    if (copy) copy.addEventListener("click", () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(current) : Promise.reject()).then(() => toast("Slogan copied", "i-check"), () => toast("Copy isn't available here. Select the text instead.", "i-close"));
+    });
+    if (BANK && Object.values(BANK).some((l) => l.includes(current))) markSeen(current);
+    if (count) count.textContent = `${seen.size} of ${TOTAL} lines seen`;
   });
 
   if (document.body.dataset.page !== "studio") return;
@@ -85,7 +161,7 @@
   /* ================= 01 · VIBE CHECK ================= */
   const deckEl = $("[data-deck]");
   const deckLines = [];
-  Object.entries(BANK).forEach(([tone, list]) => list.slice(0, 3).forEach((t) => deckLines.push({ tone, text: fillX(t, "") })));
+  Object.entries(BANK).forEach(([tone, list]) => list.slice(0, 3).forEach((text) => deckLines.push({ tone, text })));
   deckLines.sort(() => Math.random() - 0.5);
   let deckIdx = 0;
 
@@ -145,7 +221,7 @@
         <p class="slogan-text" data-text="${esc(s.text)}"></p>
         <div class="flex gap-2 mt-auto"><button class="btn btn-lime btn-sm" data-design="${esc(s.text)}" data-tone="${s.tone}">Design it <span class="arrow">→</span></button><button class="btn btn-ghost btn-sm" data-quick-pin="${esc(s.text)}" data-tone="${s.tone}">Pin</button></div>
       </li>`).join("");
-    $$(".slogan-text", slotList).forEach((p, i) => setTimeout(() => scramble(p, p.dataset.text, 650), i * 90));
+    $$(".slogan-text", slotList).forEach((p, i) => setTimeout(() => reveal(p, p.dataset.text), i * 90));
     const lever = $("[data-lever]"); lever.classList.remove("is-pulled"); void lever.offsetWidth; lever.classList.add("is-pulled");
   }
   $("[data-machine]").addEventListener("submit", (e) => { e.preventDefault(); runMachine(); });
@@ -274,7 +350,7 @@
     const l = t.closest("[data-layout]"); if (l) { st.layout = l.dataset.layout; return render(); }
     const s = t.closest("[data-side]"); if (s) { st.side = s.dataset.side; return render(); }
     const c = t.closest("[data-scolor]"); if (c) { st.color = c.dataset.scolor; return render(); }
-    if (t.closest("[data-remix]")) { const [r] = generate(1, $("[data-keyword]").value); st.text = r.text; st.tone = r.tone; render(); scramble($("[data-design-input]"), r.text); return; }
+    if (t.closest("[data-remix]")) { const [r] = generate(1, $("[data-keyword]").value); st.text = r.text; st.tone = r.tone; render(); reveal($("[data-design-input]"), r.text); return; }
     if (t.closest("[data-pin-design]")) return pin({ text: st.text, tone: st.tone, garment: st.garment, color: st.color, layout: st.layout, side: st.side });
     if (t.closest("[data-dl-print]")) { download(`bathtub-ceos-${slug(st.text)}-${st.side === "back" ? "back" : "chest"}.svg`, printSVG(st.side === "back" ? "back" : "chest"), "image/svg+xml"); log("Exported print artwork (SVG)", { text: st.text, id: "" }); saveAll(); renderBoard(); return toast("Print artwork downloaded (separate from mockup)", "i-check"); }
     if (t.closest("[data-copy-prompt]")) { const p = higgsPrompt(); (navigator.clipboard ? navigator.clipboard.writeText(p) : Promise.reject()).then(() => toast("Higgsfield mockup prompt copied", "i-check"), () => { $("[data-prompt-out]").hidden = false; $("[data-prompt-out]").value = p; }); $("[data-prompt-out]").value = p; return; }
