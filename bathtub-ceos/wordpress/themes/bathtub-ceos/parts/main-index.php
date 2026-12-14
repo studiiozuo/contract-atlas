@@ -54,58 +54,63 @@ defined( 'ABSPATH' ) || exit;
     </div>
   </section>
 
-  <!-- ===== CEO TOOLS · Field Console (shared by index + tools) ===== -->
-  <section class="console" id="tools" aria-labelledby="console-title" data-console>
-    <div class="console-glow" aria-hidden="true"></div>
+  <!-- ===== CEO TOOLS · tabbed hub (shared by index + tools) ===== -->
+  <section class="hub" id="tools" aria-labelledby="hub-title" data-console data-active="id-card">
+    <div class="hub-blob" aria-hidden="true"></div>
     <div class="wrap relative">
-      <div class="console-head">
+      <div class="hub-head">
         <div>
-          <p class="console-code mono"><span class="console-dot" aria-hidden="true"></span>Field console · Clearance: CEO</p>
-          <h2 id="console-title" class="display display-md console-title"><span data-decrypt>Your tools,</span> <span class="console-gold" data-decrypt>for your eyes only.</span></h2>
+          <p class="kicker mb-3">CEO Tools · runs in your browser</p>
+          <h2 id="hub-title" class="display display-lg">Build your <span class="text-pop accent-ceo">executive</span> identity</h2>
         </div>
-        <div class="console-hud mono" aria-hidden="true">
-          <p><span>Link</span><b>Local only</b></p>
-          <p><span>Uplink</span><b>None. Nothing leaves this device</b></p>
-          <p><span>Local time</span><b data-console-clock>--:--:--</b></p>
-        </div>
+        <p class="hub-intro">Four tools, one tap apart. Nothing you type is uploaded or stored on a server.</p>
       </div>
 
-      <div class="console-tabs" role="tablist" aria-label="CEO tools" data-console-tabs>
-        <button type="button" role="tab" id="tab-dossier" aria-controls="id-card" aria-selected="true" data-tab="id-card"><span class="ct-code mono">CX-01</span><span class="ct-name">Dossier</span><span class="ct-sub">Founder ID</span></button>
-        <button type="button" role="tab" id="tab-kit" aria-controls="outfit" aria-selected="false" tabindex="-1" data-tab="outfit"><span class="ct-code mono">CX-02</span><span class="ct-name">Field kit</span><span class="ct-sub">Outfit builder</span></button>
-        <button type="button" role="tab" id="tab-protocol" aria-controls="protocol" aria-selected="false" tabindex="-1" data-tab="protocol"><span class="ct-code mono">CX-03</span><span class="ct-name">Protocol</span><span class="ct-sub">CEO Mode</span></button>
-        <button type="button" role="tab" id="tab-briefing" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing"><span class="ct-code mono">CX-04</span><span class="ct-name">Briefing</span><span class="ct-sub">Brand studio</span></button>
-        <span class="ct-ink" aria-hidden="true" data-tab-ink></span>
+      <div class="hub-tabs" role="tablist" aria-label="CEO tools" data-console-tabs>
+        <span class="hub-pill" aria-hidden="true" data-tab-ink></span>
+        <button type="button" role="tab" id="tab-id" aria-controls="id-card" aria-selected="true" data-tab="id-card" style="--acc:#2E5BFF">
+          <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-user"/></svg></span>
+          <span class="ht-text"><span class="ht-name">Founder ID</span><span class="ht-live" data-live="id">Your name</span></span>
+        </button>
+        <button type="button" role="tab" id="tab-fit" aria-controls="outfit" aria-selected="false" tabindex="-1" data-tab="outfit" style="--acc:#FF5A1F">
+          <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-grid"/></svg></span>
+          <span class="ht-text"><span class="ht-name">Outfit builder</span><span class="ht-live" data-live="fit">Fit total —</span></span>
+        </button>
+        <button type="button" role="tab" id="tab-mode" aria-controls="protocol" aria-selected="false" tabindex="-1" data-tab="protocol" style="--acc:#7C4DFF">
+          <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-bolt"/></svg></span>
+          <span class="ht-text"><span class="ht-name">CEO Mode</span><span class="ht-live" data-live="mode">Off</span></span>
+        </button>
+        <button type="button" role="tab" id="tab-studio" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#14B86A">
+          <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-star"/></svg></span>
+          <span class="ht-text"><span class="ht-name">Slogan machine</span><span class="ht-live" data-live="slogan">Ship. Sleep. Repeat.</span></span>
+        </button>
       </div>
 
-      <div class="console-screen" data-console-screen>
-        <span class="cs-corner tl" aria-hidden="true"></span><span class="cs-corner tr" aria-hidden="true"></span><span class="cs-corner bl" aria-hidden="true"></span><span class="cs-corner br" aria-hidden="true"></span>
-        <span class="cs-scan" aria-hidden="true" data-console-scan></span>
+      <div class="hub-stage" data-console-screen>
 
-        <!-- CX-01 Dossier: Founder ID -->
-        <div class="console-panel" role="tabpanel" id="id-card" aria-labelledby="tab-dossier" tabindex="0">
+        <!-- Founder ID -->
+        <div class="hub-panel" role="tabpanel" id="id-card" aria-labelledby="tab-id" tabindex="0">
           <div class="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-start">
-            <div>
-              <p class="cp-stamp mono">Eyes only</p>
-              <h3 class="cp-title" data-decrypt>Your CEO card, minted.</h3>
-              <p class="cp-lede">Four fields, no email, no account. Download it as a PNG for your story, bio or group chat.</p>
+            <div data-stagger>
+              <h3 class="hub-title">Your CEO card, <span class="hub-acc">minted.</span></h3>
+              <p class="hub-lede">Four fields, no email, no account. Download it as a PNG for your story, bio or group chat.</p>
               <form class="grid gap-4 mt-6" data-id-form autocomplete="off">
                 <div class="grid sm:grid-cols-2 gap-4">
-                  <label class="grid gap-1.5"><span class="mono cp-label">Display name</span><input class="field" name="name" maxlength="22" placeholder="Your name" data-id-in></label>
-                  <label class="grid gap-1.5"><span class="mono cp-label">Company</span><input class="field" name="company" maxlength="26" placeholder="Your company" data-id-in></label>
+                  <label class="grid gap-1.5"><span class="mono text-muted">Display name</span><input class="field" name="name" maxlength="22" placeholder="Your name" data-id-in></label>
+                  <label class="grid gap-1.5"><span class="mono text-muted">Company</span><input class="field" name="company" maxlength="26" placeholder="Your company" data-id-in></label>
                 </div>
                 <div class="grid sm:grid-cols-2 gap-4">
-                  <label class="grid gap-1.5"><span class="mono cp-label">Title</span><select class="field" name="title" data-id-in>
+                  <label class="grid gap-1.5"><span class="mono text-muted">Title</span><select class="field" name="title" data-id-in>
                     <option>Founder &amp; CEO</option><option>Chief Prompt Officer</option><option>Solo Founder</option><option>Head of Vibes</option><option>Agent Wrangler</option><option>Bathtub Chairperson</option></select></label>
-                  <label class="grid gap-1.5"><span class="mono cp-label">Office</span><select class="field" name="office" data-id-in data-id-offices></select></label>
+                  <label class="grid gap-1.5"><span class="mono text-muted">Office</span><select class="field" name="office" data-id-in data-id-offices></select></label>
                 </div>
-                <label class="grid gap-1.5"><span class="mono cp-label flex justify-between">AI agents on payroll <output data-id-agents-out>4</output></span><input type="range" name="agents" min="0" max="50" value="4" class="range" data-id-in></label>
-                <div><p class="mono cp-label mb-2">Card colour</p><div class="flex gap-3" role="radiogroup" aria-label="Card colour" data-id-themes></div></div>
+                <label class="grid gap-1.5"><span class="mono text-muted flex justify-between">AI agents on payroll <output data-id-agents-out>4</output></span><input type="range" name="agents" min="0" max="50" value="4" class="range" data-id-in></label>
+                <div><p class="mono text-muted mb-2">Card colour</p><div class="flex gap-3" role="radiogroup" aria-label="Card colour" data-id-themes></div></div>
                 <div class="flex flex-wrap gap-3 mt-2">
-                  <button type="button" class="btn btn-gold" data-id-download><svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg>Download PNG</button>
-                  <button type="button" class="btn btn-console" data-id-reroll>New ID number</button>
+                  <button type="button" class="btn btn-lime" data-id-download><svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg>Download PNG</button>
+                  <button type="button" class="btn btn-ghost" data-id-reroll>New ID number</button>
                 </div>
-                <p class="mono cp-note">Fun novelty card. Not an identity document. Agent count is whatever you say it is.</p>
+                <p class="mono text-muted">Fun novelty card. Not an identity document. Agent count is whatever you say it is.</p>
               </form>
             </div>
             <div class="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
@@ -115,11 +120,11 @@ defined( 'ABSPATH' ) || exit;
           </div>
         </div>
 
-        <!-- CX-02 Field kit: Outfit builder -->
-        <div class="console-panel" role="tabpanel" id="outfit" aria-labelledby="tab-kit" tabindex="0" hidden>
-          <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-            <div><p class="cp-stamp mono">Kit issue</p><h3 class="cp-title" data-decrypt>Build the full fit.</h3></div>
-            <div class="flex gap-2"><button class="btn btn-console btn-sm" data-fit-shuffle>Shuffle</button><button class="btn btn-console btn-sm" data-fit-office>Match an office</button></div>
+        <!-- Outfit builder -->
+        <div class="hub-panel" role="tabpanel" id="outfit" aria-labelledby="tab-fit" tabindex="0" hidden>
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-7" data-stagger>
+            <h3 class="hub-title">Build the <span class="hub-acc">full fit.</span></h3>
+            <div class="flex gap-2"><button class="btn btn-ghost btn-sm" data-fit-shuffle>Shuffle 🎲</button><button class="btn btn-ghost btn-sm" data-fit-office>Match an office</button></div>
           </div>
           <div class="grid lg:grid-cols-[1.2fr_1fr] gap-8 items-start">
             <div class="fit-stage" data-fit-stage aria-live="polite"></div>
@@ -133,45 +138,44 @@ defined( 'ABSPATH' ) || exit;
                 <div class="flex flex-wrap gap-3 mt-4"><button class="btn btn-lime flex-1" data-fit-add>Add full fit to bag</button><button class="btn btn-ghost" data-fit-save>Save fit</button></div>
                 <p class="mono text-muted mt-3">Robe and cap use their own sizes (L/XL robe if you pick L or up). Pre-release drafts: the bag is a local preview.</p>
               </div>
-              <div><p class="mono cp-label mb-2">Saved fits <span data-fit-saved-count>0</span></p><ul class="grid gap-2 cp-saved" data-fit-saved></ul></div>
+              <div><p class="mono text-muted mb-2">Saved fits <span data-fit-saved-count>0</span></p><ul class="grid gap-2" data-fit-saved></ul></div>
             </div>
           </div>
         </div>
 
-        <!-- CX-03 Protocol: CEO Mode -->
-        <div class="console-panel" role="tabpanel" id="protocol" aria-labelledby="tab-protocol" tabindex="0" hidden>
-          <div class="grid lg:grid-cols-[1fr_1fr] gap-10 items-center">
-            <div>
-              <p class="cp-stamp mono">Protocol</p>
-              <h3 class="cp-title" data-decrypt>One switch. Whole HQ.</h3>
-              <p class="cp-lede">CEO Mode turns the whole site into executive mode: status bar, workforce view, rotating directives. It's saved on this device and you can switch it off any time.</p>
-              <button type="button" class="protocol-switch mt-7" role="switch" aria-checked="false" data-ceo-toggle>
-                <span class="ps-track" aria-hidden="true"><span class="ps-knob"></span></span>
-                <span class="ps-label"><span class="mono">CEO Mode</span><b data-protocol-state>Standby</b></span>
+        <!-- CEO Mode -->
+        <div class="hub-panel" role="tabpanel" id="protocol" aria-labelledby="tab-mode" tabindex="0" hidden>
+          <div class="grid lg:grid-cols-2 gap-10 items-center">
+            <div data-stagger>
+              <h3 class="hub-title">One switch. <span class="hub-acc">Whole HQ.</span></h3>
+              <p class="hub-lede">CEO Mode turns the whole site into executive mode: status bar, workforce view, rotating directives. It's saved on this device and you can switch it off any time.</p>
+              <button type="button" class="mode-switch mt-7" role="switch" aria-checked="false" data-ceo-toggle>
+                <span class="ms-track" aria-hidden="true"><span class="ms-knob"></span></span>
+                <span class="ms-label"><span class="mono text-muted">CEO Mode</span><b data-protocol-state>Off</b></span>
               </button>
             </div>
-            <div class="protocol-term mono" aria-live="polite" data-protocol-term>
-              <p><span class="pt-k">$</span> ceo --status</p>
-              <p data-protocol-line>Mode: standby. Interface: civilian.</p>
-              <p class="pt-dim">Runs in this browser only.</p>
-              <p class="pt-cursor">&gt; flip the switch_</p>
+            <div class="mode-preview" aria-hidden="true" data-mode-preview>
+              <div class="mp-bar"><span></span><span></span><span></span><b class="mono" data-mode-chip>civilian</b></div>
+              <div class="mp-body">
+                <p class="mp-line" data-protocol-line>Flip the switch to see the site change.</p>
+                <div class="mp-grid" data-mode-grid></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- CX-04 Briefing: Studio -->
-        <div class="console-panel" role="tabpanel" id="briefing" aria-labelledby="tab-briefing" tabindex="0" hidden>
-          <div class="grid lg:grid-cols-[1fr_1fr] gap-10 items-center">
-            <div>
-              <p class="cp-stamp mono">Briefing</p>
-              <h3 class="cp-title" data-decrypt>Help write the next drop.</h3>
-              <p class="cp-lede">Spin a slogan here, then head into CEO Studio to swipe lines, find your brand archetype and vote on what gets printed. Slogans are made by a rule-based generator in your browser, not an AI service.</p>
-              <a class="btn btn-gold mt-7" href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>">Open CEO Studio <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <!-- Slogan machine -->
+        <div class="hub-panel" role="tabpanel" id="briefing" aria-labelledby="tab-studio" tabindex="0" hidden>
+          <div class="grid lg:grid-cols-2 gap-10 items-center">
+            <div data-stagger>
+              <h3 class="hub-title">Help write <span class="hub-acc">the next drop.</span></h3>
+              <p class="hub-lede">Spin a slogan here, then head into CEO Studio to swipe lines, find your brand archetype and vote on what gets printed. Slogans come from a rule-based generator in your browser, not an AI service.</p>
+              <a class="btn btn-ghost mt-7" href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>">Open CEO Studio <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
             <div class="brief-card">
-              <p class="mono cp-label">Slogan machine · decrypting</p>
+              <p class="mono text-muted">Slogan machine</p>
               <p class="brief-out" data-brief-out>Ship. Sleep. Repeat.</p>
-              <button type="button" class="btn btn-console w-full" data-spin-slogan="[data-brief-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
+              <button type="button" class="btn btn-lime w-full" data-spin-slogan="[data-brief-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
             </div>
           </div>
         </div>
