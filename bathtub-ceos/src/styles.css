@@ -518,16 +518,6 @@
   .pdp-bar > div { flex: 1; }
 
   .range { width: 100%; accent-color: var(--color-pop); height: 28px; }
-  .theme-dot { width: 40px; height: 40px; border-radius: 14px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .6); outline: 2px solid transparent; outline-offset: 3px; transition: outline-color .2s, transform .2s; }
-  .theme-dot[aria-checked="true"] { outline-color: var(--color-fg); transform: scale(1.06); }
-  .idcard-wrap { perspective: 1100px; }
-  .idcard { position: relative; aspect-ratio: 1.6; border-radius: 26px; overflow: hidden; padding: 6% 6.5%; color: #fff; transform-style: preserve-3d; transition: transform .25s ease-out, background .4s; box-shadow: 0 40px 60px -24px rgb(10 20 60 / .45), inset 0 0 0 1px rgb(255 255 255 / .25); display: flex; flex-direction: column; justify-content: space-between; }
-  .idcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .35) var(--shine, 45%), transparent 60%); mix-blend-mode: soft-light; pointer-events: none; }
-  .idcard .id-mono { font: 500 clamp(9px, 1.5vw, 12px) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-  .idcard .id-name { font-family: var(--font-display); font-weight: 600; letter-spacing: -.035em; line-height: .95; font-size: clamp(1.6rem, 5vw, 3rem); overflow-wrap: anywhere; }
-  .idcard .id-bars { display: flex; gap: 2px; height: 26px; align-items: stretch; }
-  .idcard .id-bars i { background: currentColor; opacity: .85; }
-  .idcard .id-chip { width: 48px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, #FFE58A, #FFC93C); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
 
   .fit-stage { position: relative; aspect-ratio: 1 / 1; border-radius: 2rem; overflow: hidden; background: radial-gradient(60% 50% at 50% 55%, #fff, transparent 70%), linear-gradient(160deg, #E9E8E3, #E6E8ED 55%, #E3FAFC); }
   .fit-piece { position: absolute; transition: transform .55s var(--ease-out-expo), opacity .3s; filter: drop-shadow(0 24px 26px rgb(10 20 60 / .25)); }
@@ -540,7 +530,7 @@
   .fit-slot .arrows { display: flex; gap: .3rem; }
   .fit-slot .arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(12 13 16 / .15); display: grid; place-items: center; font-size: 18px; }
   .fit-slot .arrows button:hover { border-color: var(--color-pop); color: var(--color-pop); }
-  @media (prefers-reduced-motion: reduce) { .fit-piece.is-in { animation: none; } .idcard { transition: none; } .pdp-face { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .fit-piece.is-in { animation: none; } .pdp-face { transition: none; } }
 }
 
 /* ==========================================================================

@@ -9,7 +9,7 @@ This folder holds the BATHTUB CEOs build. It sits on its own inside this reposit
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Visual homepage and storefront, as a local interactive preview | ✅ Done |
-| 2 | Product pages, CEO ID card generator, outfit builder, full collection pages | ✅ Done |
+| 2 | Product pages, outfit builder, full collection pages | ✅ Done |
 | 3 | Custom WordPress theme and functionality plugin (WooCommerce) | ✅ Done (local) |
 | 4 | Secure mobile CEO Command Center (admin only) | ⏳ Next |
 | 5 | MCP integrations (Higgsfield campaign, WooCommerce, POD supplier) | 🟡 Higgsfield imagery done (founder-approved spend); WooCommerce and POD pending |
@@ -73,7 +73,7 @@ bathtub-ceos/
 │           ├── scenes.js     # vector editorial scenes (placeholders for campaign photography)
 │           ├── app.js        # interactions (exposes BC_SHOP bag/wishlist API)
 │           ├── studio.js     # CEO Studio brand lab
-│           └── pages.js      # product detail page, Founder ID card, outfit builder
+│           └── pages.js      # product detail page, outfit builder
 ├── artwork/                  # print-ready artwork per product × colourway (+ manifest.json)
 ├── woocommerce/              # drop-001-products-draft.csv (WooCommerce importer)
 ├── wordpress/                # Phase 3: theme + core plugin + docker-compose (see wordpress/README.md)
@@ -175,14 +175,13 @@ Everything persists in `localStorage` only. Nothing is published, priced or sent
 - "Pairs well with" picks the same artwork first, then pieces from the same office fit.
 - Unknown ids show a friendly not-found state.
 
-**CEO Tools** (`tools.html`; the header "CEO Tools" link and the homepage cards now open it).
-1. **Founder ID card.** Display name, company, title, office and an AI-agent count; five card colours; a 3D tilt with shine. **Download PNG** draws the card on a canvas in the browser (1200×750) using the real logo paths. Nothing is uploaded and the name is not stored.
-2. **Outfit builder.** Cycle head / top / layer slots through the drop (or leave head and layer empty) with per-piece colourways. It shows a live layered flat-lay and a running total. You can:
+**CEO Tools** (a tabbed hub on the home page under the hero, also on `tools.html`; the header "CEO Tools" link opens it). Tabs: Outfit builder, CEO Mode, Slogan machine and, for the founder only, Radar. The Founder ID card generator was removed at the founder's request.
+1. **Outfit builder.** Cycle head / top / layer slots through the drop (or leave head and layer empty) with per-piece colourways. It shows a live layered flat-lay and a running total. You can:
    - shuffle, or match one of the eight offices;
    - pick a size, then add the full fit to the bag (the robe and cap map to their own sizes);
    - save up to six fits on this device.
 
-Tested with Playwright on desktop and iPhone 13: size-required guard, colour and URL sync, quantity, wishlist, related products, 404 state, PNG download, outfit stepping, office matching, save and add-fit, sticky bar and no horizontal overflow. **0 console errors.**
+Tested with Playwright on desktop and iPhone 13: size-required guard, colour and URL sync, quantity, wishlist, related products, 404 state, outfit stepping, office matching, save and add-fit, sticky bar and no horizontal overflow. **0 console errors.**
 
 ## Phase 3: WordPress theme and core plugin
 

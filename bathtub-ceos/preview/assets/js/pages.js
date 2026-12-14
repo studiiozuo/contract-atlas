@@ -1,12 +1,12 @@
 /* ==========================================================================
    BATHTUB CEOs — Phase Two pages: product detail (product.html?id=…) and
-   CEO Tools (tools.html: Founder ID card + Outfit builder).
+   CEO Tools outfit builder (home + tools.html).
    Everything runs in the browser. Products stay drafts: no stock claims,
    prices are planned retail, and the bag is a local preview.
    ========================================================================== */
 (() => {
   const page = document.body.dataset.page;
-  if (page !== "product" && !document.querySelector("[data-id-form]")) return;
+  if (page !== "product" && !document.querySelector("[data-fit-slots]")) return;
   const { PRODUCTS, OFFICES, byId } = window.BC_DATA;
   const { visual, mockupSVG, esc } = window.BC_MOCKUPS;
   const SHOP = window.BC_SHOP;
@@ -129,122 +129,7 @@
   }
 
   /* ======================================================================
-     CEO TOOLS — 01 Founder ID card
-     ====================================================================== */
-  const THEMES = [
-    { id: "violet", name: "Violet", a: "#2E5BFF", b: "#A68CFF", fg: "#FFFFFF" },
-    { id: "bubble", name: "Bubblegum", a: "#FF5A1F", b: "#FF9BC9", fg: "#0C0D10" },
-    { id: "sun", name: "Sunshine", a: "#D4FF3A", b: "#FFB547", fg: "#0C0D10" },
-    { id: "aqua", name: "Aqua", a: "#4FD8E8", b: "#8BF0C9", fg: "#0C0D10" },
-    { id: "night", name: "Midnight", a: "#0C0D10", b: "#4A3A80", fg: "#FFFFFF" },
-  ];
-  const form = $("[data-id-form]");
-  if (form) {
-    const card = $("[data-id-card]");
-    const rnd = () => String(Math.floor(1 + Math.random() * 9998)).padStart(4, "0");
-    const idst = { theme: "violet", no: rnd() };
-    $("[data-id-offices]").innerHTML = OFFICES.map((o) => `<option value="${o.id}">${esc(o.label)}</option>`).join("");
-    $("[data-id-themes]").innerHTML = THEMES.map((t) => `<button type="button" class="theme-dot" role="radio" aria-checked="${t.id === idst.theme}" aria-label="${t.name}" data-theme="${t.id}" style="background:linear-gradient(135deg,${t.a},${t.b})"></button>`).join("");
-    const vals = () => {
-      const f = new FormData(form);
-      const o = OFFICES.find((x) => x.id === f.get("office")) || OFFICES[0];
-      return { name: (f.get("name") || "").trim() || "Your Name", company: (f.get("company") || "").trim() || "Your Company", title: f.get("title"), office: o.label, agents: +f.get("agents"), theme: THEMES.find((t) => t.id === idst.theme) };
-    };
-    // Deterministic barcode from the card text (decorative)
-    const bars = (seed) => { let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } const out = []; for (let i = 0; i < 34; i++) { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; out.push(1 + (Math.abs(h) % 4)); } return out; };
-    function renderCard() {
-      const v = vals(); const t = v.theme;
-      $("[data-id-agents-out]").textContent = v.agents;
-      card.style.background = `radial-gradient(120% 90% at 100% 0%, ${t.b}, ${t.a} 60%)`; card.style.color = t.fg;
-      card.innerHTML = `
-        <div class="flex items-start justify-between gap-3 relative">
-          <div class="flex items-center gap-2.5"><svg width="34" height="34" aria-hidden="true"><use href="#i-glyph"/></svg><span class="id-mono">Bathtub CEOs<br>Founder ID</span></div>
-          <span class="id-mono text-right">No. ${idst.no}<br>Drop 001</span>
-        </div>
-        <div class="relative"><p class="id-name">${esc(v.name)}</p><p class="id-mono mt-2 opacity-90">${esc(v.title)} · ${esc(v.company)}</p></div>
-        <div class="flex items-end justify-between gap-3 relative">
-          <div class="grid gap-1.5"><span class="id-mono opacity-80">Office: ${esc(v.office)}</span><span class="id-mono opacity-80">AI agents: ${v.agents} · Humans: 1</span><span class="id-mono">CEO mode ✓</span></div>
-          <div class="grid justify-items-end gap-2"><span class="id-chip" aria-hidden="true"></span><span class="id-bars" aria-hidden="true">${bars(v.name + v.company + idst.no).map((w) => `<i style="width:${w}px"></i>`).join("")}</span></div>
-        </div>`;
-      $$("[data-theme]").forEach((b) => b.setAttribute("aria-checked", b.dataset.theme === idst.theme));
-    }
-    form.addEventListener("input", renderCard);
-    form.addEventListener("submit", (e) => e.preventDefault());
-    $("[data-id-themes]").addEventListener("click", (e) => { const b = e.target.closest("[data-theme]"); if (b) { idst.theme = b.dataset.theme; renderCard(); } });
-    $("[data-id-themes]").addEventListener("keydown", (e) => {
-      if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return; e.preventDefault();
-      const i = THEMES.findIndex((t) => t.id === idst.theme); const n = (i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1) + THEMES.length) % THEMES.length;
-      idst.theme = THEMES[n].id; renderCard(); $(`[data-theme="${idst.theme}"]`).focus();
-    });
-    $("[data-id-reroll]").addEventListener("click", () => { idst.no = rnd(); renderCard(); });
-
-    // Tilt + shine
-    const tilt = $("[data-id-tilt]");
-    if (!reduced) {
-      tilt.addEventListener("pointermove", (e) => { const r = tilt.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; card.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`; card.style.setProperty("--shine", `${(x + 0.5) * 100}%`); });
-      tilt.addEventListener("pointerleave", () => { card.style.transform = ""; });
-    }
-
-    // Canvas export (1200×750). Draws the same layout as the HTML card.
-    async function drawPNG() {
-      const v = vals(); const t = v.theme;
-      const cv = $("[data-id-canvas]"); const W = cv.width, H = cv.height; const g = cv.getContext("2d");
-      try { await Promise.all([document.fonts.load('600 120px "Tub Display"'), document.fonts.load('400 24px "Tub Mono"')]); } catch { /* fall back to system fonts */ }
-      g.clearRect(0, 0, W, H);
-      g.save(); g.beginPath(); g.roundRect(0, 0, W, H, 64); g.clip();
-      const grd = g.createRadialGradient(W, 0, 40, W, 0, W * 1.15); grd.addColorStop(0, t.b); grd.addColorStop(0.6, t.a); grd.addColorStop(1, t.a);
-      g.fillStyle = grd; g.fillRect(0, 0, W, H);
-      const sh = g.createLinearGradient(0, 0, W, H); sh.addColorStop(0.3, "rgba(255,255,255,0)"); sh.addColorStop(0.45, "rgba(255,255,255,.16)"); sh.addColorStop(0.6, "rgba(255,255,255,0)");
-      g.fillStyle = sh; g.fillRect(0, 0, W, H);
-      g.fillStyle = t.fg;
-      // Glyph from the inline sprite (viewBox 0 0 64 64)
-      g.save(); g.translate(78, 70); g.scale(84 / 64, 84 / 64);
-      $$("#i-glyph path").forEach((pth) => g.fill(new Path2D(pth.getAttribute("d")), pth.getAttribute("fill-rule") || "nonzero"));
-      g.restore();
-      const mono = (s, x, y, align = "left", a = 1) => { g.globalAlpha = a; g.font = '400 24px "Tub Mono", ui-monospace, monospace'; g.textAlign = align; g.fillText(s.toUpperCase(), x, y); g.globalAlpha = 1; };
-      mono("Bathtub CEOs", 182, 104); mono("Founder ID", 182, 138);
-      mono(`No. ${idst.no}`, W - 78, 104, "right"); mono("Drop 001", W - 78, 138, "right");
-      // Name: shrink to fit, wrap to two lines if needed
-      let size = 150; const maxW = W - 156;
-      g.textAlign = "left";
-      const words = v.name.split(/\s+/);
-      let lines;
-      for (; size > 60; size -= 4) {
-        g.font = `600 ${size}px "Tub Display", system-ui, sans-serif`;
-        if (g.measureText(v.name).width <= maxW) { lines = [v.name]; break; }
-        if (words.length > 1 && size <= 120) { const mid = Math.ceil(words.length / 2); const l = [words.slice(0, mid).join(" "), words.slice(mid).join(" ")]; if (l.every((s) => g.measureText(s).width <= maxW)) { lines = l; break; } }
-      }
-      lines = lines || [v.name];
-      const lh = size * 0.92; const top = H / 2 - ((lines.length - 1) * lh) / 2 + size * 0.28;
-      lines.forEach((l, i) => g.fillText(l, 78, top + i * lh));
-      mono(`${v.title} · ${v.company}`, 78, top + (lines.length - 1) * lh + 62, "left", 0.9);
-      mono(`Office: ${v.office}`, 78, H - 150, "left", 0.8);
-      mono(`AI agents: ${v.agents} · Humans: 1`, 78, H - 112, "left", 0.8);
-      mono("CEO mode ✓", 78, H - 74);
-      // Chip + barcode
-      const cg = g.createLinearGradient(W - 198, H - 250, W - 78, H - 160); cg.addColorStop(0, "#FFE58A"); cg.addColorStop(1, "#FFC93C");
-      g.fillStyle = cg; g.beginPath(); g.roundRect(W - 198, H - 250, 120, 90, 18); g.fill();
-      g.fillStyle = t.fg; g.globalAlpha = 0.85;
-      const b = bars(v.name + v.company + idst.no); let x = W - 78 - b.reduce((s, w) => s + w * 2.5 + 5, 0) + 5;
-      b.forEach((w) => { g.fillRect(x, H - 130, w * 2.5, 56); x += w * 2.5 + 5; });
-      g.restore();
-      return cv;
-    }
-    $("[data-id-download]").addEventListener("click", async () => {
-      const cv = await drawPNG();
-      cv.toBlob((blob) => {
-        const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-        a.download = `bathtub-ceos-founder-id-${idst.no}.png`; document.body.append(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        SHOP.toast("Founder ID saved as PNG — made in your browser");
-      }, "image/png");
-    });
-    window.BC_IDCARD = { drawPNG };
-    renderCard();
-  }
-
-  /* ======================================================================
-     CEO TOOLS — 02 Outfit builder
+     CEO TOOLS — Outfit builder
      ====================================================================== */
   const slotsHost = $("[data-fit-slots]");
   if (!slotsHost) return;

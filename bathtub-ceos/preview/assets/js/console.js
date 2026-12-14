@@ -1,7 +1,7 @@
 /* BATHTUB CEOs · CEO Tools hub (tabs on home + tools pages).
    A sliding colour pill follows the active tab, panels slide in from the
    direction you moved, and each tab shows a live preview of what you've
-   done in that tool (your name, fit total, CEO Mode state, last slogan).
+   done in that tool (fit total, CEO Mode state, last slogan, radar counts).
    Every tool runs in the browser. Reduced motion turns movement off. */
 (() => {
   const root = document.querySelector("[data-console]");
@@ -54,14 +54,14 @@
   /* swipe between panels on touch */
   const stage = $("[data-console-screen]", root);
   let sx = null, sy = null;
-  stage.addEventListener("touchstart", (e) => { if (e.target.closest("input,select,textarea,[data-id-tilt],.fit-slot")) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener("touchstart", (e) => { if (e.target.closest("input,select,textarea,.fit-slot")) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   stage.addEventListener("touchend", (e) => {
     if (sx == null) return;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) { select(current + (dx < 0 ? 1 : -1)); history.replaceState(null, "", `#${ids[current]}`); }
   }, { passive: true });
 
-  /* ---------- deep links: #tools, #id-card, #outfit, #protocol, #briefing ---------- */
+  /* ---------- deep links: #tools, #outfit, #protocol, #briefing, #radar ---------- */
   function scrollToHub() {
     const lenis = window.BC_MOTION?.lenis;
     if (lenis) lenis.scrollTo(root, { offset: -70 });
@@ -95,8 +95,6 @@
   const bump = (el) => { if (reduced || !el) return; el.classList.remove("is-bump"); void el.offsetWidth; el.classList.add("is-bump"); };
   const setLive = (k, text) => { const el = live(k); if (el && el.textContent !== text) { el.textContent = text; bump(el); } };
 
-  const nameIn = $("[data-id-form] [name=name]", root);
-  nameIn?.addEventListener("input", () => setLive("id", nameIn.value.trim() || "Your name"));
 
   const total = $("[data-fit-total]", root);
   const syncFit = () => setLive("fit", `Fit total ${total.textContent}`);
