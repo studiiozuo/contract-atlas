@@ -457,7 +457,7 @@
   }
 
   /* ---------------- nav state ---------------- */
-  $$("[data-nav]").forEach((a) => { if ((page === "shop" && a.dataset.nav === "shop") || (page === "studio" && a.dataset.nav === "studio") || (page === "tools" && a.dataset.nav === "tools") || (page === "product" && a.dataset.nav === "shop")) a.setAttribute("aria-current", "page"); });
+  $$("[data-nav]").forEach((a) => { if ((page === "shop" && a.dataset.nav === "shop") || (page === "studio" && a.dataset.nav === "studio") || ((page === "tools" || page === "radar") && a.dataset.nav === "tools") || (page === "product" && a.dataset.nav === "shop")) a.setAttribute("aria-current", "page"); });
   $$("[data-tab]").forEach((a) => { if (a.dataset.tab === page) a.classList.add("is-active"); });
 
   renderBag(); renderWish();

@@ -1,0 +1,130 @@
+{
+ "schema": 1,
+ "mode": "live",
+ "generated_at": "2026-12-14T06:15:36+00:00",
+ "run": [
+  {
+   "source": "sec_edgar",
+   "label": "SEC EDGAR \u00b7 Form D & C",
+   "started_at": "2026-12-14T06:15:36+00:00",
+   "status": "blocked",
+   "count": 0,
+   "message": "www.sec.gov: this environment's network does not allow the host",
+   "how_to": "Allow www.sec.gov in this environment's network settings and set RADAR_CONTACT. Until then: look up filings on EDGAR yourself and add the investors you find to inputs/investors.csv.",
+   "duration_ms": 39
+  },
+  {
+   "source": "storefronts",
+   "label": "Competitor storefronts",
+   "started_at": "2026-12-14T06:15:36+00:00",
+   "status": "needs_config",
+   "count": 0,
+   "message": "No competitor domains listed: add them to sources.storefronts.domains in scripts/radar/config.json",
+   "how_to": "List competitor domains in config.json (sources.storefronts.domains) and allow those hosts. Non-Shopify stores: add products to inputs/competitors.csv.",
+   "duration_ms": 0
+  },
+  {
+   "source": "manual_investors",
+   "label": "Investor list (manual)",
+   "started_at": "2026-12-14T06:15:36+00:00",
+   "status": "empty",
+   "count": 0,
+   "message": "0 records",
+   "duration_ms": 0,
+   "how_to": "Add rows to scripts/radar/inputs/investors.csv (see inputs/README.md)."
+  },
+  {
+   "source": "manual_competitors",
+   "label": "Competitor prices (manual)",
+   "started_at": "2026-12-14T06:15:36+00:00",
+   "status": "empty",
+   "count": 0,
+   "message": "0 records",
+   "duration_ms": 0,
+   "how_to": "Add rows to scripts/radar/inputs/competitors.csv (see inputs/README.md)."
+  }
+ ],
+ "target": {
+  "raise_usd": 250000,
+  "stages": [
+   "pre-seed",
+   "seed"
+  ],
+  "focus": [
+   "apparel",
+   "streetwear",
+   "dtc",
+   "consumer",
+   "creator economy",
+   "ai",
+   "commerce"
+  ],
+  "core_focus": [
+   "apparel",
+   "streetwear",
+   "dtc"
+  ],
+  "geo": [
+   "US",
+   "remote"
+  ]
+ },
+ "ours": {
+  "prices": {
+   "tee": 35.0,
+   "hoodie": 65.0,
+   "robe": 95.0,
+   "cap": 30.0
+  },
+  "products": 15,
+  "status": "all drafts"
+ },
+ "investors": [],
+ "signals": [],
+ "competitors": [],
+ "market": {
+  "bands": {
+   "tee": {
+    "count": 0,
+    "ours": 35.0
+   },
+   "hoodie": {
+    "count": 0,
+    "ours": 65.0
+   },
+   "cap": {
+    "count": 0,
+    "ours": 30.0
+   },
+   "robe": {
+    "count": 0,
+    "ours": 95.0
+   }
+  },
+  "estimate": false,
+  "note": "Prices as listed on public stores on the capture date; currency assumed USD."
+ },
+ "changes": [],
+ "products": [],
+ "method": {
+  "investor_fit": {
+   "stage": 30,
+   "cheque": 25,
+   "focus": 30,
+   "geo": 5,
+   "intro": 10
+  },
+  "high_fit": 80,
+  "core_focus": [
+   "apparel",
+   "streetwear",
+   "dtc"
+  ],
+  "overlap": {
+   "categories": 50,
+   "price_proximity": 50
+  },
+  "stale_days": 180,
+  "note": "Fit and overlap scores are estimates from the rules above. Filing facts and listed prices are verified at the source link on the date shown."
+ }
+}

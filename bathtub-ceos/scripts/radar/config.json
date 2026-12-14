@@ -1,0 +1,32 @@
+{
+  "$comment": "Bathtub Radar settings. The SEC requires every automated client to declare a contact in its User-Agent; set it with the RADAR_CONTACT environment variable (never commit it here).",
+  "target": {
+    "raise_usd": 250000,
+    "stages": ["pre-seed", "seed"],
+    "focus": ["apparel", "streetwear", "dtc", "consumer", "creator economy", "ai", "commerce"],
+    "core_focus": ["apparel", "streetwear", "dtc"],
+    "geo": ["US", "remote"]
+  },
+  "sources": {
+    "sec_edgar": {
+      "enabled": true,
+      "forms": ["D", "C"],
+      "keywords": ["apparel", "clothing", "streetwear", "fashion", "merch", "garment", "wear", "brand"],
+      "max_filings_per_form": 100,
+      "delay_s": 0.25
+    },
+    "storefronts": {
+      "enabled": true,
+      "$comment": "Competitor storefront domains you choose, e.g. \"brand.example\". Only public catalog data is read, robots.txt is respected, one request every delay_s seconds.",
+      "domains": [],
+      "max_pages": 4,
+      "delay_s": 2.0
+    },
+    "manual_investors": { "path": "scripts/radar/inputs/investors.csv" },
+    "manual_competitors": { "path": "scripts/radar/inputs/competitors.csv" }
+  },
+  "catalog": "wordpress/plugins/bathtub-ceos-core/data/catalog.json",
+  "out": "preview/assets/data/radar.json",
+  "demo_out": "preview/assets/data/radar.demo.json",
+  "history": "scripts/radar/history"
+}

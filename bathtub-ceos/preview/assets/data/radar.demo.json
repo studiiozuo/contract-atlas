@@ -1,0 +1,3333 @@
+{
+ "schema": 1,
+ "mode": "demo",
+ "generated_at": "2026-12-14T06:14:39+00:00",
+ "run": [
+  {
+   "source": "sec_edgar",
+   "label": "SEC EDGAR \u00b7 Form D & C",
+   "status": "demo",
+   "count": 5,
+   "message": "Demonstration data generated locally: not real organisations, filings or prices.",
+   "duration_ms": 0,
+   "started_at": "2026-12-14T06:14:39+00:00"
+  },
+  {
+   "source": "storefronts",
+   "label": "Competitor storefronts",
+   "status": "demo",
+   "count": 125,
+   "message": "Demonstration data generated locally: not real organisations, filings or prices.",
+   "duration_ms": 0,
+   "started_at": "2026-12-14T06:14:39+00:00"
+  },
+  {
+   "source": "manual_investors",
+   "label": "Investor list (manual)",
+   "status": "demo",
+   "count": 10,
+   "message": "Demonstration data generated locally: not real organisations, filings or prices.",
+   "duration_ms": 0,
+   "started_at": "2026-12-14T06:14:39+00:00"
+  },
+  {
+   "source": "manual_competitors",
+   "label": "Competitor prices (manual)",
+   "status": "demo",
+   "count": 0,
+   "message": "Demonstration data generated locally: not real organisations, filings or prices.",
+   "duration_ms": 0,
+   "started_at": "2026-12-14T06:14:39+00:00"
+  }
+ ],
+ "target": {
+  "raise_usd": 250000,
+  "stages": [
+   "pre-seed",
+   "seed"
+  ],
+  "focus": [
+   "apparel",
+   "streetwear",
+   "dtc",
+   "consumer",
+   "creator economy",
+   "ai",
+   "commerce"
+  ],
+  "core_focus": [
+   "apparel",
+   "streetwear",
+   "dtc"
+  ],
+  "geo": [
+   "US",
+   "remote"
+  ]
+ },
+ "ours": {
+  "prices": {
+   "tee": 35.0,
+   "hoodie": 65.0,
+   "robe": 95.0,
+   "cap": 30.0
+  },
+  "products": 15,
+  "status": "all drafts"
+ },
+ "investors": [
+  {
+   "id": "demo-inv-5",
+   "name": "Founder Bath Club (demo)",
+   "kind": "angel-group",
+   "stages": [
+    "pre-seed"
+   ],
+   "check_min_usd": 5000,
+   "check_max_usd": 25000,
+   "focus": [
+    "creator economy",
+    "apparel",
+    "ai"
+   ],
+   "geo": [
+    "remote"
+   ],
+   "source_url": null,
+   "verified_on": "2026-05-08",
+   "warm_intro": true,
+   "notes": "Demonstration lead: not a real organisation.",
+   "source": "demo",
+   "verified": false,
+   "demo": true,
+   "fit": {
+    "score": 94,
+    "parts": {
+     "stage": 30,
+     "cheque": 25,
+     "focus": 24.0,
+     "geo": 5,
+     "intro": 10
+    },
+    "flags": [
+     "re-verify: last checked over 6 months ago",
+     "no source link"
+    ],
+    "matched_focus": [
+     "ai",
+     "apparel",
+     "creator economy"
+    ],
+    "estimate": true
+   }
+  },
+  {
+   "id": "demo-inv-0",
+   "name": "Lather Angels (demo)",
+   "kind": "angel-group",
+   "stages": [
+    "pre-seed",
+    "seed"
+   ],
+   "check_min_usd": 10000,
+   "check_max_usd": 50000,
+   "focus": [
+    "consumer",
+    "apparel",
+    "dtc"
+   ],
+   "geo": [
+    "US"
+   ],
+   "source_url": null,
+   "verified_on": "2026-11-04",
+   "warm_intro": false,
+   "notes": "Demonstration lead: not a real organisation.",
+   "source": "demo",
+   "verified": false,
+   "demo": true,
+   "fit": {
+    "score": 90,
+    "parts": {
+     "stage": 30,
+     "cheque": 25,
+     "focus": 30,
+     "geo": 5,
+     "intro": 0
+    },
+    "flags": [
+     "no source link"
+    ],
+    "matched_focus": [
+     "apparel",
+     "consumer",
+     "dtc"
+    ],
+    "estimate": true
+   }
+  },
+  {
+   "id": "demo-inv-6",
+   "name": "Loop Commerce Studio (demo)",
+   "kind": "strategic",
+   "stages": [
+    "seed"
+   ],
+   "check_min_usd": 50000,
+   "check_max_usd": 250000,
+   "focus": [
+    "commerce",
+    "dtc",
+    "streetwear"
+   ],
+   "geo": [
+    "US"
+   ],
+   "source_url": null,
+   "verified_on": "2026-05-08",
+   "warm_intro": false,
+   "notes": "Demonstration lead: not a real organisation.",
+   "source": "demo",
+   "verified": false,
+   "demo": true,
+   "fit": {
+    "score": 90,
+    "parts": {
+     "stage": 30,
+     "cheque": 25,
+     "focus": 30,
+     "geo": 5,
+     "intro": 0
+    },
+    "flags": [
+     "re-verify: last checked over 6 months ago",
+     "no source link"
+    ],
+    "matched_focus": [
+     "commerce",
+     "dtc",
+     "streetwear"
+    ],
+    "estimate": true
+   }
+  },
+  {
+   "id": "demo-inv-2",
+   "name": "Tidewater Accelerator (demo)",
+   "kind": "accelerator",
+   "stages": [
+    "pre-seed"
+   ],
+   "check_min_usd": 20000,
+   "check_max_usd": 125000,
+   "focus": [
+    "consumer",
+    "creator economy",
+    "dtc"
+   ],
+   "geo": [
+    "remote"
+   ],
+   "source_url": null,
+   "verified_on": "2026-09-30",
+   "warm_intro": false,
+   "notes": "Demonstration lead: not a real organisation.",
+   "source": "demo",
+   "verified": false,
+   "demo": true,
+   "fit": {
+    "score": 84,
+    "parts": {
+     "stage": 30,
+     "cheque": 25,
+     "focus": 24.0,
+     "geo": 5,
+     "intro": 0
+    },
+    "flags": [
+     "no source link"
+    ],
+    "matched_focus": [
+     "consumer",
+     "creator economy",
+     "dtc"
+    ],
+    "estimate": true
+   }
+  },
+  {
+   "id": "demo-inv-3",
+   "name": "Crowdline Portal (demo)",
+   "kind": "crowdfunding",
+   "stages": [
+    "pre-seed",
+    "seed"
+   ],
+   "check_min_usd": 50000,
+   "check_max_usd": 1000000,
+   "focus": [
+    "consumer",
+    "apparel"
+   ],
+   "geo": [
+    "US"
+   ],
+   "source_url": null,
+   "verified_on": "2026-12-02",
+   "warm_intro": false,
+   "notes": "Demonstration lead: not a real organisation.",
+   "source": "demo",
+   "verified": false,
+   "demo": true,
+   "fit": {
+    "score": 78,
+    "parts": {
+     "stage": 30,
+     "cheque": 25,
+     "focus": 18.0,
+     "geo": 5,
+     "intro": 0
+    },
+    "flags": [
+     "no source link"
+    ],
+    "matched_focus": [
+     "apparel",
+     "consumer"
+    ],
+    "estimate": true
+   }
+  },
+  {
+   "id": "demo-inv-1",
+   "name": "Soapbox Seed Fund (demo)",
+   "kind": "vc",
+   "stages": [
+    "seed"
+   ],
+   "check_min_usd": 100000,
+   "check_max_usd": 400000,
+   "focus": [
+    "consumer",
+    "commerce",
+    "ai"
+   ],
+   "geo": [
+    "US"
+   ],
+   "source_url": null,
+   "verified_on": "2026-12-02",
+   "warm_intro": false,
+   "notes": "Demonstration lead: not a real organisation.",
+   "source": "demo",
+   "verified": false,
+   "demo": true,
+   "fit": {
+    "score": 68,
+    "parts": {
+     "stage": 30,
+     "cheque": 15.0,
+     "focus": 18.0,
+     "geo": 5,
+     "intro": 0
+    },
+    "flags": [
+     "no source link"
+    ],
+    "matched_focus": [
+     "ai",
+     "commerce",
+     "consumer"
+    ],
+    "estimate": true
+   }
+  },
+  {
+   "id": "demo-inv-9",
+   "name": "Main Street Syndicate (demo)",
+   "kind": "angel-group",
+   "stages": [
+    "seed"
+   ],
+   "check_min_usd": 25000,
+   "check_max_usd": 100000,
+   "focus": [
+    "consumer",
+    "retail"
+   ],
+   "geo": [
+    "US"
+   ],
+   "source_url": null,
+   "verified_on": "2026-12-02",
+   "warm_intro": false,
+   "notes": "Demonstration lead: not a real organisation.",
+   "source": "demo",
+   "verified": false,
+   "demo": true,
+   "fit": {
+    "score": 66,
+    "parts": {
+     "stage": 30,
+     "cheque": 25,
+     "focus": 6.0,
+     "geo": 5,
+     "intro": 0
+    },
+    "flags": [
+     "no source link"
+    ],
+    "matched_focus": [
+     "consumer"
+    ],
+    "estimate": true
+   }
+  },
+  {
+   "id": "demo-inv-7",
+   "name": "Small Brand Grant (demo)",
+   "kind": "grant",
+   "stages": [
+    "pre-seed"
+   ],
+   "check_min_usd": 5000,
+   "check_max_usd": 15000,
+   "focus": [
+    "consumer"
+   ],
+   "geo": [
+    "US"
+   ],
+   "source_url": null,
+   "verified_on": "2026-05-08",
+   "warm_intro": false,
+   "notes": "Demonstration lead: not a real organisation.",
+   "source": "demo",
+   "verified": false,
+   "demo": true,
+   "fit": {
+    "score": 56,
+    "parts": {
+     "stage": 30,
+     "cheque": 15.0,
+     "focus": 6.0,
+     "geo": 5,
+     "intro": 0
+    },
+    "flags": [
+     "re-verify: last checked over 6 months ago",
+     "no source link"
+    ],
+    "matched_focus": [
+     "consumer"
+    ],
+    "estimate": true
+   }
+  },
+  {
+   "id": "demo-inv-8",
+   "name": "Deep Tech Partners (demo)",
+   "kind": "vc",
+   "stages": [
+    "seed",
+    "series a"
+   ],
+   "check_min_usd": 500000,
+   "check_max_usd": 2000000,
+   "focus": [
+    "ai",
+    "infrastructure"
+   ],
+   "geo": [
+    "US"
+   ],
+   "source_url": null,
+   "verified_on": "2026-11-04",
+   "warm_intro": false,
+   "notes": "Demonstration lead: not a real organisation.",
+   "source": "demo",
+   "verified": false,
+   "demo": true,
+   "fit": {
+    "score": 46,
+    "parts": {
+     "stage": 30,
+     "cheque": 5.0,
+     "focus": 6.0,
+     "geo": 5,
+     "intro": 0
+    },
+    "flags": [
+     "no source link"
+    ],
+    "matched_focus": [
+     "ai"
+    ],
+    "estimate": true
+   }
+  },
+  {
+   "id": "demo-inv-4",
+   "name": "Night Shift Ventures (demo)",
+   "kind": "vc",
+   "stages": [
+    "series a"
+   ],
+   "check_min_usd": 1000000,
+   "check_max_usd": 4000000,
+   "focus": [
+    "fintech",
+    "b2b"
+   ],
+   "geo": [
+    "US"
+   ],
+   "source_url": null,
+   "verified_on": "2026-05-08",
+   "warm_intro": false,
+   "notes": "Demonstration lead: not a real organisation.",
+   "source": "demo",
+   "verified": false,
+   "demo": true,
+   "fit": {
+    "score": 10,
+    "parts": {
+     "stage": 0,
+     "cheque": 5.0,
+     "focus": 0.0,
+     "geo": 5,
+     "intro": 0
+    },
+    "flags": [
+     "re-verify: last checked over 6 months ago",
+     "no source link"
+    ],
+    "matched_focus": [],
+    "estimate": true
+   }
+  }
+ ],
+ "signals": [
+  {
+   "id": "demo-sig-0",
+   "kind": "private-raise",
+   "company": "Afterhours Uniform Co. (demo)",
+   "form": "D",
+   "filed": "2026-12-12",
+   "state": "NY",
+   "industry": "Retailing",
+   "offering_usd": 1500000,
+   "sold_usd": 900000,
+   "matched": [
+    "apparel"
+   ],
+   "source": "demo",
+   "source_url": null,
+   "verified": false,
+   "demo": true
+  },
+  {
+   "id": "demo-sig-1",
+   "kind": "crowdfunding",
+   "company": "Sudsy Streetwear Inc. (demo)",
+   "form": "C",
+   "filed": "2026-12-09",
+   "state": "CA",
+   "offering_usd": 250000,
+   "sold_usd": 118000,
+   "matched": [
+    "apparel"
+   ],
+   "source": "demo",
+   "source_url": null,
+   "verified": false,
+   "demo": true
+  },
+  {
+   "id": "demo-sig-2",
+   "kind": "private-raise",
+   "company": "Agentwear Labs (demo)",
+   "form": "D",
+   "filed": "2026-12-06",
+   "state": "TX",
+   "industry": "Other",
+   "offering_usd": 3000000,
+   "sold_usd": 3000000,
+   "matched": [
+    "apparel"
+   ],
+   "source": "demo",
+   "source_url": null,
+   "verified": false,
+   "demo": true
+  },
+  {
+   "id": "demo-sig-3",
+   "kind": "crowdfunding",
+   "company": "Commute-Free Clothing (demo)",
+   "form": "C",
+   "filed": "2026-12-03",
+   "state": "FL",
+   "offering_usd": 124000,
+   "sold_usd": 61000,
+   "matched": [
+    "apparel"
+   ],
+   "source": "demo",
+   "source_url": null,
+   "verified": false,
+   "demo": true
+  },
+  {
+   "id": "demo-sig-4",
+   "kind": "private-raise",
+   "company": "Boardroom Basics LLC (demo)",
+   "form": "D",
+   "filed": "2026-11-30",
+   "state": "WA",
+   "industry": "Retailing",
+   "offering_usd": 750000,
+   "sold_usd": 250000,
+   "matched": [
+    "apparel"
+   ],
+   "source": "demo",
+   "source_url": null,
+   "verified": false,
+   "demo": true
+  }
+ ],
+ "competitors": [
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "skus": 23,
+   "categories": {
+    "cap": {
+     "count": 3,
+     "median": 29.99,
+     "ours": 30.0
+    },
+    "hoodie": {
+     "count": 6,
+     "median": 73.99,
+     "ours": 65.0
+    },
+    "tee": {
+     "count": 14,
+     "median": 35.99,
+     "ours": 35.0
+    }
+   },
+   "on_sale_share": 0.09,
+   "in_stock_share": 0.7,
+   "new_30d": 2,
+   "overlap": {
+    "score": 85,
+    "shared": [
+     "tee",
+     "hoodie",
+     "cap"
+    ],
+    "estimate": true
+   },
+   "source": [
+    "demo"
+   ],
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "skus": 24,
+   "categories": {
+    "cap": {
+     "count": 6,
+     "median": 28.99,
+     "ours": 30.0
+    },
+    "other": {
+     "count": 7,
+     "median": 32.99,
+     "ours": null
+    },
+    "tee": {
+     "count": 11,
+     "median": 33.99,
+     "ours": 35.0
+    }
+   },
+   "on_sale_share": 0.12,
+   "in_stock_share": 0.88,
+   "new_30d": 2,
+   "overlap": {
+    "score": 73,
+    "shared": [
+     "tee",
+     "cap"
+    ],
+    "estimate": true
+   },
+   "source": [
+    "demo"
+   ],
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "skus": 32,
+   "categories": {
+    "cap": {
+     "count": 5,
+     "median": 37.99,
+     "ours": 30.0
+    },
+    "hoodie": {
+     "count": 9,
+     "median": 95.99,
+     "ours": 65.0
+    },
+    "tee": {
+     "count": 18,
+     "median": 41.99,
+     "ours": 35.0
+    }
+   },
+   "on_sale_share": 0.22,
+   "in_stock_share": 0.91,
+   "new_30d": 4,
+   "overlap": {
+    "score": 72,
+    "shared": [
+     "tee",
+     "hoodie",
+     "cap"
+    ],
+    "estimate": true
+   },
+   "source": [
+    "demo"
+   ],
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "skus": 30,
+   "categories": {
+    "hoodie": {
+     "count": 8,
+     "median": 50.99,
+     "ours": 65.0
+    },
+    "tee": {
+     "count": 22,
+     "median": 27.99,
+     "ours": 35.0
+    }
+   },
+   "on_sale_share": 0.17,
+   "in_stock_share": 0.9,
+   "new_30d": 2,
+   "overlap": {
+    "score": 65,
+    "shared": [
+     "tee",
+     "hoodie"
+    ],
+    "estimate": true
+   },
+   "source": [
+    "demo"
+   ],
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "skus": 16,
+   "categories": {
+    "hoodie": {
+     "count": 5,
+     "median": 125.99,
+     "ours": 65.0
+    },
+    "robe": {
+     "count": 2,
+     "median": 134.99,
+     "ours": 95.0
+    },
+    "tee": {
+     "count": 9,
+     "median": 51.99,
+     "ours": 35.0
+    }
+   },
+   "on_sale_share": 0.12,
+   "in_stock_share": 1.0,
+   "new_30d": 1,
+   "overlap": {
+    "score": 57,
+    "shared": [
+     "tee",
+     "hoodie",
+     "robe"
+    ],
+    "estimate": true
+   },
+   "source": [
+    "demo"
+   ],
+   "captured_on": "2026-12-14",
+   "demo": true
+  }
+ ],
+ "market": {
+  "bands": {
+   "tee": {
+    "count": 74,
+    "min": 23.99,
+    "p25": 29.99,
+    "median": 35.99,
+    "p75": 41.99,
+    "max": 57.99,
+    "ours": 35.0,
+    "ours_percentile": 47,
+    "points": [
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 35.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 33.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 31.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 39.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 35.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 39.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 37.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 35.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 35.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 31.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 35.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 31.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 35.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 37.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 43.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 41.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 39.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 43.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 41.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 43.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 43.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 37.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 41.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 47.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 45.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 43.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 39.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 37.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 41.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 47.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 37.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 39.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 25.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 25.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 25.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 25.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 29.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 25.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 27.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 29.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 23.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 27.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 27.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 27.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 25.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 25.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 23.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 29.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 25.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 29.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 29.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 27.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 29.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 27.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 45.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 51.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 47.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 55.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 47.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 57.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 53.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 53.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 45.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 35.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 33.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 31.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 33.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 33.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 29.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 31.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 33.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 31.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 29.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 35.99
+     }
+    ]
+   },
+   "hoodie": {
+    "count": 28,
+    "min": 47.99,
+    "p25": 55.49,
+    "median": 83.99,
+    "p75": 104.99,
+    "max": 133.99,
+    "ours": 65.0,
+    "ours_percentile": 29,
+    "points": [
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 79.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 71.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 71.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 73.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 73.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 77.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 87.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 99.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 109.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 93.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 107.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 103.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 87.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 89.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 95.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 53.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 49.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 47.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 49.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 49.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 55.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 51.99
+     },
+     {
+      "brand": "Hustle Hours Co. (demo)",
+      "price": 53.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 133.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 115.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 131.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 125.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 115.99
+     }
+    ]
+   },
+   "cap": {
+    "count": 14,
+    "min": 25.99,
+    "p25": 29.99,
+    "median": 31.99,
+    "p75": 37.49,
+    "max": 39.99,
+    "ours": 30.0,
+    "ours_percentile": 36,
+    "points": [
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 31.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 29.99
+     },
+     {
+      "brand": "Inbox Zero Apparel (demo)",
+      "price": 29.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 37.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 37.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 39.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 39.99
+     },
+     {
+      "brand": "Remote Rich Club (demo)",
+      "price": 35.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 25.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 31.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 31.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 25.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 31.99
+     },
+     {
+      "brand": "Late Night Founders (demo)",
+      "price": 25.99
+     }
+    ]
+   },
+   "robe": {
+    "count": 2,
+    "min": 129.99,
+    "p25": 132.49,
+    "median": 134.99,
+    "p75": 137.49,
+    "max": 139.99,
+    "ours": 95.0,
+    "ours_percentile": 0,
+    "points": [
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 129.99
+     },
+     {
+      "brand": "Deep Work Goods (demo)",
+      "price": 139.99
+     }
+    ]
+   }
+  },
+  "estimate": false,
+  "note": "Prices as listed on public stores on the capture date; currency assumed USD."
+ },
+ "changes": [
+  {
+   "type": "price",
+   "brand": "Inbox Zero Apparel (demo)",
+   "product": "Runway Tee 01",
+   "from": 41.99,
+   "to": 35.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Inbox Zero Apparel (demo)",
+   "product": "Dad Cap 02",
+   "from": 33.99,
+   "to": 29.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Remote Rich Club (demo)",
+   "product": "Founder Tee 04",
+   "from": 39.99,
+   "to": 43.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Remote Rich Club (demo)",
+   "product": "Ship It Tee 06",
+   "from": 47.99,
+   "to": 43.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Remote Rich Club (demo)",
+   "product": "Offline Tee 09",
+   "from": 37.99,
+   "to": 41.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Remote Rich Club (demo)",
+   "product": "Snapback Cap 01",
+   "from": 41.99,
+   "to": 37.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Remote Rich Club (demo)",
+   "product": "Five-Panel Cap 02",
+   "from": 41.99,
+   "to": 37.99,
+   "url": null
+  },
+  {
+   "type": "new",
+   "brand": "Hustle Hours Co. (demo)",
+   "product": "Agent Tee 04",
+   "price": 25.99,
+   "url": null
+  },
+  {
+   "type": "new",
+   "brand": "Hustle Hours Co. (demo)",
+   "product": "Deck Tee 14",
+   "price": 25.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Deep Work Goods (demo)",
+   "product": "Async Tee 01",
+   "from": 41.99,
+   "to": 45.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Deep Work Goods (demo)",
+   "product": "Async Tee 06",
+   "from": 51.99,
+   "to": 57.99,
+   "url": null
+  },
+  {
+   "type": "new",
+   "brand": "Deep Work Goods (demo)",
+   "product": "Night Shift Hoodie 02",
+   "price": 115.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Late Night Founders (demo)",
+   "product": "Async Tee 03",
+   "from": 25.99,
+   "to": 31.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Late Night Founders (demo)",
+   "product": "Prompt Tee 04",
+   "from": 29.99,
+   "to": 33.99,
+   "url": null
+  },
+  {
+   "type": "price",
+   "brand": "Late Night Founders (demo)",
+   "product": "Mug  07",
+   "from": 44.99,
+   "to": 40.99,
+   "url": null
+  }
+ ],
+ "products": [
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Runway Tee 01",
+   "category": "tee",
+   "price_usd": 35.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-04-30",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Agent Tee 02",
+   "category": "tee",
+   "price_usd": 33.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-05-23",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Ship It Tee 03",
+   "category": "tee",
+   "price_usd": 31.99,
+   "compare_at_usd": 39.99,
+   "available": true,
+   "launched": "2026-07-01",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Founder Tee 04",
+   "category": "tee",
+   "price_usd": 39.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-12",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Agent Tee 05",
+   "category": "tee",
+   "price_usd": 35.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-17",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Ship It Tee 06",
+   "category": "tee",
+   "price_usd": 39.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-08-30",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Prompt Tee 07",
+   "category": "tee",
+   "price_usd": 37.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-30",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Ship It Tee 08",
+   "category": "tee",
+   "price_usd": 35.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-28",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Pivot Tee 09",
+   "category": "tee",
+   "price_usd": 35.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-03",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Burn Tee 10",
+   "category": "tee",
+   "price_usd": 31.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-13",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Deck Tee 11",
+   "category": "tee",
+   "price_usd": 35.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-06-18",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Ship It Tee 12",
+   "category": "tee",
+   "price_usd": 31.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-11-03",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Burn Tee 13",
+   "category": "tee",
+   "price_usd": 35.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-27",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Ship It Tee 14",
+   "category": "tee",
+   "price_usd": 37.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-11-01",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Zip Hoodie 01",
+   "category": "hoodie",
+   "price_usd": 79.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-07-27",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Night Shift Hoodie 02",
+   "category": "hoodie",
+   "price_usd": 71.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-04-26",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Quarterly Hoodie 03",
+   "category": "hoodie",
+   "price_usd": 71.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-09",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Off-Site Hoodie 04",
+   "category": "hoodie",
+   "price_usd": 73.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-11-30",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Night Shift Hoodie 05",
+   "category": "hoodie",
+   "price_usd": 73.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-08-12",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Off-Site Hoodie 06",
+   "category": "hoodie",
+   "price_usd": 77.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-21",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Dad Cap 01",
+   "category": "cap",
+   "price_usd": 31.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-29",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Dad Cap 02",
+   "category": "cap",
+   "price_usd": 29.99,
+   "compare_at_usd": 37.49,
+   "available": false,
+   "launched": "2026-05-13",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Inbox Zero Apparel (demo)",
+   "domain": "inboxzero.example",
+   "product": "Snapback Cap 03",
+   "category": "cap",
+   "price_usd": 29.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-11-16",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Deck Tee 01",
+   "category": "tee",
+   "price_usd": 43.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-11-01",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Prompt Tee 02",
+   "category": "tee",
+   "price_usd": 41.99,
+   "compare_at_usd": 52.49,
+   "available": true,
+   "launched": "2026-08-15",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Async Tee 03",
+   "category": "tee",
+   "price_usd": 39.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-11-17",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Founder Tee 04",
+   "category": "tee",
+   "price_usd": 43.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-19",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Deck Tee 05",
+   "category": "tee",
+   "price_usd": 41.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-07",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Ship It Tee 06",
+   "category": "tee",
+   "price_usd": 43.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-20",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Founder Tee 07",
+   "category": "tee",
+   "price_usd": 43.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-27",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Prompt Tee 08",
+   "category": "tee",
+   "price_usd": 37.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-11-26",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Offline Tee 09",
+   "category": "tee",
+   "price_usd": 41.99,
+   "compare_at_usd": 52.49,
+   "available": true,
+   "launched": "2026-10-11",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Pivot Tee 10",
+   "category": "tee",
+   "price_usd": 47.99,
+   "compare_at_usd": 59.99,
+   "available": true,
+   "launched": "2026-07-22",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Founder Tee 11",
+   "category": "tee",
+   "price_usd": 45.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-06",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Standup Tee 12",
+   "category": "tee",
+   "price_usd": 43.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-08-26",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Founder Tee 13",
+   "category": "tee",
+   "price_usd": 39.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-09",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Equity Tee 14",
+   "category": "tee",
+   "price_usd": 37.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-24",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Deck Tee 15",
+   "category": "tee",
+   "price_usd": 41.99,
+   "compare_at_usd": 52.49,
+   "available": true,
+   "launched": "2026-10-07",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Deck Tee 16",
+   "category": "tee",
+   "price_usd": 47.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-14",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Prompt Tee 17",
+   "category": "tee",
+   "price_usd": 37.99,
+   "compare_at_usd": 47.49,
+   "available": true,
+   "launched": "2026-12-04",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Standup Tee 18",
+   "category": "tee",
+   "price_usd": 39.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-20",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Quarterly Hoodie 01",
+   "category": "hoodie",
+   "price_usd": 87.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-15",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Heavyweight Hoodie 02",
+   "category": "hoodie",
+   "price_usd": 99.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-31",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Zip Hoodie 03",
+   "category": "hoodie",
+   "price_usd": 109.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-11-07",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Quarterly Hoodie 04",
+   "category": "hoodie",
+   "price_usd": 93.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-07-21",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Quarterly Hoodie 05",
+   "category": "hoodie",
+   "price_usd": 107.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-07-23",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Night Shift Hoodie 06",
+   "category": "hoodie",
+   "price_usd": 103.99,
+   "compare_at_usd": 129.99,
+   "available": true,
+   "launched": "2026-05-17",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Heavyweight Hoodie 07",
+   "category": "hoodie",
+   "price_usd": 87.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-02",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Zip Hoodie 08",
+   "category": "hoodie",
+   "price_usd": 89.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-21",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Quarterly Hoodie 09",
+   "category": "hoodie",
+   "price_usd": 95.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-09",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Snapback Cap 01",
+   "category": "cap",
+   "price_usd": 37.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-11-19",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Five-Panel Cap 02",
+   "category": "cap",
+   "price_usd": 37.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-24",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Dad Cap 03",
+   "category": "cap",
+   "price_usd": 39.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-20",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Five-Panel Cap 04",
+   "category": "cap",
+   "price_usd": 39.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-06",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Remote Rich Club (demo)",
+   "domain": "remoterich.example",
+   "product": "Trucker Cap 05",
+   "category": "cap",
+   "price_usd": 35.99,
+   "compare_at_usd": 44.99,
+   "available": true,
+   "launched": "2026-10-12",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Standup Tee 01",
+   "category": "tee",
+   "price_usd": 25.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-07-01",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Offline Tee 02",
+   "category": "tee",
+   "price_usd": 25.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-22",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Prompt Tee 03",
+   "category": "tee",
+   "price_usd": 25.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-20",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Agent Tee 04",
+   "category": "tee",
+   "price_usd": 25.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-12-09",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Prompt Tee 05",
+   "category": "tee",
+   "price_usd": 29.99,
+   "compare_at_usd": 37.49,
+   "available": false,
+   "launched": "2026-06-11",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Offline Tee 06",
+   "category": "tee",
+   "price_usd": 25.99,
+   "compare_at_usd": 32.49,
+   "available": true,
+   "launched": "2026-08-16",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Offline Tee 07",
+   "category": "tee",
+   "price_usd": 27.99,
+   "compare_at_usd": 34.99,
+   "available": true,
+   "launched": "2026-06-27",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Prompt Tee 08",
+   "category": "tee",
+   "price_usd": 29.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-27",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Offline Tee 09",
+   "category": "tee",
+   "price_usd": 23.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-23",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Deck Tee 10",
+   "category": "tee",
+   "price_usd": 27.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-07-08",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Async Tee 11",
+   "category": "tee",
+   "price_usd": 27.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-30",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Prompt Tee 12",
+   "category": "tee",
+   "price_usd": 27.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-11",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Ship It Tee 13",
+   "category": "tee",
+   "price_usd": 25.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-24",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Deck Tee 14",
+   "category": "tee",
+   "price_usd": 25.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-12-08",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Equity Tee 15",
+   "category": "tee",
+   "price_usd": 23.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-20",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Runway Tee 16",
+   "category": "tee",
+   "price_usd": 29.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-05",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Ship It Tee 17",
+   "category": "tee",
+   "price_usd": 25.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-30",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Burn Tee 18",
+   "category": "tee",
+   "price_usd": 29.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-07-04",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Runway Tee 19",
+   "category": "tee",
+   "price_usd": 29.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-15",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Agent Tee 20",
+   "category": "tee",
+   "price_usd": 27.99,
+   "compare_at_usd": 34.99,
+   "available": false,
+   "launched": "2026-07-02",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Ship It Tee 21",
+   "category": "tee",
+   "price_usd": 29.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-11-04",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Ship It Tee 22",
+   "category": "tee",
+   "price_usd": 27.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-11",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Heavyweight Hoodie 01",
+   "category": "hoodie",
+   "price_usd": 53.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-09",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Off-Site Hoodie 02",
+   "category": "hoodie",
+   "price_usd": 49.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-11",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Off-Site Hoodie 03",
+   "category": "hoodie",
+   "price_usd": 47.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-23",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Heavyweight Hoodie 04",
+   "category": "hoodie",
+   "price_usd": 49.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-06-11",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Heavyweight Hoodie 05",
+   "category": "hoodie",
+   "price_usd": 49.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-09",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Heavyweight Hoodie 06",
+   "category": "hoodie",
+   "price_usd": 55.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-29",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Off-Site Hoodie 07",
+   "category": "hoodie",
+   "price_usd": 51.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-23",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Hustle Hours Co. (demo)",
+   "domain": "hustlehours.example",
+   "product": "Zip Hoodie 08",
+   "category": "hoodie",
+   "price_usd": 53.99,
+   "compare_at_usd": 67.49,
+   "available": true,
+   "launched": "2026-08-12",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Async Tee 01",
+   "category": "tee",
+   "price_usd": 45.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-30",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Founder Tee 02",
+   "category": "tee",
+   "price_usd": 51.99,
+   "compare_at_usd": 64.99,
+   "available": true,
+   "launched": "2026-07-19",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Async Tee 03",
+   "category": "tee",
+   "price_usd": 47.99,
+   "compare_at_usd": 59.99,
+   "available": true,
+   "launched": "2026-10-31",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Deck Tee 04",
+   "category": "tee",
+   "price_usd": 55.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-15",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Pivot Tee 05",
+   "category": "tee",
+   "price_usd": 47.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-14",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Async Tee 06",
+   "category": "tee",
+   "price_usd": 57.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-23",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Burn Tee 07",
+   "category": "tee",
+   "price_usd": 53.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-25",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Runway Tee 08",
+   "category": "tee",
+   "price_usd": 53.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-26",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Burn Tee 09",
+   "category": "tee",
+   "price_usd": 45.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-23",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Quarterly Hoodie 01",
+   "category": "hoodie",
+   "price_usd": 133.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-23",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Night Shift Hoodie 02",
+   "category": "hoodie",
+   "price_usd": 115.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-12-14",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Quarterly Hoodie 03",
+   "category": "hoodie",
+   "price_usd": 131.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-11",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Night Shift Hoodie 04",
+   "category": "hoodie",
+   "price_usd": 125.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-04-19",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Heavyweight Hoodie 05",
+   "category": "hoodie",
+   "price_usd": 115.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-02",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Lounge Robe 01",
+   "category": "robe",
+   "price_usd": 129.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-07-08",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Deep Work Goods (demo)",
+   "domain": "deepwork.example",
+   "product": "Lounge Robe 02",
+   "category": "robe",
+   "price_usd": 139.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-07-06",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Async Tee 01",
+   "category": "tee",
+   "price_usd": 35.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-05-28",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Async Tee 02",
+   "category": "tee",
+   "price_usd": 33.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-16",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Async Tee 03",
+   "category": "tee",
+   "price_usd": 31.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-18",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Prompt Tee 04",
+   "category": "tee",
+   "price_usd": 33.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-28",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Deck Tee 05",
+   "category": "tee",
+   "price_usd": 33.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-03",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Equity Tee 06",
+   "category": "tee",
+   "price_usd": 29.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-05-02",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Pivot Tee 07",
+   "category": "tee",
+   "price_usd": 31.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-11",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Ship It Tee 08",
+   "category": "tee",
+   "price_usd": 33.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-06-15",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Pivot Tee 09",
+   "category": "tee",
+   "price_usd": 31.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-10-31",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Burn Tee 10",
+   "category": "tee",
+   "price_usd": 29.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-07-11",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Equity Tee 11",
+   "category": "tee",
+   "price_usd": 35.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-02",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Snapback Cap 01",
+   "category": "cap",
+   "price_usd": 25.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-11-26",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Trucker Cap 02",
+   "category": "cap",
+   "price_usd": 31.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-11-07",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Trucker Cap 03",
+   "category": "cap",
+   "price_usd": 31.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-24",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Trucker Cap 04",
+   "category": "cap",
+   "price_usd": 25.99,
+   "compare_at_usd": 32.49,
+   "available": true,
+   "launched": "2026-06-23",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Dad Cap 05",
+   "category": "cap",
+   "price_usd": 31.99,
+   "compare_at_usd": 39.99,
+   "available": true,
+   "launched": "2026-10-28",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Five-Panel Cap 06",
+   "category": "cap",
+   "price_usd": 25.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-12-06",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Sticker Pack  01",
+   "category": "other",
+   "price_usd": 32.99,
+   "compare_at_usd": 41.24,
+   "available": true,
+   "launched": "2026-09-18",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Socks  02",
+   "category": "other",
+   "price_usd": 26.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-10",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Socks  03",
+   "category": "other",
+   "price_usd": 39.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-08-18",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Tote  04",
+   "category": "other",
+   "price_usd": 32.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-04-26",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Socks  05",
+   "category": "other",
+   "price_usd": 40.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-09-24",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Tote  06",
+   "category": "other",
+   "price_usd": 19.99,
+   "compare_at_usd": null,
+   "available": false,
+   "launched": "2026-05-17",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  },
+  {
+   "brand": "Late Night Founders (demo)",
+   "domain": "latenight.example",
+   "product": "Mug  07",
+   "category": "other",
+   "price_usd": 40.99,
+   "compare_at_usd": null,
+   "available": true,
+   "launched": "2026-07-29",
+   "url": null,
+   "source": "demo",
+   "verified": false,
+   "captured_on": "2026-12-14",
+   "demo": true
+  }
+ ],
+ "method": {
+  "investor_fit": {
+   "stage": 30,
+   "cheque": 25,
+   "focus": 30,
+   "geo": 5,
+   "intro": 10
+  },
+  "high_fit": 80,
+  "core_focus": [
+   "apparel",
+   "streetwear",
+   "dtc"
+  ],
+  "overlap": {
+   "categories": 50,
+   "price_proximity": 50
+  },
+  "stale_days": 180,
+  "note": "Fit and overlap scores are estimates from the rules above. Filing facts and listed prices are verified at the source link on the date shown."
+ }
+}

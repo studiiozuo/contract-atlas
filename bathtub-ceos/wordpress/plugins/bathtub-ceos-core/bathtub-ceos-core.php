@@ -34,6 +34,7 @@ require BC_CORE_DIR . 'includes/class-catalog.php';
 require BC_CORE_DIR . 'includes/adapters/interface-supplier-adapter.php';
 require BC_CORE_DIR . 'includes/adapters/class-manual-supplier-adapter.php';
 require BC_CORE_DIR . 'includes/class-admin.php';
+require BC_CORE_DIR . 'includes/class-radar.php';
 require BC_CORE_DIR . 'includes/functions.php';
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require BC_CORE_DIR . 'includes/class-cli.php';
@@ -70,5 +71,6 @@ add_action(
 		BC_Approvals::init();
 		BC_Commerce_Guard::init();
 		BC_Admin::init();
+		BC_Radar::init();
 	}
 );

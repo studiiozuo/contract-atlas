@@ -2,7 +2,7 @@
   "name": "bathtub-ceos",
   "version": "0.1.0",
   "private": true,
-  "description": "BATHTUB CEOs — Drop 001 storefront preview, WordPress theme and core plugin",
+  "description": "BATHTUB CEOs \u2014 Drop 001 storefront preview, WordPress theme and core plugin",
   "scripts": {
     "brand": "python3 scripts/build-logo.py && python3 scripts/build-type.py",
     "build:css": "tailwindcss -i ./src/styles.css -o ./preview/assets/app.css --minify",
@@ -15,7 +15,10 @@
     "build:theme": "node scripts/build-theme.mjs",
     "package:wp": "python3 scripts/package-wp.py",
     "wp:up": "docker compose -f wordpress/docker-compose.yml up -d",
-    "wp:down": "docker compose -f wordpress/docker-compose.yml down"
+    "wp:down": "docker compose -f wordpress/docker-compose.yml down",
+    "radar": "python3 scripts/radar/radar.py scan",
+    "radar:demo": "python3 scripts/radar/radar.py demo",
+    "radar:status": "python3 scripts/radar/radar.py status"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "^5.3.1",

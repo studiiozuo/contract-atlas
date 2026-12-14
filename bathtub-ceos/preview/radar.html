@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bathtub Radar — BATHTUB CEOs</title>
+<meta name="claude:search" content="Bathtub Radar: a founder dashboard that scores investor leads for fit, tracks funding filings in apparel, and compares competitor pricing, launches and sales against the Drop 001 catalog. Shows each data source's real status; demo data is labelled.">
+<meta name="description" content="Founder dashboard: investor fit, funding signals and competitor tracking.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2F1EC">
+<link rel="preload" href="assets/fonts/tub-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{if(localStorage.getItem('bc.ceo')==='1')document.documentElement.classList.add('ceo-mode')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
+</head>
+<body data-page="radar">
+<!-- ===== Icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8c1-4 4-6 7-6s6 2 7 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 8h16M4 16h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 12h12M12 6v12"/></symbol>
+<symbol id="i-mark" viewBox="0 0 64 64"><path fill="var(--mark-tub,#0C0D10)" d="M59 36 L58.94 39.11 L58.74 41.28 L58.42 43.18 L57.98 44.91 L57.4 46.51 L56.71 47.98 L55.88 49.35 L54.94 50.62 L53.87 51.78 L52.68 52.85 L51.37 53.82 L49.94 54.69 L48.39 55.46 L46.71 56.13 L44.9 56.7 L42.94 57.17 L40.82 57.53 L38.48 57.79 L35.81 57.95 L32 58 L28.19 57.95 L25.52 57.79 L23.18 57.53 L21.06 57.17 L19.1 56.7 L17.29 56.13 L15.61 55.46 L14.06 54.69 L12.63 53.82 L11.32 52.85 L10.13 51.78 L9.06 50.62 L8.12 49.35 L7.29 47.98 L6.6 46.51 L6.02 44.91 L5.58 43.18 L5.26 41.28 L5.06 39.11 L5 36Z"/><path class="mark-bubble" fill="var(--mark-bubble,#2E5BFF)" d="M31 19a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z"/><path class="mark-bead" fill="var(--mark-bead,#FF5A1F)" d="M19.6 25.5a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z"/></symbol><symbol id="i-glyph" viewBox="0 0 64 64"><g fill="currentColor"><path d="M59 36 L58.94 39.11 L58.74 41.28 L58.42 43.18 L57.98 44.91 L57.4 46.51 L56.71 47.98 L55.88 49.35 L54.94 50.62 L53.87 51.78 L52.68 52.85 L51.37 53.82 L49.94 54.69 L48.39 55.46 L46.71 56.13 L44.9 56.7 L42.94 57.17 L40.82 57.53 L38.48 57.79 L35.81 57.95 L32 58 L28.19 57.95 L25.52 57.79 L23.18 57.53 L21.06 57.17 L19.1 56.7 L17.29 56.13 L15.61 55.46 L14.06 54.69 L12.63 53.82 L11.32 52.85 L10.13 51.78 L9.06 50.62 L8.12 49.35 L7.29 47.98 L6.6 46.51 L6.02 44.91 L5.58 43.18 L5.26 41.28 L5.06 39.11 L5 36Z"/><path d="M31 19a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z"/><path d="M19.6 25.5a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z"/></g></symbol>
+</svg>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] btn btn-lime">Skip to content</a>
+
+<!-- ===== A · Announcement ticker ===== -->
+<div class="ticker" role="region" aria-label="Announcements">
+  <p class="sr-only">CEO Mode Activated. The Office Is Everywhere. Drop 001. Built for the AI Generation.</p>
+  <div class="ticker-track" data-ticker aria-hidden="true"></div>
+</div>
+
+<!-- ===== B · Navigation ===== -->
+<header class="site-header" data-header>
+  <div class="wrap h-full flex items-center gap-4">
+    <button class="icon-btn shrink-0 lg:hidden -ml-2" data-menu-open aria-label="Open menu" aria-controls="menu-sheet" aria-expanded="false"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
+    <a href="index.html" class="brand flex items-center gap-2 shrink-0" aria-label="BATHTUB CEOs — home">
+      <svg class="brand-mark mark-anim shrink-0 w-[28px] h-[28px] sm:w-[32px] sm:h-[32px]" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><path class="mk-tub" d="M59 36 L58.94 39.11 L58.74 41.28 L58.42 43.18 L57.98 44.91 L57.4 46.51 L56.71 47.98 L55.88 49.35 L54.94 50.62 L53.87 51.78 L52.68 52.85 L51.37 53.82 L49.94 54.69 L48.39 55.46 L46.71 56.13 L44.9 56.7 L42.94 57.17 L40.82 57.53 L38.48 57.79 L35.81 57.95 L32 58 L28.19 57.95 L25.52 57.79 L23.18 57.53 L21.06 57.17 L19.1 56.7 L17.29 56.13 L15.61 55.46 L14.06 54.69 L12.63 53.82 L11.32 52.85 L10.13 51.78 L9.06 50.62 L8.12 49.35 L7.29 47.98 L6.6 46.51 L6.02 44.91 L5.58 43.18 L5.26 41.28 L5.06 39.11 L5 36Z"/><g class="mk-bg"><circle class="mk-bubble" cx="40.5" cy="19" r="9.5"/></g><g class="mk-dg"><circle class="mk-bead" cx="23" cy="25.5" r="3.4"/></g></svg>
+      <span class="wordmark" aria-hidden="true">Bathtub<em>CEOs</em></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 ml-8" aria-label="Primary">
+      <a class="nav-link" href="shop.html" data-nav="shop">Shop</a>
+      <a class="nav-link" href="shop.html#collections" data-nav="collections">Collections</a>
+      <a class="nav-link" href="index.html#culture" data-nav="culture">CEO Culture</a>
+      <a class="nav-link" href="tools.html" data-nav="tools">CEO Tools</a>
+      <a class="nav-link" href="studio.html" data-nav="studio">Studio <span class="new-pill">New</span></a>
+      <a class="nav-link" href="index.html#about" data-nav="about">About</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-1 sm:gap-2">
+      <button class="ceo-switch hidden sm:inline-flex" role="switch" aria-checked="false" data-ceo-toggle>
+        CEO Mode <span class="track" aria-hidden="true"></span>
+      </button>
+      <button class="icon-btn hidden sm:inline-grid" data-account aria-label="Account"><svg width="22" height="22"><use href="#i-user"/></svg></button>
+      <button class="icon-btn" data-drawer-open="wishlist" aria-label="Wishlist"><svg width="22" height="22"><use href="#i-heart"/></svg><span class="count-badge" data-wish-count hidden>0</span></button>
+      <button class="icon-btn" data-drawer-open="bag" aria-label="Shopping bag"><svg width="22" height="22"><use href="#i-bag"/></svg><span class="count-badge" data-bag-count hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile full-screen menu -->
+<div class="menu-sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden>
+  <div class="wrap flex items-center justify-between h-[64px] border-b hairline">
+    <span class="mono text-muted">Menu · Drop 001</span>
+    <button class="icon-btn -mr-2" data-menu-close aria-label="Close menu"><svg width="24" height="24"><use href="#i-close"/></svg></button>
+  </div>
+  <nav class="wrap flex-1 flex flex-col justify-center gap-1 py-8" aria-label="Mobile">
+    <a href="shop.html" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">Shop</a>
+    <a href="shop.html#collections" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">Collections</a>
+    <a href="index.html#culture" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Culture</a>
+    <a href="tools.html" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Tools</a>
+    <a href="studio.html" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Studio</a>
+    <a href="index.html#about" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">About</a>
+  </nav>
+  <div class="wrap pb-[calc(110px+env(safe-area-inset-bottom))] flex items-center justify-between gap-4">
+    <button class="ceo-switch" role="switch" aria-checked="false" data-ceo-toggle>CEO Mode <span class="track" aria-hidden="true"></span></button>
+    <button class="btn btn-ghost btn-sm" data-account><svg width="18" height="18"><use href="#i-user"/></svg> Account</button>
+  </div>
+</div>
+<div class="page-curtain" data-curtain aria-hidden="true"><svg class="mark-anim curtain-mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path class="mk-tub" d="M59 36 L58.94 39.11 L58.74 41.28 L58.42 43.18 L57.98 44.91 L57.4 46.51 L56.71 47.98 L55.88 49.35 L54.94 50.62 L53.87 51.78 L52.68 52.85 L51.37 53.82 L49.94 54.69 L48.39 55.46 L46.71 56.13 L44.9 56.7 L42.94 57.17 L40.82 57.53 L38.48 57.79 L35.81 57.95 L32 58 L28.19 57.95 L25.52 57.79 L23.18 57.53 L21.06 57.17 L19.1 56.7 L17.29 56.13 L15.61 55.46 L14.06 54.69 L12.63 53.82 L11.32 52.85 L10.13 51.78 L9.06 50.62 L8.12 49.35 L7.29 47.98 L6.6 46.51 L6.02 44.91 L5.58 43.18 L5.26 41.28 L5.06 39.11 L5 36Z"/><g class="mk-bg"><circle class="mk-bubble" cx="40.5" cy="19" r="9.5"/></g><g class="mk-dg"><circle class="mk-bead" cx="23" cy="25.5" r="3.4"/></g></svg></div>
+<div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
+
+
+<main id="main" class="radar-page">
+  <section class="relative overflow-hidden" aria-labelledby="radar-title">
+    <div class="wrap pt-10 sm:pt-16 pb-6">
+      <nav class="mono text-muted mb-6" aria-label="Breadcrumb"><a href="index.html" class="hover:text-pop">Home</a> / <a href="tools.html" class="hover:text-pop">CEO Tools</a> / <span aria-current="page">Radar</span></nav>
+      <p class="kicker mb-4">Founder intel · internal tool</p>
+      <h1 id="radar-title" class="display display-lg max-w-4xl" data-kinetic>Bathtub <span class="text-pop accent-ceo">Radar.</span></h1>
+      <p class="mt-5 text-lg text-soft max-w-2xl">Who might fund you, who's raising in your lane, and what competitors charge and launch. Every score is an estimate with its working shown. Every fact links to where it came from.</p>
+      <div class="radar-controls mt-7">
+        <div class="seg" role="group" aria-label="Data shown">
+          <button type="button" data-radar-mode="live" aria-pressed="false">Live scan</button>
+          <button type="button" data-radar-mode="demo" aria-pressed="false">Demo sample</button>
+        </div>
+        <p class="mono text-muted" data-radar-stamp>Loading…</p>
+      </div>
+      <div class="radar-banner" data-radar-banner hidden></div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="pb-14 sm:pb-20" aria-label="Radar dashboard">
+    <div class="wrap grid lg:grid-cols-[1.02fr_1fr] gap-5 lg:gap-6 items-start">
+      <div class="radar-card">
+        <div class="radar-card-head">
+          <p class="mono">Scope</p>
+          <div class="radar-filter" role="group" aria-label="Show on scope">
+            <button type="button" data-radar-layer="all" aria-pressed="true">All</button>
+            <button type="button" data-radar-layer="inv" aria-pressed="false">Investors</button>
+            <button type="button" data-radar-layer="sig" aria-pressed="false">Raises</button>
+            <button type="button" data-radar-layer="comp" aria-pressed="false">Competitors</button>
+          </div>
+        </div>
+        <div class="radar-scope" data-radar-scope>
+          <div class="radar-sweep" aria-hidden="true"></div>
+        </div>
+        <ul class="radar-legend mono" aria-label="Legend">
+          <li><i class="k-inv"></i>Investor lead · closer = better fit</li>
+          <li><i class="k-sig"></i>Funding filing · closer = more recent</li>
+          <li><i class="k-comp"></i>Competitor · closer = more overlap</li>
+        </ul>
+        <div class="radar-detail" data-radar-detail aria-live="polite">
+          <p class="mono">Select a blip to see the details.</p>
+        </div>
+        <p class="radar-foot mono">The sweep is decoration. The data is a snapshot from the scan time above, not a live feed.</p>
+      </div>
+
+      <div class="grid gap-5 lg:gap-6">
+        <div class="radar-kpis" data-radar-kpis></div>
+        <div class="surface radar-panel">
+          <div class="radar-panel-head"><h2 class="display display-sm">What changed</h2><span class="mono text-muted" data-radar-changes-meta></span></div>
+          <ol class="radar-changes" data-radar-changes></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investors -->
+  <section id="investors" class="py-14 sm:py-20 border-t hairline" aria-labelledby="inv-title">
+    <div class="wrap">
+      <div class="radar-sec-head">
+        <div>
+          <p class="kicker mb-3">01 · Investor opportunities</p>
+          <h2 id="inv-title" class="display display-md">Who fits <span class="text-pop">the round.</span></h2>
+          <p class="text-soft mt-3 max-w-2xl" data-radar-target></p>
+        </div>
+        <div class="flex flex-wrap gap-2" data-radar-kinds role="group" aria-label="Filter by type"></div>
+      </div>
+      <p class="radar-rule mono"><strong>The radar never contacts anyone.</strong> Pipeline stages are saved on this device only. Reaching out stays a founder decision.</p>
+      <ol class="radar-list" data-radar-investors></ol>
+    </div>
+  </section>
+
+  <!-- Funding signals -->
+  <section id="signals" class="py-14 sm:py-20 border-t hairline" aria-labelledby="sig-title">
+    <div class="wrap">
+      <p class="kicker mb-3">02 · Funding signals</p>
+      <h2 id="sig-title" class="display display-md">Who's raising <span class="text-pop">in your lane.</span></h2>
+      <p class="text-soft mt-3 max-w-2xl">Apparel and consumer companies that filed SEC Form D (private raise) or Form C (public crowdfunding). This is proof money is moving in the category, a read on competitor war chests, and a crowdfunding route you could take too.</p>
+      <div class="radar-signals mt-8" data-radar-signals></div>
+    </div>
+  </section>
+
+  <!-- Competitors -->
+  <section id="competitors" class="py-14 sm:py-20 border-t hairline" aria-labelledby="comp-title">
+    <div class="wrap">
+      <p class="kicker mb-3">03 · Competitor tracking</p>
+      <h2 id="comp-title" class="display display-md">Where Drop 001 <span class="text-pop">sits.</span></h2>
+      <p class="text-soft mt-3 max-w-2xl">Listed prices from competitors' public stores against your draft prices. Grey dots are competitor products, the shaded band is the middle half of the market, and the blue marker is you.</p>
+      <div class="surface radar-panel mt-8"><div class="radar-bands" data-radar-bands></div></div>
+      <div class="radar-brands mt-6" data-radar-brands></div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section id="sources" class="py-14 sm:py-20 border-t hairline" aria-labelledby="src-title">
+    <div class="wrap grid lg:grid-cols-[1.3fr_1fr] gap-8 lg:gap-12 items-start">
+      <div>
+        <p class="kicker mb-3">Scan log</p>
+        <h2 id="src-title" class="display display-md">Sources, <span class="text-pop">honestly.</span></h2>
+        <p class="text-soft mt-3 max-w-xl">The real status of each source on the last run, with what it takes to switch on the ones that aren't live yet.</p>
+        <ol class="radar-run mt-7" data-radar-run></ol>
+      </div>
+      <div class="surface radar-panel">
+        <h3 class="display display-sm">How the scores work</h3>
+        <div data-radar-method class="mt-4"></div>
+        <p class="mono text-muted mt-5">Run a scan: <code>npm run radar</code> · demo data: <code>npm run radar:demo</code></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="border-t hairline mt-24 pb-[calc(110px+env(safe-area-inset-bottom))] lg:pb-10">
+  <div class="wrap pt-16 grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div>
+      <div class="flex items-center gap-3 mb-5"><svg width="40" height="40" aria-hidden="true"><use href="#i-mark"/></svg><span class="wordmark text-[20px]">Bathtub<em>CEOs</em></span></div>
+      <p class="display text-[clamp(3rem,9vw,6rem)] leading-[.85]">The office is<br><span class="text-pop">everywhere.</span></p>
+      <p class="mt-5 text-muted max-w-sm">Streetwear for founders who run businesses from a phone, a fleet of AI agents and wherever they happen to be sitting.</p>
+    </div>
+    <div>
+      <p class="mono text-muted mb-4">Shop</p>
+      <ul class="grid gap-2.5 grotesk">
+        <li><a class="hover:text-pop" href="shop.html">All of Drop 001</a></li>
+        <li><a class="hover:text-pop" href="shop.html#tee">Tees</a></li>
+        <li><a class="hover:text-pop" href="shop.html#hoodie">Hoodies</a></li>
+        <li><a class="hover:text-pop" href="shop.html#robe">Bathrobe</a></li>
+        <li><a class="hover:text-pop" href="shop.html#cap">Caps</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="mono text-muted mb-4">Help</p>
+      <ul class="grid gap-2.5 grotesk">
+        <li><a class="hover:text-pop" href="#" data-policy="size">Size guide</a></li>
+        <li><a class="hover:text-pop" href="#" data-policy="shipping">Shipping policy</a></li>
+        <li><a class="hover:text-pop" href="#" data-policy="returns">Returns</a></li>
+        <li><a class="hover:text-pop" href="#" data-policy="tracking">Order tracking</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="mono text-muted mb-4">Legal</p>
+      <ul class="grid gap-2.5 grotesk">
+        <li><a class="hover:text-pop" href="#" data-policy="privacy">Privacy policy</a></li>
+        <li><a class="hover:text-pop" href="#" data-policy="terms">Terms &amp; conditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap mt-16 pt-6 border-t hairline flex flex-col sm:flex-row gap-3 justify-between mono text-muted">
+    <span>© 2026 BATHTUB CEOs · Preview build — not a live store</span>
+    <span>Products are drafts · Activity is simulated · No payments processed</span>
+  </div>
+</footer>
+
+<!-- ===== Sticky mobile tab bar ===== -->
+<nav class="tabbar lg:hidden" aria-label="Quick navigation">
+  <a href="index.html" data-tab="home"><svg><use href="#i-home"/></svg>Home</a>
+  <a href="shop.html" data-tab="shop"><svg><use href="#i-grid"/></svg>Shop</a>
+  <button role="switch" aria-checked="false" data-ceo-toggle aria-label="CEO Mode"><svg><use href="#i-bolt"/></svg>CEO</button>
+  <button data-drawer-open="wishlist" aria-label="Wishlist"><svg><use href="#i-heart"/></svg>Saved<span class="count-badge" data-wish-count hidden>0</span></button>
+  <button data-drawer-open="bag" aria-label="Shopping bag"><svg><use href="#i-bag"/></svg>Bag<span class="count-badge" data-bag-count hidden>0</span></button>
+</nav>
+
+<!-- ===== Drawers ===== -->
+<div class="scrim" data-scrim hidden></div>
+<aside class="drawer" id="drawer-bag" role="dialog" aria-modal="true" aria-labelledby="bag-title" data-drawer="bag" hidden>
+  <div class="flex items-center justify-between px-5 h-[64px] border-b hairline">
+    <h2 id="bag-title" class="display text-3xl">Your bag</h2>
+    <button class="icon-btn -mr-2" data-drawer-close aria-label="Close bag"><svg width="22" height="22"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="px-5 py-3 border-b hairline"><span class="tag tag-demo"><span class="dot"></span>Preview bag · nothing is charged</span></div>
+  <div class="flex-1 overflow-y-auto px-5" data-bag-items></div>
+  <div class="px-5 pt-4 pb-[calc(20px+env(safe-area-inset-bottom))] border-t hairline grid gap-3">
+    <div class="flex justify-between grotesk text-lg"><span>Subtotal</span><span data-bag-subtotal>$0</span></div>
+    <p class="text-sm text-muted">Shipping, taxes and discount codes are calculated at WooCommerce checkout (Phase Three).</p>
+    <button class="btn btn-lime w-full" aria-disabled="true" data-checkout>Checkout opens after Drop 001 is approved</button>
+  </div>
+</aside>
+<aside class="drawer" id="drawer-wishlist" role="dialog" aria-modal="true" aria-labelledby="wish-title" data-drawer="wishlist" hidden>
+  <div class="flex items-center justify-between px-5 h-[64px] border-b hairline">
+    <h2 id="wish-title" class="display text-3xl">Saved</h2>
+    <button class="icon-btn -mr-2" data-drawer-close aria-label="Close saved items"><svg width="22" height="22"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="flex-1 overflow-y-auto px-5" data-wish-items></div>
+</aside>
+<aside class="drawer" id="drawer-info" role="dialog" aria-modal="true" aria-labelledby="info-title" data-drawer="info" hidden>
+  <div class="flex items-center justify-between px-5 h-[64px] border-b hairline">
+    <h2 id="info-title" class="display text-3xl" data-info-title>Info</h2>
+    <button class="icon-btn -mr-2" data-drawer-close aria-label="Close"><svg width="22" height="22"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="flex-1 overflow-y-auto px-5 py-6 grid content-start gap-4 text-soft" data-info-body></div>
+</aside>
+
+<!-- ===== CEO Mode HUD ===== -->
+<div class="scanlines" aria-hidden="true"></div>
+<section class="ceo-hud" aria-label="CEO Mode status" data-hud>
+  <div class="flex items-center justify-between gap-3">
+    <span class="mono text-pop flex items-center gap-2"><span class="dot"></span>CEO_MODE=ON</span>
+    <div class="flex items-center gap-1">
+      <span class="tag !py-0.5">Simulated</span>
+      <button class="icon-btn !w-9 !h-9" data-hud-min aria-label="Minimise CEO Mode panel" aria-expanded="true"><svg width="18" height="18"><use href="#i-minus"/></svg></button>
+    </div>
+  </div>
+  <div class="hud-body">
+    <p class="grotesk text-lg font-semibold mt-3 min-h-[2.6em] leading-tight" data-hud-msg aria-live="polite">I don't clock in. I log in.</p>
+    <div class="grid-100 mt-3" data-hud-grid aria-hidden="true"></div>
+    <div class="mt-3 grid grid-cols-3 gap-2 mono text-[10px] text-muted">
+      <span>AGENTS<br><b class="text-fg text-sm" data-hud-active>0</b>/100</span>
+      <span>HUMANS<br><b class="text-fg text-sm">1</b></span>
+      <span>CUBICLES<br><b class="text-fg text-sm">0</b></span>
+    </div>
+    <p class="mt-3 text-[11px] text-muted leading-snug">Visualisation only — not real agent activity. Live job status lives in the CEO Command Center.</p>
+  </div>
+</section>
+
+<div class="toast-stack" data-toasts aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/images.js"></script>
+<script src="assets/js/mockups.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
+<script src="assets/js/studio.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="assets/js/logo3d.js"></script>
+
+<script src="assets/js/radar.js" defer></script>
+</body>
+</html>

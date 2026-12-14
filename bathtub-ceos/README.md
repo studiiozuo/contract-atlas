@@ -262,6 +262,46 @@ Its motion:
 - A cobalt bar swipes under "CEOs" and clears.
 - The lockup SVGs are regenerated in the same face.
 
+## Phase 3.7: Bathtub Radar (investor fit + competitor tracking)
+
+`radar.html` (linked from CEO Tools) is a founder dashboard. A real Python scan feeds it, and every source shows its true status. It never contacts anyone.
+
+**What's on the dashboard**
+- **Radar scope.** Investor leads, funding filings and competitors are plotted as blips. Closer to the centre means better fit, more recent, or more overlap. Tap a blip for its details. The sweep is decoration: the data is a snapshot from the last scan.
+- **KPI tiles** and a **"What changed" feed** of competitor price moves, new products, sales and removals between scans.
+- **Investor opportunities.** Leads are ranked by a 0–100 fit estimate with a visible breakdown, and stale or unsourced leads are flagged. A pipeline dropdown (stored on this device only) tracks each lead. Outreach stays a founder decision.
+- **Funding signals.** SEC Form D (private raises) and Form C (crowdfunding) filings from apparel and consumer companies, with amount offered and sold, linked to EDGAR.
+- **Competitor tracking.** Price bands per category (tees, hoodies, caps, robes) with your draft price marked and its percentile. Brand cards show overlap score, SKU count, on-sale share, stock share, 30-day launches, and median price per category against yours.
+- **Scan log.** Each source's real status (Live / No rows yet / Blocked / Needs setup / Error) and the steps to switch it on.
+
+**Pipeline (`scripts/radar/`, Python standard library only)**
+
+| Source | How | Status in this environment |
+|---|---|---|
+| SEC EDGAR Form D & C | Latest-filings Atom feed + each filing's `primary_doc.xml`; keyword/industry filter; company-level facts only (people named in filings are never stored) | **Blocked**: `www.sec.gov` is not on the network allowlist, and SEC requires a declared contact (`RADAR_CONTACT`) |
+| Competitor storefronts | Public Shopify `/products.json` for domains you list; robots.txt respected; 1 request / 2 s | **Needs setup**: no domains listed yet |
+| `inputs/investors.csv` | Manual workflow: organisations you verified, with source link and date | Empty template |
+| `inputs/competitors.csv` | Manual workflow for non-Shopify stores | Empty template |
+
+Commands:
+- `npm run radar` scans and writes `preview/assets/data/radar.json` (a dated product snapshot goes to `scripts/radar/history/`, which is gitignored).
+- `npm run radar:demo` writes `radar.demo.json`: fictional names ending "(demo)" on `.example` domains, scored by the same code.
+- `npm run radar:status` prints each source's status.
+
+When there are no live records, the dashboard opens the demo sample with a banner saying so. Government contracts are deliberately out of scope.
+
+**Scores (estimates, shown with their working)**
+- **Investor fit.** Stage 30; cheque 25 (full marks when their range covers 10–25% of the round); focus 30 (core tags apparel/streetwear/DTC count double); geography 5; warm intro 10. High fit is 80+. Leads checked more than 180 days ago are flagged to re-verify.
+- **Competitor overlap.** Shared categories 50, plus price proximity in those categories 50.
+
+**WordPress.** The core plugin adds **BATHTUB CEOs → Radar**, a read-only screen for administrators (`manage_options`). Load a scan with `wp bathtub radar-import <radar.json>`. It is validated, stored in a non-autoloaded option (not in public uploads), and recorded in the audit log.
+
+**Checked**
+- Parsers tested against SEC Atom, Form D XML and Shopify JSON samples.
+- A hostile CSV row (HTML tag injection and a `javascript:` link) renders as text and never executes.
+- Dashboard tested on desktop and iPhone widths: no errors, no sideways scroll.
+- The PHP admin screen was rendered in a stub harness for both empty and demo scans, and rejects non-radar files.
+
 ## Integration status (checked this session)
 
 | Service | Status | Notes |

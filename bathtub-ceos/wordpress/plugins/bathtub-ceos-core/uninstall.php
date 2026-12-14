@@ -12,7 +12,7 @@ if ( defined( 'BC_CORE_DELETE_DATA' ) && BC_CORE_DELETE_DATA ) {
 	global $wpdb;
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}bc_audit_log" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}bc_preview_links" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-	foreach ( array( 'bc_core_db_version', 'bc_core_settings' ) as $opt ) {
+	foreach ( array( 'bc_core_db_version', 'bc_core_settings', 'bc_radar_data' ) as $opt ) {
 		delete_option( $opt );
 	}
 }

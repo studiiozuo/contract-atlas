@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bathtub Radar — BATHTUB CEOs</title>
+<meta name="claude:search" content="Bathtub Radar: a founder dashboard that scores investor leads for fit, tracks funding filings in apparel, and compares competitor pricing, launches and sales against the Drop 001 catalog. Shows each data source's real status; demo data is labelled.">
+<meta name="description" content="Founder dashboard: investor fit, funding signals and competitor tracking.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2F1EC">
+<link rel="preload" href="assets/fonts/tub-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{if(localStorage.getItem('bc.ceo')==='1')document.documentElement.classList.add('ceo-mode')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
+</head>
+<body data-page="radar">
+<!-- @include header -->
+
+<main id="main" class="radar-page">
+  <section class="relative overflow-hidden" aria-labelledby="radar-title">
+    <div class="wrap pt-10 sm:pt-16 pb-6">
+      <nav class="mono text-muted mb-6" aria-label="Breadcrumb"><a href="index.html" class="hover:text-pop">Home</a> / <a href="tools.html" class="hover:text-pop">CEO Tools</a> / <span aria-current="page">Radar</span></nav>
+      <p class="kicker mb-4">Founder intel · internal tool</p>
+      <h1 id="radar-title" class="display display-lg max-w-4xl" data-kinetic>Bathtub <span class="text-pop accent-ceo">Radar.</span></h1>
+      <p class="mt-5 text-lg text-soft max-w-2xl">Who might fund you, who's raising in your lane, and what competitors charge and launch. Every score is an estimate with its working shown. Every fact links to where it came from.</p>
+      <div class="radar-controls mt-7">
+        <div class="seg" role="group" aria-label="Data shown">
+          <button type="button" data-radar-mode="live" aria-pressed="false">Live scan</button>
+          <button type="button" data-radar-mode="demo" aria-pressed="false">Demo sample</button>
+        </div>
+        <p class="mono text-muted" data-radar-stamp>Loading…</p>
+      </div>
+      <div class="radar-banner" data-radar-banner hidden></div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="pb-14 sm:pb-20" aria-label="Radar dashboard">
+    <div class="wrap grid lg:grid-cols-[1.02fr_1fr] gap-5 lg:gap-6 items-start">
+      <div class="radar-card">
+        <div class="radar-card-head">
+          <p class="mono">Scope</p>
+          <div class="radar-filter" role="group" aria-label="Show on scope">
+            <button type="button" data-radar-layer="all" aria-pressed="true">All</button>
+            <button type="button" data-radar-layer="inv" aria-pressed="false">Investors</button>
+            <button type="button" data-radar-layer="sig" aria-pressed="false">Raises</button>
+            <button type="button" data-radar-layer="comp" aria-pressed="false">Competitors</button>
+          </div>
+        </div>
+        <div class="radar-scope" data-radar-scope>
+          <div class="radar-sweep" aria-hidden="true"></div>
+        </div>
+        <ul class="radar-legend mono" aria-label="Legend">
+          <li><i class="k-inv"></i>Investor lead · closer = better fit</li>
+          <li><i class="k-sig"></i>Funding filing · closer = more recent</li>
+          <li><i class="k-comp"></i>Competitor · closer = more overlap</li>
+        </ul>
+        <div class="radar-detail" data-radar-detail aria-live="polite">
+          <p class="mono">Select a blip to see the details.</p>
+        </div>
+        <p class="radar-foot mono">The sweep is decoration. The data is a snapshot from the scan time above, not a live feed.</p>
+      </div>
+
+      <div class="grid gap-5 lg:gap-6">
+        <div class="radar-kpis" data-radar-kpis></div>
+        <div class="surface radar-panel">
+          <div class="radar-panel-head"><h2 class="display display-sm">What changed</h2><span class="mono text-muted" data-radar-changes-meta></span></div>
+          <ol class="radar-changes" data-radar-changes></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investors -->
+  <section id="investors" class="py-14 sm:py-20 border-t hairline" aria-labelledby="inv-title">
+    <div class="wrap">
+      <div class="radar-sec-head">
+        <div>
+          <p class="kicker mb-3">01 · Investor opportunities</p>
+          <h2 id="inv-title" class="display display-md">Who fits <span class="text-pop">the round.</span></h2>
+          <p class="text-soft mt-3 max-w-2xl" data-radar-target></p>
+        </div>
+        <div class="flex flex-wrap gap-2" data-radar-kinds role="group" aria-label="Filter by type"></div>
+      </div>
+      <p class="radar-rule mono"><strong>The radar never contacts anyone.</strong> Pipeline stages are saved on this device only. Reaching out stays a founder decision.</p>
+      <ol class="radar-list" data-radar-investors></ol>
+    </div>
+  </section>
+
+  <!-- Funding signals -->
+  <section id="signals" class="py-14 sm:py-20 border-t hairline" aria-labelledby="sig-title">
+    <div class="wrap">
+      <p class="kicker mb-3">02 · Funding signals</p>
+      <h2 id="sig-title" class="display display-md">Who's raising <span class="text-pop">in your lane.</span></h2>
+      <p class="text-soft mt-3 max-w-2xl">Apparel and consumer companies that filed SEC Form D (private raise) or Form C (public crowdfunding). This is proof money is moving in the category, a read on competitor war chests, and a crowdfunding route you could take too.</p>
+      <div class="radar-signals mt-8" data-radar-signals></div>
+    </div>
+  </section>
+
+  <!-- Competitors -->
+  <section id="competitors" class="py-14 sm:py-20 border-t hairline" aria-labelledby="comp-title">
+    <div class="wrap">
+      <p class="kicker mb-3">03 · Competitor tracking</p>
+      <h2 id="comp-title" class="display display-md">Where Drop 001 <span class="text-pop">sits.</span></h2>
+      <p class="text-soft mt-3 max-w-2xl">Listed prices from competitors' public stores against your draft prices. Grey dots are competitor products, the shaded band is the middle half of the market, and the blue marker is you.</p>
+      <div class="surface radar-panel mt-8"><div class="radar-bands" data-radar-bands></div></div>
+      <div class="radar-brands mt-6" data-radar-brands></div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section id="sources" class="py-14 sm:py-20 border-t hairline" aria-labelledby="src-title">
+    <div class="wrap grid lg:grid-cols-[1.3fr_1fr] gap-8 lg:gap-12 items-start">
+      <div>
+        <p class="kicker mb-3">Scan log</p>
+        <h2 id="src-title" class="display display-md">Sources, <span class="text-pop">honestly.</span></h2>
+        <p class="text-soft mt-3 max-w-xl">The real status of each source on the last run, with what it takes to switch on the ones that aren't live yet.</p>
+        <ol class="radar-run mt-7" data-radar-run></ol>
+      </div>
+      <div class="surface radar-panel">
+        <h3 class="display display-sm">How the scores work</h3>
+        <div data-radar-method class="mt-4"></div>
+        <p class="mono text-muted mt-5">Run a scan: <code>npm run radar</code> · demo data: <code>npm run radar:demo</code></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @include footer -->
+<script src="assets/js/radar.js" defer></script>
+</body>
+</html>

@@ -13,6 +13,31 @@ defined( 'ABSPATH' ) || exit;
 final class BC_CLI {
 
 	/**
+	 * Import a Bathtub Radar scan (radar.json from `npm run radar`) into the admin Radar screen.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <file>
+	 * : Path to radar.json.
+	 *
+	 * ## EXAMPLES
+	 *     wp bathtub radar-import preview/assets/data/radar.json
+	 *
+	 * @subcommand radar-import
+	 */
+	public function radar_import( array $args ): void {
+		$file = $args[0] ?? '';
+		if ( ! is_readable( $file ) ) {
+			WP_CLI::error( "Can't read {$file}" );
+		}
+		$r = BC_Radar::import( (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( is_wp_error( $r ) ) {
+			WP_CLI::error( $r->get_error_message() );
+		}
+		WP_CLI::success( $r . '. View it under BATHTUB CEOs → Radar.' );
+	}
+
+	/**
 	 * Create the storefront pages, set the homepage and pretty permalinks.
 	 *
 	 * ## EXAMPLES
