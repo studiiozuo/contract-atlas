@@ -116,7 +116,7 @@ function unchecked(s: string, re: RegExp): boolean {
 }
 
 /** Standard FAR text that appears in almost every solicitation and says nothing specific to this one. */
-const BOILERPLATE = /debrief|source[- ]selection|paragraph identifier|full text of th(ose|ese) provisions|representations? and certifications?.{0,40}(paragraph|provision)|52\.212-5|incorporated by reference|clauses? (are|is) incorporated|office specified in this solicitation|\bmeans\b/i;
+const BOILERPLATE = /debrief|source[- ]selection|paragraph identifier|full text of th(ose|ese) provisions|representations? and certifications?.{0,40}(paragraph|provision)|52\.212-5|incorporated by reference|clauses? (are|is) incorporated|office specified in this solicitation|notice of award|binding contract|\bmeans\b/i;
 
 const CLAUSES: { re: RegExp; label: string; step: string; text: string; tone?: "warn" }[] = [
   { re: /52\.219-6\b/, label: "52.219-6", step: "eligibility", text: "Mentions 52.219-6 (Total Small Business Set-Aside). If it applies, only small businesses may quote.", tone: "warn" },
@@ -266,7 +266,7 @@ export function buildGuide(docs: GuideDoc[], notice: NoticeFacts): SolicitationG
     const items: GuideItem[] = [];
     if (notice.deadline) items.push({ text: `Due (SAM.gov listing): ${localDeadline(notice.deadline)}.`, tone: "info" });
     for (const h of find(readable, (s) => /(due|no later than|NLT|closing|receipt of (quotes|offers))/i.test(s) && DATE.test(s) && !/question|inquir/i.test(s) && !BOILERPLATE.test(s), 2)) items.push({ text: "Due date in the document:", cite: cite(h, /due|no later than|NLT|closing/i) });
-    const how = find(readable, (s) => /(submit|send|e-?mail|deliver|upload|accept)/i.test(s) && /(quot|offer|proposal|response|bid)/i.test(s) && /(e-?mail|@|portal|fax|mail|hand|carrier|upload|PIEE|Unison|DIBBS|eBuy)/i.test(s) && !/shall (list|include)|\(\d+\)/i.test(s) && !BOILERPLATE.test(s), 4);
+    const how = find(readable, (s) => /(submit|send|e-?mail|deliver|upload|accept)/i.test(s) && /(quot|offer|proposal|response|bid)/i.test(s) && /(e-?mail|@|portal|fax|mail|hand|carrier|upload|PIEE|Unison|DIBBS|eBuy)/i.test(s) && !/shall (list|include)|\(\d+\)|question|inquir|prompt payment/i.test(s) && !BOILERPLATE.test(s), 4);
     for (const h of how) items.push({ text: "How to send it:", cite: cite(h) });
     for (const [re, name] of PORTALS) {
       const h = find(readable, (s) => re.test(s), 1)[0];
