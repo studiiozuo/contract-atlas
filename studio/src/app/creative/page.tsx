@@ -28,7 +28,7 @@ export default async function CreativePage({ searchParams }: { searchParams: SP 
           {rows.map((k) => {
             const c = byId.get(k.companyId);
             return (
-              <Card key={k.id} title={<span>{k.title} <DemoTag demo={k.demo} /></span>} action={<Prov p={k.demo ? "demo" : k.generatedBy === "ai" ? "ai_interpretation" : "estimate"} />}>
+              <Card key={k.id} title={<span>{k.title} <DemoTag demo={k.demo} /></span>} action={k.demo ? undefined : <Prov p={k.generatedBy === "ai" ? "ai_interpretation" : "estimate"} />}>
                 <div className="space-y-2 text-[13px]">
                   <div className="text-[12px] text-muted">{c ? <Link href={`/companies/${c.id}`} className="text-blue-600 hover:underline">{c.name}</Link> : "—"} · {k.generatedBy === "template" ? "template" : k.generatedBy} · {fmtDate(k.createdAt)}</div>
                   <p className="leading-relaxed">{k.storyline}</p>
