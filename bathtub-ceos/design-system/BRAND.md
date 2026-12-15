@@ -44,7 +44,8 @@ Don't add cool greys.
 
 | Role | Face | Size | Notes |
 |---|---|---|---|
-| Display | Tub Display 700 | `--step-5` to `--step-8`; display-xl is capped at 108px | Tracking tightens as the size grows. One accent word in cobalt at most. |
+| Display | **Orbitron** 700/900 | `--step-5` to `--step-8`; display-xl is capped at 108px | Futuristic, already wide: tracking stays near zero. Also used for big numerals. One accent word in cobalt at most. |
+| Kicker | **Michroma** 400 | 12px caps, +0.08em | Section eyebrows only (a few words) |
 | Lede | Tub Sans 400 | `--step-1`: 20px on phone, 23px on desktop | Line height 1.45 |
 | Body | Tub Sans 400 | `--step-0`: 17px on phone, 18.5px on desktop | Line height 1.6 |
 | UI | Tub Sans 600 | 15 to 16px | Buttons, tabs, nav |
@@ -55,6 +56,8 @@ Don't add cool greys.
 The scale is fluid and modular: 17px × 1.2 at 360px, rising to 18.5px × 1.25 at 1440px. The smaller ratio than v1 (1.333) keeps headlines big without letting them shout.
 
 **Floors.** Badges never go below 12px, and all other UI text never goes below 13px. The only exceptions are SVG mockup and illustration labels.
+
+**Font sources.** Orbitron and Michroma come from 1001fonts.com under the SIL OFL 1.1. Both have Reserved Font Names, so they are served unmodified (WOFF2 wrap only, no subsetting) under their own names. Sources and licences are in `design-system/fonts-src/`.
 
 ## Components
 
@@ -70,5 +73,6 @@ The scale is fluid and modular: 17px × 1.2 at 360px, rising to 18.5px × 1.25 a
 
 - Do let the accent mean "you can act here" or "this is the point".
 - Don't add a new colour for a new feature. Use cobalt or a neutral.
-- Don't set sentences in mono caps.
+- Don't set sentences in mono caps or in the display face.
+- Don't set body copy in Orbitron or Michroma: they are for headlines and short labels.
 - Don't use orange as decoration.

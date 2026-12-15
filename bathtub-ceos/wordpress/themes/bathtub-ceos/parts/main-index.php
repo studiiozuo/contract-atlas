@@ -85,8 +85,8 @@ defined( 'ABSPATH' ) || exit;
 
         <ul class="eps-stats" aria-label="Season facts">
           <li class="st st-a"><b data-count="11">11</b><span>episodes</span></li>
-          <li class="st st-b"><b data-count="1">1</b><span>Season pass<br>unlocks all</span></li>
-          <li class="st st-c"><b data-count="240">240</b><span>episode merch sales or a donation goal unlocks one</span></li>
+          <li class="st st-b"><b data-count="1">1</b><span><em>Season pass</em><br>unlocks all</span></li>
+          <li class="st st-c"><b data-count="240">240</b><span><em>episode merch sales</em> or a donation goal unlocks one</span></li>
         </ul>
 
         <div class="eps-roll">

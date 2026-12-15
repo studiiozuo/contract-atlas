@@ -8,6 +8,13 @@ re-cut for this site with fontTools:
   Tub Sans     ← Geist (variable)          UI and body copy
   Tub Mono     ← Geist Mono (variable)     data, labels, status chips, the ticker
 
+Brand v2 "future" faces, from 1001fonts.com (SIL OFL 1.1, with Reserved Font
+Names). They carry Reserved Font Names, so they are NOT subset or modified:
+only re-wrapped as WOFF2 (format change only) and served under their own names.
+
+  Orbitron 700/900  ← design-system/fonts-src/orbitron-*.ttf   headlines, numerals
+  Michroma 400      ← design-system/fonts-src/michroma.ttf     short wide labels
+
 What this script does
   1. Subsets each font to the characters the site actually needs (Latin-1 +
      typographic punctuation + every character found in the page/JS sources).
@@ -42,6 +49,14 @@ LICENSES = {
     "Geist": NM / "@fontsource-variable/geist/LICENSE",
     "Geist-Mono": NM / "@fontsource-variable/geist-mono/LICENSE",
 }
+SRC = ROOT / "design-system/fonts-src"
+STATIC = [
+    # css family,  file stem,         source,                       weight
+    ("Orbitron",   "orbitron-700",    SRC / "orbitron-bold.ttf",    700),
+    ("Orbitron",   "orbitron-900",    SRC / "orbitron-black.ttf",   900),
+    ("Michroma",   "michroma-400",    SRC / "michroma.ttf",         400),
+]
+STATIC_LICENSES = {"Orbitron": SRC / "OFL-orbitron.txt", "Michroma": SRC / "OFL-michroma.txt"}
 FEATURES = ["kern", "liga", "calt", "clig", "case", "tnum", "lnum", "pnum", "ss01", "ss02", "zero", "frac", "sups", "mark", "mkmk", "ccmp", "locl"]
 
 # --- Character set -------------------------------------------------------
@@ -101,7 +116,7 @@ def clamp(step):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob("tub-*.woff2"):  # artwork fonts (Anton, JetBrains Mono, Space Grotesk) are left alone
+    for old in [*OUT.glob("tub-*.woff2"), *OUT.glob("orbitron-*.woff2"), *OUT.glob("michroma-*.woff2")]:  # artwork fonts (Anton, JetBrains Mono, Space Grotesk) are left alone
         old.unlink()
     chars = BASE | site_chars()
     faces = []
@@ -115,11 +130,19 @@ def main():
         faces.append(f'@font-face {{ font-family: "{fam}"; src: url("fonts/{stem}.woff2") format("woff2"); '
                      f"font-weight: {rng}; font-style: {style}; font-display: swap; }}")
         print(f"  {stem:18} {src.stat().st_size:>8,} B → {dest.stat().st_size:>7,} B   {n} glyphs mapped, {miss} not in font")
+    for fam, stem, src, w in STATIC:
+        font = TTFont(src)
+        font.flavor = "woff2"       # format change only: no subsetting, names untouched (OFL Reserved Font Name)
+        dest = OUT / f"{stem}.woff2"
+        font.save(dest)
+        faces.append(f'@font-face {{ font-family: "{fam}"; src: url("fonts/{stem}.woff2") format("woff2"); '
+                     f"font-weight: {w}; font-style: normal; font-display: swap; }}")
+        print(f"  {stem:18} {src.stat().st_size:>8,} B → {dest.stat().st_size:>7,} B   unmodified (WOFF2 wrap)")
     lic = OUT / "LICENSES.txt"
     lic.write_text("Fonts in this folder are subset/axis-clamped builds made by scripts/build-type.py.\n"
                    "Tub Display = Unbounded · Tub Sans = Geist · Tub Mono = Geist Mono\n"
                    "All are licensed under the SIL Open Font License 1.1; full texts follow.\n\n" +
-                   "\n\n".join(f"===== {k} =====\n{v.read_text()}" for k, v in LICENSES.items()))
+                   "\n\n".join(f"===== {k} =====\n{v.read_text()}" for k, v in {**LICENSES, **STATIC_LICENSES}.items()))
 
     steps = "\n".join(f"  --step-{s if s >= 0 else 'n' + str(-s)}: {clamp(s)};" for s in range(-2, 9))
     CSS.write_text(f"""/* ==========================================================================
@@ -130,10 +153,10 @@ def main():
 
 :root {{
 {steps}
-  /* Size-specific tracking for Tub Display (wide face: tighten as it grows) */
-  --track-display-s: -0.01em;
-  --track-display-m: -0.03em;
-  --track-display-l: -0.045em;
+  /* Size-specific tracking for the display face (Orbitron is already wide: keep it near zero) */
+  --track-display-s: 0.01em;
+  --track-display-m: 0em;
+  --track-display-l: -0.01em;
 }}
 """)
     print(f"wrote {CSS.relative_to(ROOT)} and {lic.relative_to(ROOT)}")

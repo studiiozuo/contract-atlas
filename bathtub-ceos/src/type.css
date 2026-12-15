@@ -6,6 +6,9 @@
 @font-face { font-family: "Tub Sans"; src: url("fonts/tub-sans.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Tub Brand"; src: url("fonts/tub-brand.woff2") format("woff2"); font-weight: 800 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Tub Mono"; src: url("fonts/tub-mono.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Orbitron"; src: url("fonts/orbitron-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Orbitron"; src: url("fonts/orbitron-900.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Michroma"; src: url("fonts/michroma-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
   --step-n2: clamp(0.7378rem, 0.7371rem + 0.0032vw, 0.7400rem);
@@ -19,8 +22,8 @@
   --step-6: clamp(3.1726rem, 2.7599rem + 1.8343vw, 4.4107rem);
   --step-7: clamp(3.8071rem, 3.2384rem + 2.5279vw, 5.5134rem);
   --step-8: clamp(4.5686rem, 3.7941rem + 3.4418vw, 6.8918rem);
-  /* Size-specific tracking for Tub Display (wide face: tighten as it grows) */
-  --track-display-s: -0.01em;
-  --track-display-m: -0.03em;
-  --track-display-l: -0.045em;
+  /* Size-specific tracking for the display face (Orbitron is already wide: keep it near zero) */
+  --track-display-s: 0.01em;
+  --track-display-m: 0em;
+  --track-display-l: -0.01em;
 }
