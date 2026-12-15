@@ -321,7 +321,7 @@ Each locked episode card shows a **merch gauge** under the episode name (units s
 - **Unlocks stay:** a goal reached is written to the audit log (`episodes.fan_unlocked`). A later refund doesn't take the episode away; only you can re-lock it, which is audited too.
 - **Copy:** the site says each episode "unlocks per 240 episode merch sales or donation reached". "See merch" is a hovering tag; "Chip in" is a button with its own gauge.
 - **Chip-in products** are created as drafts with no price ("Create draft"). They are virtual, so they don't need a supplier, but they go on sale only once you price and publish them and switch on ordering and payments. They are payments to the business, not tax-deductible donations, and the storefront says so.
-- **Merch** stays unsellable until its supplier is validated, so the merch tank stays at the real count (0) until then.
+- **Merch** stays unsellable until its supplier is validated, so the merch gauge stays at the real count (0) until then.
 - **The static preview** shows real zeros. Its "Demo the fill" button fills the gauges with made-up numbers, labelled "Demo · not real numbers", and is hidden on WordPress.
 - **The Season pass:** "Create the Season 1 pass as a draft" makes a virtual WooCommerce product with no price. It goes on sale only after you set a price, approve and publish it, and switch on ordering and payments.
 - **Who can watch:** a viewer can watch an episode only if it is marked free, if they are an administrator, or if their account bought the pass. The check runs on every request, so a removed purchase locks again.
