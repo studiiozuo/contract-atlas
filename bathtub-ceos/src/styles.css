@@ -303,8 +303,9 @@
   @keyframes eps-rise { from { transform: translate(0, 0); } 50% { transform: translate(18px, -55vh); } to { transform: translate(-10px, -110vh); opacity: 0; } }
 
   .eps-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
-  .eps-copy, .eps-stage, .eps-list-wrap { min-width: 0; }
-  @media (min-width: 1024px) { .eps-grid { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "copy stage" "list stage"; column-gap: 64px; row-gap: 32px; } .eps-copy { grid-area: copy; align-self: end; } .eps-stage { grid-area: stage; } .eps-list-wrap { grid-area: list; align-self: start; } }
+  .eps-head, .eps-copy, .eps-stage, .eps-list-wrap { min-width: 0; }
+  /* Reading order everywhere: headline, phone, then the rest. On wide screens the phone sits beside the text. */
+  @media (min-width: 1024px) { .eps-grid { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head stage" "copy stage" "list stage"; column-gap: 64px; row-gap: 24px; } .eps-head { grid-area: head; align-self: end; } .eps-copy { grid-area: copy; } .eps-stage { grid-area: stage; align-self: start; } .eps-list-wrap { grid-area: list; align-self: start; } }
   .eps-title { font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: .95; }
   .eps-live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ep); margin-right: .55rem; vertical-align: middle; transition: background-color .8s; animation: eps-ping 2s infinite; }
   @keyframes eps-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ep) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
