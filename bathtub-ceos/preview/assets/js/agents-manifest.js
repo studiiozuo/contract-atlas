@@ -2,9 +2,9 @@
 window.BC_AGENT_MANIFEST = {
  "schema": 1,
  "built": {
-  "at": "2026-12-15T09:45:02+00:00",
+  "at": "2026-12-15T09:54:08+00:00",
   "by": "local build",
-  "commit": "be83e09",
+  "commit": "b90db39",
   "branch": "claude/nifty-allen-7oxacz",
   "run": null
  },
@@ -66,9 +66,9 @@ window.BC_AGENT_MANIFEST = {
    ],
    "lines": 576,
    "code": {
-    "sha": "be83e09",
-    "at": "2026-12-15T09:21:43+00:00",
-    "commits": 13
+    "sha": "8a6379f",
+    "at": "2026-12-15T09:45:03+00:00",
+    "commits": 14
    },
    "avatar": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" class=\"av\"><defs><linearGradient id=\"av554ba0\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FF926F\"/><stop offset=\"1\" stop-color=\"#FF5722\"/><\/linearGradient><\/defs><line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"14\" stroke=\"#A63916\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle class=\"av-bubble\" cx=\"32\" cy=\"6\" r=\"4\" fill=\"#fff\" stroke=\"#A63916\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"14\" width=\"44\" height=\"38\" rx=\"15\" fill=\"url(#av554ba0)\"/><rect x=\"10\" y=\"14\" width=\"44\" height=\"38\" rx=\"15\" fill=\"none\" stroke=\"#A63916\" stroke-opacity=\".35\" stroke-width=\"1.5\"/><rect x=\"7\" y=\"28\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#A63916\"/><rect x=\"53\" y=\"28\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#A63916\"/><rect x=\"16\" y=\"24\" width=\"32\" height=\"18\" rx=\"9\" fill=\"#A63916\"/><g class=\"av-eyes\"><circle cx=\"25\" cy=\"33\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"39\" cy=\"33\" r=\"3.6\" fill=\"#fff\"/><\/g><circle cx=\"51\" cy=\"51\" r=\"9\" fill=\"#A63916\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M51 46.5a2 2 0 1 1 2 2v1.5l5 3.5h-14l5-3.5\" stroke=\"#fff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>"
   },
@@ -160,9 +160,9 @@ window.BC_AGENT_MANIFEST = {
    ],
    "lines": 48,
    "code": {
-    "sha": "b2d0d15",
-    "at": "2026-12-14T04:01:36+00:00",
-    "commits": 2
+    "sha": "8a6379f",
+    "at": "2026-12-15T09:45:03+00:00",
+    "commits": 3
    },
    "avatar": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" class=\"av\"><defs><linearGradient id=\"avf38de2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F0C259\"/><stop offset=\"1\" stop-color=\"#E8A100\"/><\/linearGradient><\/defs><line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"14\" stroke=\"#976900\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle class=\"av-bubble\" cx=\"32\" cy=\"6\" r=\"4\" fill=\"#fff\" stroke=\"#976900\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"14\" width=\"44\" height=\"38\" rx=\"15\" fill=\"url(#avf38de2)\"/><rect x=\"10\" y=\"14\" width=\"44\" height=\"38\" rx=\"15\" fill=\"none\" stroke=\"#976900\" stroke-opacity=\".35\" stroke-width=\"1.5\"/><rect x=\"7\" y=\"28\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#976900\"/><rect x=\"53\" y=\"28\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#976900\"/><rect x=\"16\" y=\"24\" width=\"32\" height=\"18\" rx=\"9\" fill=\"#976900\"/><g class=\"av-eyes\"><rect x=\"20\" y=\"30\" width=\"9\" height=\"6\" rx=\"3\" fill=\"#fff\"/><rect x=\"35\" y=\"30\" width=\"9\" height=\"6\" rx=\"3\" fill=\"#fff\"/><\/g><circle cx=\"51\" cy=\"51\" r=\"9\" fill=\"#976900\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M46 46h6l5 5-5 5-6-6z\" stroke=\"#fff\" stroke-width=\"1.8\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"49\" cy=\"49\" r=\"1.2\" fill=\"#fff\"/><\/svg>",
    "status": {
