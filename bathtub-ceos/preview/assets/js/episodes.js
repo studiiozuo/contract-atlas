@@ -16,32 +16,40 @@
   const WP = window.BC_WP;
   const A = (p) => (WP && WP.assets && p.startsWith("assets/") ? WP.assets + p.slice(7) : p);
   const POSTERS = ["office-bathtub", "office-car", "office-beach", "office-coffee", "office-bedroom", "office-hotel", "office-airport", "office-rooftop", "look-01", "look-02", "look-03"].map((n) => A(`assets/img/${n}.webp`));
-  const HUES = ["#2E5BFF", "#FF5A1F", "#12A150", "#7C4DFF", "#E8A100", "#0FA3B1", "#FF5FA8", "#2E5BFF", "#FF5A1F", "#12A150", "#7C4DFF"];
+  // The site palette only: cobalt, signal orange, bath-water aqua, volt. Second value = readable ink on it.
+  const PALETTE = [["#2E5BFF", "#FFFFFF"], ["#FF5A1F", "#FFFFFF"], ["#4FD8E8", "#0C0D10"], ["#D4FF3A", "#0C0D10"]];
 
   const CLIP = {
     key: "clip", label: "Free clip", title: "Night shift", minutes: 0, ready: true, locked: false, free: true,
     summary: "A clip from the Drop 001 campaign shoot. Not an episode. Free to watch.",
-    src: A("assets/video/campaign-night.mp4"), poster: A("assets/video/campaign-night.webp"), color: "#2E5BFF",
+    src: A("assets/video/campaign-night.mp4"), poster: A("assets/video/campaign-night.webp"), color: PALETTE[0][0], ink: PALETTE[0][1],
   };
 
   const video = $("[data-eps-video]"), poster = $("[data-eps-poster]"), lock = $("[data-eps-lock]");
-  const phone = $("[data-eps-phone]"), screen = $("[data-eps-screen]");
+  const phone = $("[data-eps-phone]"), screen = $("[data-eps-screen]"), island = $("[data-eps-island]");
   const playBtn = $("[data-eps-play]"), big = $("[data-eps-big]"), seek = $("[data-eps-seek]"), muteBtn = $("[data-eps-mute]");
   const list = $("[data-eps-list]");
   let items = [CLIP], season = null, idx = 0, wantPlay = false, userPaused = false, resume = false;
 
   const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  const words = (el, text) => {
+    el.setAttribute("aria-label", text);
+    el.innerHTML = text.split(" ").map((w, i) => `<span class="eps-w" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
+  };
+  const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
   /* ---------------- data ---------------- */
   function fromSeason(d) {
     season = d;
-    items = [CLIP, ...d.episodes.map((e, i) => ({
-      key: e.n, n: e.n, label: `Episode ${e.n}`,
-      title: e.title || `Episode ${e.n}`, titled: !!e.title,
-      summary: e.summary || "Title and summary to come.",
-      minutes: e.minutes || 0, ready: !!e.ready, locked: !!e.locked, free: !!e.free,
-      poster: e.poster || POSTERS[i % POSTERS.length], color: HUES[i % HUES.length],
-    }))];
+    items = [CLIP, ...d.episodes.map((e, i) => {
+      const [color, ink] = PALETTE[(i + 1) % PALETTE.length];
+      return {
+        key: e.n, n: e.n, label: `Episode ${e.n}`, title: e.title || `Episode ${e.n}`,
+        summary: e.summary || "Title and summary to come.",
+        minutes: e.minutes || 0, ready: !!e.ready, locked: !!e.locked, free: !!e.free,
+        poster: e.poster || POSTERS[i % POSTERS.length], color, ink,
+      };
+    })];
   }
   // Static preview: the season exists, nothing is uploaded or on sale, everything is locked.
   const PREVIEW = {
@@ -49,7 +57,6 @@
     pass: { on_sale: false, price: "", url: "" },
     episodes: Array.from({ length: 11 }, (_, i) => ({ n: i + 1, title: "", summary: "", minutes: 0, poster: "", ready: false, free: false, locked: true })),
   };
-
   async function load() {
     if (WP && WP.episodes && WP.episodes.api) {
       try {
@@ -69,37 +76,73 @@
       el.innerHTML = `<a class="btn btn-lime eps-unlock" href="${esc(p.url)}">Unlock Season 1 · ${esc(p.price)} <svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <p class="eps-pass-note">One payment unlocks all ${season.total} episodes on this site.${season.loggedIn ? "" : ` Already have the pass? <a href="${esc(season.login)}">Log in</a>.`}</p>`;
     } else {
-      el.innerHTML = `<button type="button" class="btn btn-light eps-unlock" disabled aria-disabled="true">Season pass · not on sale yet</button>
+      el.innerHTML = `<button type="button" class="btn btn-ghost eps-unlock" disabled aria-disabled="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor"/></svg> Season pass · not on sale yet</button>
         <p class="eps-pass-note">${season.preview ? "Preview: payments aren't switched on, so every episode stays locked here. Only the free campaign clip plays." : "Payments aren't switched on yet. Episodes unlock here as soon as the Season pass goes on sale."}</p>`;
     }
     const open = items.filter((x) => x.key !== "clip" && !x.locked).length;
     $("[data-eps-count]").textContent = `Season ${season.season} · ${season.total} episodes · ${open ? `${open} unlocked` : "all locked"}`;
   }
 
-  /* ---------------- episode list ---------------- */
+  /* ---------------- episode rail ---------------- */
   const stateOf = (it) => it.key === "clip" ? "Free" : it.locked ? "Locked" : !it.ready ? "Coming soon" : it.free ? "Free" : "Unlocked";
+  const LOCK_SVG = `<svg viewBox="0 0 24 24" width="13" height="13"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor"/></svg>`;
   function renderList() {
     list.innerHTML = items.map((it, i) => `
-      <li><button type="button" class="eps-card" data-eps-i="${i}" style="--c:${it.color}" aria-label="${esc(it.label)}: ${esc(it.title)} (${stateOf(it)})">
-        <span class="eps-card-art"><img src="${esc(it.poster)}" alt="" loading="lazy" draggable="false"><b class="eps-card-n">${it.key === "clip" ? "▶" : String(it.n).padStart(2, "0")}</b>
-          ${it.locked ? `<span class="eps-card-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor"/></svg></span>` : ""}
-          <span class="eps-card-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+      <li style="--d:${i * 45}ms"><button type="button" class="eps-card" data-eps-i="${i}" style="--c:${it.color};--ci:${it.ink}" aria-label="${esc(it.label)}: ${esc(it.title)} (${stateOf(it)})">
+        <span class="eps-card-art"><img src="${esc(it.poster)}" alt="" loading="lazy" draggable="false">
+          <b class="eps-card-n">${it.key === "clip" ? "▶" : String(it.n).padStart(2, "0")}</b>
+          ${it.locked ? `<span class="eps-card-lock" aria-hidden="true">${LOCK_SVG}</span>` : ""}
+          <span class="eps-card-now mono" aria-hidden="true"><span class="eps-card-eq"><i></i><i></i><i></i></span>Now playing</span></span>
         <span class="eps-card-t"><span class="mono">${esc(it.label)}${it.minutes ? ` · ${it.minutes} min` : ""}</span><b>${esc(it.title)}</b><span class="eps-card-s mono">${stateOf(it)}</span></span>
       </button></li>`).join("");
+    replay(list, "is-in");
     markActive();
   }
   function markActive() {
     $$("[data-eps-i]").forEach((b) => { const on = +b.dataset.epsI === idx; b.classList.toggle("is-on", on); b.setAttribute("aria-current", on ? "true" : "false"); });
     const on = $(`[data-eps-i="${idx}"]`);
-    if (on) list.scrollTo({ left: on.offsetLeft - list.clientWidth / 2 + on.offsetWidth / 2, behavior: reduced ? "auto" : "smooth" });
+    if (on) list.scrollTo({ left: on.parentElement.offsetLeft - list.clientWidth / 2 + on.offsetWidth / 2, behavior: reduced ? "auto" : "smooth" });
   }
-  list.addEventListener("click", (e) => { const b = e.target.closest("[data-eps-i]"); if (b) select(+b.dataset.epsI, { play: true }); });
+  // Drag the rail with a mouse (touch scrolls natively). A drag never counts as a click.
+  let dragX = null, dragL = 0, dragged = false;
+  list.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button) return; dragX = e.clientX; dragL = list.scrollLeft; dragged = false; });
+  addEventListener("pointermove", (e) => {
+    if (dragX == null) return;
+    const dx = e.clientX - dragX;
+    if (!dragged && Math.abs(dx) > 6) { dragged = true; list.classList.add("is-drag"); }
+    if (dragged) list.scrollLeft = dragL - dx;
+  });
+  addEventListener("pointerup", () => { if (dragX == null) return; dragX = null; list.classList.remove("is-drag"); setTimeout(() => { dragged = false; }, 0); });
+  list.addEventListener("click", (e) => { if (dragged) return; const b = e.target.closest("[data-eps-i]"); if (b) { wantPlay = true; select(+b.dataset.epsI, { play: true }); } });
   $$("[data-eps-scroll]").forEach((b) => b.addEventListener("click", () => list.scrollBy({ left: +b.dataset.epsScroll * list.clientWidth * 0.8, behavior: reduced ? "auto" : "smooth" })));
+  // Soft edge fades only on the sides that have more to scroll.
+  const edges = () => { list.classList.toggle("fade-l", list.scrollLeft > 8); list.classList.toggle("fade-r", list.scrollLeft < list.scrollWidth - list.clientWidth - 8); };
+  list.addEventListener("scroll", edges, { passive: true }); addEventListener("resize", edges);
+
+  /* ---------------- ambient glow behind the phone ---------------- */
+  const ambi = [$("[data-eps-ambi-a]"), $("[data-eps-ambi-b]")]; let ambiOn = 0;
+  function ambient(src) {
+    if (ambi[ambiOn].getAttribute("src") === src) return;
+    const next = ambi[1 - ambiOn];
+    next.onload = () => { next.classList.add("is-on"); ambi[ambiOn].classList.remove("is-on"); ambiOn = 1 - ambiOn; };
+    next.src = src;
+  }
+
+  /* ---------------- Dynamic Island ---------------- */
+  let islandT;
+  function islandSet(it, flash) {
+    $("[data-eps-isl-img]").src = it.poster;
+    $("[data-eps-isl-txt]").textContent = it.key === "clip" ? "Free clip" : `E${String(it.n).padStart(2, "0")} · ${stateOf(it)}`;
+    if (!flash) return;
+    island.classList.add("is-flash");
+    clearTimeout(islandT); islandT = setTimeout(() => island.classList.remove("is-flash"), 1900);
+  }
 
   /* ---------------- player ---------------- */
   function setPlaying(on) {
     root.classList.toggle("is-playing", on);
     [playBtn, big].forEach((b) => b.setAttribute("aria-label", on ? "Pause" : "Play"));
+    wake();
   }
   function setLock(it) {
     const locked = it.locked || !it.ready;
@@ -111,7 +154,6 @@
       ? (season.pass.on_sale ? `Unlock Season 1 to watch ${it.label.toLowerCase()}.` : "Unlocks with the Season pass, which isn't on sale yet.")
       : "This episode hasn't been uploaded yet.";
   }
-
   async function sourceFor(it) {
     if (it.src) return it.src;
     if (!WP || !WP.episodes || it.locked || !it.ready) return "";
@@ -128,30 +170,30 @@
     const d = dir || (i > idx ? 1 : i < idx ? -1 : 0);
     idx = i; const it = items[i], token = ++swapToken;
     video.pause(); setPlaying(false);
-    root.style.setProperty("--ep", it.color);
+    root.style.setProperty("--ep", it.color); root.style.setProperty("--ep-ink", it.ink);
     $("[data-eps-ep]").textContent = it.key === "clip" ? "S1 · Free clip" : `S1 · E${String(it.n).padStart(2, "0")}${it.minutes ? ` · ${it.minutes} min` : ""}`;
-    $("[data-eps-name]").textContent = it.title;
+    words($("[data-eps-name]"), it.title);
     $("[data-eps-sum]").textContent = it.summary;
     $("[data-eps-badge]").textContent = stateOf(it);
-    poster.src = it.poster; poster.alt = "";
-    seek.value = 0; seek.style.setProperty("--p", "0%");
+    poster.src = it.poster;
+    ambient(it.poster);
+    islandSet(it, !!d);
+    seek.value = 0; root.style.setProperty("--p", "0%");
     $("[data-eps-cur]").textContent = "0:00";
     $("[data-eps-dur]").textContent = it.minutes ? fmt(it.minutes * 60) : "0:00";
     setLock(it);
     markActive();
-    if (!reduced && d) { screen.style.setProperty("--dir", d); screen.classList.remove("is-swap"); void screen.offsetWidth; screen.classList.add("is-swap"); }
+    if (!reduced) { screen.style.setProperty("--dir", d || 1); replay(screen, "is-swap"); }
     root.classList.remove("has-video");
     video.removeAttribute("src"); video.load();
     if (it.locked || !it.ready) { if (play) nudge(); return; }
     const src = await sourceFor(it);
-    if (token !== swapToken || !src) { if (!src) setLock({ ...it, ready: false }); return; }
+    if (token !== swapToken) return;
+    if (!src) { setLock({ ...it, ready: false }); return; }
     video.src = src; video.poster = it.poster;
     if (play || wantPlay) start();
   }
-  function start() {
-    const p = video.play();
-    if (p && p.catch) p.catch(() => { /* autoplay refused: wait for a tap */ });
-  }
+  function start() { const p = video.play(); if (p && p.catch) p.catch(() => { /* autoplay refused: wait for a tap */ }); }
   function toggle() {
     const it = items[idx];
     if (it.locked || !it.ready) return nudge();
@@ -159,30 +201,44 @@
     if (video.paused) { userPaused = false; start(); } else { userPaused = true; video.pause(); }
   }
   function nudge() {
-    lock.classList.remove("is-nudge"); void lock.offsetWidth; lock.classList.add("is-nudge");
-    $("[data-eps-pass] .eps-unlock")?.classList.add("is-glow");
-    setTimeout(() => $("[data-eps-pass] .eps-unlock")?.classList.remove("is-glow"), 1400);
+    replay(lock, "is-nudge");
+    const u = $("[data-eps-pass] .eps-unlock");
+    if (u) replay(u, "is-glow");
   }
+
+  // Once you're watching (you pressed play or picked an episode), the controls step aside after a few
+  // seconds; any touch, move or key brings them back. The muted preview keeps them in view.
+  let idleT;
+  function wake() {
+    root.classList.remove("is-idle"); clearTimeout(idleT);
+    if (wantPlay && root.classList.contains("is-playing")) idleT = setTimeout(() => root.classList.add("is-idle"), 3200);
+  }
+  ["pointermove", "pointerdown", "focusin", "keydown"].forEach((t) => phone.addEventListener(t, wake, { passive: true }));
 
   video.addEventListener("play", () => { setPlaying(true); root.classList.add("has-video"); });
   video.addEventListener("pause", () => setPlaying(false));
   video.addEventListener("loadedmetadata", () => { $("[data-eps-dur]").textContent = fmt(video.duration); });
+  let seeking = false;
   video.addEventListener("timeupdate", () => {
-    if (!video.duration) return;
+    if (!video.duration || seeking) return;
     const p = video.currentTime / video.duration;
-    if (!seeking) seek.value = Math.round(p * 1000);
-    seek.style.setProperty("--p", `${p * 100}%`);
+    seek.value = Math.round(p * 1000);
+    root.style.setProperty("--p", `${(p * 100).toFixed(2)}%`);
     $("[data-eps-cur]").textContent = fmt(video.currentTime);
   });
   video.addEventListener("ended", () => { if (items[idx].key === "clip") { video.currentTime = 0; start(); } else select(idx + 1, { play: true }); });
-  let seeking = false;
-  seek.addEventListener("input", () => { seeking = true; seek.style.setProperty("--p", `${seek.value / 10}%`); if (video.duration) $("[data-eps-cur]").textContent = fmt(video.duration * seek.value / 1000); });
-  seek.addEventListener("change", () => { seeking = false; if (video.duration) video.currentTime = video.duration * seek.value / 1000; });
+  seek.addEventListener("input", () => {
+    seeking = true; root.classList.add("is-seeking");
+    root.style.setProperty("--p", `${seek.value / 10}%`);
+    if (video.duration) $("[data-eps-cur]").textContent = fmt(video.duration * seek.value / 1000);
+  });
+  seek.addEventListener("change", () => { seeking = false; root.classList.remove("is-seeking"); if (video.duration) video.currentTime = video.duration * seek.value / 1000; });
 
   playBtn.addEventListener("click", () => { wantPlay = true; toggle(); });
   big.addEventListener("click", () => { wantPlay = true; toggle(); });
   $("[data-eps-prev]").addEventListener("click", () => select(idx - 1, { play: wantPlay }));
   $("[data-eps-next]").addEventListener("click", () => select(idx + 1, { play: wantPlay }));
+  $("[data-eps-list-btn]").addEventListener("click", (e) => { e.preventDefault(); $("#eps-list").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); });
   muteBtn.addEventListener("click", () => {
     video.muted = !video.muted;
     muteBtn.setAttribute("aria-pressed", String(!video.muted));
@@ -196,25 +252,38 @@
     if (e.key === "ArrowRight") select(idx + 1, { play: wantPlay });
     if (e.key === "ArrowLeft") select(idx - 1, { play: wantPlay });
   });
+  // Tap the picture while playing to show or hide the controls.
+  $("[data-eps-media]").addEventListener("click", () => {
+    if (!root.classList.contains("is-playing")) return;
+    if (root.classList.contains("is-idle")) wake(); else { clearTimeout(idleT); root.classList.add("is-idle"); }
+  });
 
-  // Swipe the phone screen to change episode.
-  let sx = 0, sy = 0;
-  screen.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  // Swipe the screen to change episode; the picture follows your finger a little.
+  let sx = 0, sy = 0, swiping = false;
+  screen.addEventListener("touchstart", (e) => { if (e.target.closest(".eps-bar")) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = true; }, { passive: true });
+  screen.addEventListener("touchmove", (e) => {
+    if (!swiping || reduced) return;
+    const dx = e.touches[0].clientX - sx;
+    if (Math.abs(dx) > Math.abs(e.touches[0].clientY - sy)) screen.style.setProperty("--drag", `${Math.round(dx * 0.25)}px`);
+  }, { passive: true });
   screen.addEventListener("touchend", (e) => {
-    if (e.target.closest(".eps-bar")) return;
+    if (!swiping) return; swiping = false; screen.style.setProperty("--drag", "0px");
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) select(idx + (dx < 0 ? 1 : -1), { play: wantPlay, dir: dx < 0 ? 1 : -1 });
   }, { passive: true });
 
-  // Tilt toward the pointer (desktop), gently.
+  // Tilt toward the pointer (desktop); the glass sheen follows.
   if (!reduced && matchMedia("(pointer: fine)").matches) {
-    const stage = $(".eps-stage");
+    const stage = $(".eps-stage"); let raf = 0, tx = 0, ty = 0;
     stage.addEventListener("pointermove", (e) => {
-      const r = stage.getBoundingClientRect();
-      phone.style.setProperty("--rx", `${((e.clientY - r.top) / r.height - 0.5) * -8}deg`);
-      phone.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 10}deg`);
+      const r = stage.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
+      if (!raf) raf = requestAnimationFrame(() => {
+        raf = 0;
+        phone.style.setProperty("--rx", `${(ty * -9).toFixed(2)}deg`); phone.style.setProperty("--ry", `${(tx * 12).toFixed(2)}deg`);
+        phone.style.setProperty("--gx", `${(50 + tx * 80).toFixed(1)}%`);
+      });
     });
-    stage.addEventListener("pointerleave", () => { phone.style.setProperty("--rx", "0deg"); phone.style.setProperty("--ry", "0deg"); });
+    stage.addEventListener("pointerleave", () => { phone.style.setProperty("--rx", "0deg"); phone.style.setProperty("--ry", "0deg"); phone.style.setProperty("--gx", "50%"); });
   }
 
   // Real clock in the status bar.
@@ -222,22 +291,20 @@
   tick(); setInterval(tick, 30000);
 
   // The free clip plays muted while the player is on screen (not with reduced motion or data saver,
-  // and never again after you pause it yourself). Off screen, playback pauses and resumes on return.
+  // and never again after you pause it yourself). Off screen it pauses, and resumes on return.
   const ratio = () => { const r = phone.getBoundingClientRect(); return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / r.height; };
   function autoplay() {
-    const it = items[idx];
-    if (!video.src || !video.paused) return;
-    if (ratio() < 0.3) return;
-    if (resume || (it.key === "clip" && !userPaused && !reduced && !saveData)) { resume = false; start(); }
+    if (!video.src || !video.paused || ratio() < 0.3) return;
+    if (resume || (items[idx].key === "clip" && !userPaused && !reduced && !saveData)) { resume = false; start(); }
   }
   new IntersectionObserver(() => {
-    if (ratio() < 0.15) { if (!video.paused) { resume = true; video.pause(); userPaused = false; } return; }
+    if (ratio() < 0.15) { if (!video.paused) { resume = true; video.pause(); } return; }
     autoplay();
   }, { threshold: [0, 0.15, 0.3, 0.6] }).observe(phone);
   document.addEventListener("bc:intro-done", () => setTimeout(autoplay, 400));
 
   load().then(async () => {
-    renderPass(); renderList();
+    renderPass(); renderList(); edges();
     await select(0);
     autoplay();
     root.classList.add("is-ready");
