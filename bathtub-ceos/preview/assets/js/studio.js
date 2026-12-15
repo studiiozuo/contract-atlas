@@ -26,11 +26,11 @@
 
   /* ---------------- phrase bank ---------------- */
   const TONES = {
-    savage:    { label: "Savage",    color: "#FF5A1F", archetype: "The Disruptor",        line: "Sharp, funny and a little rude to the status quo.", layout: "poster" },
-    wholesome: { label: "Soft-life", color: "#D4FF3A", archetype: "The Soft-Life Founder", line: "Calm, kind and quietly unstoppable.",                 layout: "badge" },
-    techy:     { label: "Techy",     color: "#2E5BFF", archetype: "The Operator",          line: "Terminal-native. Ships at 2am. Talks in commands.",  layout: "terminal" },
-    luxe:      { label: "Luxe",      color: "#0C0D10", archetype: "The Quiet Mogul",       line: "Understated flex. Bath salts and balance sheets.",  layout: "minimal" },
-    absurd:    { label: "Absurd",    color: "#4FD8E8", archetype: "The Chaos Captain",     line: "Pure meme energy. Rubber duck on the cap table.",   layout: "poster" },
+    savage:    { label: "Savage",    color: "#FF5722", archetype: "The Disruptor",        line: "Sharp, funny and a little rude to the status quo.", layout: "poster" },
+    wholesome: { label: "Soft-life", color: "#C8FF28", archetype: "The Soft-Life Founder", line: "Calm, kind and quietly unstoppable.",                 layout: "badge" },
+    techy:     { label: "Techy",     color: "#3154FF", archetype: "The Operator",          line: "Terminal-native. Ships at 2am. Talks in commands.",  layout: "terminal" },
+    luxe:      { label: "Luxe",      color: "#101114", archetype: "The Quiet Mogul",       line: "Understated flex. Bath salts and balance sheets.",  layout: "minimal" },
+    absurd:    { label: "Absurd",    color: "#B8F5FF", archetype: "The Chaos Captain",     line: "Pure meme energy. Rubber duck on the cap table.",   layout: "poster" },
   };
   /* 65 complete, proofread lines (US spelling), 13 per tone. No blanks to fill. */
   const BANK = {

@@ -17,7 +17,7 @@
   const A = (p) => (WP && WP.assets && p.startsWith("assets/") ? WP.assets + p.slice(7) : p);
   const POSTERS = ["office-bathtub", "office-car", "office-beach", "office-coffee", "office-bedroom", "office-hotel", "office-airport", "office-rooftop", "look-01", "look-02", "look-03"].map((n) => A(`assets/img/${n}.webp`));
   // The site palette only: cobalt, signal orange, bath-water aqua, volt. Second value = readable ink on it.
-  const PALETTE = [["#2E5BFF", "#FFFFFF"]]; // brand v2: one accent for every episode
+  const PALETTE = [["#3154FF", "#FFFFFF"]]; // brand v2: one accent for every episode
 
   const CLIP = {
     key: "clip", label: "Free clip", title: "Night shift", minutes: 0, ready: true, locked: false, free: true,
@@ -112,8 +112,6 @@
     const el = $("[data-eg-note]"); if (!el) return;
     const g = items[1] && items[1].goal;
     if (!g) { el.innerHTML = ""; return; }
-    // Real totals only (never the demo fill).
-    const sold = items.reduce((n, it) => n + ((it.goal && it.goal.units) || 0), 0);
     const ico = {
       bag: '<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
       heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
@@ -123,9 +121,22 @@
     const route = (k, big, small, cls) => `<li class="eg-r ${cls}"><span class="eg-ic">${svg(k)}</span><b>${big}</b><span>${small}</span></li>`;
     const donate = g.chip_goal > 0 ? money(g, g.chip_goal) : "Goal";
     const facts = season.preview
-      ? [["is-real", `${sold} sold so far · real count`], ["", "Merch is still in draft"], ["", "No supplier confirmed yet"], ["", "Donations aren't tax-deductible"]]
+      ? [["", "No sales to count yet"], ["", "Merch is still in draft"], ["", "No supplier confirmed yet"], ["", "Donations aren't tax-deductible"]]
       : [["is-real", "Counted from paid orders, minus refunds"], season.counted ? ["", `Last counted ${new Date(season.counted * 1000).toLocaleString()}`] : null, ["", "Donations aren't tax-deductible"]].filter(Boolean);
-    el.innerHTML = `
+    // MilestoneCounter: merch sales only (money is a separate route), from real counts only.
+    const next = items.filter((it) => it.key !== "clip" && it.locked && it.goal && it.goal.unit_goal > 0 && !it.goal.unlocked)
+      .sort((x, y) => y.goal.units / y.goal.unit_goal - x.goal.units / x.goal.unit_goal)[0];
+    const live = !season.preview && !!next;
+    const msGoal = next ? next.goal.unit_goal : g.unit_goal;
+    const msNow = live ? next.goal.units : 0;
+    const milestone = `
+      <div class="milestone${live ? "" : " is-unavailable"}" data-milestone style="--p:${live ? Math.min(1, msNow / msGoal).toFixed(3) : 0}">
+        <p class="milestone-label"><span class="tl">Sales to unlock${live ? ` · Episode ${next.n}` : ""}</span><span class="tl text-muted">${live ? "Live count" : "Live progress unavailable"}</span></p>
+        <p class="milestone-value" ${live ? `aria-label="${msNow} of ${msGoal} episode merch sales"` : `aria-label="Live progress unavailable. Goal: ${msGoal} episode merch sales"`}>${live ? `<span data-ms-now>${msNow}</span>` : `<span class="ms-na">--</span>`}<small>/${msGoal}</small></p>
+        <span class="milestone-bar" aria-hidden="true"><i></i></span>
+        <p class="milestone-note">${live ? "Merch sales only. Donations count toward their own goal." : "Merch is still in draft and not on sale, so there are no sales to count yet. This counter shows real orders once the shop is live."}</p>
+      </div>`;
+    el.innerHTML = `${milestone}
       <p class="eg-h mono">How an episode unlocks</p>
       <ol class="eg-flow" aria-label="Each episode unlocks for everyone after ${g.unit_goal} episode merch sales or when its donation goal is reached.">
         ${route("bag", g.unit_goal, "episode merch sales", "is-merch")}
@@ -136,6 +147,13 @@
       </ol>
       <ul class="eg-facts">${facts.map(([c, t]) => `<li class="${c}">${t}</li>`).join("")}</ul>
       ${season.preview ? "" : '<p class="eg-thx">Thank you for your support in our story.</p>'}`;
+    // Count up only when the real number changed since this visitor last saw it; otherwise show it as is.
+    if (live && !reduced) {
+      const key = `bc.ms.${next.n}`; let seen = null; try { seen = sessionStorage.getItem(key); } catch { /* ignore */ }
+      const from = seen === null ? msNow : +seen; const out = $("[data-ms-now]", el);
+      if (from !== msNow) { const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 1200); out.textContent = Math.round(from + (msNow - from) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+      try { sessionStorage.setItem(key, String(msNow)); } catch { /* ignore */ }
+    }
     if (!reduced) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { el.classList.add("is-in"); io.disconnect(); } }), { threshold: 0.4 }); io.observe(el); }
     else el.classList.add("is-in");
     const d = $("[data-eg-demo]"); if (d) d.hidden = !season.preview;

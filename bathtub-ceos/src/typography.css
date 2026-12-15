@@ -1,0 +1,151 @@
+/* ==========================================================================
+   BATHTUB CEOs — Typography system (single source of truth)
+   Four families, all self-hosted WOFF2 (SIL OFL, see preview/assets/fonts/LICENSES.txt):
+     Display    "Tub Display"   = Unbounded (variable 400–900): extended, bold, tight tracking
+     Editorial  "Tub Editorial" = Bodoni Moda Italic (variable 400–700): one word or a short phrase only
+     Technical  "Tub Mono"      = IBM Plex Mono 400/500/600: labels, numbers, statuses, metadata
+     Body       "Tub Sans"      = Manrope (variable 300–800): reading text, buttons, forms
+   (The logo wordmark keeps its own face, "Tub Brand", and is not part of the type system.)
+
+   Components (class names are the API; markup stays semantic):
+     HeroHeadline        .hero-headline
+     SectionHeading      .section-heading
+     EditorialHeadline   .ed  (and every .accent-ceo inside a .display headline)
+     AnimatedWordReveal  [data-split]  (motion.js: masked word-by-word rise)
+     ScrollRevealText    [data-credits] (motion.js adds .is-in once on screen; line-by-line mask)
+     TechnicalLabel      .tl  (.kicker is a TechnicalLabel with a dot)
+     EpisodeNumber       .ep-num
+     MilestoneCounter    .milestone
+     OutlineTypography   .outline-text
+     KineticMarquee      .ticker (header) — slow, pauses on hover, still under reduced motion
+     BrandManifesto      .manifesto
+   ========================================================================== */
+
+:root {
+  /* Fluid scale, mobile-first (320px → 1440px) */
+  --fs-hero: clamp(2.625rem, 1.232rem + 6.964vw, 7.5rem);     /* 42 → 120 */
+  --fs-section: clamp(2.125rem, 1.375rem + 3.75vw, 4.75rem);  /* 34 → 76 */
+  --fs-epnum: clamp(4rem, 2.571rem + 7.143vw, 9rem);          /* 64 → 144 */
+  --fs-body: clamp(1rem, .964rem + .179vw, 1.125rem);         /* 16 → 18 */
+  --fs-label: clamp(.75rem, .714rem + .179vw, .875rem);       /* 12 → 14 (brief range 11–14) */
+  --fs-button: clamp(.9375rem, .92rem + .09vw, 1rem);         /* 15 → 16 (brief range 14–16) */
+
+  --lh-display: .92;
+  --track-hero: -.05em;
+  --track-section: -.04em;
+  --track-tight: -.02em;
+  --track-label: .12em;
+  --ed-scale: 1.1;   /* Bodoni has a smaller x-height than Unbounded: nudge it up to sit level */
+
+  --ease-cine: cubic-bezier(.16, 1, .3, 1);
+}
+
+@layer components {
+  /* ---- HeroHeadline ---- */
+  .hero-headline, .display.hero-headline {
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-hero);
+    line-height: var(--lh-display); letter-spacing: var(--track-hero);
+    text-transform: uppercase; text-wrap: balance; font-kerning: normal;
+  }
+  /* ---- SectionHeading ---- */
+  .section-heading, .display.section-heading {
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-section);
+    line-height: .95; letter-spacing: var(--track-section); text-transform: uppercase; text-wrap: balance;
+  }
+
+  /* ---- EditorialHeadline: Bodoni italic for one word or a short phrase ---- */
+  .ed, .display .accent-ceo, .hero-headline .accent-ceo, .section-heading .accent-ceo {
+    font-family: var(--font-editorial); font-style: italic; font-weight: 500;
+    font-size: calc(var(--ed-scale) * 1em); line-height: inherit;
+    letter-spacing: -.01em; text-transform: none; color: var(--color-pop);
+    font-variation-settings: normal;
+  }
+  .hero-headline .accent-ceo { text-transform: uppercase; letter-spacing: -.02em; }
+  .section-ink .ed, .section-ink .display .accent-ceo, .bg-pop .display .accent-ceo { color: inherit; }
+
+  /* ---- Animated underline (selective: one per section at most) ---- */
+  .ul-draw { position: relative; display: inline-block; }
+  .ul-draw::after {
+    content: ""; position: absolute; left: .02em; right: .02em; bottom: .02em; height: .07em; min-height: 3px;
+    border-radius: 99px; background: currentColor; transform: scaleX(0); transform-origin: left;
+    transition: transform 1.1s var(--ease-cine) .55s;
+  }
+  .ul-draw.is-in::after, .is-in .ul-draw::after, html:not(.js-motion) .ul-draw::after { transform: scaleX(1); }
+
+  /* ---- TechnicalLabel ---- */
+  .tl {
+    font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-label);
+    letter-spacing: var(--track-label); text-transform: uppercase; line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- EpisodeNumber ---- */
+  .ep-num {
+    font-family: var(--font-display); font-weight: 800; font-size: var(--fs-epnum);
+    line-height: .8; letter-spacing: -.06em; font-variant-numeric: tabular-nums;
+  }
+  .ep-num.is-outline { color: transparent; -webkit-text-stroke: max(1.5px, .018em) currentColor; }
+
+  /* ---- MilestoneCounter ---- */
+  .milestone { display: grid; gap: 12px; }
+  .milestone-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+  .milestone-value {
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(3.25rem, 2.2rem + 5vw, 6.5rem);
+    line-height: .82; letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .milestone-value small { font-size: .42em; font-weight: 600; letter-spacing: -.02em; color: var(--color-muted); }
+  .milestone-bar { position: relative; height: 12px; border-radius: 99px; background: var(--color-surf-700); overflow: hidden; }
+  .milestone-bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); border-radius: inherit; background: var(--color-pop); transition: width 1.4s var(--ease-cine); }
+  .milestone.is-unavailable .milestone-bar { background: repeating-linear-gradient(-45deg, var(--color-surf-700) 0 6px, var(--color-surf-600) 6px 12px); }
+  .milestone-note { font: 500 var(--fs-label)/1.45 var(--font-sans); color: var(--color-muted); }
+
+  /* ---- OutlineTypography ---- */
+  .outline-text { color: transparent; -webkit-text-stroke: max(1.5px, .03em) var(--color-fg); paint-order: stroke fill; }
+  .bg-pop .outline-text, .section-ink .outline-text { -webkit-text-stroke-color: currentColor; }
+
+  /* ---- BrandManifesto: the opening-credits stack ---- */
+  .manifesto { display: grid; gap: 0; }
+  .manifesto-line {
+    display: block; font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(2.25rem, 1.4rem + 4.2vw, 5.25rem); line-height: .94; letter-spacing: -.045em; text-transform: uppercase;
+  }
+  .manifesto-line.is-outline { color: transparent; -webkit-text-stroke: max(1.5px, .028em) var(--color-fg); }
+  .manifesto-line.is-ed { font-family: var(--font-editorial); font-style: italic; font-weight: 500; letter-spacing: -.02em; color: var(--color-pop); font-size: calc(clamp(2.25rem, 1.4rem + 4.2vw, 5.25rem) * 1.08); }
+  .manifesto-statement { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .manifesto-statement span { color: var(--color-fg); }
+  .manifesto-statement span + span::before { content: "/"; margin-right: 14px; color: var(--color-pop); }
+
+  /* ---- ScrollRevealText (credits-style: each line rises from its mask) ---- */
+  .js-motion [data-credits] > * { clip-path: inset(0 0 105% 0); transform: translateY(.35em); transition: clip-path 1.1s var(--ease-cine), transform 1.1s var(--ease-cine); }
+  .js-motion [data-credits] > *:nth-child(2) { transition-delay: .14s; }
+  .js-motion [data-credits] > *:nth-child(3) { transition-delay: .28s; }
+  .js-motion [data-credits] > *:nth-child(4) { transition-delay: .42s; }
+  .js-motion [data-credits] > *:nth-child(5) { transition-delay: .62s; }
+  .js-motion [data-credits].is-in > * { clip-path: inset(-.2em -.2em -.25em -.2em); transform: none; }
+
+  /* ---- Terminal status (hero) ---- */
+  .term { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 7px 12px 7px 10px; border-radius: 10px; background: var(--color-fg); color: var(--color-canvas); }
+  .term-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--color-sun); box-shadow: 0 0 0 3px rgb(200 255 40 / .18); animation: var(--animate-pulse-dot); }
+  .term-txt { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .term-txt b { font-weight: 600; color: var(--color-sun); }
+  .term-caret { flex: none; width: .55em; height: 1.05em; margin-left: -4px; background: var(--color-sun); animation: term-caret 1.6s ease-in-out infinite; }
+  @keyframes term-caret { 0%, 45% { opacity: 1; } 60%, 90% { opacity: .15; } 100% { opacity: 1; } }
+  .js-motion .term-txt { clip-path: inset(0 100% 0 0); animation: term-type 1.6s steps(34, end) .9s forwards; }
+  @keyframes term-type { to { clip-path: inset(0 0 0 0); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ul-draw::after { transform: scaleX(1); transition: none; }
+  .js-motion [data-credits] > * { clip-path: none; transform: none; transition: none; }
+  .term-dot, .term-caret { animation: none; }
+  .js-motion .term-txt { clip-path: none; animation: none; }
+  .milestone-bar i { transition: none; }
+}
+
+/* MilestoneCounter inside the unlock card */
+.eg-note .milestone { padding-bottom: 18px; margin-bottom: 16px; border-bottom: 1px dashed rgb(16 17 20 / .18); }
+
+/* OutlineTypography uses the seam-free static cut ("Tub Display Outline" = Unbounded 800, overlaps merged) */
+.outline-text, .manifesto-line.is-outline, .ep-num.is-outline, .st-b b { font-family: "Tub Display Outline", var(--font-display); font-weight: 800; font-variation-settings: normal; }
+/* Counter with no live data: a quiet placeholder, never a number */
+.milestone-value .ms-na { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; color: var(--color-surf-600); }

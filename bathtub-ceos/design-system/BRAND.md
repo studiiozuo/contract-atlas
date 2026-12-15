@@ -8,13 +8,13 @@ The proportions are about 60 / 30 / 10. Bone and paper make up most of the page,
 
 | Role | Token | Hex | Use it for | Never use it for |
 |---|---|---|---|---|
-| Canvas | `canvas` | #F2F1EC | Page background | — |
+| Canvas | `canvas` | #F2F2ED | Page background | — |
 | Paper | `paper` | #FFFFFF | Cards, panels and inputs | Full-width sections |
-| Ink | `fg` | #0C0D10 | Text, dark bands, secondary buttons | — |
-| **Accent** | `pop` | #2E5BFF | Primary buttons, links, active tabs, progress bars, the highlighted word in a headline, focus rings | Body text |
-| Signal | `bubble` | #FF5A1F | Small status signals: locked, demo, alert dots, the thank-you heart | Buttons, headline words, large surfaces |
-| Volt | `sun` | #D4FF3A | The ticker strip, the highlighter swipe, numbers on carbon | Text on light backgrounds, buttons |
-| Water | `aqua` | #4FD8E8 | Bubbles and water details only | UI states |
+| Ink | `fg` | #101114 | Text, dark bands, secondary buttons | — |
+| **Accent** | `pop` | #3154FF | Primary buttons, links, active tabs, progress bars, the highlighted word in a headline, focus rings | Body text |
+| Signal | `bubble` | #FF5722 | Small status signals: locked, demo, alert dots, the thank-you heart | Buttons, headline words, large surfaces |
+| Volt | `sun` | #C8FF28 | The ticker strip, the highlighter swipe, numbers on carbon | Text on light backgrounds, buttons |
+| Water | `aqua` | #B8F5FF | Bubbles and water details only | UI states |
 
 **Neutrals.** Every neutral shares the bone undertone:
 - `surf-800` #E9E8E3
@@ -42,26 +42,28 @@ Don't add cool greys.
 
 ## Type
 
+Four families, no more. Every size, tracking value and component is defined once in `src/typography.css`.
+
 | Role | Face | Size | Notes |
 |---|---|---|---|
-| Display | **Orbitron** 700/900 | `--step-5` to `--step-8`; display-xl is capped at 108px | Futuristic, already wide: tracking stays near zero. Also used for big numerals. One accent word in cobalt at most. |
-| Kicker | **Michroma** 400 | 12px caps, +0.08em | Section eyebrows only (a few words) |
-| Lede | Tub Sans 400 | `--step-1`: 20px on phone, 23px on desktop | Line height 1.45 |
-| Body | Tub Sans 400 | `--step-0`: 17px on phone, 18.5px on desktop | Line height 1.6 |
-| UI | Tub Sans 600 | 15 to 16px | Buttons, tabs, nav |
-| Label | Tub Mono caps | 13px, +0.03em | **Short labels only**, about 6 words at most |
-| Fine print | Tub Sans 400 (`.fine`) | 14.5px, sentence case | Notes, disclaimers and anything sentence-length |
-| Badge | Tub Mono caps | 12px floor | Tags such as DRAFT, FILED or ESTIMATE |
+| Hero headline (`.hero-headline`) | **Unbounded** 700 (Tub Display) | 42 to 120px (`--fs-hero`) | Caps, line height .92, tracking -0.05em. Masked word reveal on load. |
+| Section heading (`.section-heading`, `.display-lg`) | Unbounded 700 | 34 to 76px (`--fs-section`) | Caps, tracking -0.04em. Masked word reveal on scroll. |
+| Editorial accent (`.ed`, `.accent-ceo`) | **Bodoni Moda Italic** 500 (Tub Editorial) | 1.1em of its headline | One word or a short phrase per headline, in cobalt. Keeps its own case. |
+| Outline (`.outline-text`) | Unbounded 800, overlap-free cut | inherits | One word at most per headline. |
+| Episode number (`.ep-num`, stat cards) | Unbounded 800 | 64 to 144px (`--fs-epnum`) | Tabular figures, tracking -0.06em. |
+| Technical label (`.tl`, `.kicker`) | **IBM Plex Mono** 500 (Tub Mono) | 12 to 14px (`--fs-label`) | Caps, +0.12em. Statuses, counters, metadata, nav labels. About six words at most. |
+| Body | **Manrope** 400 (Tub Sans) | 16 to 18px (`--fs-body`) | Line height 1.6. Sentence case. |
+| Lede | Manrope 500 | `--step-1` | Line height 1.45 |
+| Buttons | Manrope 700 | 15 to 16px (`--fs-button`) | Sentence case |
+| Fine print (`.fine`) | Manrope 400 | 14.5px | Notes, disclaimers and anything sentence-length |
 
-The scale is fluid and modular: 17px × 1.2 at 360px, rising to 18.5px × 1.25 at 1440px. The smaller ratio than v1 (1.333) keeps headlines big without letting them shout.
+**Motion.** Headlines rise word by word out of a mask (no flips, bounces, flashes or glitches). Only the home hero has the variable-weight lens. The studio credits reveal line by line, like opening credits. The ticker runs slowly (60s loop) and stops under reduced motion. Underlines draw once, and only on one word per section.
 
-**Floors.** Badges never go below 12px, and all other UI text never goes below 13px. The only exceptions are SVG mockup and illustration labels.
-
-**Font sources.** Orbitron and Michroma come from 1001fonts.com under the SIL OFL 1.1. Both have Reserved Font Names, so they are served unmodified (WOFF2 wrap only, no subsetting) under their own names. Sources and licences are in `design-system/fonts-src/`.
+**Font sources.** All four families are SIL OFL 1.1, installed from npm (@fontsource) and subset locally; no Google Fonts requests. Licences are copied into `preview/assets/fonts/LICENSES.txt` on every build. Unbounded's slanted stems on E, I and R are part of its design.
 
 ## Components
 
-- **Kicker:** one cobalt dot, then a Michroma caps label.
+- **Kicker:** a small cobalt square, then an IBM Plex Mono caps label.
 - **Primary button:** cobalt with a carbon offset shadow.
 - **Secondary button:** a ghost outline, or carbon fill when it sits on cobalt.
 - **Cards:** paper on canvas, with a `line` border or a soft shadow.
@@ -74,5 +76,6 @@ The scale is fluid and modular: 17px × 1.2 at 360px, rising to 18.5px × 1.25 a
 - Do let the accent mean "you can act here" or "this is the point".
 - Don't add a new colour for a new feature. Use cobalt or a neutral.
 - Don't set sentences in mono caps or in the display face.
-- Don't set body copy in Orbitron or Michroma: they are for headlines and short labels.
+- Don't set body copy in Unbounded or Bodoni: they are for headlines, numbers and single accent words.
+- Don't put more than one editorial word, one outline word or one underline in a headline.
 - Don't use orange as decoration.

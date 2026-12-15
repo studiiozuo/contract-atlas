@@ -41,14 +41,14 @@ CSV = ROOT / "woocommerce/drop-001-products-draft.csv"
 # `tab` is the CEO Tools panel it powers (None = works across the site).
 AGENTS = [
     {
-        "id": "dispatch", "name": "Dispatch", "color": "#2E5BFF", "tab": None,
+        "id": "dispatch", "name": "Dispatch", "color": "#3154FF", "tab": None,
         "role": "Routes you between the CEO Tools tabs and deep links.",
         "runs": "browser", "eyes": "arrows", "badge": "route",
         "sources": ["preview/assets/js/console.js"],
         "events": ["Opens a tab", "Follows a #link to a tool"],
     },
     {
-        "id": "stylist", "name": "Stylist", "color": "#FF5A1F", "tab": "outfit",
+        "id": "stylist", "name": "Stylist", "color": "#FF5722", "tab": "outfit",
         "role": "Builds and prices fits in the Outfit builder.",
         "runs": "browser", "eyes": "dots", "badge": "hanger",
         "sources": ["preview/assets/js/pages.js", "preview/assets/js/mockups.js"],

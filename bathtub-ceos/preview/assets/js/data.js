@@ -97,7 +97,7 @@
     { cat: "Behind the scenes", title: "Inside Drop 001: from prompt to print file", dek: "How the first ten graphics went from idea to supplier-ready artwork.", mins: 8, art: "print" },
   ];
 
-  const TICKER = ["CEO MODE ACTIVATED", "THE OFFICE IS EVERYWHERE", "DROP 001", "BUILT FOR THE AI GENERATION"];
+  const TICKER = ["BUILT FOR THE AI GENERATION", "CEO MODE ACTIVATED", "RUN EMPIRES FROM ANYWHERE", "INDEPENDENT ANIMATION STUDIO"];
 
   const CEO_MESSAGES = [
     "I don't clock in. I log in.",

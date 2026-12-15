@@ -467,4 +467,16 @@
     revealCards();
   }
   if (document.readyState === "complete") motion(); else addEventListener("load", motion);
+
+  /* ---------------- headline fit guard ----------------
+     Display words never break, so on very narrow phones a long word (e.g. "INTELLIGENCE.")
+     can be wider than the screen. Shrink only those headlines, only as far as needed. */
+  const fitHeads = () => $$(".display, .manifesto-line").forEach((h) => {
+    if (h.closest("[data-kinetic]")) return; // the hero fits itself (motion.js)
+    h.style.fontSize = "";
+    for (let i = 0; i < 14 && h.scrollWidth > h.clientWidth + 1; i++) h.style.fontSize = `${parseFloat(getComputedStyle(h).fontSize) * 0.95}px`;
+  });
+  let fitT = 0;
+  addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(fitHeads, 120); }, { passive: true });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitHeads);
 }

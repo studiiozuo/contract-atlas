@@ -70,8 +70,7 @@
     let lastY = scrollY, vel = 0;
     const loop = () => {
       const y = scrollY; vel += ((y - lastY) - vel) * 0.15; lastY = y;
-      const a = anim(); if (a) a.playbackRate = 1 + Math.min(6, Math.abs(vel) * 0.12);
-      if (track) track.parentElement.style.transform = `skewX(${Math.max(-12, Math.min(12, -vel * 0.25))}deg)`;
+      const a = anim(); if (a) a.playbackRate = 1 + Math.min(1.5, Math.abs(vel) * 0.04); // KineticMarquee: slow, scroll nudges it gently
       if (bar) bar.style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
       requestAnimationFrame(loop);
     };
@@ -97,14 +96,15 @@
       });
     }
     const go = () => {
-      if (!window.gsap) return;
+      if (!window.gsap) { $$(".ul-draw, h2.display, #hero-title").forEach((e) => e.classList.add("is-in")); return; }
       $$("h2.display:not(.no-split), [data-split]").forEach((h) => {
         split(h);
-        gsap.fromTo($$(".wi", h), { yPercent: 115, rotateX: -70, opacity: 0 }, { yPercent: 0, rotateX: 0, opacity: 1, duration: 1.1, stagger: 0.06, ease: "expo.out", scrollTrigger: window.ScrollTrigger ? { trigger: h, start: "top 88%", once: true } : undefined });
+        // AnimatedWordReveal: each word rises out of its own mask
+        gsap.fromTo($$(".wi", h), { yPercent: 110 }, { yPercent: 0, duration: 1.15, stagger: 0.07, ease: "expo.out", scrollTrigger: window.ScrollTrigger ? { trigger: h, start: "top 88%", once: true } : undefined, onComplete: () => h.classList.add("is-in") });
       });
       // Hero headline: 3D letter drop after intro
       const h1 = $("#hero-title");
-      if (h1) { [...h1.children].forEach(split); gsap.fromTo($$(".wi", h1), { yPercent: 120, rotateX: -90, opacity: 0 }, { yPercent: 0, rotateX: 0, opacity: 1, duration: 1.3, stagger: 0.08, ease: "expo.out", delay: $("[data-intro]") ? 1.5 : 0.1 }); }
+      if (h1) { [...h1.children].forEach(split); gsap.fromTo($$(".wi", h1), { yPercent: 112 }, { yPercent: 0, duration: 1.3, stagger: 0.11, ease: "expo.out", delay: $("[data-intro]") ? 1.5 : 0.1, onComplete: () => h1.classList.add("is-in") }); }
       // Hero depth: the campaign frame eases back and the photo drifts as you scroll away
       const art = $("[data-hero-art]");
       if (art && window.ScrollTrigger) {
@@ -132,7 +132,7 @@
       });
     }
     function kinetic() {
-      const heads = $$("[data-kinetic], h2.display:not(.no-split)");
+      const heads = $$("[data-kinetic]");
       if (!heads.length) return;
       const state = new Map();
       heads.forEach((h) => { splitChars(h); state.set(h, { base: 700, px: -1e4, py: -1e4, chars: $$(".ch", h), on: false }); });
@@ -202,6 +202,9 @@
     // Clip-path reveals for big imagery
     const clipIO = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); clipIO.unobserve(en.target); } }), { threshold: 0.15 });
     $$("[data-clip]").forEach((el) => clipIO.observe(el));
+    // ScrollRevealText: opening-credits lines and selective underlines reveal once
+    const credIO = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); credIO.unobserve(en.target); } }), { threshold: 0.35 });
+    $$("[data-credits], .ul-draw:not(#hero-title .ul-draw)").forEach((el) => credIO.observe(el));
     const boot = () => { go(); kinetic(); };
     if (document.readyState === "complete") boot(); else addEventListener("load", boot);
 

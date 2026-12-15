@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
     <div class="wrap eps-grid">
       <div class="eps-head">
         <p class="kicker mb-4"><span class="eps-live" aria-hidden="true"></span>Bathtub CEOs · Season 1</p>
-        <h2 id="eps-title" class="display eps-title">Watch the <span class="text-pop">series.</span></h2>
+        <h2 id="eps-title" class="display section-heading eps-title no-split" data-split><span class="t-sm"><span>Watch</span> <span>the</span></span> <span class="t-xl">Series<i>.</i></span></h2>
       </div>
 
       <div class="eps-stage" data-hero-art-wrap>
@@ -84,16 +84,21 @@ defined( 'ABSPATH' ) || exit;
         </p>
 
         <ul class="eps-stats" aria-label="Season facts">
-          <li class="st st-a"><b data-count="11">11</b><span>episodes</span></li>
-          <li class="st st-b"><b data-count="1">1</b><span><em>Season pass</em><br>unlocks all</span></li>
-          <li class="st st-c"><b data-count="240">240</b><span><em>episode merch sales</em> or a donation goal unlocks one</span></li>
+          <li class="st st-a"><span class="st-k tl">No. 01 · Season</span><b data-count="11">11</b><span><em>Episodes</em></span></li>
+          <li class="st st-b"><span class="st-k tl">No. 02 · Access</span><b data-count="1">1</b><span><em>Season pass</em> unlocks all</span></li>
+          <li class="st st-c"><span class="st-k tl">No. 03 · Community</span><b data-count="240">240</b><span><em>Merch sales</em> unlock one episode, or its donation goal does</span></li>
         </ul>
 
         <div class="eps-roll">
-          <p class="sr-only">Written, directed, produced and animated by a one-person, AI-assisted production company. A next-generation animation studio.</p>
-          <ul class="roll" aria-hidden="true"><li>Written</li><li>Directed</li><li>Produced</li><li>Animated</li></ul>
-          <p class="roll-by" aria-hidden="true">by a <b>one-person</b>, <b>AI-assisted</b> production company</p>
-          <span class="roll-badge mono" aria-hidden="true">Next-gen<br>animation<br>studio</span>
+          <p class="sr-only">Written, directed, produced and animated by a one-person, AI-assisted production company. A next-generation animation studio. One person. AI-assisted. Independent by design.</p>
+          <p class="manifesto" aria-hidden="true" data-credits>
+            <span class="manifesto-line">Written.</span>
+            <span class="manifesto-line is-outline">Directed.</span>
+            <span class="manifesto-line is-ed">Produced.</span>
+            <span class="manifesto-line">Animated.</span>
+            <span class="manifesto-statement tl"><span>One person.</span><span>AI-assisted.</span><span>Independent by design.</span></span>
+          </p>
+          <p class="roll-by" aria-hidden="true">by a <b>one-person</b>, <b>AI-assisted</b> production company · a next-generation animation studio</p>
         </div>
 
         <p class="eps-thanks"><span class="heart" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg></span><span>All donations and purchases are much appreciated. <b>Thank you for your support in our story.</b></span></p>
@@ -127,20 +132,20 @@ defined( 'ABSPATH' ) || exit;
 
       <div class="hub-tabs" role="tablist" aria-label="CEO tools" data-console-tabs>
         <span class="hub-pill" aria-hidden="true" data-tab-ink></span>
-        <button type="button" role="tab" id="tab-fit" aria-controls="outfit" aria-selected="true" data-tab="outfit" style="--acc:#2E5BFF">
+        <button type="button" role="tab" id="tab-fit" aria-controls="outfit" aria-selected="true" data-tab="outfit" style="--acc:#3154FF">
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-grid"/></svg></span>
           <span class="ht-text"><span class="ht-name">Outfit builder</span><span class="ht-live" data-live="fit">Fit total —</span></span>
         </button>
-        <button type="button" role="tab" id="tab-mode" aria-controls="protocol" aria-selected="false" tabindex="-1" data-tab="protocol" style="--acc:#2E5BFF">
+        <button type="button" role="tab" id="tab-mode" aria-controls="protocol" aria-selected="false" tabindex="-1" data-tab="protocol" style="--acc:#3154FF">
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-bolt"/></svg></span>
           <span class="ht-text"><span class="ht-name">CEO Mode</span><span class="ht-live" data-live="mode">Off</span></span>
         </button>
-        <button type="button" role="tab" id="tab-studio" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#2E5BFF">
+        <button type="button" role="tab" id="tab-studio" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#3154FF">
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-star"/></svg></span>
           <span class="ht-text"><span class="ht-name">Slogan machine</span><span class="ht-live" data-live="slogan">Ship. Sleep. Repeat.</span></span>
         </button>
         <?php if ( current_user_can( 'manage_options' ) ) : ?>
-        <button type="button" role="tab" id="tab-radar" aria-controls="radar" aria-selected="false" tabindex="-1" data-tab="radar" style="--acc:#2E5BFF">
+        <button type="button" role="tab" id="tab-radar" aria-controls="radar" aria-selected="false" tabindex="-1" data-tab="radar" style="--acc:#3154FF">
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-radar"/></svg></span>
           <span class="ht-text"><span class="ht-name">Radar <span class="ht-badge">Founder</span></span><span class="ht-live" data-live="radar">Loading scan…</span></span>
         </button>
@@ -238,22 +243,23 @@ defined( 'ABSPATH' ) || exit;
   <!-- ===== C · HERO ===== -->
   <section class="relative overflow-hidden grain" aria-labelledby="hero-title">
     <div class="wrap relative pt-10 sm:pt-14 lg:pt-20 pb-14 sm:pb-20">
-      <div class="relative z-10 max-w-4xl">
+      <div class="relative z-10 max-w-6xl">
         <p class="kicker mb-5" data-hero-in>Drop 001 · The Office Is Everywhere</p>
-        <h1 id="hero-title" class="display display-hero" data-kinetic data-hero-in>
-          <span class="block">Run</span>
-          <span class="block">empires</span>
-          <span class="block"><span class="outline-text">from</span> <span class="whitespace-nowrap"><span class="text-pop">any</span>where.</span></span>
+        <h1 id="hero-title" class="display hero-headline" data-kinetic data-hero-in>
+          <span class="block">Run empires</span>
+          <span class="block"><span class="outline-text">from</span></span>
+          <span class="block"><span class="accent-ceo ul-draw">anywhere.</span></span>
         </h1>
+        <p class="term tl mt-6" data-hero-in><span class="term-dot" aria-hidden="true"></span><span class="term-txt">HQ_LOCATION=<b>TUB</b> · BUBBLES=<b>OPTIMAL</b></span><span class="term-caret" aria-hidden="true"></span></p>
         <p class="lede mt-6" data-hero-in>No office. No cubicle. No ceiling.</p>
         <div class="mt-8 flex flex-wrap gap-3" data-hero-in>
           <a href="<?php echo esc_url( bc_url( 'shop', '' ) ); ?>" class="btn btn-lime">Shop Drop 001 <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
           <a href="#culture" class="btn btn-ghost">Discover CEO Culture</a>
         </div>
-        <dl class="mt-10 grid grid-cols-3 max-w-md gap-4 mono text-muted" data-hero-in>
-          <div><dt>Humans</dt><dd class="display text-4xl text-fg mt-1">1</dd></div>
-          <div><dt>Agents</dt><dd class="display text-4xl text-fg mt-1">100</dd></div>
-          <div><dt>Cubicles</dt><dd class="display text-4xl text-pop mt-1">0</dd></div>
+        <dl class="hero-tally mt-10 grid grid-cols-3 max-w-md gap-4" data-hero-in>
+          <div><dt class="tl text-muted">Humans</dt><dd class="display text-4xl text-fg mt-1">1</dd></div>
+          <div><dt class="tl text-muted">Agents</dt><dd class="display text-4xl text-fg mt-1">100</dd></div>
+          <div><dt class="tl text-muted">Cubicles</dt><dd class="display text-4xl text-pop mt-1">0</dd></div>
         </dl>
       </div>
 
@@ -331,7 +337,7 @@ defined( 'ABSPATH' ) || exit;
               <span class="tag tag-demo">Illustrative · not live data</span>
             </div>
             <div class="relative grid place-items-center py-4">
-              <div class="relative z-10 grid place-items-center w-28 h-28 rounded-full bg-fg text-canvas text-center shadow-[0_0_0_10px_rgba(46,91,255,.12),0_0_0_22px_rgba(46,91,255,.08)]">
+              <div class="relative z-10 grid place-items-center w-28 h-28 rounded-full bg-fg text-canvas text-center shadow-[0_0_0_10px_rgba(49,84,255,.12),0_0_0_22px_rgba(49,84,255,.08)]">
                 <span class="mono !text-[12px]">Founder</span>
                 <span class="display text-3xl leading-none">YOU</span>
                 <span class="mono !text-[12px]">final say</span>
@@ -410,7 +416,7 @@ defined( 'ABSPATH' ) || exit;
   <section class="py-16 sm:py-24 border-t hairline" aria-labelledby="about-title" id="about">
     <div class="wrap grid lg:grid-cols-[1fr_1fr] gap-10 items-end">
       <div data-reveal>
-        <span class="grid place-items-center w-20 h-20 sm:w-24 sm:h-24 mb-6 rounded-[26px] bg-pop text-canvas shadow-[0_20px_40px_-18px_rgba(46,91,255,.7)]" aria-hidden="true"><svg class="w-14 h-14 sm:w-16 sm:h-16"><use href="#i-glyph"/></svg></span>
+        <span class="grid place-items-center w-20 h-20 sm:w-24 sm:h-24 mb-6 rounded-[26px] bg-pop text-canvas shadow-[0_20px_40px_-18px_rgba(49,84,255,.7)]" aria-hidden="true"><svg class="w-14 h-14 sm:w-16 sm:h-16"><use href="#i-glyph"/></svg></span>
         <h2 id="about-title" class="display display-lg">Artificial intelligence.<br><span class="text-pop accent-ceo">Real independence.</span></h2>
       </div>
       <div class="grid gap-5 text-lg text-soft" data-reveal>
