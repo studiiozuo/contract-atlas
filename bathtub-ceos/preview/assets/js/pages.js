@@ -59,9 +59,9 @@
     const supTag = $("[data-pdp-supplier]"); supTag.textContent = sup ? "Supplier confirmed" : "Supplier unconfirmed"; supTag.classList.toggle("tag-warn", !sup);
     if (live) $("[data-pdp-price-note]").textContent = "Approved price";
     if (live) $("[data-pdp-notice]").innerHTML = "<b>Approved by the founder.</b> Ordering opens soon. The preview bag is local to this browser — nothing is charged or reserved.";
-    $("[data-pdp-details]").innerHTML = `<ul>${DETAILS[p.type].map((d) => `<li>${esc(d)}</li>`).join("")}</ul><p class="mono text-muted mt-3">Targets for the supplier brief — not verified specs.</p>`;
+    $("[data-pdp-details]").innerHTML = `<ul>${DETAILS[p.type].map((d) => `<li>${esc(d)}</li>`).join("")}</ul><p class="fine text-muted mt-3">Targets for the supplier brief — not verified specs.</p>`;
     const T = SIZE_ROWS[p.type];
-    $("[data-pdp-sizetable]").innerHTML = `<table class="size-table"><thead><tr>${T.cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${T.rows.map((r) => `<tr>${r.map((v, i) => (i ? `<td>${v}${typeof v === "number" ? " cm" : i === 1 && p.type !== "cap" ? " cm" : ""}</td>` : `<th scope="row" class="!text-fg !text-[13px]">${v}</th>`)).join("")}</tr>`).join("")}</tbody></table><p class="mono text-muted mt-3">Estimated garment measurements, ±2 cm. Final chart comes from the confirmed supplier blank.</p>`;
+    $("[data-pdp-sizetable]").innerHTML = `<table class="size-table"><thead><tr>${T.cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${T.rows.map((r) => `<tr>${r.map((v, i) => (i ? `<td>${v}${typeof v === "number" ? " cm" : i === 1 && p.type !== "cap" ? " cm" : ""}</td>` : `<th scope="row" class="!text-fg !text-[14px]">${v}</th>`)).join("")}</tr>`).join("")}</tbody></table><p class="fine text-muted mt-3">Estimated garment measurements, ±2 cm. Final chart comes from the confirmed supplier blank.</p>`;
     $("[data-pdp-meta]").innerHTML = [["SKU", p.sku], ["Status", live ? "Approved · live" : "Draft — awaiting approval"], ["Supplier", sup ? "Confirmed" : "Unconfirmed"], ["Availability", p.availability]].map(([k, v]) => `<dt>${k}</dt><dd class="text-fg">${esc(v)}</dd>`).join("");
     $("[data-pdp-bar-name]").textContent = p.name;
 

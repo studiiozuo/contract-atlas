@@ -79,10 +79,10 @@
       </div>
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <h3 class="grotesk font-semibold text-[17px] leading-tight"><a href="${esc(BC_URL.product(p.id))}" class="hover:text-pop" data-pdp-link>${esc(p.name)}</a></h3>
+          <h3 class="grotesk font-semibold text-[18px] leading-tight"><a href="${esc(BC_URL.product(p.id))}" class="hover:text-pop" data-pdp-link>${esc(p.name)}</a></h3>
           <p class="text-sm text-muted mt-1" data-color-name>${esc(c.name)} · ${p.colors.length} colour${p.colors.length > 1 ? "s" : ""}</p>
         </div>
-        <p class="grotesk font-semibold text-[17px]">${money(p.price)}</p>
+        <p class="grotesk font-semibold text-[18px]">${money(p.price)}</p>
       </div>
       <div class="flex items-center gap-3 -mt-1" role="group" aria-label="Colour">
         ${p.colors.map((x) => `<button class="swatch" style="background:${x.hex}" data-swatch="${x.id}" aria-pressed="${x.id === c.id}" aria-label="${esc(x.name)}"></button>`).join("")}
@@ -283,7 +283,7 @@
       ["$", "Finance Agent", "Margin estimate updated (estimate)"],
       ["01", "Design Agent", "3 Drop 002 concepts drafted"],
     ];
-    const notifHTML = ([i, t, b]) => `<span class="notif-icon">${esc(i)}</span><span class="min-w-0"><span class="flex items-center gap-2"><b class="grotesk">${esc(t)}</b><span class="mono !text-[9px] text-pop">Demo</span></span><span class="block text-muted">${esc(b)}</span></span>`;
+    const notifHTML = ([i, t, b]) => `<span class="notif-icon">${esc(i)}</span><span class="min-w-0"><span class="flex items-center gap-2"><b class="grotesk">${esc(t)}</b><span class="mono !text-[12px] text-pop">Demo</span></span><span class="block text-muted">${esc(b)}</span></span>`;
     const slots = $$("[data-notif]"); let ni = 0;
     slots.forEach((s, k) => { s.innerHTML = notifHTML(NOTIFS[k]); });
     if (!reduced && slots.length) setInterval(() => {
@@ -309,7 +309,7 @@
       const set = (sel, v) => { $(sel).textContent = v; };
       set("[data-office-status]", `> ${o.status}`); set("[data-office-slogan]", o.slogan); set("[data-office-sub]", o.sub);
       const items = o.outfit.map(byId);
-      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="${esc(BC_URL.product(p.id))}" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[13px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[13px] text-muted">${money(p.price)}</p></a>`; }).join("");
+      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="${esc(BC_URL.product(p.id))}" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[14px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[14px] text-muted">${money(p.price)}</p></a>`; }).join("");
       set("[data-office-total]", `${items.length} pieces · ${money(items.reduce((s, p) => s + p.price, 0))}`);
       if (!reduced && window.gsap) gsap.fromTo("[data-office-panel] > *", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "expo.out" });
     }
@@ -328,8 +328,8 @@
     // Agents
     $("[data-agents]").innerHTML = AGENTS.map((a) => `<div class="agent-node" data-agent="${a.id}">
       <div class="flex items-center justify-between gap-2 mb-2">
-        <span class="flex items-center gap-2.5"><span class="grid place-items-center w-9 h-9 rounded-[10px] bg-pop text-canvas font-bold">${esc(a.glyph)}</span><span><span class="block mono !text-[10px] text-muted">Agent ${a.n}</span><span class="block grotesk font-semibold leading-tight">${esc(a.name)}</span></span></span>
-        <span class="mono !text-[10px] text-pop flex items-center gap-1.5"><span class="dot"></span>demo</span>
+        <span class="flex items-center gap-2.5"><span class="grid place-items-center w-9 h-9 rounded-[10px] bg-pop text-canvas font-bold">${esc(a.glyph)}</span><span><span class="block mono !text-[12px] text-muted">Agent ${a.n}</span><span class="block grotesk font-semibold leading-tight">${esc(a.name)}</span></span></span>
+        <span class="mono !text-[12px] text-pop flex items-center gap-1.5"><span class="dot"></span>demo</span>
       </div>
       <p class="agent-log" data-log>› ${a.logs[0]}</p>
     </div>`).join("");

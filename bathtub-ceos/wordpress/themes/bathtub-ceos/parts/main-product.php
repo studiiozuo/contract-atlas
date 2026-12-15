@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
         <div class="flex flex-wrap gap-2 mb-4"><span class="tag">Drop 001</span><span class="tag" data-pdp-type>Tee</span><span class="tag tag-warn" data-pdp-supplier>Supplier unconfirmed</span></div>
         <h1 id="pdp-title" class="display display-md" data-pdp-name><?php echo esc_html( $bc_product_name ); ?></h1>
         <p class="text-lg text-soft mt-3" data-pdp-tagline><?php echo esc_html( $bc_product_tagline ); ?></p>
-        <div class="flex items-baseline gap-3 mt-5"><p class="display text-4xl" data-pdp-price><?php echo wp_kses_post( $bc_product_price ); ?></p><p class="mono text-muted" data-pdp-price-note>Planned retail · may change before approval</p></div>
+        <div class="flex items-baseline gap-3 mt-5"><p class="display text-4xl" data-pdp-price><?php echo wp_kses_post( $bc_product_price ); ?></p><p class="fine text-muted" data-pdp-price-note>Planned retail · may change before approval</p></div>
 
         <div class="mt-7">
           <p class="mono text-muted mb-3">Colour · <span class="text-fg" data-pdp-color-name></span></p>

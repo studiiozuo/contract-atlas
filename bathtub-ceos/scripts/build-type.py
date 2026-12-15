@@ -15,7 +15,7 @@ What this script does
      the browser downloads less outline data.
   3. Writes WOFF2 files to preview/assets/fonts/ with the OFL licence texts.
   4. Generates src/type.css: @font-face rules, a fluid modular type scale
-     (360 px → 1440 px viewports; ratio 1.2 → 1.333) and the role tokens.
+     (360 px → 1440 px viewports; ratio 1.2 → 1.25) and the role tokens.
 
 Usage:  python3 scripts/build-type.py           (needs: fonttools, brotli)
 """
@@ -86,8 +86,8 @@ def build_font(src, wght, unicodes):
 
 # --- Fluid type scale ----------------------------------------------------
 VMIN, VMAX = 360, 1440
-BASE_MIN, BASE_MAX = 16, 18
-R_MIN, R_MAX = 1.2, 1.333
+BASE_MIN, BASE_MAX = 17, 18.5
+R_MIN, R_MAX = 1.2, 1.25
 
 
 def clamp(step):

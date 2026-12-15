@@ -17,7 +17,7 @@
   const A = (p) => (WP && WP.assets && p.startsWith("assets/") ? WP.assets + p.slice(7) : p);
   const POSTERS = ["office-bathtub", "office-car", "office-beach", "office-coffee", "office-bedroom", "office-hotel", "office-airport", "office-rooftop", "look-01", "look-02", "look-03"].map((n) => A(`assets/img/${n}.webp`));
   // The site palette only: cobalt, signal orange, bath-water aqua, volt. Second value = readable ink on it.
-  const PALETTE = [["#2E5BFF", "#FFFFFF"], ["#FF5A1F", "#FFFFFF"], ["#4FD8E8", "#0C0D10"], ["#D4FF3A", "#0C0D10"]];
+  const PALETTE = [["#2E5BFF", "#FFFFFF"]]; // brand v2: one accent for every episode
 
   const CLIP = {
     key: "clip", label: "Free clip", title: "Night shift", minutes: 0, ready: true, locked: false, free: true,

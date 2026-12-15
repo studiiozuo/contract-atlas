@@ -232,6 +232,6 @@
       <ul class="meth">${Object.entries({ stage: "Invests at your stage", cheque: "Cheque covers 10–25% of your round", focus: `Focus match (core tags ${(d.method.core_focus || []).map(esc).join(", ")} count double)`, geo: "Geography", intro: "You have a warm intro" }).map(([k, t]) => `<li><span class="seg-${k}"></span>${t}<b>${W[k]}</b></li>`).join("")}</ul>
       <p class="mono text-muted mt-4 mb-2">Similar brands · up to 100 points <span class="rtag is-est">Estimate</span></p>
       <ul class="meth"><li><span class="seg-sim"></span>Filings mention a core phrase (streetwear, apparel brand…)<b>${S.core}</b></li><li><span class="seg-sim"></span>Each further core phrase<b>+${S.extra_core}</b></li><li><span class="seg-sim2"></span>Each adjacent phrase (founders, AI…)<b>+${S.adjacent}</b></li></ul>
-      <p class="text-soft mt-4 text-[15px]">${esc(d.method.note)} New venture funds are deliberately unscored: a Form D doesn't say what a fund invests in.</p>`;
+      <p class="text-soft mt-4 text-[16px]">${esc(d.method.note)} New venture funds are deliberately unscored: a Form D doesn't say what a fund invests in.</p>`;
   }
 })();
