@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CheckCircle2, CircleAlert, CircleMinus } from "lucide-react";
 import { Icp, Offer } from "@sp/db";
+import { identityProblems } from "@sp/sender";
 import { PageHeader, Panel } from "@/components/page-header";
 import { getSettingsPage, keyStatus } from "@/lib/data";
 import { SettingsForm } from "./settings-form";
@@ -15,6 +16,7 @@ export default async function SettingsPage() {
   const fu = Array.isArray(s?.followupDays) ? (s.followupDays as number[]) : [4, 9];
   const sp = (s?.sendSpacingSec ?? {}) as { min?: number; max?: number };
   const keys = keyStatus();
+  const identity = identityProblems(s && { studioName: s.studioName, senderName: s.senderName, senderEmail: s.senderEmail, postalAddress: s.postalAddress, portfolioUrl: s.portfolioUrl });
 
   const initial = {
     studioName: s?.studioName ?? "",
@@ -43,6 +45,12 @@ export default async function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" description="What the agents look for, what they offer, and how sending behaves." />
+      {identity.length > 0 && (
+        <div role="status" className="mb-4 rounded-md border border-warning/50 bg-warning/10 px-3 py-2 text-sm">
+          <p className="flex items-center gap-1.5 font-medium"><CircleAlert aria-hidden className="size-4" /> Emails can&apos;t be sent until these are real:</p>
+          <ul className="mt-1 list-disc pl-6 text-xs">{identity.map((p) => <li key={p}>{p}</li>)}</ul>
+        </div>
+      )}
       <div className="grid gap-4 xl:grid-cols-[1fr_24rem]">
         <SettingsForm initial={initial} />
         <div className="grid content-start gap-4">

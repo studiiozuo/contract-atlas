@@ -98,3 +98,23 @@ export function pitchWordCount(body: string): number {
 
 /** Placeholders every outreach body must contain (filled in at send time). */
 export const REQUIRED_PLACEHOLDERS = ["{{senderName}}", "{{postalAddress}}", "{{unsubscribeUrl}}"] as const;
+
+/** Every placeholder the sender knows how to fill. */
+export const KNOWN_PLACEHOLDERS = ["senderName", "studioName", "postalAddress", "unsubscribeUrl", "portfolioUrl"] as const;
+
+export type DraftProblem = { code: "missing_placeholders" | "unknown_placeholders" | "too_long" | "empty"; message: string };
+
+/** Rules every outreach email must meet, whether written by the copywriter or edited by hand. */
+export function draftProblems(type: (typeof MESSAGE_TYPES)[number], subject: string, body: string): DraftProblem[] {
+  const out: DraftProblem[] = [];
+  if (!subject.trim() || !body.trim()) out.push({ code: "empty", message: "Subject and body can't be empty" });
+  const missing: string[] = REQUIRED_PLACEHOLDERS.filter((p) => !body.includes(p));
+  if (type === "initial" && !body.includes("{{portfolioUrl}}")) missing.push("{{portfolioUrl}}");
+  if (missing.length) out.push({ code: "missing_placeholders", message: `Body is missing required placeholders: ${missing.join(", ")}` });
+  const unknown = [...new Set([...`${subject}\n${body}`.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]!))]
+    .filter((p) => !(KNOWN_PLACEHOLDERS as readonly string[]).includes(p));
+  if (unknown.length) out.push({ code: "unknown_placeholders", message: `Unknown placeholders: ${unknown.map((u) => `{{${u}}}`).join(", ")}` });
+  const words = pitchWordCount(body);
+  if (words > MAX_INITIAL_WORDS) out.push({ code: "too_long", message: `Pitch is ${words} words; the limit is ${MAX_INITIAL_WORDS}` });
+  return out;
+}

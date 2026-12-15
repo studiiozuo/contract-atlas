@@ -80,7 +80,7 @@ export function SettingsForm({ initial }: { initial: Values }) {
         </div>
       </Panel>
 
-      <Panel title="Sending" description="Applies once sending is switched on.">
+      <Panel title="Sending" description="Used by the sender (Approval queue → Start sending, or pnpm sender run).">
         <div className="grid gap-4 sm:grid-cols-3">
           <F initial={initial} name="dailySendCap" label="Daily send cap" type="number" min={1} max={500} required />
           <F initial={initial} name="followup1" label="Follow-up 1 after (days)" type="number" min={1} max={60} required />

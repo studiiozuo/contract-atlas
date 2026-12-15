@@ -1,5 +1,6 @@
 // Read-side queries for the dashboard's server components.
 import { prisma, COMPANY_STATUSES, Icp, type CompanyStatus, type RunStatus } from "@sp/db";
+import { readMailConfig } from "@sp/sender";
 
 const DAY = 86_400_000;
 export const AGENT_NAMES = ["scout", "researcher", "scorer", "copywriter"] as const;
@@ -139,18 +140,6 @@ export async function getPipeline() {
 }
 export type PipelineCard = Awaited<ReturnType<typeof getPipeline>>[number];
 
-export async function getApprovalQueue() {
-  const include = {
-    company: { select: { id: true, name: true, domain: true, status: true, score: { select: { total: true } } } },
-    contact: { select: { name: true, role: true, email: true, isRoleAddress: true } },
-  } as const;
-  const [drafts, approved] = await Promise.all([
-    prisma.message.findMany({ where: { status: "draft" }, include, orderBy: [{ createdAt: "asc" }] }),
-    prisma.message.findMany({ where: { status: "approved" }, include, orderBy: [{ scheduledAt: "asc" }] }),
-  ]);
-  return { drafts, approved };
-}
-
 const RUN_PAGE = 50;
 export async function listRuns(opts: { agent?: string; status?: string; page?: number }) {
   const where = {
@@ -197,17 +186,18 @@ export async function getSettingsPage() {
 /** Which credentials are configured. Reports presence only, never values. */
 export function keyStatus() {
   const has = (k: string) => !!process.env[k]?.trim();
+  const mail = readMailConfig();
   const transport = (process.env.MAIL_TRANSPORT || "smtp").toLowerCase();
-  const mailReady =
-    transport === "gmail"
-      ? has("GMAIL_CLIENT_ID") && has("GMAIL_CLIENT_SECRET") && has("GMAIL_REFRESH_TOKEN")
-      : has("SMTP_HOST") && has("SMTP_USER") && has("SMTP_PASS");
   return [
     { key: "ANTHROPIC_API_KEY", label: "Anthropic API", set: has("ANTHROPIC_API_KEY"), required: true, use: "Runs the agents" },
     { key: "GOOGLE_PLACES_API_KEY", label: "Google Places API", set: has("GOOGLE_PLACES_API_KEY"), required: true, use: "Scout finds businesses" },
     { key: "HUNTER_API_KEY", label: "Hunter.io", set: has("HUNTER_API_KEY"), required: false, use: "Finds contact emails (optional)" },
-    { key: `MAIL_TRANSPORT=${transport}`, label: transport === "gmail" ? "Gmail API" : "SMTP", set: mailReady, required: true, use: "Sends approved emails (Phase 5)" },
-    { key: "PUBLIC_BASE_URL", label: "Public base URL", set: has("PUBLIC_BASE_URL"), required: true, use: "Builds unsubscribe links" },
+    { key: transport === "gmail" ? "GMAIL_*" : "SMTP_*", label: transport === "gmail" ? "Gmail (sending)" : "SMTP (sending)", set: !!mail.transport, required: true, use: "Sends approved emails" },
+    { key: transport === "gmail" ? "GMAIL_*" : "IMAP_*", label: transport === "gmail" ? "Gmail (inbox)" : "IMAP (inbox)", set: !!mail.inbox, required: true, use: "Reads replies, bounces and unsubscribes" },
+    {
+      key: "PUBLIC_BASE_URL", label: "Unsubscribe page", set: !!mail.publicBaseUrl && !!mail.unsubscribeSecret, required: false,
+      use: mail.publicBaseUrl ? "One-click unsubscribe links" : "Optional; without it, links are reply-to-unsubscribe",
+    },
   ];
 }
 

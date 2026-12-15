@@ -5,8 +5,11 @@ import { z } from "zod";
 import {
   prisma, COMPANY_STATUSES, Icp, Offer, normalizeDomain, type CompanyStatus,
 } from "@sp/db";
+import {
+  approveMessages, editMessage, readMailConfig, readiness, rejectMessages, resolveStuck, unapproveMessage, workerStatus,
+} from "@sp/sender";
 import { STALE_AFTER_MS } from "@/lib/data";
-import { spawnAgentsCli } from "@/lib/spawn";
+import { spawnAgentsCli, spawnSenderCli } from "@/lib/spawn";
 
 export type ActionResult = { ok: true; message: string } | { ok: false; error: string };
 
@@ -226,4 +229,73 @@ export async function removeSuppression(id: string): Promise<ActionResult> {
   await prisma.suppression.delete({ where: { id: s.id } });
   refresh();
   return { ok: true, message: `${s.value} removed from the suppression list` };
+}
+
+// ─── Approval ───────────────────────────────────────────────────────────────
+
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+export async function approveEmails(ids: string[]): Promise<ActionResult> {
+  const p = Ids.safeParse(ids);
+  if (!p.success) return fail("Invalid request");
+  const r = await approveMessages(prisma, p.data);
+  refresh();
+  if (!r.approved.length) return fail(r.refused[0]?.reason ?? "Nothing to approve");
+  return {
+    ok: true,
+    message: `Approved ${plural(r.approved.length, "email")}${r.refused.length ? `; ${r.refused.length} refused: ${r.refused[0]!.reason}` : ""}`,
+  };
+}
+
+export async function rejectEmails(ids: string[]): Promise<ActionResult> {
+  const p = Ids.safeParse(ids);
+  if (!p.success) return fail("Invalid request");
+  const r = await rejectMessages(prisma, p.data);
+  refresh();
+  return r.rejected.length ? { ok: true, message: `Rejected ${plural(r.rejected.length, "email")}` } : fail("Nothing to reject");
+}
+
+export async function saveEmail(id: string, subject: string, body: string): Promise<ActionResult> {
+  const p = z.object({ id: z.string().min(1).max(64), subject: z.string().max(200), body: z.string().max(5000) }).safeParse({ id, subject, body });
+  if (!p.success) return fail("Subject or body is too long");
+  const r = await editMessage(prisma, p.data.id, p.data.subject, p.data.body);
+  if (!r.ok) return fail(r.error);
+  refresh();
+  return { ok: true, message: "Saved as draft" };
+}
+
+export async function unapproveEmail(id: string): Promise<ActionResult> {
+  const ok = await unapproveMessage(prisma, z.string().min(1).max(64).parse(id));
+  refresh();
+  return ok ? { ok: true, message: "Moved back to drafts" } : fail("It's already being sent or was sent");
+}
+
+export async function resolveStuckEmail(id: string, outcome: "sent" | "retry"): Promise<ActionResult> {
+  const ok = await resolveStuck(prisma, z.string().min(1).max(64).parse(id), z.enum(["sent", "retry"]).parse(outcome));
+  refresh();
+  return ok ? { ok: true, message: outcome === "sent" ? "Marked as sent" : "Will be retried" } : fail("Nothing to resolve");
+}
+
+// ─── Sender worker ──────────────────────────────────────────────────────────
+
+export async function startSender(): Promise<ActionResult> {
+  const problems = await readiness(prisma, readMailConfig());
+  if (problems.length) return fail(`Not ready to send: ${problems[0]}${problems.length > 1 ? ` (+${problems.length - 1} more)` : ""}`);
+  if ((await workerStatus(prisma)).running) return fail("The sender is already running");
+  const r = await spawnSenderCli(["run"]);
+  if (!r.ok) return fail(r.error);
+  refresh();
+  return { ok: true, message: `Sender started. Log in ${r.log}` };
+}
+
+export async function stopSender(): Promise<ActionResult> {
+  const { running, state } = await workerStatus(prisma);
+  if (!running || !state?.pid) return fail("The sender isn't running");
+  try {
+    process.kill(state.pid, "SIGTERM");
+  } catch {
+    return fail("Couldn't signal the sender process");
+  }
+  refresh();
+  return { ok: true, message: "Stopping the sender after the current step" };
 }

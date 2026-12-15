@@ -1,41 +1,66 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Info } from "lucide-react";
-import { WithPlaceholders } from "@/components/bits";
+import { prisma } from "@sp/db";
+import { planQueue, previewMessages, readMailConfig, readiness, sentToday, workerStatus } from "@sp/sender";
 import { Empty, PageHeader, Panel } from "@/components/page-header";
-import { getApprovalQueue } from "@/lib/data";
-import { fmtAgo, fmtDateTime } from "@/lib/format";
-import { MessageStatusBadge } from "@/lib/status";
+import { fmtAgo } from "@/lib/format";
+import { ApproveAllButton, EmailCard } from "./email-card";
+import { QueueTable, SenderPanel } from "./sender-panel";
 
 export const metadata: Metadata = { title: "Approval queue" };
 
-const LABEL = { initial: "First email", followup1: "Follow-up 1", followup2: "Follow-up 2" } as const;
-type Msg = Awaited<ReturnType<typeof getApprovalQueue>>["drafts"][number];
-
-function groupByLead(msgs: Msg[]) {
-  const m = new Map<string, Msg[]>();
-  for (const x of msgs) m.set(x.companyId, [...(m.get(x.companyId) ?? []), x]);
-  return [...m.values()];
-}
+const ORDER = { initial: 0, followup1: 1, followup2: 2 } as const;
 
 export default async function ApprovalsPage() {
-  const { drafts, approved } = await getApprovalQueue();
-  const groups = groupByLead(drafts);
+  const mail = readMailConfig();
+  const [drafts, queue, worker, problems, today, settings] = await Promise.all([
+    prisma.message.findMany({
+      where: { status: "draft" },
+      include: {
+        company: { select: { id: true, name: true, domain: true, status: true, score: { select: { total: true } } } },
+        contact: { select: { name: true, role: true, email: true, isRoleAddress: true } },
+      },
+      orderBy: { createdAt: "asc" },
+    }),
+    planQueue(prisma),
+    workerStatus(prisma),
+    readiness(prisma, mail),
+    sentToday(prisma),
+    prisma.settings.findUnique({ where: { id: "default" }, select: { dailySendCap: true, followupDays: true } }),
+  ]);
+  const previews = await previewMessages(prisma, mail, drafts.map((d) => d.id));
+  const setupProblems = new Set(problems);
+  const fu = Array.isArray(settings?.followupDays) ? (settings.followupDays as number[]) : [4, 9];
+
+  const groups = new Map<string, typeof drafts>();
+  for (const d of drafts) groups.set(d.companyId, [...(groups.get(d.companyId) ?? []), d]);
+
   return (
     <>
       <PageHeader
         title="Approval queue"
-        description={`${drafts.length} draft${drafts.length === 1 ? "" : "s"} for ${groups.length} lead${groups.length === 1 ? "" : "s"}. Nothing is sent until you approve it.`}
+        description={`${drafts.length} draft${drafts.length === 1 ? "" : "s"} for ${groups.size} lead${groups.size === 1 ? "" : "s"}. Nothing is sent until you approve it.`}
       />
-      <p className="mb-4 flex items-start gap-2 rounded-md border bg-card px-3 py-2 text-sm text-muted-foreground">
-        <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
-        Read-only for now. Editing, approving and rejecting arrive with sending in the next phase.
-      </p>
 
+      <SenderPanel
+        s={{
+          running: worker.running,
+          problems,
+          sentToday: today,
+          cap: settings?.dailySendCap ?? 30,
+          nextSendAt: worker.state?.nextSendAt?.toISOString() ?? null,
+          lastInboxCheckAt: worker.state?.lastInboxCheckAt?.toISOString() ?? null,
+          lastError: worker.state?.lastError ?? null,
+          unsubscribeMode: mail.publicBaseUrl ? `one-click page at ${mail.publicBaseUrl}/u/…` : "reply-to-unsubscribe (mailto:), handled by the inbox check",
+        }}
+      />
+
+      <h2 className="mt-8 mb-3 text-sm font-semibold">Drafts to review</h2>
       <div className="grid gap-4">
-        {groups.length === 0 && <Panel><Empty>No drafts waiting.</Empty></Panel>}
-        {groups.map((msgs) => {
+        {groups.size === 0 && <Panel><Empty>No drafts waiting.</Empty></Panel>}
+        {[...groups.values()].map((msgs) => {
           const first = msgs[0]!;
+          const sorted = [...msgs].sort((a, b) => ORDER[a.type] - ORDER[b.type]);
           return (
             <Panel
               key={first.companyId}
@@ -44,21 +69,24 @@ export default async function ApprovalsPage() {
                 first.company.domain,
                 first.company.score ? `score ${first.company.score.total}` : null,
                 first.contact ? `to ${first.contact.name ?? ""} <${first.contact.email ?? "no email"}>${first.contact.isRoleAddress ? " (role inbox)" : ""}` : "no contact",
+                `drafted ${fmtAgo(first.createdAt)}`,
               ].filter(Boolean).join(" · ")}
-              actions={<span className="text-xs text-muted-foreground">drafted {fmtAgo(first.createdAt)}</span>}
+              actions={sorted.length > 1 ? <ApproveAllButton ids={sorted.map((m) => m.id)} /> : null}
             >
               <ol className="grid gap-3 lg:grid-cols-3">
-                {msgs.map((m) => (
-                  <li key={m.id} className="rounded-md border">
-                    <div className="flex items-center justify-between gap-2 border-b bg-muted/40 px-3 py-1.5">
-                      <span className="text-xs font-medium">{LABEL[m.type]}</span>
-                      <MessageStatusBadge status={m.status} />
-                    </div>
-                    <div className="px-3 py-2">
-                      <div className="text-sm font-medium">{m.subject}</div>
-                      <p className="mt-2 text-sm leading-relaxed whitespace-pre-wrap"><WithPlaceholders text={m.body} /></p>
-                    </div>
-                  </li>
+                {sorted.map((m) => (
+                  <EmailCard
+                    key={m.id}
+                    m={{
+                      id: m.id, type: m.type, status: m.status, subject: m.subject, body: m.body, error: m.error,
+                      // Settings problems are listed once, in the Sender panel; cards show the email's own.
+                      preview: (({ subject, text, problems: ps }) => ({ subject, text, problems: ps.filter((x) => !setupProblems.has(x)) }))(
+                        previews.get(m.id) ?? { subject: m.subject, text: m.body, problems: [] },
+                      ),
+                      when: m.type === "initial" ? "Sent in the next free slot after approval"
+                        : `Sent ${m.type === "followup1" ? fu[0] : fu[1]} days after the first email, only if they haven't replied`,
+                    }}
+                  />
                 ))}
               </ol>
             </Panel>
@@ -66,19 +94,8 @@ export default async function ApprovalsPage() {
         })}
       </div>
 
-      <Panel className="mt-6" title="Approved, waiting to send" description="Sent by the queue within the daily cap, with random spacing.">
-        {approved.length === 0 ? <Empty>Nothing approved yet.</Empty> : (
-          <ul className="divide-y">
-            {approved.map((m) => (
-              <li key={m.id} className="flex flex-wrap items-center gap-3 py-2 text-sm">
-                <MessageStatusBadge status={m.status} />
-                <Link href={`/leads/${m.company.id}`} className="font-medium hover:underline">{m.company.name}</Link>
-                <span className="text-muted-foreground">{LABEL[m.type]}: {m.subject}</span>
-                <span className="ml-auto text-xs text-muted-foreground">{m.scheduledAt ? `not before ${fmtDateTime(m.scheduledAt)}` : "next slot"}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+      <Panel className="mt-8" title="Approved" description="In the order they'll go out. Take one back to draft any time before it's sent." bodyClassName="p-0">
+        <QueueTable rows={queue.map((q) => ({ ...q, dueAt: q.dueAt?.toISOString() ?? null }))} />
       </Panel>
     </>
   );

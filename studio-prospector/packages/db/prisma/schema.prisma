@@ -203,3 +203,36 @@ model Suppression {
   reason    String // "unsubscribe" | "bounce" | "manual" | "complaint"
   createdAt DateTime        @default(now())
 }
+
+// Single-row state of the send worker (id = "default"). Also its lock:
+// a fresh heartbeat from a live pid means a worker is already running.
+model SenderState {
+  id               String    @id @default("default")
+  pid              Int?
+  startedAt        DateTime?
+  heartbeatAt      DateTime?
+  stoppedAt        DateTime?
+  lastSendAt       DateTime?
+  nextSendAt       DateTime?
+  lastInboxCheckAt DateTime?
+  inboxUidValidity String?
+  inboxLastUid     Int?
+  lastError        String?
+  updatedAt        DateTime  @updatedAt
+}
+
+// Mail received from leads that matched an email we sent: replies, bounces, unsubscribes.
+// Unrelated mail in the inbox is never stored.
+model InboundMail {
+  id         String   @id @default(cuid())
+  messageId  String   @unique // RFC 5322 Message-ID of the inbound mail; dedupe key
+  kind       String // "reply" | "bounce" | "unsubscribe" | "auto_reply"
+  fromAddress String?
+  companyId  String?
+  outboundId String? // our Message row it answers
+  snippet    String? // first few hundred characters of the new text
+  receivedAt DateTime
+  createdAt  DateTime @default(now())
+
+  @@index([companyId])
+}

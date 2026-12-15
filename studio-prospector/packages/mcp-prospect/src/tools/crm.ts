@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  COMPANY_STATUSES, MESSAGE_TYPES, MAX_INITIAL_WORDS, REQUIRED_PLACEHOLDERS,
+  COMPANY_STATUSES, MESSAGE_TYPES, draftProblems,
   ScoreBreakdown, SocialPresence, TriggerEvent, VideoEmbed,
   breakdownProblems, isFreeMailDomain, isRoleAddress, normalizeDomain, pitchWordCount, statusForScore,
   type PrismaClient,
@@ -209,11 +209,9 @@ export const createMessageDraft = defineTool({
     const sup = await suppressionFor(prisma, contact.email, company.domain);
     if (sup) throw new ToolError(`${sup.value} is suppressed (${sup.reason})`, "suppressed");
 
-    const missing = REQUIRED_PLACEHOLDERS.filter((p) => !body.includes(p));
-    if (type === "initial" && !body.includes("{{portfolioUrl}}")) missing.push("{{portfolioUrl}}" as never);
-    if (missing.length) throw new ToolError(`Body is missing required placeholders: ${missing.join(", ")}`, "missing_placeholders");
+    const problem = draftProblems(type, subject, body)[0];
+    if (problem) throw new ToolError(problem.message, problem.code);
     const words = pitchWordCount(body);
-    if (words > MAX_INITIAL_WORDS) throw new ToolError(`Pitch is ${words} words; the limit is ${MAX_INITIAL_WORDS}`, "too_long");
 
     const key = { companyId_contactId_type: { companyId, contactId, type } };
     const existing = await prisma.message.findUnique({ where: key });

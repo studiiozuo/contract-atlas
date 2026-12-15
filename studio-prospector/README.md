@@ -4,8 +4,7 @@ Lead-prospecting system for an animation studio. It finds businesses that need a
 researches them, scores their fit, drafts personalized outreach for **your approval**, and
 tracks everything in a dashboard.
 
-> Status: **Phase 4 of 6**: database, MCP server, agents, CLI orchestrator and the dashboard.
-> Sending (approval actions, the send queue, unsubscribes and bounces) is Phase 5.
+> Status: **Phase 5 of 6**: database, MCP server, agents, CLI orchestrator, dashboard, and approval + sending.
 
 ## Layout
 
@@ -14,7 +13,8 @@ studio-prospector/
 ├─ apps/dashboard        Next.js 15 dashboard, shadcn/ui        (Phase 4)
 ├─ packages/db           Prisma 7 schema, client, seed, shared zod types
 ├─ packages/mcp-prospect Custom stdio MCP server               (Phase 2)
-└─ packages/agents       Claude Agent SDK agents + CLI        (Phase 3)
+├─ packages/agents       Claude Agent SDK agents + CLI        (Phase 3)
+└─ packages/sender       Send queue, inbox reader, unsubscribe page (Phase 5)
 ```
 
 ## Setup
@@ -202,7 +202,7 @@ pnpm --filter @sp/dashboard build && pnpm --filter @sp/dashboard start
 | Leads | Search, filter by status / industry / minimum score, sort any column. Bulk: set status, research-score-draft, suppress, delete |
 | Lead detail | Company, contacts, research, score breakdown against your threshold, the email thread with placeholders marked, timeline of events and agent runs |
 | Pipeline | Kanban by status. Drag a card (or use space + arrow keys) to change its status; each move is logged on the lead's timeline |
-| Approval queue | Drafts grouped by lead, and approved emails waiting to send. Read-only until Phase 5 |
+| Approval queue | Review each draft as written or as the recipient will see it; edit, approve, reject, approve all for a lead. The approved queue with what's ready, waiting or blocked and why. Start / stop the sender |
 | Agent runs | Pipeline runs, agent calls and MCP tool calls with tokens, cost and errors; filter by agent and status; drill into steps, input and output; **Re-run** |
 | Settings | Studio and sender details, ICP, offer, tone, threshold, send cap, follow-up days, send spacing; the suppression list; which API keys are set |
 
@@ -219,3 +219,76 @@ the reason *unsubscribe* or *complaint* can't be removed from the dashboard, so 
 stored about it (for erasure requests); agent run logs keep only its id.
 
 Light and dark mode follow your system setting.
+
+## Sending (`packages/sender`)
+
+Nothing is sent unless you approved it in the dashboard. The sender only reads `approved` emails, checks
+everything again right before each send, and stops at the first sign of trouble.
+
+### Set up
+
+1. **Settings** in the dashboard: real studio name, sender name, sender email, postal address and
+   portfolio URL. The sender refuses to start while any of them still holds a placeholder.
+2. **`.env`**: a way to send and an inbox to read.
+   - SMTP: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, plus `IMAP_HOST` for the inbox
+     (it logs in with the SMTP account unless you set `IMAP_USER` / `IMAP_PASS`).
+   - Gmail: `MAIL_TRANSPORT=gmail` with `GMAIL_USER`, `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`,
+     `GMAIL_REFRESH_TOKEN`. The same OAuth credentials send mail and read the inbox over IMAP.
+3. Check it:
+   ```bash
+   pnpm sender status       # what's missing, today's count, the queue
+   pnpm sender test-email   # one test email to your own sender address
+   pnpm sender preview      # the next emails exactly as they'd go out (sends nothing)
+   ```
+4. Start it from the Approval queue (**Start sending**) or with `pnpm sender run`. It keeps running
+   until you stop it. `pnpm sender run --once` does a single pass, for use from cron.
+
+### What it does
+
+| Rule | How |
+|---|---|
+| Only approved email | It reads `approved` rows only. Editing an approved email puts it back to draft |
+| Daily cap | No more than *Daily send cap* emails per calendar day (Settings, default 30) |
+| Random spacing | A random gap between *Min* and *Max gap between sends* after each send (default 90–420 s) |
+| Suppression check | The address, its domain and the company's domain are checked right before every send |
+| Follow-ups | Follow-up 1 after *Follow-up 1 after* days (default 4), follow-up 2 after day 9, counted from the first email, sent in the same thread, and only while the lead is *contacted* with no reply |
+| Replies | The inbox is read every 5 minutes. A reply marks the lead *replied* and withdraws its unsent follow-ups. Out-of-office replies don't stop follow-ups |
+| Unsubscribes | A reply asking to unsubscribe, or an email with the subject "unsubscribe", suppresses the address, withdraws everything unsent and marks the lead *lost*. So does the unsubscribe page |
+| Bounces | A rejected recipient or a bounce report marks the email *bounced*, suppresses the address, withdraws its follow-ups, and puts the lead back to *qualified* so you can find another contact. Delay notices are ignored |
+| Inbox down | If the inbox hasn't been read successfully for an hour, sending pauses, so opt-outs are never missed |
+| No double sends | Each email is claimed before sending. If a send fails partway and might have gone out, it's flagged *Check needed* and never retried until you choose **It was sent** or **Retry** |
+| Bad login | A failed SMTP or Gmail login stops the sender instead of retrying |
+
+Emails are plain text: no HTML, no tracking pixels, no rewritten links. Each carries `List-Unsubscribe`
+headers, so mail apps show their own unsubscribe button. The sender's own reading of the inbox is
+read-only; it never moves, flags or deletes mail. Only mail that matches an email you sent is stored,
+and only a short snippet of a reply.
+
+### Unsubscribe links
+
+`{{unsubscribeUrl}}` becomes one of two things:
+
+- **Default:** a `mailto:` link to your sender address with the subject "unsubscribe". The inbox reader
+  handles it. Nothing to host.
+- **One-click page:** set `PUBLIC_BASE_URL` and `UNSUBSCRIBE_SECRET`, run `pnpm sender serve` (port
+  `UNSUBSCRIBE_PORT`, default 3001) and make it reachable at that URL, for example behind your website's
+  reverse proxy. The page can only add an address to the suppression list; it shows no lead data, and
+  links are signed so they can't be guessed. Opening the link shows a button; mail apps' one-click
+  unsubscribe (RFC 8058) works directly. Never expose the dashboard itself.
+
+### Compliance basics covered
+
+- **Honest sender:** From is the sender name and email in Settings; subjects come from the drafts you approved.
+- **Physical address:** the postal address is in every email; sending refuses without it.
+- **Working opt-out:** every email has an unsubscribe link and the `List-Unsubscribe` header, and opt-outs
+  are processed within minutes. Opt-outs can't be removed from the suppression list in the dashboard.
+- **B2B only:** consumer mailbox domains (gmail.com, outlook.com, ...) are refused when drafting and approving.
+- **Data minimisation and erasure:** only matched replies are stored, as short snippets. Deleting a lead erases it.
+
+This is not legal advice; check the rules for the countries you email.
+
+### Tests
+
+`pnpm --filter @sp/sender test`. They use a throwaway database, a fake mail transport, raw sample emails
+(replies, out-of-office, bounce reports, newsletters) and a local SMTP server, so the real nodemailer
+path, 550 rejections and login failures are exercised. Nothing leaves the machine.

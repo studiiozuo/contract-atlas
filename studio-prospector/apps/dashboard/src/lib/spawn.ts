@@ -17,18 +17,27 @@ function workspaceRoot(): string {
 export type SpawnResult = { ok: true; log: string } | { ok: false; error: string };
 
 /** Spawn `pnpm agents <args>`; resolve once it has survived its first moments or exited early. */
-export async function spawnAgentsCli(args: string[]): Promise<SpawnResult> {
+export function spawnAgentsCli(args: string[]): Promise<SpawnResult> {
+  return spawnCli("agents", args);
+}
+
+/** Spawn `pnpm sender <args>` the same way. */
+export function spawnSenderCli(args: string[]): Promise<SpawnResult> {
+  return spawnCli("sender", args);
+}
+
+async function spawnCli(pkg: "agents" | "sender", args: string[]): Promise<SpawnResult> {
   const root = workspaceRoot();
-  const agentsDir = path.join(root, "packages", "agents");
+  const agentsDir = path.join(root, "packages", pkg);
   const tsx = path.join(agentsDir, "node_modules", ".bin", "tsx");
-  if (!fs.existsSync(tsx)) return { ok: false, error: "packages/agents is not installed; run pnpm bootstrap" };
+  if (!fs.existsSync(tsx)) return { ok: false, error: `packages/${pkg} is not installed; run pnpm bootstrap` };
 
   const logDir = path.join(root, ".runs");
   fs.mkdirSync(logDir, { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const logPath = path.join(logDir, `${stamp}-${args[0]}.log`);
+  const logPath = path.join(logDir, `${stamp}-${pkg}-${args[0]}.log`);
   const fd = fs.openSync(logPath, "a");
-  fs.writeSync(fd, `$ pnpm agents ${args.map((a) => (/\s/.test(a) ? JSON.stringify(a) : a)).join(" ")}\n`);
+  fs.writeSync(fd, `$ pnpm ${pkg} ${args.map((a) => (/\s/.test(a) ? JSON.stringify(a) : a)).join(" ")}\n`);
 
   // Arguments go to the process as an array: no shell, so nothing in them is interpreted.
   const child = spawn(tsx, ["src/cli.ts", ...args], {

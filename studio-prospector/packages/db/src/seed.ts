@@ -147,6 +147,8 @@ const MAXES = { industryFit: 25, videoGap: 25, budgetSignals: 20, triggers: 20, 
 
 async function main() {
   // Wipe in dependency order.
+  await prisma.inboundMail.deleteMany();
+  await prisma.senderState.deleteMany();
   await prisma.leadEvent.deleteMany();
   await prisma.message.deleteMany();
   await prisma.score.deleteMany();

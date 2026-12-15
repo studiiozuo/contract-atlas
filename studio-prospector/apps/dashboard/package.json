@@ -15,6 +15,7 @@
     "@prisma/client": "7.10.1",
     "@sp/db": "workspace:*",
     "@sp/mcp-prospect": "workspace:*",
+    "@sp/sender": "workspace:*",
     "better-sqlite3": "^12.11.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
