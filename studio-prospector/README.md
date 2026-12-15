@@ -4,7 +4,7 @@ Lead-prospecting system for an animation studio. It finds businesses that need a
 researches them, scores their fit, drafts personalized outreach for **your approval**, and
 tracks everything in a dashboard.
 
-> Status: **Phase 1 of 6**: monorepo, database schema and seed data.
+> Status: **Phase 2 of 6**: database, seed data, and the MCP server with tests.
 
 ## Layout
 
@@ -67,3 +67,56 @@ across every status, with research, scores, draft/approved/sent messages, timeli
 agent runs (including one failure), and two suppression entries. The studio name and
 portfolio URL are placeholders (`[STUDIO NAME]`); set them on the Settings page once it exists,
 or edit `packages/db/src/seed.ts` and re-seed.
+
+## MCP server (`packages/mcp-prospect`)
+
+A stdio MCP server that gives the agents (and you, in Claude Code) these tools:
+
+| Tool | What it does |
+|---|---|
+| `search_businesses(query, location, limit)` | Google Places text search. Drops closed businesses, ones without a website, and duplicate domains. Saves nothing. |
+| `fetch_website(url)` | Fetches one public page. Checks robots.txt first, follows up to 5 redirects (re-checking each), refuses private/local addresses and sites whose terms forbid scraping (LinkedIn, Facebook, Instagram, X, TikTok, Glassdoor, Indeed, Crunchbase, ZoomInfo, Apollo). Returns title, description, clean text (max 15k chars), video embeds (YouTube, Vimeo, Wistia, `<video>`), social links and internal links worth reading next. |
+| `find_email(domain, role)` | Hunter.io domain search, preferring an address that matches the role. Returns `{ email: null }` without `HUNTER_API_KEY`. Business domains only. |
+| `upsert_company` | Creates or fills in a company, deduplicated by normalized domain. Suppressed domains are skipped. |
+| `upsert_contact` | Creates or updates a contact. Refuses consumer mail (gmail.com etc.) and suppressed addresses. A LinkedIn URL is stored if given, never fetched. |
+| `save_research` | Saves site summary, video findings, social presence, triggers and pain points. `new` → `researched`. |
+| `save_score` | Saves a 0–100 score; the breakdown must add up (industryFit 25, videoGap 25, budgetSignals 20, triggers 20, contactFound 10). Below the minimum score in Settings → `disqualified` with the reason; otherwise `qualified`. Already-contacted leads keep their status. |
+| `create_message_draft(companyId, contactId, type, subject, body)` | Saves an email as a **draft** only. Requires `{{senderName}}`, `{{postalAddress}}`, `{{unsubscribeUrl}}` (and `{{portfolioUrl}}` in the first email); pitch ≤ 90 words; refuses suppressed contacts; never overwrites an approved or sent message. |
+| `get_lead(id)` / `list_leads(filters)` | Read one lead with everything attached / filter by status, industry, score range, search, contact; sort and paginate. |
+| `get_settings()` | ICP, offer, tone, sender identity, thresholds. |
+| `check_suppression({ email } or { domain })` | Is it on the suppression list? An email also checks its domain. |
+
+Every input is validated with zod, and every call (including rejected ones) is logged to `AgentRun` as
+`mcp:<tool>` with input, output, status and error. When an agent sets `PROSPECT_PARENT_RUN_ID`, its tool
+calls nest under its own run. Nothing in this server sends email.
+
+### Use it in Claude Code
+
+The server reads API keys from `studio-prospector/.env`, so no `-e` flags are needed.
+
+**Option A: project config (already included).** `studio-prospector/.mcp.json` registers the server as
+`prospect`. Start Claude Code inside `studio-prospector/` and approve the server when asked.
+
+**Option B: register it yourself** (any folder, your user scope):
+
+```bash
+claude mcp add prospect --scope user -- \
+  pnpm --silent --dir /absolute/path/to/studio-prospector/packages/mcp-prospect exec tsx src/index.ts
+claude mcp list            # should show: prospect ... ✓ Connected
+```
+
+Then ask things like *"Use prospect to list my qualified leads"* or *"Fetch https://example.com with
+prospect and tell me whether they use video"*. Keep `--silent`: pnpm's banner on stdout would break the protocol.
+
+To poke at the tools in a browser: `npx @modelcontextprotocol/inspector pnpm --silent --dir packages/mcp-prospect exec tsx src/index.ts`
+
+### Tests
+
+```bash
+pnpm test     # 68 MCP tests + 15 db tests
+```
+
+The MCP tests create a throwaway SQLite file in your temp folder (your dev database is never touched)
+and fake every HTTP response, so they need no API keys or network. They cover zod validation for every
+tool, AgentRun logging, dedupe, suppression, the score threshold, draft rules, robots.txt, the ToS
+blocklist, private-address blocking, redirects, Places/Hunter parsing, and a real stdio round trip.

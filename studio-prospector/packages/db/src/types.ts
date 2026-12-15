@@ -75,3 +75,26 @@ export function isRoleAddress(email: string): boolean {
   const local = email.split("@")[0]?.toLowerCase() ?? "";
   return ROLE_LOCALPARTS.has(local);
 }
+
+const FREE_MAIL = new Set([
+  "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "hotmail.com", "outlook.com", "live.com",
+  "msn.com", "aol.com", "icloud.com", "me.com", "mac.com", "proton.me", "protonmail.com", "gmx.com",
+  "gmx.net", "mail.com", "zoho.com", "yandex.com", "hey.com", "fastmail.com",
+]);
+/** Consumer mailbox providers. Outreach goes to business addresses only. */
+export function isFreeMailDomain(domain: string): boolean {
+  return FREE_MAIL.has(domain.toLowerCase());
+}
+
+export const MAX_INITIAL_WORDS = 90;
+/**
+ * Words in the pitch itself: everything before the sign-off, ignoring {{placeholders}}.
+ * The sign-off starts at the first line containing {{senderName}}.
+ */
+export function pitchWordCount(body: string): number {
+  const pitch = body.split(/^.*\{\{senderName\}\}.*$/m)[0] ?? body;
+  return pitch.replace(/\{\{\w+\}\}/g, "").split(/\s+/).filter(Boolean).length;
+}
+
+/** Placeholders every outreach body must contain (filled in at send time). */
+export const REQUIRED_PLACEHOLDERS = ["{{senderName}}", "{{postalAddress}}", "{{unsubscribeUrl}}"] as const;

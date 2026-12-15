@@ -1,8 +1,18 @@
-// Phase 2: stdio MCP server exposing search_businesses, fetch_website, find_email,
-// upsert_company, upsert_contact, save_research, save_score, create_message_draft,
-// get_lead, list_leads, get_settings, check_suppression.
-import { prisma } from "@sp/db";
+#!/usr/bin/env -S npx tsx
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { defaultCtx } from "./context.js";
+import { createServer } from "./server.js";
 
-const leads = await prisma.company.count();
-console.error(`mcp-prospect: scaffold only (Phase 2). DB reachable, ${leads} companies.`);
-await prisma.$disconnect();
+// stdout carries the MCP protocol; log to stderr only.
+const ctx = defaultCtx();
+const server = createServer(ctx);
+await server.connect(new StdioServerTransport());
+console.error("mcp-prospect ready (stdio)");
+
+const shutdown = async () => {
+  await server.close().catch(() => {});
+  await ctx.prisma.$disconnect();
+  process.exit(0);
+};
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);

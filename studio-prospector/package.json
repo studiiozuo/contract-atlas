@@ -13,7 +13,7 @@
     "db:studio": "pnpm --filter @sp/db studio",
     "dev": "pnpm --filter @sp/dashboard dev",
     "agents": "pnpm --filter @sp/agents cli",
-    "mcp": "pnpm --filter @sp/mcp-prospect start",
+    "mcp": "pnpm --silent --filter @sp/mcp-prospect start",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test"
   }

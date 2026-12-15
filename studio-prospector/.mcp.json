@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "prospect": {
+      "type": "stdio",
+      "command": "pnpm",
+      "args": ["--silent", "--dir", "packages/mcp-prospect", "exec", "tsx", "src/index.ts"]
+    }
+  }
+}
