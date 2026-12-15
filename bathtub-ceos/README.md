@@ -302,6 +302,22 @@ Commands:
 - Dashboard tested on desktop and iPhone widths: no errors, no sideways scroll.
 - PHP admin screen rendered in a stub harness for the live and demo scans; it rejects old or foreign files.
 
+## Phase 3.8: Agent Floor and the Season 1 player
+
+**Agent Floor (CEO Mode).** Turning on CEO Mode opens a panel of agents, one per real engine (Dispatch, Stylist, Copywriter, Scout, Catalog Clerk). An agent lights up only when its engine reports a real event. `scripts/agents/build_agents.py` describes the agents from the repo and git history and draws their avatars; `.github/workflows/bathtub-agents.yml` checks and builds them on every push. Scout (Radar) is founder-only and never ships in public theme files.
+
+**Season 1 player.** A phone-shaped player sits directly below the menu on the home page: 11 episodes, unlocked by a Season pass. Only the free campaign clip ("Night shift", not an episode) plays without a pass.
+
+How the lock works (WordPress, `includes/class-episodes.php`):
+- **Adding episodes:** BATHTUB CEOs → Episodes. Add a title, summary, length, poster (media ID) and video file for each episode. Video files go in a private folder (`wp-content/uploads/bc-episodes-private`, or `BC_EPISODES_DIR` in `wp-config.php`, ideally outside the web root), never in the media library.
+- **On nginx:** also deny that folder, e.g. `location ^~ /wp-content/uploads/bc-episodes-private/ { deny all; }`. Apache uses the `.htaccess` file the plugin writes.
+- **The Season pass:** "Create the Season 1 pass as a draft" makes a virtual WooCommerce product with no price. It goes on sale only after you set a price, approve and publish it, and switch on ordering and payments.
+- **Who can watch:** a viewer can watch an episode only if it is marked free, if they are an administrator, or if their account bought the pass. The check runs on every request, so a removed purchase locks again.
+- **How videos are served:** the public list (`/wp-json/bc/v1/episodes`) never contains a video address. Viewers allowed to watch get a signed link that is tied to their account and expires after 15 minutes. It is served with byte ranges, so phones can seek.
+- **Audit log:** uploads, saves and pass creation are all recorded.
+
+The static preview has no payments, so every episode there stays locked.
+
 ## Integration status (checked this session)
 
 | Service | Status | Notes |

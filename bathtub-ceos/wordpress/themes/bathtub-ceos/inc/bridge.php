@@ -43,5 +43,7 @@ function bc_bridge_payload(): array {
 		'preview'  => bc_viewer_in_preview(),
 		// Founder-only agents (Radar's Scout) appear on the Agent Floor for administrators only.
 		'founder'  => current_user_can( 'manage_options' ),
+		// Season 1 player: REST list + nonce so a signed-in buyer's purchase is recognised.
+		'episodes' => function_exists( 'bc_core_episodes_api' ) ? array( 'api' => bc_core_episodes_api(), 'nonce' => wp_create_nonce( 'wp_rest' ) ) : null,
 	);
 }

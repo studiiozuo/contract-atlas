@@ -30,3 +30,13 @@ function bc_core_preview_exit_url(): string {
 function bc_core_catalog_rows(): array {
 	return BC_Catalog::rows();
 }
+
+/** Where the Season 1 player lives (home page, below the menu). */
+function bc_core_episodes_page_url(): string {
+	return home_url( '/#episodes' );
+}
+
+/** REST endpoint for the Season 1 player. */
+function bc_core_episodes_api(): string {
+	return rest_url( 'bc/v1/episodes' );
+}

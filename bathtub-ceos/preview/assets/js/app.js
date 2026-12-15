@@ -271,7 +271,8 @@
   if (page === "home") {
     // Hero art + simulated notifications
     const saveData = navigator.connection && navigator.connection.saveData;
-    $("[data-hero-art]").innerHTML = IMG.heroVideo && IMG.hero && !reduced && !saveData
+    const heroArt = $("[data-hero-art]");
+    if (heroArt) heroArt.innerHTML = IMG.heroVideo && IMG.hero && !reduced && !saveData
       ? `<video class="w-full h-full object-cover" src="${esc(IMG.heroVideo)}" poster="${esc(IMG.hero)}" autoplay muted loop playsinline preload="metadata" aria-label="Founder in a robe sitting in an empty clawfoot bathtub, smiling at a smartphone (AI-generated campaign loop)"></video>`
       : IMG.hero ? photo(IMG.hero, "Founder in a robe and cap sitting in an empty clawfoot bathtub, checking a smartphone (AI-generated campaign image)", "hero-photo", true) : SC.hero();
     const NOTIFS = [
@@ -285,7 +286,7 @@
     const notifHTML = ([i, t, b]) => `<span class="notif-icon">${esc(i)}</span><span class="min-w-0"><span class="flex items-center gap-2"><b class="grotesk">${esc(t)}</b><span class="mono !text-[9px] text-pop">Demo</span></span><span class="block text-muted">${esc(b)}</span></span>`;
     const slots = $$("[data-notif]"); let ni = 0;
     slots.forEach((s, k) => { s.innerHTML = notifHTML(NOTIFS[k]); });
-    if (!reduced) setInterval(() => {
+    if (!reduced && slots.length) setInterval(() => {
       const s = slots[ni % slots.length]; const next = NOTIFS[(ni + slots.length) % NOTIFS.length]; ni++;
       s.style.transition = "opacity .35s, transform .35s"; s.style.opacity = "0"; s.style.transform = "translateY(8px)";
       setTimeout(() => { s.innerHTML = notifHTML(next); s.style.opacity = "1"; s.style.transform = "none"; }, 380);
@@ -457,7 +458,7 @@
     if (reduced || !window.gsap) { root.classList.remove("js-motion"); return; }
     if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
     if (page === "home") gsap.from("[data-hero-in]:not(h1)", { y: 40, opacity: 0, duration: 1.1, stagger: 0.09, ease: "expo.out", delay: 0.05 });
-    if (page === "home") gsap.from("[data-hero-art]", { scale: 1.06, opacity: 0, duration: 1.4, ease: "expo.out" });
+    if (page === "home" && $("[data-hero-art]")) gsap.from("[data-hero-art]", { scale: 1.06, opacity: 0, duration: 1.4, ease: "expo.out" });
     if (window.ScrollTrigger) {
       ScrollTrigger.batch("[data-reveal]", { start: "top 88%", once: true, onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: "expo.out" }) });
       const art = $("[data-hero-art] img, [data-hero-art] video, [data-hero-art] svg");

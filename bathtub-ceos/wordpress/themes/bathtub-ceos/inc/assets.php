@@ -32,6 +32,7 @@ add_action(
 			'bc-agents-manifest' => array( 'js/agents-manifest.js', array() ),
 			'bc-console' => array( 'js/console.js', array( 'bc-app', 'bc-agents-manifest' ) ),
 			'bc-agents'  => array( 'js/agents.js', array( 'bc-console', 'bc-agents-manifest' ) ),
+			'bc-episodes' => array( 'js/episodes.js', array( 'bc-app' ) ),
 		);
 		foreach ( $js as $handle => $def ) {
 			wp_enqueue_script( $handle, $uri . $def[0], $def[1], $v, array( 'in_footer' => true ) );
