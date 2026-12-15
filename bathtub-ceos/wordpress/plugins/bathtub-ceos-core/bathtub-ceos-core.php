@@ -36,6 +36,7 @@ require BC_CORE_DIR . 'includes/adapters/class-manual-supplier-adapter.php';
 require BC_CORE_DIR . 'includes/class-admin.php';
 require BC_CORE_DIR . 'includes/class-radar.php';
 require BC_CORE_DIR . 'includes/class-episodes.php';
+require BC_CORE_DIR . 'includes/class-episode-goals.php';
 require BC_CORE_DIR . 'includes/functions.php';
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require BC_CORE_DIR . 'includes/class-cli.php';
@@ -74,5 +75,6 @@ add_action(
 		BC_Admin::init();
 		BC_Radar::init();
 		BC_Episodes::init();
+		BC_Episode_Goals::init();
 	}
 );

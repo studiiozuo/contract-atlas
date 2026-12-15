@@ -97,7 +97,7 @@ final class BC_Episodes {
 		if ( ! $e ) {
 			return false;
 		}
-		return $e['free'] || ( $user_id && user_can( $user_id, self::CAP ) ) || self::owns_pass( $user_id );
+		return $e['free'] || BC_Episode_Goals::unlocked( $n ) || ( $user_id && user_can( $user_id, self::CAP ) ) || self::owns_pass( $user_id );
 	}
 
 	private static function sign( int $n, int $user_id, int $exp ): string {
@@ -136,6 +136,7 @@ final class BC_Episodes {
 				'ready'   => (bool) self::file_path( $e['file'] ),
 				'free'    => $e['free'],
 				'locked'  => ! self::can_watch( $n, $uid ),
+				'goal'    => BC_Episode_Goals::public_goal( $n ),
 			);
 		}
 		return new WP_REST_Response(
@@ -151,6 +152,7 @@ final class BC_Episodes {
 					'url'     => $sale ? add_query_arg( 'add-to-cart', $p->get_id(), wc_get_checkout_url() ) : '',
 				),
 				'episodes' => $out,
+				'counted'  => BC_Episode_Goals::tally()['counted_at'],
 			)
 		);
 	}
@@ -298,7 +300,9 @@ final class BC_Episodes {
 		}
 		echo '</tbody></table>';
 		submit_button( __( 'Save episodes', 'bathtub-ceos-core' ) );
-		echo '</form></div>';
+		echo '</form>';
+		BC_Episode_Goals::render_admin();
+		echo '</div>';
 	}
 
 	public static function save(): void {

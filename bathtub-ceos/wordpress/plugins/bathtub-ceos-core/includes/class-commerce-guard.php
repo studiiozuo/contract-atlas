@@ -67,8 +67,8 @@ final class BC_Commerce_Guard {
 			return false;
 		}
 		$parent = $product->get_parent_id() ? wc_get_product( $product->get_parent_id() ) : $product;
-		// The Season pass is digital: no supplier to confirm. Everything else needs a validated supplier.
-		$digital = (bool) $parent && $parent->get_meta( '_bc_season_pass' ) && $parent->is_virtual();
+		// The Season pass and episode chip-ins are digital: no supplier to confirm. Everything else needs a validated supplier.
+		$digital = (bool) $parent && ( $parent->get_meta( '_bc_season_pass' ) || $parent->get_meta( '_bc_episode_chip' ) ) && $parent->is_virtual();
 		return $parent && 'publish' === $parent->get_status() && ( $digital || 'validated' === $parent->get_meta( '_bc_supplier_status' ) );
 	}
 

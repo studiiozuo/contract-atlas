@@ -7,7 +7,7 @@
         <h2 id="eps-title" class="display eps-title">Watch the <span class="text-pop">series.</span></h2>
         <p class="lede mt-4 max-w-md">Eleven episodes of running it from the tub. One Season pass unlocks all of them.</p>
         <ul class="eps-chips mono" aria-label="Season facts">
-          <li><b>11</b> episodes</li><li><b>1</b> Season pass</li><li><b>0</b> ads</li>
+          <li><b>11</b> episodes</li><li><b>240</b> sales unlock one</li><li><b>1</b> Season pass</li>
         </ul>
         <div class="eps-pass" data-eps-pass aria-live="polite"></div>
       </div>
@@ -35,6 +35,7 @@
               <span class="eps-lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path class="shackle" d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="3.2" fill="currentColor"/></svg></span>
               <p class="eps-lock-t" data-eps-lock-t>Locked</p>
               <p class="eps-lock-s" data-eps-lock-s></p>
+              <div class="eps-lock-goal" data-eps-lock-goal hidden></div>
             </div>
             <button type="button" class="eps-big" data-eps-big aria-label="Play"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2A1 1 0 0 0 8 5.8z" fill="currentColor"/></svg></button>
 
@@ -65,9 +66,11 @@
       <div class="eps-list-wrap" id="eps-list">
         <div class="flex items-center justify-between gap-3">
           <p class="mono text-muted eps-count" data-eps-count>Season 1 · 11 episodes</p>
+          <button type="button" class="eg-demo mono" data-eg-demo hidden aria-pressed="false">Demo the fill</button>
           <div class="hidden sm:flex gap-2"><button type="button" class="icon-btn !w-9 !h-9" data-eps-scroll="-1" aria-label="Scroll episodes left"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-l"/></svg></button><button type="button" class="icon-btn !w-9 !h-9" data-eps-scroll="1" aria-label="Scroll episodes right"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         </div>
         <ol class="eps-list" data-eps-list aria-label="Season 1 episodes"></ol>
+        <p class="eg-note" data-eg-note></p>
       </div>
     </div>
   </section>
