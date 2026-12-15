@@ -4,13 +4,14 @@ Lead-prospecting system for an animation studio. It finds businesses that need a
 researches them, scores their fit, drafts personalized outreach for **your approval**, and
 tracks everything in a dashboard.
 
-> Status: **Phase 3 of 6**: database, MCP server, agents and the CLI orchestrator.
+> Status: **Phase 4 of 6**: database, MCP server, agents, CLI orchestrator and the dashboard.
+> Sending (approval actions, the send queue, unsubscribes and bounces) is Phase 5.
 
 ## Layout
 
 ```
 studio-prospector/
-├─ apps/dashboard        Next.js 15 (App Router) + Tailwind   (Phase 4)
+├─ apps/dashboard        Next.js 15 dashboard, shadcn/ui        (Phase 4)
 ├─ packages/db           Prisma 7 schema, client, seed, shared zod types
 ├─ packages/mcp-prospect Custom stdio MCP server               (Phase 2)
 └─ packages/agents       Claude Agent SDK agents + CLI        (Phase 3)
@@ -183,3 +184,38 @@ The agents' tests replace the SDK's `query()` with a fake that plays each agent 
 tools against a throwaway database. They cover the tool allowlists, AgentRun logging, the whole pipeline,
 dedupe, `--limit`, retries and backoff, no retry on budget stops, the cost cap, the concurrency limit,
 continue and rerun, and the score formula. No API calls are made.
+
+## Dashboard (`apps/dashboard`)
+
+```bash
+pnpm dev                      # http://localhost:3000 (dev mode)
+# or, faster pages:
+pnpm --filter @sp/dashboard build && pnpm --filter @sp/dashboard start
+```
+
+> **Local only.** The dashboard has no login. Run it on your own machine and don't expose the port.
+> Anyone who can reach it can start paid agent runs and edit your leads.
+
+| Page | What's there |
+|---|---|
+| Overview | KPI tiles, the funnel, leads found per week (chart or table view), counts by status, **Run pipeline** |
+| Leads | Search, filter by status / industry / minimum score, sort any column. Bulk: set status, research-score-draft, suppress, delete |
+| Lead detail | Company, contacts, research, score breakdown against your threshold, the email thread with placeholders marked, timeline of events and agent runs |
+| Pipeline | Kanban by status. Drag a card (or use space + arrow keys) to change its status; each move is logged on the lead's timeline |
+| Approval queue | Drafts grouped by lead, and approved emails waiting to send. Read-only until Phase 5 |
+| Agent runs | Pipeline runs, agent calls and MCP tool calls with tokens, cost and errors; filter by agent and status; drill into steps, input and output; **Re-run** |
+| Settings | Studio and sender details, ICP, offer, tone, threshold, send cap, follow-up days, send spacing; the suppression list; which API keys are set |
+
+**Run pipeline and Re-run** start `pnpm agents ...` as a background process, so a run keeps going if you
+close the tab. Its output goes to `.runs/<time>-<command>.log`; progress shows under Agent runs. The
+dashboard refuses to start a run when `ANTHROPIC_API_KEY` isn't in `.env` (so a run is never billed to
+some other credential on the machine), when the scout would need `GOOGLE_PLACES_API_KEY` and it's
+missing, or while another pipeline run is in progress. A run still marked running after two hours is
+shown as stale and no longer blocks new ones.
+
+**Suppression list.** Adding an address or domain also withdraws any unsent drafts to it. Entries with
+the reason *unsubscribe* or *complaint* can't be removed from the dashboard, so opt-outs are honoured.
+"Suppress" on a lead adds its domain and disqualifies it. "Delete" erases the lead and everything
+stored about it (for erasure requests); agent run logs keep only its id.
+
+Light and dark mode follow your system setting.

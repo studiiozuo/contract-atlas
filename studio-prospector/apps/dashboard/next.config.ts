@@ -1,6 +1,9 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The pnpm workspace root (the repo above has its own lockfile).
+  outputFileTracingRoot: path.resolve(__dirname, "../.."),
   // @sp/db ships TypeScript source; compile it with the app.
   transpilePackages: ["@sp/db"],
   // Native / engine packages must stay out of the server bundle.
