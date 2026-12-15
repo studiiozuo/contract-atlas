@@ -8,7 +8,34 @@
       </div>
 
       <div class="eps-stage" data-hero-art-wrap>
+       <div class="pov-scene" data-pov>
+        <!-- Over-the-shoulder POV: you're behind the CEO in the tub, watching their phone. Smartphone only, nothing plugged in. -->
+        <svg class="pov-room" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="pov-tile" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#CFF3F6"/><path d="M0 .75H34M.75 0V34" stroke="#F4FDFD" stroke-width="1.6"/></pattern>
+              <radialGradient id="pov-window" cx=".12" cy=".06" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <linearGradient id="pov-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4F1F7"/><stop offset=".45" stop-color="#6FD3E4"/><stop offset="1" stop-color="#3FA7C2"/></linearGradient>
+              <linearGradient id="pov-enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFE"/><stop offset=".6" stop-color="#ECEDE8"/><stop offset="1" stop-color="#CFD3CC"/></linearGradient>
+                          </defs>
+            <rect width="400" height="330" fill="url(#pov-tile)"/>
+            <rect width="400" height="330" fill="url(#pov-window)"/>
+            <g class="pov-towel"><rect x="300" y="64" width="84" height="5" rx="2.5" fill="#C9A64A"/><path d="M312 66h60v92a6 6 0 0 1-6 6h-48a6 6 0 0 1-6-6Z" fill="#C8FF28"/><path d="M312 138h60v8h-60z" fill="#101114" opacity=".85"/></g>
+            <path d="M-20 300Q200 278 420 300V344H-20Z" fill="url(#pov-enamel)"/>
+            <path d="M-20 340Q200 322 420 340V372H-20Z" fill="#DADDD6"/>
+            <rect y="366" width="400" height="334" fill="url(#pov-water)"/>
+            <g class="pov-ripples" fill="none" stroke="#fff" stroke-linecap="round" opacity=".55"><path d="M18 410q22-8 44 0t44 0" stroke-width="2.4"/><path d="M40 470q18-6 36 0t36 0" stroke-width="2"/><path d="M8 540q26-9 52 0" stroke-width="2.2"/><path d="M300 420q20-7 40 0t40 0" stroke-width="2.2"/><path d="M280 610q24-8 48 0t48 0" stroke-width="2.4"/></g>
+            <g class="pov-foam" fill="#fff"><circle cx="8" cy="400" r="13"/><circle cx="30" cy="404" r="11"/><circle cx="54" cy="402" r="14"/><circle cx="82" cy="404" r="12"/><circle cx="104" cy="401" r="9"/><circle cx="120" cy="406" r="7" opacity=".8"/><circle cx="352" cy="372" r="10"/><circle cx="372" cy="376" r="13"/><circle cx="394" cy="372" r="11"/><circle cx="20" cy="652" r="16"/><circle cx="50" cy="660" r="13"/><circle cx="342" cy="664" r="15"/><circle cx="372" cy="656" r="18"/><circle cx="396" cy="662" r="13"/></g>
+            <g class="pov-fizz" fill="#fff" opacity=".7"><circle cx="66" cy="436" r="3"/><circle cx="92" cy="512" r="2.4"/><circle cx="36" cy="586" r="3.4"/><circle cx="384" cy="470" r="2.6"/><circle cx="360" cy="560" r="3"/></g>
+          </svg>
         <div class="eps-ambi" aria-hidden="true"><img data-eps-ambi-a alt=""><img data-eps-ambi-b alt=""></div>
+        <div class="pov-holder">
+          <svg class="pov-wrist" viewBox="0 0 160 220" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="pov-skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5C3526"/><stop offset=".45" stop-color="#8A5640"/><stop offset="1" stop-color="#6A3E2C"/></linearGradient>
+            <pattern id="pov-terry" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#F7F7F2"/><circle cx="3.5" cy="3.5" r="1.6" fill="#E3E3DC"/></pattern></defs>
+            <path d="M8 0h74c10 26 16 56 30 96l-62 30C38 84 22 40 8 0Z" fill="url(#pov-skin)"/>
+            <path d="M44 126l76-36 40 120-120 10Z" fill="url(#pov-terry)"/>
+            <path d="M44 126l76-36" stroke="#D6D6CE" stroke-width="9" stroke-linecap="round"/>
+          </svg>
         <div class="eps-phone" data-eps-phone>
           <span class="eps-key k-action" aria-hidden="true"></span><span class="eps-key k-vol1" aria-hidden="true"></span><span class="eps-key k-vol2" aria-hidden="true"></span><span class="eps-key k-power" aria-hidden="true"></span>
           <div class="eps-screen" data-eps-screen>
@@ -53,7 +80,32 @@
             <div class="eps-mini" aria-hidden="true"><i></i></div>
             <span class="eps-home" aria-hidden="true"></span>
           </div>
+          <svg class="pov-fingers" viewBox="0 0 40 120" aria-hidden="true" focusable="false"><g fill="#7A4A35" stroke="#5C3526" stroke-width="1.2"><rect x="2" y="2" width="34" height="27" rx="13.5"/><rect x="0" y="34" width="36" height="28" rx="14"/><rect x="3" y="67" width="33" height="26" rx="13"/><rect x="8" y="97" width="28" height="22" rx="11"/></g><g fill="#B98670" opacity=".55"><rect x="22" y="7" width="10" height="16" rx="5"/><rect x="22" y="40" width="10" height="16" rx="5"/><rect x="22" y="72" width="10" height="15" rx="5"/><rect x="22" y="101" width="9" height="13" rx="4.5"/></g></svg>
+          <svg class="pov-thumb" viewBox="0 0 46 96" aria-hidden="true" focusable="false"><path d="M44 96V30C44 12 34 2 24 2S6 10 6 22v40c0 14 8 26 22 34Z" fill="#7A4A35" stroke="#5C3526" stroke-width="1.4"/><rect x="11" y="8" width="16" height="22" rx="8" fill="#C79B86" opacity=".6"/><path d="M14 40q10 4 22 0" stroke="#5C3526" stroke-width="1.4" fill="none" opacity=".6"/></svg>
         </div>
+        </div>
+        <svg class="pov-head" viewBox="0 0 220 250" aria-hidden="true" focusable="false">
+          <defs><radialGradient id="pov-cap" cx=".62" cy=".28" r=".8"><stop offset="0" stop-color="#3B3E47"/><stop offset=".55" stop-color="#17181C"/><stop offset="1" stop-color="#08090B"/></radialGradient>
+          <linearGradient id="pov-neck" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A2A1E"/><stop offset=".6" stop-color="#7A4A35"/><stop offset="1" stop-color="#5C3526"/></linearGradient></defs>
+          <path d="M70 200h86v50H70Z" fill="url(#pov-neck)"/>
+          <path d="M44 150c0 30 30 58 70 58s70-24 74-56Z" fill="#1E1511"/>
+          <g fill="#2B1D17"><circle cx="70" cy="176" r="9"/><circle cx="92" cy="186" r="9"/><circle cx="116" cy="190" r="9"/><circle cx="140" cy="186" r="9"/><circle cx="162" cy="176" r="8"/></g>
+          <path d="M186 132c14-2 22 10 20 26s-12 26-24 22Z" fill="#7A4A35"/><path d="M190 142c6 2 9 8 8 16" stroke="#4A2A1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M28 140C26 70 70 22 120 22s96 40 92 112c-2 14-14 22-30 22H58c-18 0-30-6-30-16Z" fill="url(#pov-cap)"/>
+          <path d="M120 24c-4 34-4 82 0 132M72 40c18 30 26 70 26 116M168 40c-16 30-24 70-24 116" stroke="#000" stroke-opacity=".45" stroke-width="2" fill="none"/>
+          <circle cx="120" cy="25" r="6" fill="#26272D"/>
+          <path d="M92 156c4-24 52-24 56 0Z" fill="#2B1D17"/><path d="M90 150h60" stroke="#C8FF28" stroke-width="5" stroke-linecap="round"/><rect x="113" y="145" width="14" height="10" rx="2" fill="#B8B9BE"/>
+          <path d="M204 104c12 4 16 16 12 26l-14-4Z" fill="#0B0C0E"/>
+        </svg>
+        <svg class="pov-shoulder" viewBox="0 0 400 140" aria-hidden="true" focusable="false">
+          <defs><pattern id="pov-terry2" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F7F7F2"/><circle cx="4" cy="4" r="1.9" fill="#E2E2DA"/></pattern>
+          <linearGradient id="pov-robe-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#9FA39A" stop-opacity=".45"/></linearGradient></defs>
+          <path d="M-20 140V40C10 22 40 14 62 16c40 4 120 24 190 48 60 20 120 40 170 76Z" fill="url(#pov-terry2)"/>
+          <path d="M-20 140V40C10 22 40 14 62 16c40 4 120 24 190 48 60 20 120 40 170 76Z" fill="url(#pov-robe-shade)"/>
+          <path d="M18 30c26 6 44 26 52 60" stroke="#D9D9D1" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M110 34c40 12 70 30 92 60" stroke="#E6E6DF" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+        </svg>
+       </div>
         <div class="hero-emblem eps-emblem absolute" data-logo3d data-zoom="1.05" aria-hidden="true"><span class="pop-hint mono" aria-hidden="true">Tap a bubble</span></div>
         <p class="eps-hint mono" aria-hidden="true"><span>←</span> Swipe the screen to change episode <span>→</span></p>
       </div>
