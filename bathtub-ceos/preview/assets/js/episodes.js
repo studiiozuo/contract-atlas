@@ -93,30 +93,28 @@
   let demo = false;
   const money = (g, v) => `${g.currency}${Math.round(v).toLocaleString()}`;
   const goalOf = (it) => (demo && it.demo) || it.goal;
-  const routes = (g) => [g.unit_goal > 0 && `${g.unit_goal} merch sales`, g.chip_goal > 0 && `${money(g, g.chip_goal)} in chip-ins`].filter(Boolean);
+  const routes = (g) => [g.unit_goal > 0 && `${g.unit_goal} episode merch sales`, g.chip_goal > 0 ? `${money(g, g.chip_goal)} in donations` : "donation goal reached"].filter(Boolean);
   const FACES = `<i class="w f"></i><i class="w r"></i><i class="w b"></i><i class="w l"></i><i class="q f"></i><i class="q r"></i><i class="q b"></i><i class="q l"></i><i class="q t"></i><i class="fl"></i>`;
-  function tank(kind, pct, label, value, off) {
+  function tank(kind, pct, label, value, off, tag) {
     return `<div class="eg-tank${off ? " is-off" : ""}" data-eg-tank="${kind}" style="--to:${off ? 0 : Math.min(1, pct).toFixed(3)}">
-      <div class="eg-scene" aria-hidden="true"><div class="eg-box">${FACES}</div></div>
+      ${tag}<div class="eg-scene" aria-hidden="true"><div class="eg-box">${FACES}</div></div>
       <span class="eg-lab mono">${label}</span><b class="eg-val">${value}</b></div>`;
   }
   function goalHTML(it) {
     const g = goalOf(it);
     if (!g || it.key === "clip") return "";
-    if (g.unlocked) return `<div class="eps-goal is-won" style="--c:${it.color};--ci:${it.ink}"><span class="eg-won mono">Unlocked by fans · ${g.unlocked_by === "chip-in" ? "chip-ins" : "merch sales"}</span></div>`;
+    if (g.unlocked) return `<div class="eps-goal is-won" style="--c:${it.color};--ci:${it.ink}"><span class="eg-won mono">Unlocked by fans · ${g.unlocked_by === "chip-in" ? "donations" : "merch sales"}</span></div>`;
     if (!it.locked) return "";
     const u = g.unit_goal > 0, c = g.chip_goal > 0;
     const merch = g.merch_url || (season.preview ? "shop.html" : "");
-    return `<div class="eps-goal" style="--c:${it.color};--ci:${it.ink}" role="group" aria-label="${esc(it.label)} fan unlock: ${u ? `${g.units} of ${g.unit_goal} merch sold` : "merch route off"}; ${c ? `${money(g, g.chipped)} of ${money(g, g.chip_goal)} chipped in` : "chip-in goal not set"}">
+    return `<div class="eps-goal" style="--c:${it.color};--ci:${it.ink}" role="group" aria-label="${esc(it.label)} unlocks per ${g.unit_goal} episode merch sales or donation reached: ${u ? `${g.units} of ${g.unit_goal} merch sold` : "merch route off"}; ${c ? `${money(g, g.chipped)} of ${money(g, g.chip_goal)} donated` : "donation goal not set yet"}">
       ${demo ? `<span class="eg-demo-tag mono">Demo · not real numbers</span>` : ""}
       <div class="eg-tanks">
-        ${tank("units", u ? g.units / g.unit_goal : 0, "Merch", u ? `${g.units}<small>/${g.unit_goal}</small>` : "Off", !u)}
+        ${tank("units", u ? g.units / g.unit_goal : 0, "Merch", u ? `${g.units}<small>/${g.unit_goal}</small>` : "Off", !u,
+          merch ? `<a class="eg-tag" href="${esc(merch)}">${g.merch_url ? "Buy merch" : "See merch"}</a>` : `<span class="eg-tag is-off">Merch soon</span>`)}
         <span class="eg-or mono" aria-hidden="true">or</span>
-        ${tank("chip", c ? g.chipped / g.chip_goal : 0, "Chip-in", c ? `${money(g, g.chipped)}<small>/${money(g, g.chip_goal)}</small>` : "<small>Goal not set</small>", !c)}
-      </div>
-      <div class="eg-acts">
-        ${merch ? `<a class="eg-btn" href="${esc(merch)}">${g.merch_url ? "Buy merch" : "See the merch"}</a>` : `<span class="eg-btn is-off">Merch soon</span>`}
-        ${g.chip_url ? `<a class="eg-btn is-main" href="${esc(g.chip_url)}">Chip in</a>` : `<span class="eg-btn is-off">Chip-in not open</span>`}
+        ${tank("chip", c ? g.chipped / g.chip_goal : 0, "Donations", c ? `${money(g, g.chipped)}<small>/${money(g, g.chip_goal)}</small>` : "<small>Not set yet</small>", !c,
+          g.chip_url ? `<a class="eg-tag is-main" href="${esc(g.chip_url)}">Chip in</a>` : `<span class="eg-tag is-off" title="Donations open once payments are switched on">Chip in</span>`)}
       </div>
     </div>`;
   }
@@ -127,8 +125,8 @@
     const el = $("[data-eg-note]"); if (!el) return;
     const g = items[1] && items[1].goal;
     el.textContent = !g ? "" : season.preview
-      ? `Fan unlocks: each episode opens for everyone at ${g.unit_goal} merch sales or when its chip-in goal is reached. Counts are real; this preview has no sales because the merch is still in draft and no supplier is confirmed.`
-      : `Fan unlocks: each episode opens for everyone at its merch goal or chip-in goal. Counts come from paid orders, minus refunds${season.counted ? `, last counted ${new Date(season.counted * 1000).toLocaleString()}` : ""}. Chip-ins are payments to the business, not tax-deductible donations.`;
+      ? `Each episode unlocks for everyone per ${g.unit_goal} episode merch sales or donation reached. Counts are real: this preview has no sales yet because the merch is still in draft and no supplier is confirmed. Donations are payments to the studio, not tax-deductible.`
+      : `Each episode unlocks for everyone per ${g.unit_goal} episode merch sales or donation reached. Counts come from paid orders, minus refunds${season.counted ? `, last counted ${new Date(season.counted * 1000).toLocaleString()}` : ""}. Donations are payments to the studio, not tax-deductible. Thank you for your support in our story.`;
     const d = $("[data-eg-demo]"); if (d) d.hidden = !season.preview;
   }
   const demoBtn = $("[data-eg-demo]");
@@ -209,8 +207,8 @@
     const g = goalOf(it), rt = g ? routes(g) : [];
     $("[data-eps-lock-s]").textContent = it.locked
       ? (season.pass.on_sale
-        ? `Get the Season pass${rt.length ? `, or unlock it for everyone at ${rt.join(" or ")}` : ""}.`
-        : rt.length ? `Unlocks for everyone at ${rt.join(" or ")}. The Season pass isn't on sale yet.` : "Unlocks with the Season pass, which isn't on sale yet.")
+        ? `Get the Season pass${rt.length ? `, or it unlocks for everyone per ${rt.join(" or ")}` : ""}.`
+        : rt.length ? `Unlocks for everyone per ${rt.join(" or ")}. The Season pass isn't on sale yet.` : "Unlocks with the Season pass, which isn't on sale yet.")
       : "This episode hasn't been uploaded yet.";
     const lg = $("[data-eps-lock-goal]");
     lg.hidden = !(it.locked && g && g.unit_goal > 0);

@@ -479,7 +479,7 @@
   .eps-goal { --W: 44px; --H: 52px; position: relative; width: 172px; padding: 12px 10px 10px; border-radius: 20px; background: rgb(255 255 255 / .55); border: 1px solid rgb(12 13 16 / .08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
   .eps-card.is-on + .eps-goal { background: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); }
   .eg-tanks { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2px; }
-  .eg-or { align-self: center; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); padding-bottom: 26px; }
+  .eg-or { align-self: center; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); padding-top: 10px; }
   .eg-tank { --f: 0; display: grid; justify-items: center; gap: 3px; transition: --f 1.8s var(--ease-out-expo, cubic-bezier(.16,1,.3,1)); }
   .eg-scene { width: calc(var(--W) + 22px); height: calc(var(--H) + 26px); display: grid; place-items: center; perspective: 420px; }
   .eg-box { position: relative; width: var(--W); height: var(--H); transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(-32deg); animation: eg-turn 9s ease-in-out infinite alternate; animation-play-state: paused; }
@@ -501,12 +501,24 @@
   .eg-val { display: grid; justify-items: center; gap: 3px; font: 400 18px/1 var(--font-display); letter-spacing: -.01em; white-space: nowrap; }
   .eg-val small { font: 500 10px/1 var(--font-mono); color: var(--color-muted); }
   .eg-tank.is-off .eg-val { color: var(--color-muted); }
-  .eg-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
-  .eg-btn { display: grid; place-items: center; min-height: 32px; padding: 0 6px; border-radius: 999px; font: 600 10px/1.1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; text-align: center; border: 1px solid rgb(12 13 16 / .2); color: var(--color-fg); transition: background-color .25s, color .25s, transform .3s var(--ease-out-expo, ease); }
-  a.eg-btn:hover { background: var(--color-fg); color: var(--color-canvas); }
-  a.eg-btn:active { transform: scale(.95); }
-  .eg-btn.is-main { background: var(--c); color: var(--ci); border-color: transparent; }
-  .eg-btn.is-off { color: var(--color-muted); border-style: dashed; cursor: not-allowed; }
+  .eg-tanks { column-gap: 0; } .eg-or { margin: 0 -2px; }
+  /* hovering tags: float above each tank */
+  .eg-tank { position: relative; padding-top: 26px; }
+  .eg-tag { position: absolute; z-index: 2; top: 0; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; white-space: nowrap; padding: 6px 9px; border-radius: 999px; font: 600 9px/1 var(--font-mono); letter-spacing: .02em; text-transform: uppercase; background: var(--color-fg); color: var(--color-canvas); box-shadow: 0 10px 18px -10px rgb(12 13 16 / .6); animation: eg-hover 3.2s ease-in-out infinite; transition: background-color .25s, color .25s, scale .3s var(--ease-out-expo, ease); }
+  .eg-tag::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; translate: -50% 0; rotate: 45deg; background: inherit; border-radius: 1px; }
+  .eg-tank:nth-of-type(3) .eg-tag { animation-delay: -1.6s; }
+  @keyframes eg-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  a.eg-tag:hover { scale: 1.08; }
+  a.eg-tag:active { scale: .95; }
+  .eg-tag.is-main { background: var(--c); color: var(--ci); box-shadow: 0 10px 20px -8px var(--c); }
+  .eg-tag.is-off { background: rgb(255 255 255 / .85); color: var(--color-muted); box-shadow: inset 0 0 0 1px rgb(12 13 16 / .18), 0 8px 14px -10px rgb(12 13 16 / .4); cursor: default; }
+  .eg-tag.is-off::after { box-shadow: 1px 1px 0 0 rgb(12 13 16 / .18); }
+  .eps-studio { margin-top: 18px; display: grid; gap: 6px; max-width: 32rem; padding-left: 14px; border-left: 3px solid var(--ep); transition: border-color .8s; }
+  .eps-credit { font-size: 11px; line-height: 1.5; letter-spacing: .05em; text-transform: uppercase; color: var(--color-soft); }
+  .eps-credit span { color: var(--color-pop); }
+  .eps-thanks { font-size: 14px; line-height: 1.45; color: var(--color-muted); }
+  .eps-chips li.is-wide { display: block; padding: 7px 14px; line-height: 2; border-radius: 18px; }
+  .eps-chips li.is-wide b { display: inline-grid; margin: 0 4px; vertical-align: middle; }
   .eg-won { display: block; text-align: center; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--ci); background: var(--c); padding: 8px; border-radius: 12px; }
   .eps-goal.is-won { padding: 6px; }
   .eg-demo-tag { position: absolute; top: -8px; left: 50%; translate: -50% 0; white-space: nowrap; padding: 3px 8px; border-radius: 999px; font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; background: var(--color-bubble); color: #fff; }
@@ -517,7 +529,7 @@
   .eps-lock-goal span { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgb(255 255 255 / .8); }
   .eps-lock-goal i { display: block; width: 100%; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--ep) var(--w, 0%), rgb(255 255 255 / .2) var(--w, 0%)); }
   .eps.is-demo .eps-lock-goal span { color: var(--color-bubble); }
-  @media (prefers-reduced-motion: reduce) { .eg-box { animation: none !important; } .eg-tank { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .eg-box, .eg-tag { animation: none !important; } .eg-tank { transition: none; } }
 
   /* ---- Agent Floor (CEO Mode): real engines shown as agents ---- */
   .agent-floor { position: fixed; z-index: 56; left: 10px; right: 10px; bottom: calc(92px + env(safe-area-inset-bottom)); max-height: min(74svh, 720px); display: flex; flex-direction: column; border-radius: 26px; background: rgb(250 249 246 / .95); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); border: 1px solid rgb(12 13 16 / .1); box-shadow: 0 40px 80px -30px rgb(20 30 80 / .45), 0 0 0 1px rgb(255 255 255 / .6) inset; opacity: 0; visibility: hidden; transform: translateY(24px) scale(.98); transform-origin: bottom right; transition: opacity .35s, transform .5s cubic-bezier(.16,1,.3,1), visibility 0s .5s; }

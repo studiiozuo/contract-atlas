@@ -271,7 +271,7 @@ final class BC_Episode_Goals {
 		$p->set_status( 'draft' );
 		$p->set_virtual( true );
 		$p->set_catalog_visibility( 'hidden' );
-		$p->set_short_description( sprintf( 'Helps unlock Episode %d for everyone. A payment to the business, not a tax-deductible donation.', $n ) );
+		$p->set_short_description( sprintf( 'Helps unlock Episode %d for everyone. Donations are payments to the studio, not tax-deductible. Thank you for your support in our story.', $n ) );
 		$p->update_meta_data( '_bc_episode_chip', $n );
 		$p->update_meta_data( '_bc_approval_status', 'draft' );
 		$id = (int) $p->save();
