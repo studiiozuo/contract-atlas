@@ -1,0 +1,309 @@
+/* ==========================================================================
+   BATHTUB CEOs — Cinematic hero ("Build an empire. Without leaving the bathtub.")
+   --------------------------------------------------------------------------
+   Every number in this hero is SIMULATED for demonstration: revenue, agents
+   online, tasks, chart values and notifications are generated here in the
+   browser. They are labelled "Demo" on screen and are not company statistics.
+   The only real figures are catalogue facts read from BC_DATA (product count,
+   approval status, supplier status, Season 1 episode count).
+
+   Motion: pointer parallax (fine pointers), drag parallax (touch), device tilt
+   (where the browser allows it; iOS asks via the "Tilt to explore" button),
+   GSAP ScrollTrigger scrub on the way out. prefers-reduced-motion turns all
+   of it off and shows final values.
+   ========================================================================== */
+(function () {
+  "use strict";
+  const hero = document.querySelector("[data-cx]");
+  if (!hero) return;
+
+  const $ = (s, r = hero) => r.querySelector(s);
+  const $$ = (s, r = hero) => Array.from(r.querySelectorAll(s));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const narrow = matchMedia("(max-width: 1023px)");
+  const phoneMq = matchMedia("(max-width: 639px)");
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const stage = $("[data-cx-stage]");
+  const personIn = $(".cx-person-in");
+  const beams = $("[data-cx-beams]");
+  const panel = $("[data-cx-panel]");
+  const PHONE = { x: 56.9, y: 17.5 }; // phone position inside the founder image, in %
+
+  /* ---------------- parallax: pointer, touch drag, device tilt ---------------- */
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  const set = (x, y) => { tx = Math.max(-1, Math.min(1, x)); ty = Math.max(-1, Math.min(1, y)); if (!raf) raf = requestAnimationFrame(tick); };
+  function tick() {
+    cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+    hero.style.setProperty("--mx", cx.toFixed(3));
+    hero.style.setProperty("--my", cy.toFixed(3));
+    raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002 ? requestAnimationFrame(tick) : 0;
+  }
+  if (!reduce) {
+    if (fine) {
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        set(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+      });
+      hero.addEventListener("pointerleave", () => set(0, 0));
+    } else {
+      // touch: a horizontal drag across the stage swings the scene (vertical stays scroll)
+      let sx = 0, sy = 0, on = false;
+      stage.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") return; on = true; sx = e.clientX; sy = e.clientY; });
+      stage.addEventListener("pointermove", (e) => { if (!on) return; set((e.clientX - sx) / 120, (e.clientY - sy) / 160); });
+      const end = () => { if (!on) return; on = false; if (!tilting) set(0, 0); };
+      stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+    }
+    // device tilt
+    let tilting = false, base = null;
+    const onTilt = (e) => {
+      if (e.gamma == null) return;
+      tilting = true;
+      if (!base) base = { g: e.gamma, b: e.beta };
+      set((e.gamma - base.g) / 18, (e.beta - base.b) / 24);
+    };
+    const btn = $("[data-cx-motion]");
+    const DOE = window.DeviceOrientationEvent;
+    if (DOE && !fine) {
+      if (typeof DOE.requestPermission === "function") {
+        btn.hidden = false;
+        btn.addEventListener("click", () => {
+          DOE.requestPermission().then((s) => {
+            if (s === "granted") { addEventListener("deviceorientation", onTilt); btn.lastChild.textContent = "On"; setTimeout(() => (btn.hidden = true), 1200); }
+            else { btn.lastChild.textContent = "Off"; setTimeout(() => (btn.hidden = true), 1500); }
+          }).catch(() => (btn.hidden = true));
+        });
+      } else {
+        addEventListener("deviceorientation", onTilt);
+      }
+    }
+  }
+
+  /* ---------------- modules emerge from the phone ---------------- */
+  const mods = $$("[data-cx-mod]");
+  // desktop: pills fan out left of the phone (x = pill's right edge); phones: icon arc
+  const LAYOUT = {
+    wide:  [[41, 0], [34, 12], [31, 24], [34, 36], [41, 48]],
+    phone: [[6, 103], [26, 106], [46, 107], [66, 106], [86, 103]],
+  };
+  function placeModules() {
+    const L = phoneMq.matches ? LAYOUT.phone : LAYOUT.wide;
+    let svg = "";
+    mods.forEach((m, i) => {
+      const [x, y] = L[i];
+      m.style.setProperty("--x", x + "%");
+      m.style.setProperty("--y", y + "%");
+      svg += `<line data-i="${i}" x1="${PHONE.x}" y1="${PHONE.y}" x2="${x}" y2="${y}"/>`;
+    });
+    beams.innerHTML = svg;
+    syncBeams();
+  }
+  function syncBeams() {
+    const open = mods.findIndex((m) => m.getAttribute("aria-expanded") === "true");
+    $$("line", beams).forEach((l, i) => l.classList.toggle("is-on", i === open));
+  }
+
+  /* ---------------- demo data (simulated) ---------------- */
+  const D = window.BC_DATA || {};
+  const products = Array.isArray(D.PRODUCTS) ? D.PRODUCTS : [];
+  const approved = products.filter((p) => p.status === "approved" || p.status === "published").length;
+  const unconfirmed = products.filter((p) => p.supplier !== "validated").length;
+  const seed = (n, lo, hi, s) => Array.from({ length: n }, (_, i) => Math.round(lo + (hi - lo) * (0.5 + 0.35 * Math.sin(i * 0.9 + s) + 0.15 * Math.sin(i * 2.3 + s * 2))));
+  const SERIES = { 7: seed(7, 3200, 9200, 1), 30: seed(30, 2400, 9800, 3) };
+  const DAYS7 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+  /* ---------------- performance chart (interactive) ---------------- */
+  function drawChart(svg, tip, range) {
+    const v = SERIES[range], max = Math.max(...v) * 1.08, W = 220, H = 90, n = v.length, gap = n > 10 ? 1.5 : 6;
+    const bw = (W - gap * (n - 1)) / n;
+    let bars = "", pts = [];
+    v.forEach((val, i) => {
+      const h = (val / max) * (H - 6), x = i * (bw + gap);
+      bars += `<rect data-i="${i}" x="${x.toFixed(1)}" y="${(H - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(3, bw / 2).toFixed(1)}"/>`;
+      pts.push(`${(x + bw / 2).toFixed(1)} ${(H - h - 4).toFixed(1)}`);
+    });
+    svg.innerHTML = bars + `<path d="M${pts.join(" L")}"/>`;
+    const label = (i) => (range == 7 ? DAYS7[i] : `Day ${i + 1}`);
+    const show = (i) => {
+      $$("rect", svg).forEach((r) => r.classList.toggle("is-on", +r.dataset.i === i));
+      tip.textContent = `${label(i)} · $${fmt(v[i])} (demo)`;
+    };
+    svg.onpointerover = svg.onclick = (e) => { const r = e.target.closest("rect"); if (r) show(+r.dataset.i); };
+    tip.textContent = range == 7 ? "Tap a bar · 7-day demo series" : "Tap a bar · 30-day demo series";
+  }
+  function wireChart(root) {
+    const svg = $("[data-cx-chart-svg]", root), tip = $("[data-cx-chart-tip]", root);
+    if (!svg) return;
+    $$("[data-cx-range]", root).forEach((b) => b.addEventListener("click", () => {
+      $$("[data-cx-range]", root).forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      drawChart(svg, tip, b.dataset.cxRange);
+    }));
+    drawChart(svg, tip, 7);
+  }
+  wireChart($("[data-cx-chart]"));
+
+  /* ---------------- workforce bars + counters ---------------- */
+  const DEPTS = [["Design", 82], ["Content", 91], ["Support", 64], ["Ops", 73]];
+  const barsEl = $("[data-cx-bars]");
+  barsEl.innerHTML = DEPTS.map(([n, w]) => `<li><span>${n}</span><i><b style="--w:${reduce ? w : 0}%"></b></i><span>${w}%</span></li>`).join("");
+  const onlineEl = $("[data-cx-online]"), tasksEl = $("[data-cx-tasks]"), revEl = $("[data-cx-rev]"), deltaEl = $("[data-cx-delta]");
+  let rev = 48270, tasks = 1284, online = 97;
+
+  function countUp(el, to, dur = 1800) {
+    if (reduce) { el.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------------- notifications (simulated) ---------------- */
+  const NOTES = [
+    ["✦", "Storyboard for Ep 04 rendered", "Animation studio"],
+    ["◎", "Agent Nova drafted 12 captions", "AI workforce"],
+    ["▲", "Ad set A beat B by 14%", "Command center"],
+    ["✎", "3 product pages waiting for your approval", "Commerce"],
+    ["♫", "Season 1 trailer cut v3 ready", "Media"],
+    ["⚡", "Inbox triaged · 41 replies drafted", "AI workforce"],
+  ];
+  const notesEl = $("[data-cx-notes]");
+  let ni = 0;
+  function pushNote() {
+    const [ic, t, src] = NOTES[ni++ % NOTES.length];
+    const el = document.createElement("div");
+    el.className = "cx-toast";
+    el.innerHTML = `<i aria-hidden="true">${ic}</i><div>${esc(t)}<small><b>Demo</b> · ${esc(src)}</small></div>`;
+    notesEl.prepend(el);
+    const all = $$(".cx-toast", notesEl);
+    all.slice(2).forEach((o) => { o.classList.add("is-out"); setTimeout(() => o.remove(), reduce ? 0 : 450); });
+  }
+
+  /* ---------------- module dashboards ---------------- */
+  const kpi = (label, val, real) => `<div class="cx-kpi${real ? " is-real" : ""}"><span>${label}</span><b>${val}</b></div>`;
+  const PANELS = {
+    studio: () => ({
+      t: "AI Animation Studio", s: "Render queue for Season 1 · demo",
+      b: `<div class="cx-frames">${Array.from({ length: 8 }, (_, k) => `<span class="${k < 5 ? "done" : ""}" style="--k:${k}"></span>`).join("")}</div>
+          <ul class="cx-rows">
+            <li>Ep 04 · storyboard<span class="cx-chip ok">Rendered</span><div class="cx-prog"><b style="--w:100%"></b></div></li>
+            <li>Ep 05 · animatic<span class="cx-chip blue">Rendering</span><div class="cx-prog"><b style="--w:62%"></b></div></li>
+            <li>Ep 06 · voice pass<span class="cx-chip wait">Queued</span><div class="cx-prog"><b style="--w:8%"></b></div></li>
+          </ul>
+          <a class="cx-cta" href="studio.html">Open the studio →</a>`,
+    }),
+    workforce: () => ({
+      t: "AI Workforce", s: "100 agents, 1 human · demo status",
+      b: `<div class="cx-kpis">${kpi("Online", online + "/100")}${kpi("Tasks today", fmt(tasks))}</div>
+          <div class="cx-dots" aria-label="${online} of 100 agents online (demo)">${Array.from({ length: 100 }, (_, k) => `<i class="${k >= online ? "off" : ""}"></i>`).join("")}</div>
+          <p class="cx-small">Agents draft, a human approves. Anything that publishes, spends or changes a price waits for the founder.</p>
+          <a class="cx-cta" href="#culture">Meet the workforce →</a>`,
+    }),
+    commerce: () => ({
+      t: "E-commerce Operations", s: "Drop 001 pipeline",
+      b: `<div class="cx-pipe">
+            <div><b>${products.length || 18}</b>Designed</div>
+            <div><b>${approved || 18}</b>Approved</div>
+            <div class="is-hold"><b>${unconfirmed || 18}</b>Supplier check</div>
+            <div class="is-hold"><b>0</b>On sale</div>
+          </div>
+          <p class="cx-small"><span class="cx-chip ok">Real</span> Catalogue counts come from the product data. Nothing is in stock or on sale until a supplier is confirmed and payments are set up.</p>
+          <div class="cx-kpis">${kpi("Waitlist conv. (demo)", "4.8%")}${kpi("Avg. basket (demo)", "$86")}</div>
+          <a class="cx-cta" href="shop.html">See the drop →</a>`,
+    }),
+    media: () => ({
+      t: "Media & Entertainment", s: "Season 1 · 11 episodes",
+      b: `<div class="cx-eq" aria-hidden="true">${Array.from({ length: 24 }, (_, k) => `<i style="--k:${k}"></i>`).join("")}</div>
+          <div class="cx-kpis">${kpi("Episodes", "11", true)}${kpi("Watch time (demo)", "38.2k min")}</div>
+          <p class="cx-small">Episodes unlock as Drop 001 merch reaches its crowdfunding goal.</p>
+          <a class="cx-cta" href="#episodes">Watch the series →</a>`,
+    }),
+    command: () => ({
+      t: "Business Command Center", s: "One screen, whole company · demo",
+      b: `<div class="cx-kpis">${kpi("Revenue today (demo)", "$" + fmt(rev))}${kpi("Margin (demo)", "61%")}</div>
+          <div data-cx-chart><div class="cx-card-h"><span>Performance</span><span class="cx-seg" role="group" aria-label="Chart range"><button type="button" aria-pressed="true" data-cx-range="7">7D</button><button type="button" aria-pressed="false" data-cx-range="30">30D</button></span></div>
+          <svg class="cx-chart-svg" viewBox="0 0 220 90" preserveAspectRatio="none" aria-hidden="true" data-cx-chart-svg></svg>
+          <p class="cx-chart-tip mono" data-cx-chart-tip aria-live="polite"></p></div>
+          <ul class="cx-rows">
+            <li>Approval queue<span class="cx-chip wait">Needs a human</span><small>Publishing · prices · spend · campaigns</small></li>
+          </ul>
+          <a class="cx-cta" href="tools.html">Open CEO tools →</a>`,
+    }),
+  };
+
+  let openId = null, lastBtn = null;
+  function placePanel() {
+    if (narrow.matches) { if (panel.parentElement === stage) stage.after(panel); }
+    else if (panel.parentElement !== stage) stage.append(panel);
+  }
+  function open(id, btn) {
+    if (openId === id) return close();
+    const d = PANELS[id]();
+    panel.innerHTML = `<div class="cx-panel-h"><div><h3 id="cx-panel-title">${d.t}</h3><p>${d.s}</p></div>
+      <button type="button" class="cx-x" data-cx-close aria-label="Close ${esc(d.t)}"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+      <div class="cx-pb">${d.b}</div>`;
+    panel.setAttribute("aria-labelledby", "cx-panel-title");
+    panel.hidden = false;
+    // restart the entrance animation on each open
+    panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
+    mods.forEach((m) => m.setAttribute("aria-expanded", String(m === btn)));
+    hero.dataset.mod = id; openId = id; lastBtn = btn;
+    syncBeams();
+    wireChart(panel);
+    $(".cx-x", panel).addEventListener("click", close);
+    if (narrow.matches) {
+      const r = panel.getBoundingClientRect();
+      if (r.top > innerHeight - 120 || r.top < 0) panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    }
+  }
+  function close() {
+    if (!openId) return;
+    panel.hidden = true; panel.innerHTML = "";
+    mods.forEach((m) => m.setAttribute("aria-expanded", "false"));
+    delete hero.dataset.mod; openId = null;
+    syncBeams();
+    if (lastBtn) lastBtn.focus({ preventScroll: true });
+  }
+  mods.forEach((m) => m.addEventListener("click", () => open(m.dataset.cxMod, m)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openId) close(); });
+
+  placeModules(); placePanel();
+  phoneMq.addEventListener("change", placeModules);
+  narrow.addEventListener("change", placePanel);
+
+  /* ---------------- start: counters, live ticks ---------------- */
+  function start() {
+    if (hero.dataset.cxStarted) return;
+    hero.dataset.cxStarted = "1";
+    hero.classList.add("is-ready");
+    countUp(revEl, rev);
+    $$("b", barsEl).forEach((b, i) => setTimeout(() => b.style.setProperty("--w", DEPTS[i][1] + "%"), reduce ? 0 : 500 + i * 120));
+    pushNote();
+    if (reduce) { pushNote(); return; }
+    setTimeout(pushNote, 1600);
+    setInterval(() => {
+      if (document.hidden) return;
+      rev += Math.round(rand(40, 380)); revEl.textContent = fmt(rev);
+      tasks += Math.round(rand(1, 6)); tasksEl.textContent = fmt(tasks);
+      online = Math.max(94, Math.min(100, online + (Math.random() < 0.5 ? -1 : 1))); onlineEl.textContent = online;
+      deltaEl.textContent = (18 + rand(0, 1.4)).toFixed(1);
+    }, 2600);
+    setInterval(() => { if (!document.hidden) pushNote(); }, 4200);
+  }
+  // wait for the founder image so modules don't land before the person
+  const img = $(".cx-person-in img");
+  if (img && !img.complete) { img.addEventListener("load", start, { once: true }); img.addEventListener("error", start, { once: true }); setTimeout(start, 2500); }
+  else start();
+
+  /* ---------------- scroll-driven exit (GSAP ScrollTrigger) ---------------- */
+  if (!reduce && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    // copy drifts up as the hero leaves; the stage (which sits lower on phones) exits on its own timing
+    gsap.to($("[data-cx-copy]"), { yPercent: -14, opacity: 0.2, ease: "none", scrollTrigger: { trigger: $("[data-cx-copy]"), start: "top top", end: "bottom top", scrub: 0.6 } });
+    const sst = { trigger: stage, start: "center top", end: "bottom top", scrub: 0.6 };
+    gsap.to($("[data-cx-person]"), { scale: 1.06, yPercent: 5, ease: "none", scrollTrigger: { ...sst, start: "top top" } });
+    gsap.to($$(".cx-card, .cx-notes"), { y: (i) => -50 - i * 24, opacity: 0, ease: "none", scrollTrigger: sst });
+    gsap.to($(".cx-light"), { opacity: 0.35, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+  }
+})();

@@ -30,32 +30,83 @@
 
 <!-- @include console -->
 
-  <!-- ===== C · HERO ===== -->
-  <section class="relative overflow-hidden grain" aria-labelledby="hero-title">
-    <div class="wrap relative pt-10 sm:pt-14 lg:pt-20 pb-14 sm:pb-20">
-      <div class="relative z-10 max-w-6xl">
-        <p class="kicker mb-5" data-hero-in>Drop 001 · The Office Is Everywhere</p>
-        <h1 id="hero-title" class="display hero-headline" data-kinetic data-hero-in>
-          <span class="block">Run empires</span>
-          <span class="block"><span class="outline-text">from</span></span>
-          <span class="block"><span class="accent-ceo ul-draw">anywhere.</span></span>
+  <!-- ===== C · HERO — cinematic: the empire runs from one phone in the tub ===== -->
+  <section class="cx-hero" aria-labelledby="hero-title" data-cx>
+    <div class="cx-light" aria-hidden="true"><b class="l1"></b><b class="l2"></b><b class="l3"></b></div>
+    <div class="wrap cx-grid">
+      <div class="cx-copy" data-cx-copy>
+        <p class="kicker cx-kicker mb-5" data-hero-in>Drop 001 · The Office Is Everywhere</p>
+        <h1 id="hero-title" class="display hero-headline cx-title" data-kinetic data-hero-in>
+          <span class="block cx-t1">Build an empire.</span>
+          <span class="block cx-t2"><span class="outline-text">Without leaving</span></span>
+          <span class="block cx-t3"><span class="accent-ceo ul-draw">the bathtub.</span></span>
         </h1>
-        <p class="term tl mt-6" data-hero-in><span class="term-dot" aria-hidden="true"></span><span class="term-txt">HQ_LOCATION=<b>TUB</b> · BUBBLES=<b>OPTIMAL</b></span><span class="term-caret" aria-hidden="true"></span></p>
-        <p class="lede mt-6" data-hero-in>No office. No cubicle. No ceiling.</p>
+        <p class="cx-sub" data-hero-in><span>One phone.</span> <em>Unlimited possibilities.</em></p>
         <div class="mt-8 flex flex-wrap gap-3" data-hero-in>
           <a href="shop.html" class="btn btn-lime">Shop Drop 001 <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
-          <a href="#culture" class="btn btn-ghost">Discover CEO Culture</a>
+          <a href="#culture" class="btn cx-btn-ghost">Discover CEO Culture</a>
         </div>
-        <dl class="hero-tally mt-10 grid grid-cols-3 max-w-md gap-4" data-hero-in>
-          <div><dt class="tl text-muted">Humans</dt><dd class="display text-4xl text-fg mt-1">1</dd></div>
-          <div><dt class="tl text-muted">Agents</dt><dd class="display text-4xl text-fg mt-1">100</dd></div>
-          <div><dt class="tl text-muted">Cubicles</dt><dd class="display text-4xl text-pop mt-1">0</dd></div>
+        <dl class="hero-tally cx-tally mt-10 grid grid-cols-3 max-w-md gap-4" data-hero-in>
+          <div><dt class="tl">Humans</dt><dd class="display">1</dd></div>
+          <div><dt class="tl">Agents</dt><dd class="display">100</dd></div>
+          <div><dt class="tl">Cubicles</dt><dd class="display cx-zero">0</dd></div>
         </dl>
       </div>
 
-    </div>
-  </section>
+      <div class="cx-stage" data-cx-stage>
+        <!-- far layer: out of focus -->
+        <div class="cx-card cx-chart" data-d="-0.55" data-cx-chart>
+          <div class="cx-card-h"><span>Performance</span><span class="cx-seg" role="group" aria-label="Chart range"><button type="button" aria-pressed="true" data-cx-range="7">7D</button><button type="button" aria-pressed="false" data-cx-range="30">30D</button></span></div>
+          <svg class="cx-chart-svg" viewBox="0 0 220 90" preserveAspectRatio="none" aria-hidden="true" data-cx-chart-svg></svg>
+          <p class="cx-chart-tip mono" data-cx-chart-tip aria-live="polite">Tap a bar</p>
+          <span class="cx-demo">Demo</span>
+        </div>
+        <div class="cx-card cx-team" data-d="-0.4">
+          <div class="cx-card-h"><span>AI workforce</span><span class="cx-live"><i></i><b data-cx-online>97</b>/100</span></div>
+          <ul class="cx-bars" data-cx-bars></ul>
+          <p class="cx-foot mono"><b data-cx-tasks>1,284</b> tasks shipped today</p>
+          <span class="cx-demo">Demo</span>
+        </div>
 
+        <!-- the founder -->
+        <figure class="cx-person" data-d="0.18" data-cx-person>
+          <div class="cx-person-in">
+            <picture class="cx-img">
+              <source type="image/avif" srcset="assets/img/hero-ceo-640.avif 640w, assets/img/hero-ceo-960.avif 960w, assets/img/hero-ceo-1400.avif 1400w" sizes="(min-width: 1024px) 560px, 92vw">
+              <img src="assets/img/hero-ceo-960.webp" srcset="assets/img/hero-ceo-640.webp 640w, assets/img/hero-ceo-960.webp 960w, assets/img/hero-ceo-1400.webp 1400w" sizes="(min-width: 1024px) 560px, 92vw" width="1688" height="2038" alt="A founder in a white robe with a small gold BC monogram, sitting in a clawfoot bathtub and working on a smartphone (AI-generated campaign image)" fetchpriority="high" decoding="async">
+            </picture>
+            <span class="cx-screen" aria-hidden="true"></span>
+            <svg class="cx-beams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-cx-beams></svg>
+            <div class="cx-mods" role="group" aria-label="Phone modules — open one to see a demo dashboard">
+              <button type="button" class="cx-mod" data-cx-mod="studio" style="--i:0" aria-expanded="false" aria-controls="cx-panel"><span class="cx-mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg></span><span class="cx-mod-tx">AI Animation Studio</span><span class="cx-mod-sh" aria-hidden="true">Studio</span></button>
+              <button type="button" class="cx-mod" data-cx-mod="workforce" style="--i:1" aria-expanded="false" aria-controls="cx-panel"><span class="cx-mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="2.6"/><circle cx="16" cy="9" r="2.6"/><path d="M3.5 18c.6-3 2.4-4.5 4.5-4.5s3.9 1.5 4.5 4.5M11.5 18c.6-3 2.4-4.5 4.5-4.5s3.9 1.5 4.5 4.5"/></svg></span><span class="cx-mod-tx">AI Workforce</span><span class="cx-mod-sh" aria-hidden="true">Workforce</span></button>
+              <button type="button" class="cx-mod" data-cx-mod="commerce" style="--i:2" aria-expanded="false" aria-controls="cx-panel"><span class="cx-mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="cx-mod-tx">E-commerce Operations</span><span class="cx-mod-sh" aria-hidden="true">Commerce</span></button>
+              <button type="button" class="cx-mod" data-cx-mod="media" style="--i:3" aria-expanded="false" aria-controls="cx-panel"><span class="cx-mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><span class="cx-mod-tx">Media & Entertainment</span><span class="cx-mod-sh" aria-hidden="true">Media</span></button>
+              <button type="button" class="cx-mod" data-cx-mod="command" style="--i:4" aria-expanded="false" aria-controls="cx-panel"><span class="cx-mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2"/></svg></span><span class="cx-mod-tx">Business Command Center</span><span class="cx-mod-sh" aria-hidden="true">Command</span></button>
+            </div>
+          </div>
+          <div class="cx-reflect" aria-hidden="true"><picture class="cx-img">
+              <source type="image/avif" srcset="assets/img/hero-ceo-640.avif 640w, assets/img/hero-ceo-960.avif 960w, assets/img/hero-ceo-1400.avif 1400w" sizes="(min-width: 1024px) 560px, 92vw">
+              <img src="assets/img/hero-ceo-960.webp" srcset="assets/img/hero-ceo-640.webp 640w, assets/img/hero-ceo-960.webp 960w, assets/img/hero-ceo-1400.webp 1400w" sizes="(min-width: 1024px) 560px, 92vw" width="1688" height="2038" alt="" loading="lazy" decoding="async">
+            </picture></div>
+        </figure>
+
+        <!-- near layer: sharp -->
+        <div class="cx-card cx-rev" data-d="0.75">
+          <div class="cx-card-h"><span>Revenue today</span><span class="cx-demo">Demo</span></div>
+          <p class="cx-big"><span>$</span><b data-cx-rev>0</b></p>
+          <svg class="cx-spark" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 26 L12 22 L24 24 L36 17 L48 19 L60 12 L72 14 L84 8 L96 10 L108 4 L120 6"/></svg>
+          <p class="cx-delta mono">▲ <b data-cx-delta>18.4</b>% vs last week</p>
+        </div>
+        <div class="cx-notes" data-d="0.95" aria-live="polite" data-cx-notes></div>
+
+        <div class="cx-panel" id="cx-panel" role="region" aria-label="Module dashboard" data-cx-panel hidden></div>
+        <p class="cx-note mono">Demo dashboards · simulated figures, not real revenue or agent activity</p>
+        <button type="button" class="cx-motion" data-cx-motion aria-label="Tilt your phone to explore the scene" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9a9 9 0 0 0 0 6M21 9a9 9 0 0 1 0 6"/></svg>Tilt</button>
+      </div>
+    </div>
+    <div class="cx-scroll mono" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </section>
 
   <!-- ===== D · FEATURED COLLECTION ===== -->
   <section class="py-16 sm:py-24" aria-labelledby="uniform-title">

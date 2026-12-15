@@ -1,0 +1,57 @@
+# Hero founder image — Magnific enhancement (manual workflow)
+
+**Status: Magnific has NOT been run on this image.** No Magnific connector or
+API was available in the build environment, and nothing in this repository
+calls Magnific. The hero currently uses the existing AI-generated campaign
+render (`higgsfield/raw/office-bathtub.png`), cut out locally.
+
+## What the site uses today
+
+| Step | Tool | Where |
+| --- | --- | --- |
+| Source render (AI-generated campaign image) | Higgsfield, earlier in the project | `higgsfield/raw/office-bathtub.png` (gitignored) |
+| Background removal + tub edge seal + hole fill | rembg `isnet-general-use`, scipy | `scripts/build-hero-ceo.py` |
+| Gold "BC" lapel monogram (subtle robe branding) | Pillow, drawn on the robe and shaded by the fabric | `scripts/build-hero-ceo.py` (`BADGE`) |
+| Transparent AVIF + WebP at 640 / 960 / 1400 px | Pillow | `preview/assets/img/hero-ceo-*.{avif,webp}` |
+
+The alt text says the image is AI-generated. Keep that wording unless a real
+photo shoot replaces it.
+
+## Manual enhancement with Magnific (when a founder chooses to)
+
+Running Magnific costs credits, so it needs founder approval first (see
+`approvals/`). Then:
+
+1. Open `higgsfield/raw/office-bathtub.png` (the original, before cut-out) in
+   Magnific's Upscaler.
+2. Suggested settings: scale 2×, optimised for **Portraits (soft)**,
+   creativity 0–1, HDR 1–2, resemblance 3–4, fractality 0. Keep creativity low
+   so the face, hands and phone are not redrawn.
+3. Prompt: `photorealistic portrait, natural skin texture, realistic hands
+   holding a smartphone, plush white terry bathrobe, clawfoot bathtub with gold
+   feet, soft cinematic key light, shallow depth of field`.
+4. Check the hands (finger count, phone grip), the face and the robe weave at
+   100 % before accepting. Reject any result that looks plastic or CGI.
+5. Save the result over `higgsfield/raw/office-bathtub.png`, keeping the
+   original as `office-bathtub.orig.png`.
+6. Rebuild the hero assets:
+
+   ```sh
+   python3 scripts/build-hero-ceo.py
+   npm run build
+   ```
+
+   If the upscale changed the image size, the script scales the monogram
+   position with it. Check `preview/assets/img/hero-ceo-1400.webp` to make
+   sure the "BC" sits on the left lapel.
+7. Record what was done in the approval log (who approved the spend, the date,
+   and the Magnific settings). Only then may the site or any post say the image
+   was enhanced with Magnific.
+
+## Never
+
+- Never say Magnific was used until steps 1–7 have actually happened.
+- Never show electrical equipment plugged in near the water. The scene uses
+  only a smartphone.
+- Never present the dashboard numbers next to the founder as real. They are
+  simulated in `preview/assets/js/hero.js` and labelled "Demo" on the page.

@@ -31,7 +31,9 @@ function toPHP(html) {
     // page links → bc_url()
     .replace(/href="(index|shop|studio|tools)\.html(#[^"]*)?"/g, (_, p, h = "") => `href="<?php echo esc_url( bc_url( '${PAGES[p]}', '${h}' ) ); ?>"`)
     // static assets → theme URI
-    .replace(/(href|src)="assets\//g, `$1="<?php echo esc_url( BC_THEME_URI ); ?>/assets/`);
+    .replace(/(href|src)="assets\//g, `$1="<?php echo esc_url( BC_THEME_URI ); ?>/assets/`)
+    // responsive image candidates (srcset="a.webp 640w, b.webp 960w") → theme URI
+    .replace(/srcset="([^"]*)"/g, (_, list) => `srcset="${list.replace(/(^|,\s*)assets\//g, `$1<?php echo esc_url( BC_THEME_URI ); ?>/assets/`)}"`);
 }
 const body = (html) => html.split("<!-- @include header -->")[1].split("<!-- @include footer -->")[0].trim().replace(/<!-- @include (\w+) -->/g, (_, n) => read(`src/partials/${n}.html`));
 
