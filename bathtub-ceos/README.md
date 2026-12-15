@@ -314,12 +314,12 @@ How the lock works (WordPress, `includes/class-episodes.php`):
 
 ### Fan unlocks (crowdfunding)
 
-Each locked episode card shows a **merch gauge** under the episode name (units sold of the products linked to that episode, out of 240). Under the card, a **Chip in** button carries its own **donations gauge** (money paid into that episode's chip-in product), with a hovering **See merch** tag above it. The episode unlocks for everyone, guests included, when either goal is reached.
+Each locked episode card shows a **merch gauge** under the episode name (units sold of the products linked to that episode, out of 240). The storefront shows only that progress bar; donations through each episode's chip-in product still count toward the unlock on the server. The episode unlocks for everyone, guests included, when either goal is reached.
 
 - **Goals:** 240 units by default; the chip-in goal is off until you set an amount. Set both under BATHTUB CEOs → Episodes → Fan unlocks, along with the merch product IDs for each episode.
 - **Real counts only:** paid orders (processing or completed), minus refunds, recounted on every order status change or refund and with the "Recount now" button. Nothing is estimated.
 - **Unlocks stay:** a goal reached is written to the audit log (`episodes.fan_unlocked`). A later refund doesn't take the episode away; only you can re-lock it, which is audited too.
-- **Copy:** the site says each episode "unlocks per 240 episode merch sales or donation reached". "See merch" is a hovering tag; "Chip in" is a button with its own gauge.
+- **Copy:** the site says each episode "unlocks per 240 episode merch sales or donation reached".
 - **Chip-in products** are created as drafts with no price ("Create draft"). They are virtual, so they don't need a supplier, but they go on sale only once you price and publish them and switch on ordering and payments. They are payments to the business, not tax-deductible donations, and the storefront says so.
 - **Merch** stays unsellable until its supplier is validated, so the merch gauge stays at the real count (0) until then.
 - **The static preview** shows real zeros. Its "Demo the fill" button fills the gauges with made-up numbers, labelled "Demo · not real numbers", and is hidden on WordPress.

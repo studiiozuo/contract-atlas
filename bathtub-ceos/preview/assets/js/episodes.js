@@ -105,22 +105,6 @@
     const d = demo ? `<span class="eg-demo-mark">Demo · </span>` : "";
     return g.unit_goal > 0 ? gauge("units", g.units / g.unit_goal, demo ? `${d}Sold` : "Merch sold", `${g.units}/${g.unit_goal}`) : gauge("units", 0, `${d}Merch`, "off", "is-off");
   }
-  // Under the card: a hovering See merch tag, and the Chip in button with its own donations gauge.
-  function goalHTML(it) {
-    const g = goalOf(it);
-    if (!g || it.key === "clip" || !it.locked || g.unlocked) return "";
-    const c = g.chip_goal > 0;
-    const merch = g.merch_url || (season.preview ? "shop.html" : "");
-    const dg = c ? gauge("chip", g.chipped / g.chip_goal, "Donated", `${money(g, g.chipped)}/${money(g, g.chip_goal)}`) : gauge("chip", 0, "Donation goal", "not set yet", "is-off");
-    const heart = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>`;
-    return `<div class="eps-goal" style="--c:${it.color};--ci:${it.ink}" role="group" aria-label="${esc(it.label)} unlocks per ${g.unit_goal} episode merch sales or donation reached">
-      ${demo ? `<span class="eg-demo-tag mono">Demo · not real numbers</span>` : ""}
-      ${merch ? `<a class="eg-tag" href="${esc(merch)}">${g.merch_url ? "Buy merch" : "See merch"}</a>` : `<span class="eg-tag is-off">Merch soon</span>`}
-      ${g.chip_url
-        ? `<a class="eg-chip" href="${esc(g.chip_url)}"><span class="eg-chip-t">Chip in ${heart}</span>${dg}</a>`
-        : `<div class="eg-chip is-off" title="Donations open once payments are switched on"><span class="eg-chip-t">Chip in <span class="eg-soon">Soon</span>${heart}</span>${dg}</div>`}
-    </div>`;
-  }
   // Fill each gauge from empty once it's on screen.
   const fillIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.style.setProperty("--f", e.target.style.getPropertyValue("--to")); fillIO.unobserve(e.target); } }), { threshold: 0.4 });
   function fillGoals() { $$("[data-eg-gauge]").forEach((t) => { if (reduced) t.style.setProperty("--f", t.style.getPropertyValue("--to")); else fillIO.observe(t); }); }
@@ -150,7 +134,7 @@
           ${it.locked ? `<span class="eps-card-lock" aria-hidden="true">${LOCK_SVG}</span>` : ""}
           <span class="eps-card-now mono" aria-hidden="true"><span class="eps-card-eq"><i></i><i></i><i></i></span>Now playing</span></span>
         <span class="eps-card-t"><span class="mono">${esc(it.label)}${it.minutes ? ` · ${it.minutes} min` : ""}</span><b>${esc(it.title)}</b>${merchGauge(it)}<span class="eps-card-s mono">${stateOf(it)}</span></span>
-      </button>${goalHTML(it)}</li>`).join("");
+      </button></li>`).join("");
     replay(list, "is-in");
     fillGoals();
     markActive();
@@ -369,6 +353,25 @@
     autoplay();
   }, { threshold: [0, 0.15, 0.3, 0.6] }).observe(phone);
   document.addEventListener("bc:intro-done", () => setTimeout(autoplay, 400));
+
+  // Intro copy: lines rise in and the stat numbers count up the first time they're on screen.
+  const say = $("[data-eps-say]");
+  const counts = $$("[data-count]");
+  const countUp = (el) => {
+    const to = +el.dataset.count, t0 = performance.now(), dur = 900 + to * 2;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if (reduced) { if (say) say.classList.add("is-in"); }
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      if (e.target === say) say.classList.add("is-in"); else countUp(e.target);
+    }), { threshold: 0.5 });
+    if (say) io.observe(say);
+    counts.forEach((c) => io.observe(c));
+  }
 
   load().then(async () => {
     renderPass(); renderNote(); renderList(); edges();
