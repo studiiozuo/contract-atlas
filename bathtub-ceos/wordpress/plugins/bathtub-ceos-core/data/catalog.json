@@ -914,7 +914,18 @@
    "images": [
     "assets/img/p/fired-my-boss-tee-obsidian-front.webp"
    ],
-   "artwork": []
+   "artwork": [
+    {
+     "colour": "Obsidian",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-16-fired-my-boss-tee/obsidian-chest.svg"
+    },
+    {
+     "colour": "Obsidian",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-16-fired-my-boss-tee/obsidian-back.svg"
+    }
+   ]
   },
   {
    "n": 17,
@@ -945,7 +956,18 @@
    "images": [
     "assets/img/p/soft-life-tee-porcelain-front.webp"
    ],
-   "artwork": []
+   "artwork": [
+    {
+     "colour": "Porcelain",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-17-soft-life-tee/porcelain-chest.svg"
+    },
+    {
+     "colour": "Porcelain",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-17-soft-life-tee/porcelain-back.svg"
+    }
+   ]
   },
   {
    "n": 18,
@@ -976,7 +998,18 @@
    "images": [
     "assets/img/p/ship-sleep-repeat-tee-chrome-front.webp"
    ],
-   "artwork": []
+   "artwork": [
+    {
+     "colour": "Chrome Heather",
+     "placement": "front chest",
+     "file": "drop-001/BC-D001-18-ship-sleep-repeat-tee/chrome-chest.svg"
+    },
+    {
+     "colour": "Chrome Heather",
+     "placement": "full back",
+     "file": "drop-001/BC-D001-18-ship-sleep-repeat-tee/chrome-back.svg"
+    }
+   ]
   }
  ]
 }

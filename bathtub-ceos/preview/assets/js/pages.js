@@ -8,7 +8,7 @@
   const page = document.body.dataset.page;
   if (page !== "product" && !document.querySelector("[data-fit-slots]")) return;
   const { PRODUCTS, OFFICES, byId } = window.BC_DATA;
-  const { visual, mockupSVG, esc } = window.BC_MOCKUPS;
+  const { visual, mockupSVG, photoOf, esc } = window.BC_MOCKUPS;
   const SHOP = window.BC_SHOP;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -163,12 +163,27 @@
     top: (hasLayer) => (hasLayer ? "right:4%;top:28%;width:48%;height:58%;--r:5deg;transform:rotate(5deg)" : "left:20%;top:22%;width:60%;height:70%;--r:0deg"),
     head: (hasLayer) => (hasLayer ? "right:8%;top:5%;width:28%;height:24%;--r:9deg;transform:rotate(9deg)" : "left:34%;top:3%;width:32%;height:24%;--r:-4deg;transform:rotate(-4deg)"),
   };
+  // Photo renders sit on their own studio backdrop, so they can't be layered as cut-outs:
+  // they're dealt as overlapping 4:5 cards instead. Pieces without a render keep the drawn cut-out.
+  const PHOTO_POS = {
+    layer: "left:3%;top:21%;width:50%;height:62.5%;--r:-6deg;transform:rotate(-6deg)",
+    top: (hasLayer) => (hasLayer ? "right:3%;top:30%;width:50%;height:62.5%;--r:5deg;transform:rotate(5deg)" : "left:17%;top:20%;width:56%;height:70%;--r:-2deg;transform:rotate(-2deg)"),
+    head: (hasLayer) => (hasLayer ? "right:7%;top:3%;width:30%;height:37.5%;--r:7deg;transform:rotate(7deg)" : "right:5%;top:4%;width:32%;height:40%;--r:8deg;transform:rotate(8deg)"),
+  };
   function renderStage(changed) {
     const stage = $("[data-fit-stage]");
     const L = pick("layer"), T = pick("top"), Hd = pick("head");
-    const piece = (sid, x, style) => (x ? `<div class="fit-piece ${changed === sid || changed === "all" ? "is-in" : ""}" data-piece="${sid}" style="${style}">${mockupSVG(x.p, x.c, "front")}</div>` : "");
-    stage.innerHTML = `${piece("layer", L, POS.layer)}${piece("top", T, POS.top(!!L))}${piece("head", Hd, POS.head(!!L))}
-      <span class="absolute left-4 bottom-4 mono text-muted">Draft mockups · not in stock</span>`;
+    const pos = (sid, x, hasLayer) => {
+      const set = photoOf(x.p, x.c, "front") ? PHOTO_POS : POS;
+      return typeof set[sid] === "function" ? set[sid](hasLayer) : set[sid];
+    };
+    const piece = (sid, x) => {
+      if (!x) return "";
+      const photo = !!photoOf(x.p, x.c, "front");
+      return `<div class="fit-piece ${photo ? "is-photo" : ""} ${changed === sid || changed === "all" ? "is-in" : ""}" data-piece="${sid}" style="${pos(sid, x, !!L)}">${visual(x.p, x.c, "front", { eager: true })}</div>`;
+    };
+    stage.innerHTML = `${piece("layer", L)}${piece("top", T)}${piece("head", Hd)}
+      <span class="fit-note mono">Draft renders · not in stock</span>`;
     stage.setAttribute("aria-label", `Fit: ${[Hd, T, L].filter(Boolean).map((x) => `${x.p.name} in ${x.c.name}`).join(", ")}`);
     const items = [Hd, T, L].filter(Boolean);
     $("[data-fit-total]").textContent = money(items.reduce((s, x) => s + x.p.price, 0));
