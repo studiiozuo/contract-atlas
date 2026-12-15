@@ -314,15 +314,15 @@ How the lock works (WordPress, `includes/class-episodes.php`):
 
 ### Fan unlocks (crowdfunding)
 
-Each locked episode shows two 3D tanks under its card: **Merch** (units sold of the products linked to that episode) and **Chip-in** (money paid into that episode's chip-in product). The episode unlocks for everyone, guests included, when either goal is reached.
+Each locked episode card shows a **merch gauge** under the episode name (units sold of the products linked to that episode, out of 240). Under the card, a **Chip in** button carries its own **donations gauge** (money paid into that episode's chip-in product), with a hovering **See merch** tag above it. The episode unlocks for everyone, guests included, when either goal is reached.
 
 - **Goals:** 240 units by default; the chip-in goal is off until you set an amount. Set both under BATHTUB CEOs → Episodes → Fan unlocks, along with the merch product IDs for each episode.
 - **Real counts only:** paid orders (processing or completed), minus refunds, recounted on every order status change or refund and with the "Recount now" button. Nothing is estimated.
 - **Unlocks stay:** a goal reached is written to the audit log (`episodes.fan_unlocked`). A later refund doesn't take the episode away; only you can re-lock it, which is audited too.
-- **Copy:** the site says each episode "unlocks per 240 episode merch sales or donation reached". "See merch" and "Chip in" are hovering tags above the two tanks.
+- **Copy:** the site says each episode "unlocks per 240 episode merch sales or donation reached". "See merch" is a hovering tag; "Chip in" is a button with its own gauge.
 - **Chip-in products** are created as drafts with no price ("Create draft"). They are virtual, so they don't need a supplier, but they go on sale only once you price and publish them and switch on ordering and payments. They are payments to the business, not tax-deductible donations, and the storefront says so.
 - **Merch** stays unsellable until its supplier is validated, so the merch tank stays at the real count (0) until then.
-- **The static preview** shows real zeros. Its "Demo the fill" button fills the tanks with made-up numbers, labelled "Demo · not real numbers", and is hidden on WordPress.
+- **The static preview** shows real zeros. Its "Demo the fill" button fills the gauges with made-up numbers, labelled "Demo · not real numbers", and is hidden on WordPress.
 - **The Season pass:** "Create the Season 1 pass as a draft" makes a virtual WooCommerce product with no price. It goes on sale only after you set a price, approve and publish it, and switch on ordering and payments.
 - **Who can watch:** a viewer can watch an episode only if it is marked free, if they are an administrator, or if their account bought the pass. The check runs on every request, so a removed purchase locks again.
 - **How videos are served:** the public list (`/wp-json/bc/v1/episodes`) never contains a video address. Viewers allowed to watch get a signed link that is tied to their account and expires after 15 minutes. It is served with byte ranges, so phones can seek.

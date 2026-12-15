@@ -89,38 +89,41 @@
   /* ---------------- episode rail ---------------- */
   const stateOf = (it) => it.key === "clip" ? "Free" : it.locked ? "Locked" : !it.ready ? "Coming soon" : it.free ? "Free" : it.goal && it.goal.unlocked ? "Fan unlocked" : "Unlocked";
 
-  /* ---------------- fan unlocks: a 3D tank per goal, filled from real counts ---------------- */
+  /* ---------------- fan unlocks: gauge bars filled from real counts ---------------- */
   let demo = false;
   const money = (g, v) => `${g.currency}${Math.round(v).toLocaleString()}`;
   const goalOf = (it) => (demo && it.demo) || it.goal;
   const routes = (g) => [g.unit_goal > 0 && `${g.unit_goal} episode merch sales`, g.chip_goal > 0 ? `${money(g, g.chip_goal)} in donations` : "donation goal reached"].filter(Boolean);
-  const FACES = `<i class="w f"></i><i class="w r"></i><i class="w b"></i><i class="w l"></i><i class="q f"></i><i class="q r"></i><i class="q b"></i><i class="q l"></i><i class="q t"></i><i class="fl"></i>`;
-  function tank(kind, pct, label, value, off, tag) {
-    return `<div class="eg-tank${off ? " is-off" : ""}" data-eg-tank="${kind}" style="--to:${off ? 0 : Math.min(1, pct).toFixed(3)}">
-      ${tag}<div class="eg-scene" aria-hidden="true"><div class="eg-box">${FACES}</div></div>
-      <span class="eg-lab mono">${label}</span><b class="eg-val">${value}</b></div>`;
-  }
-  function goalHTML(it) {
+  const gauge = (kind, pct, label, value, cls = "") =>
+    `<span class="eg-gauge ${cls}" data-eg-gauge="${kind}" style="--to:${Math.min(1, Math.max(0, pct)).toFixed(3)}"><span class="eg-gl mono"><span>${label}</span><b>${value}</b></span><span class="eg-bar" aria-hidden="true"><i></i></span></span>`;
+  // Under the episode name, inside the card: merch sales toward the unlock.
+  function merchGauge(it) {
     const g = goalOf(it);
     if (!g || it.key === "clip") return "";
-    if (g.unlocked) return `<div class="eps-goal is-won" style="--c:${it.color};--ci:${it.ink}"><span class="eg-won mono">Unlocked by fans · ${g.unlocked_by === "chip-in" ? "donations" : "merch sales"}</span></div>`;
+    if (g.unlocked) return gauge("units", 1, "Unlocked by fans", g.unlocked_by === "chip-in" ? "donations" : "merch", "is-won");
     if (!it.locked) return "";
-    const u = g.unit_goal > 0, c = g.chip_goal > 0;
+    const d = demo ? `<span class="eg-demo-mark">Demo · </span>` : "";
+    return g.unit_goal > 0 ? gauge("units", g.units / g.unit_goal, demo ? `${d}Sold` : "Merch sold", `${g.units}/${g.unit_goal}`) : gauge("units", 0, `${d}Merch`, "off", "is-off");
+  }
+  // Under the card: a hovering See merch tag, and the Chip in button with its own donations gauge.
+  function goalHTML(it) {
+    const g = goalOf(it);
+    if (!g || it.key === "clip" || !it.locked || g.unlocked) return "";
+    const c = g.chip_goal > 0;
     const merch = g.merch_url || (season.preview ? "shop.html" : "");
-    return `<div class="eps-goal" style="--c:${it.color};--ci:${it.ink}" role="group" aria-label="${esc(it.label)} unlocks per ${g.unit_goal} episode merch sales or donation reached: ${u ? `${g.units} of ${g.unit_goal} merch sold` : "merch route off"}; ${c ? `${money(g, g.chipped)} of ${money(g, g.chip_goal)} donated` : "donation goal not set yet"}">
+    const dg = c ? gauge("chip", g.chipped / g.chip_goal, "Donated", `${money(g, g.chipped)}/${money(g, g.chip_goal)}`) : gauge("chip", 0, "Donation goal", "not set yet", "is-off");
+    const heart = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>`;
+    return `<div class="eps-goal" style="--c:${it.color};--ci:${it.ink}" role="group" aria-label="${esc(it.label)} unlocks per ${g.unit_goal} episode merch sales or donation reached">
       ${demo ? `<span class="eg-demo-tag mono">Demo · not real numbers</span>` : ""}
-      <div class="eg-tanks">
-        ${tank("units", u ? g.units / g.unit_goal : 0, "Merch", u ? `${g.units}<small>/${g.unit_goal}</small>` : "Off", !u,
-          merch ? `<a class="eg-tag" href="${esc(merch)}">${g.merch_url ? "Buy merch" : "See merch"}</a>` : `<span class="eg-tag is-off">Merch soon</span>`)}
-        <span class="eg-or mono" aria-hidden="true">or</span>
-        ${tank("chip", c ? g.chipped / g.chip_goal : 0, "Donations", c ? `${money(g, g.chipped)}<small>/${money(g, g.chip_goal)}</small>` : "<small>Not set yet</small>", !c,
-          g.chip_url ? `<a class="eg-tag is-main" href="${esc(g.chip_url)}">Chip in</a>` : `<span class="eg-tag is-off" title="Donations open once payments are switched on">Chip in</span>`)}
-      </div>
+      ${merch ? `<a class="eg-tag" href="${esc(merch)}">${g.merch_url ? "Buy merch" : "See merch"}</a>` : `<span class="eg-tag is-off">Merch soon</span>`}
+      ${g.chip_url
+        ? `<a class="eg-chip" href="${esc(g.chip_url)}"><span class="eg-chip-t">Chip in ${heart}</span>${dg}</a>`
+        : `<div class="eg-chip is-off" title="Donations open once payments are switched on"><span class="eg-chip-t">Chip in <span class="eg-soon">Soon</span>${heart}</span>${dg}</div>`}
     </div>`;
   }
-  // Fill each tank from empty once it's on screen.
+  // Fill each gauge from empty once it's on screen.
   const fillIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.style.setProperty("--f", e.target.style.getPropertyValue("--to")); fillIO.unobserve(e.target); } }), { threshold: 0.4 });
-  function fillGoals() { $$("[data-eg-tank]").forEach((t) => { if (reduced) t.style.setProperty("--f", t.style.getPropertyValue("--to")); else fillIO.observe(t); }); }
+  function fillGoals() { $$("[data-eg-gauge]").forEach((t) => { if (reduced) t.style.setProperty("--f", t.style.getPropertyValue("--to")); else fillIO.observe(t); }); }
   function renderNote() {
     const el = $("[data-eg-note]"); if (!el) return;
     const g = items[1] && items[1].goal;
@@ -146,7 +149,7 @@
           <b class="eps-card-n">${it.key === "clip" ? "▶" : String(it.n).padStart(2, "0")}</b>
           ${it.locked ? `<span class="eps-card-lock" aria-hidden="true">${LOCK_SVG}</span>` : ""}
           <span class="eps-card-now mono" aria-hidden="true"><span class="eps-card-eq"><i></i><i></i><i></i></span>Now playing</span></span>
-        <span class="eps-card-t"><span class="mono">${esc(it.label)}${it.minutes ? ` · ${it.minutes} min` : ""}</span><b>${esc(it.title)}</b><span class="eps-card-s mono">${stateOf(it)}</span></span>
+        <span class="eps-card-t"><span class="mono">${esc(it.label)}${it.minutes ? ` · ${it.minutes} min` : ""}</span><b>${esc(it.title)}</b>${merchGauge(it)}<span class="eps-card-s mono">${stateOf(it)}</span></span>
       </button>${goalHTML(it)}</li>`).join("");
     replay(list, "is-in");
     fillGoals();
