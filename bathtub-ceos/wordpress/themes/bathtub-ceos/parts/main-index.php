@@ -292,10 +292,10 @@ defined( 'ABSPATH' ) || exit;
         <div class="office-scene" data-office-scene></div>
         <div class="absolute inset-0 -z-[1] bg-gradient-to-t from-canvas via-canvas/40 to-transparent lg:bg-gradient-to-r lg:from-canvas/95 lg:via-canvas/25 lg:to-transparent"></div>
         <div class="relative grid lg:grid-cols-[1fr_440px] gap-8 p-5 sm:p-10 min-h-[600px] lg:min-h-[640px] items-end" role="tabpanel" data-office-panel aria-live="polite">
-          <div>
-            <p class="mono text-pop mb-4" data-office-status></p>
+          <div class="office-copy">
+            <p class="office-status mono" data-office-status></p>
             <p class="display display-md max-w-xl" data-office-slogan></p>
-            <p class="grotesk text-lg text-soft mt-4" data-office-sub></p>
+            <p class="grotesk text-lg text-soft mt-3" data-office-sub></p>
           </div>
           <div class="surface !bg-canvas/85 backdrop-blur-md p-4 sm:p-5">
             <div class="flex items-center justify-between mb-3">

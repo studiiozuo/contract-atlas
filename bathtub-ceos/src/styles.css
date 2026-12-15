@@ -143,6 +143,13 @@
   @media (min-width: 640px) { .wordmark { font-size: 20px; } }
   .mono { font-family: var(--font-mono); font-size: 13px; letter-spacing: .03em; text-transform: uppercase; }
   .grotesk { font-family: var(--font-grotesk); }
+  /* Office scene copy: a frosted panel so the headline never fights the photo */
+  .office-copy { align-self: end; justify-self: start; max-width: 36rem; padding: 18px 20px 20px; border-radius: 24px; background: rgb(242 241 236 / .9); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 24px 50px -30px rgb(12 13 16 / .45); }
+  .office-copy .display { color: var(--color-fg); line-height: 1.06; }
+  .office-status { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 5px 11px; border-radius: 999px; background: var(--color-fg); color: var(--color-sun); font-size: 12px; letter-spacing: .04em; }
+  .office-status:empty { display: none; }
+  @media (max-width: 639px) { [data-office-panel] { padding-top: 230px !important; } .office-copy .display { font-size: clamp(1.75rem, 8.4vw, 2.3rem); } .office-copy .text-lg { font-size: 16px; } .office-status { font-size: 11.5px; } }
+  @media (min-width: 640px) { .office-copy { padding: 24px 28px 26px; } }
   /* Fine print: sentence-length notes and disclaimers. Mono caps are for short labels only. */
   .fine { font: 400 14.5px/1.55 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--color-muted); text-wrap: pretty; }
   .section-ink .fine { color: var(--color-on-dark-muted); }
