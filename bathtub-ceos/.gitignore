@@ -1,4 +1,5 @@
 higgsfield/raw/
+higgsfield/cutout/
 # WordPress build outputs (npm run build:theme / npm run package:wp)
 wordpress/themes/bathtub-ceos/assets/
 wordpress/themes/bathtub-ceos/favicon.svg
