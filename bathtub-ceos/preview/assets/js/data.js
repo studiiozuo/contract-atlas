@@ -54,7 +54,17 @@
     p(13, "executive-hoodie",     "The Executive Hoodie",     "hoodie", 65, "executive",  ["bone", "obsidian"], "Board meeting? Wear this to it."),
     p(14, "signature-ceo-robe",   "Signature CEO Bathrobe",   "robe",   95, "robe",       ["porcelain", "obsidian"], "Where the empire actually gets run.", { featured: true }),
     p(15, "ceo-mode-cap",         "CEO Mode Cap",             "cap",    30, "capceo",     ["obsidian", "porcelain", "lime"], "Status: activated.", { featured: true }),
+    // Quote tees: lines from the CEO Studio Slogan Machine, set in its print layouts (see QUOTES below)
+    p(16, "fired-my-boss-tee",    "Fired My Boss Tee",        "tee",    35, "q01",        ["obsidian"],  "Fired my boss. Hired 100 agents.", { quote: true }),
+    p(17, "soft-life-tee",        "Soft Life Tee",            "tee",    35, "q02",        ["porcelain"], "Soft life. Hard KPIs.", { quote: true }),
+    p(18, "ship-sleep-repeat-tee","Ship Sleep Repeat Tee",    "tee",    35, "q03",        ["chrome"],    "Ship. Sleep. Repeat.", { quote: true }),
   ];
+  // Print artwork for quote tees = Slogan Machine line + Drop Designer layout (rendered by mockups.js)
+  const QUOTES = {
+    q01: { text: "Fired my boss. Hired 100 agents.", tone: "savage",    layout: "poster" },
+    q02: { text: "Soft life. Hard KPIs.",            tone: "wholesome", layout: "badge" },
+    q03: { text: "Ship. Sleep. Repeat.",             tone: "techy",     layout: "terminal" },
+  };
 
   const OFFICES = [
     { id: "bathtub", label: "Bathtub", slogan: "Run empires from anywhere.", sub: "Water temperature: perfect. Inbox: zero.", outfit: ["signature-ceo-robe", "ceo-mode-cap", "ceo-mode-tee"], status: "HQ_LOCATION=TUB · BUBBLES=OPTIMAL" },
@@ -138,6 +148,6 @@
     if (root.document && root.CustomEvent) root.document.dispatchEvent(new root.CustomEvent("bc:agent", { detail: ev }));
   };
 
-  root.BC_DATA = { COLORS, PRODUCTS, OFFICES, AGENTS, LOOKS, FEED, TICKER, CEO_MESSAGES,
+  root.BC_DATA = { COLORS, PRODUCTS, QUOTES, OFFICES, AGENTS, LOOKS, FEED, TICKER, CEO_MESSAGES,
     byId: (id) => PRODUCTS.find((x) => x.id === id) };
 })(typeof window !== "undefined" ? window : globalThis);

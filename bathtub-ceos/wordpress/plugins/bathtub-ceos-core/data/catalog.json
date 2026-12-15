@@ -884,6 +884,99 @@
      "file": "drop-001/BC-D001-15-ceo-mode-cap/lime-back.svg"
     }
    ]
+  },
+  {
+   "n": 16,
+   "id": "fired-my-boss-tee",
+   "sku": "BC-D001-16",
+   "name": "Fired My Boss Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "q01",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Fired my boss. Hired 100 agents.",
+   "featured": false,
+   "images": [
+    "assets/img/p/fired-my-boss-tee-obsidian-front.webp"
+   ],
+   "artwork": []
+  },
+  {
+   "n": 17,
+   "id": "soft-life-tee",
+   "sku": "BC-D001-17",
+   "name": "Soft Life Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "q02",
+   "colors": [
+    {
+     "id": "porcelain",
+     "name": "Porcelain"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Soft life. Hard KPIs.",
+   "featured": false,
+   "images": [
+    "assets/img/p/soft-life-tee-porcelain-front.webp"
+   ],
+   "artwork": []
+  },
+  {
+   "n": 18,
+   "id": "ship-sleep-repeat-tee",
+   "sku": "BC-D001-18",
+   "name": "Ship Sleep Repeat Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "q03",
+   "colors": [
+    {
+     "id": "chrome",
+     "name": "Chrome Heather"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Ship. Sleep. Repeat.",
+   "featured": false,
+   "images": [
+    "assets/img/p/ship-sleep-repeat-tee-chrome-front.webp"
+   ],
+   "artwork": []
   }
  ]
 }

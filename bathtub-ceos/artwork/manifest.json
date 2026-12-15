@@ -526,5 +526,53 @@
     "placement": "back (embroidery)",
     "file": "drop-001/BC-D001-15-ceo-mode-cap/lime-back.svg",
     "status": "draft"
+  },
+  {
+    "sku": "BC-D001-16",
+    "product": "Fired My Boss Tee",
+    "colour": "Obsidian",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-16-fired-my-boss-tee/obsidian-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-16",
+    "product": "Fired My Boss Tee",
+    "colour": "Obsidian",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-16-fired-my-boss-tee/obsidian-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-17",
+    "product": "Soft Life Tee",
+    "colour": "Porcelain",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-17-soft-life-tee/porcelain-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-17",
+    "product": "Soft Life Tee",
+    "colour": "Porcelain",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-17-soft-life-tee/porcelain-back.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-18",
+    "product": "Ship Sleep Repeat Tee",
+    "colour": "Chrome Heather",
+    "placement": "front chest",
+    "file": "drop-001/BC-D001-18-ship-sleep-repeat-tee/chrome-chest.svg",
+    "status": "draft"
+  },
+  {
+    "sku": "BC-D001-18",
+    "product": "Ship Sleep Repeat Tee",
+    "colour": "Chrome Heather",
+    "placement": "full back",
+    "file": "drop-001/BC-D001-18-ship-sleep-repeat-tee/chrome-back.svg",
+    "status": "draft"
   }
 ]
