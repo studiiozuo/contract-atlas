@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Clean white & slate enterprise palette. */
+:root {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --line: #e2e8f0;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --grid: #eef2f6;
+}
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+html, body { background: var(--bg); color: var(--ink); }
+body { font-size: 14px; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+.num { font-variant-numeric: tabular-nums; }
+input, select, textarea { font-size: 16px; } /* prevents iOS zoom on focus */
+@media (min-width: 768px) { input, select, textarea { font-size: 14px; } }
+.prose-md h1 { font-size: 1.3rem; font-weight: 650; margin: .8rem 0 .4rem; }
+.prose-md h2 { font-size: 1.08rem; font-weight: 650; margin: 1rem 0 .35rem; }
+.prose-md h3 { font-size: .98rem; font-weight: 600; margin: .7rem 0 .25rem; }
+.prose-md p { margin: .35rem 0; line-height: 1.6; }
+.prose-md ul, .prose-md ol { margin: .3rem 0 .3rem 1.2rem; list-style: disc; }
+.prose-md ol { list-style: decimal; }
+.prose-md li { margin: .15rem 0; line-height: 1.5; }
+.prose-md table { border-collapse: collapse; margin: .5rem 0; width: 100%; font-size: 13px; }
+.prose-md th, .prose-md td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+.prose-md blockquote { border-left: 3px solid var(--accent); padding-left: .7rem; color: var(--muted); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+@media print { aside, header, nav, .no-print { display: none !important; } main { padding: 0 !important; } }
