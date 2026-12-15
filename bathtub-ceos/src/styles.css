@@ -213,6 +213,16 @@
   .pcard-media::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 70% at 50% 0%, rgb(16 17 20 / .09), transparent 60%), repeating-linear-gradient(90deg, rgb(16 17 20 / .025) 0 1px, transparent 1px 48px); }
   .pcard[data-tone="light"] .pcard-media { background: var(--color-surf-700); }
   .pcard[data-tone="light"] .pcard-media::before { background: radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / .6), transparent 60%), repeating-linear-gradient(90deg, rgb(242 241 236 / .04) 0 1px, transparent 1px 48px); }
+  .pcard-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .pcard-top, .pcard-bottom { pointer-events: none; }
+  .pcard-top > *, .pcard-bottom > * { pointer-events: auto; }
+  .prod-thumb { display: block; transition: transform .3s var(--ease-out-expo), box-shadow .3s; }
+  .prod-thumb:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgb(10 20 60 / .35); }
+  .prod-name { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
+  .prod-name:hover, .prod-name:focus-visible { color: var(--color-pop); text-decoration-color: currentColor; }
+  a.fit-piece { cursor: pointer; }
+  a.fit-piece.is-photo:hover { box-shadow: 0 28px 48px -12px rgb(49 84 255 / .45), 0 0 0 2px var(--color-pop); }
+  a.fit-piece:focus-visible { outline: 3px solid var(--color-pop); outline-offset: 3px; }
   .pcard-top { position: absolute; inset: 12px 12px auto 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; z-index: 2; }
   .pcard-bottom { position: absolute; inset: auto 12px 12px 12px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
   .wish { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(242 241 236 / .55); backdrop-filter: blur(8px); color: var(--color-fg); transition: transform .2s var(--ease-out-expo), color .2s; }

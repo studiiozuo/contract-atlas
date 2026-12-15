@@ -249,7 +249,7 @@
       document.addEventListener("pointerover", (e) => {
         const t = e.target;
         const text = t.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea, [contenteditable="true"]');
-        const media = t.closest(".pcard-media"), rail = t.closest("[data-rail]"), tub = t.closest(".hero-emblem");
+        const media = t.closest(".pcard-media, a.fit-piece, .prod-thumb"), rail = t.closest("[data-rail]"), tub = t.closest(".hero-emblem");
         const sticky = t.closest(STICK), act = t.closest("a, button, select, label, summary, [role=tab]");
         ring.className = "cursor-ring"; label.textContent = ""; mode = ""; clearStick();
         if (text) { ring.classList.add("is-text"); mode = "text"; }

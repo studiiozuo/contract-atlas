@@ -58,6 +58,7 @@
       <div class="pcard-media" data-side="front">
         <div class="face face-front" data-face="front">${visual(p, c, "front")}</div>
         <div class="face face-back" data-face="back">${visual(p, c, "back")}</div>
+        <a class="pcard-link" href="${esc(BC_URL.productIn(p.id, c.id))}" data-pdp-link tabindex="-1" aria-hidden="true"></a>
         <div class="pcard-top">
           <span class="tag">${esc(p.availability)}${p.status === "published" ? "" : " · Draft"}</span>
           <button class="wish" data-wish aria-pressed="${saved}" aria-label="Save ${esc(p.name)}">${heart}</button>
@@ -79,7 +80,7 @@
       </div>
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <h3 class="grotesk font-semibold text-[18px] leading-tight"><a href="${esc(BC_URL.product(p.id))}" class="hover:text-pop" data-pdp-link>${esc(p.name)}</a></h3>
+          <h3 class="grotesk font-semibold text-[18px] leading-tight"><a href="${esc(BC_URL.productIn(p.id, c.id))}" class="hover:text-pop" data-pdp-link>${esc(p.name)}</a></h3>
           <p class="text-sm text-muted mt-1" data-color-name>${esc(c.name)} · ${p.colors.length} colour${p.colors.length > 1 ? "s" : ""}</p>
         </div>
         <p class="grotesk font-semibold text-[18px]">${money(p.price)}</p>
@@ -111,6 +112,7 @@
       $('[data-face="back"]', card).innerHTML = visual(p, c, "back");
       $$("[data-swatch]", card).forEach((b) => b.setAttribute("aria-pressed", b === sw));
       $("[data-color-name]", card).textContent = `${c.name} · ${p.colors.length} colour${p.colors.length > 1 ? "s" : ""}`;
+      $$("[data-pdp-link]", card).forEach((a) => { a.href = BC_URL.productIn(p.id, c.id); });
       return;
     }
     if (e.target.closest("[data-flip]")) {
@@ -160,9 +162,9 @@
     if (!bag.length) { host.innerHTML = `<div class="py-16 text-center"><p class="display text-4xl">Bag's empty.</p><p class="text-muted mt-2">The empire starts with one tee.</p><a href="${esc(BC_URL.shop)}" class="btn btn-lime mt-6">Shop Drop 001</a></div>`; }
     else host.innerHTML = bag.map((l, i) => { const p = byId(l.pid), c = colorOf(p, l.color); return `
       <div class="flex gap-4 py-4 border-b hairline">
-        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-1.5">${visual(p, c, "front")}</div>
+        <a href="${esc(BC_URL.productIn(p.id, c.id))}" class="prod-thumb w-20 h-24 shrink-0 rounded-xl bg-surf-700 p-1.5" tabindex="-1" aria-hidden="true">${visual(p, c, "front")}</a>
         <div class="flex-1 min-w-0">
-          <div class="flex justify-between gap-2"><p class="grotesk font-semibold leading-tight">${esc(p.name)}</p><p class="grotesk font-semibold">${money(p.price * l.qty)}</p></div>
+          <div class="flex justify-between gap-2"><p class="grotesk font-semibold leading-tight"><a class="prod-name" href="${esc(BC_URL.productIn(p.id, c.id))}">${esc(p.name)}</a></p><p class="grotesk font-semibold">${money(p.price * l.qty)}</p></div>
           <p class="text-sm text-muted mt-1">${esc(c.name)} · ${esc(l.size)}</p>
           <div class="flex items-center justify-between mt-3">
             <div class="inline-flex items-center border hairline rounded-full">
@@ -181,8 +183,8 @@
     const host = $("[data-wish-items]"); if (!host) return;
     host.innerHTML = wish.length ? wish.map((id) => { const p = byId(id), c = p.colors[0]; return `
       <div class="flex gap-4 py-4 border-b hairline items-center">
-        <div class="w-20 h-24 shrink-0 rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-1.5">${visual(p, c, "front")}</div>
-        <div class="flex-1"><p class="grotesk font-semibold">${esc(p.name)}</p><p class="text-sm text-muted">${money(p.price)} · ${esc(p.availability)}</p></div>
+        <a href="${esc(BC_URL.productIn(p.id, c.id))}" class="prod-thumb w-20 h-24 shrink-0 rounded-xl bg-surf-700 p-1.5" tabindex="-1" aria-hidden="true">${visual(p, c, "front")}</a>
+        <div class="flex-1"><p class="grotesk font-semibold"><a class="prod-name" href="${esc(BC_URL.productIn(p.id, c.id))}">${esc(p.name)}</a></p><p class="text-sm text-muted">${money(p.price)} · ${esc(p.availability)}</p></div>
         <button class="icon-btn" data-unwish="${id}" aria-label="Remove ${esc(p.name)} from saved"><svg width="18" height="18"><use href="#i-close"/></svg></button>
       </div>`; }).join("")
       : `<div class="py-16 text-center"><p class="display text-4xl">Nothing saved.</p><p class="text-muted mt-2">Tap the heart on any piece to keep it here.</p></div>`;
@@ -309,7 +311,7 @@
       const set = (sel, v) => { $(sel).textContent = v; };
       set("[data-office-status]", `> ${o.status}`); set("[data-office-slogan]", o.slogan); set("[data-office-sub]", o.sub);
       const items = o.outfit.map(byId);
-      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="${esc(BC_URL.product(p.id))}" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[14px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[14px] text-muted">${money(p.price)}</p></a>`; }).join("");
+      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="${esc(BC_URL.productIn(p.id, c.id))}" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[14px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[14px] text-muted">${money(p.price)}</p></a>`; }).join("");
       set("[data-office-total]", `${items.length} pieces · ${money(items.reduce((s, p) => s + p.price, 0))}`);
       if (!reduced && window.gsap) gsap.fromTo("[data-office-panel] > *", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "expo.out" });
     }
@@ -371,8 +373,8 @@
       $("[data-look-name]").textContent = l.name;
       $("[data-look-note]").textContent = l.note;
       $("[data-look-items]").innerHTML = l.items.map((it, i) => { const p = byId(it.id), c = colorOf(p, it.color); return `<li class="flex items-center gap-3 p-2 rounded-2xl border hairline" data-look-item="${i}">
-        <div class="w-16 h-20 shrink-0 rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-1">${visual(p, c, "front")}</div>
-        <div class="flex-1 min-w-0"><p class="grotesk font-semibold leading-tight">${esc(p.name)}</p><p class="text-sm text-muted">${esc(c.name)} · ${esc(defaultSize(p) || p.sizes[0])}</p></div>
+        <a href="${esc(BC_URL.productIn(p.id, c.id))}" class="prod-thumb w-16 h-20 shrink-0 rounded-xl bg-surf-700 p-1" tabindex="-1" aria-hidden="true">${visual(p, c, "front")}</a>
+        <div class="flex-1 min-w-0"><p class="grotesk font-semibold leading-tight"><a class="prod-name" href="${esc(BC_URL.productIn(p.id, c.id))}">${esc(p.name)}</a></p><p class="text-sm text-muted">${esc(c.name)} · ${esc(defaultSize(p) || p.sizes[0])}</p></div>
         <p class="grotesk font-semibold pr-2">${money(p.price)}</p></li>`; }).join("");
       $("[data-look-total]").textContent = money(l.items.reduce((s, it) => s + byId(it.id).price, 0));
     }
@@ -384,7 +386,7 @@
       $$("[data-look-item]").forEach((li) => li.classList.remove("!border-pop"));
       if (!h || h.getAttribute("aria-expanded") !== "true") { pop.classList.add("hidden"); return; }
       const it = look.items[+h.dataset.hot]; const p = byId(it.id), c = colorOf(p, it.color);
-      pop.innerHTML = `<p class="mono text-muted">${esc(c.name)}</p><p class="grotesk font-semibold mt-1">${esc(p.name)}</p><p class="text-sm text-muted">${esc(p.tagline)}</p><div class="flex items-center justify-between mt-3"><span class="grotesk font-semibold">${money(p.price)}</span><button class="btn btn-lime btn-sm" data-pop-add="${h.dataset.hot}">Add · ${esc(defaultSize(p) || p.sizes[0])}</button></div>`;
+      pop.innerHTML = `<p class="mono text-muted">${esc(c.name)}</p><p class="grotesk font-semibold mt-1"><a class="prod-name" href="${esc(BC_URL.productIn(p.id, c.id))}">${esc(p.name)} →</a></p><p class="text-sm text-muted">${esc(p.tagline)}</p><div class="flex items-center justify-between mt-3"><span class="grotesk font-semibold">${money(p.price)}</span><button class="btn btn-lime btn-sm" data-pop-add="${h.dataset.hot}">Add · ${esc(defaultSize(p) || p.sizes[0])}</button></div>`;
       const [hx, hy] = IMG.look[look.id] && it.px != null ? [it.px, it.py] : [it.x, it.y]; pop.style.left = `${Math.min(hx, 55)}%`; pop.style.top = `${Math.min(hy + 6, 62)}%`; pop.classList.remove("hidden");
       $(`[data-look-item="${h.dataset.hot}"]`).classList.add("!border-pop");
     });
@@ -393,7 +395,7 @@
 
     // Tools teaser outfit preview
     const to = $("[data-tools-outfit]");
-    if (to) to.innerHTML = ["ceo-mode-hoodie", "powered-by-prompts-tee", "ceo-mode-cap"].map((id, i) => { const p = byId(id); const c = i === 2 ? COLORS.lime : p.colors[0]; return `<div class="rounded-xl bg-surf-800 p-1.5 grid place-items-center">${visual(p, c, "front")}</div>`; }).join("");
+    if (to) to.innerHTML = ["ceo-mode-hoodie", "powered-by-prompts-tee", "ceo-mode-cap"].map((id, i) => { const p = byId(id); const c = i === 2 ? COLORS.lime : p.colors[0]; return `<a href="${esc(BC_URL.productIn(p.id, c.id))}" class="prod-thumb rounded-xl bg-surf-800 p-1.5 grid place-items-center" aria-label="${esc(p.name)} in ${esc(c.name)}">${visual(p, c, "front")}</a>`; }).join("");
 
     // Feed
     $("[data-feed]").innerHTML = FEED.map((f, i) => `<article class="feed-card ${f.feature ? "md:col-span-2 lg:row-span-2" : i >= 5 ? "lg:col-span-2" : ""}" data-reveal>

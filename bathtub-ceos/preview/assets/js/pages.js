@@ -148,10 +148,10 @@
     slotsHost.innerHTML = SLOTS.map((s) => {
       const x = pick(s.id);
       return `<div class="fit-slot" data-slot="${s.id}">
-        <div class="thumb">${x ? visual(x.p, x.c, "front") : `<div class="h-full grid place-items-center mono text-muted">None</div>`}</div>
+        ${x ? `<a class="thumb prod-thumb" href="${esc(BC_URL.productIn(x.p.id, x.c.id))}" tabindex="-1" aria-hidden="true">${visual(x.p, x.c, "front")}</a>` : `<div class="thumb"><div class="h-full grid place-items-center mono text-muted">None</div></div>`}
         <div class="min-w-0">
           <p class="mono text-muted">${s.label}</p>
-          <p class="grotesk font-semibold leading-tight truncate">${x ? esc(x.p.name) : "Nothing — keep it simple"}</p>
+          <p class="grotesk font-semibold leading-tight truncate">${x ? `<a class="prod-name" href="${esc(BC_URL.productIn(x.p.id, x.c.id))}">${esc(x.p.name)}</a>` : "Nothing — keep it simple"}</p>
           ${x ? `<div class="flex items-center gap-2.5 mt-2" role="group" aria-label="${s.label} colour">${x.p.colors.map((c, ci) => `<button class="swatch !w-6 !h-6" style="background:${c.hex}" data-fit-color="${ci}" aria-pressed="${c.id === x.c.id}" aria-label="${esc(c.name)}"></button>`).join("")}<span class="text-sm text-muted ml-1">${money(x.p.price)}</span></div>` : ""}
         </div>
         <div class="arrows"><button data-fit-step="-1" aria-label="Previous ${s.label.toLowerCase()}">‹</button><button data-fit-step="1" aria-label="Next ${s.label.toLowerCase()}">›</button></div>
@@ -180,7 +180,7 @@
     const piece = (sid, x) => {
       if (!x) return "";
       const photo = !!photoOf(x.p, x.c, "front");
-      return `<div class="fit-piece ${photo ? "is-photo" : ""} ${changed === sid || changed === "all" ? "is-in" : ""}" data-piece="${sid}" style="${pos(sid, x, !!L)}">${visual(x.p, x.c, "front", { eager: true })}</div>`;
+      return `<a href="${esc(BC_URL.productIn(x.p.id, x.c.id))}" class="fit-piece ${photo ? "is-photo" : ""} ${changed === sid || changed === "all" ? "is-in" : ""}" data-piece="${sid}" style="${pos(sid, x, !!L)}" aria-label="View ${esc(x.p.name)} in ${esc(x.c.name)}">${visual(x.p, x.c, "front", { eager: true })}</a>`;
     };
     stage.innerHTML = `${piece("layer", L)}${piece("top", T)}${piece("head", Hd)}
       <span class="fit-note mono">Draft renders · not in stock</span>`;

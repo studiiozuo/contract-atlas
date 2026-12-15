@@ -137,6 +137,8 @@
   root.BC_URL = {
     home: U.home || "index.html", shop: U.shop || "shop.html", studio: U.studio || "studio.html", tools: U.tools || "tools.html",
     product: (id) => { const x = PRODUCTS.find((q) => q.id === id); return (x && x.url) || `product.html?id=${encodeURIComponent(id)}`; },
+    // Product page opened on a given colourway (product.html reads ?color=).
+    productIn: (id, colorId) => { const u = root.BC_URL.product(id); return colorId ? `${u}${u.includes("?") ? "&" : "?"}color=${encodeURIComponent(colorId)}` : u; },
   };
 
   /* Agent Floor event bus (CEO Mode). Modules call this only when something
