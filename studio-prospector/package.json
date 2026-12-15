@@ -12,7 +12,7 @@
     "db:reset": "pnpm --filter @sp/db reset",
     "db:studio": "pnpm --filter @sp/db studio",
     "dev": "pnpm --filter @sp/dashboard dev",
-    "agents": "pnpm --filter @sp/agents cli",
+    "agents": "pnpm --silent --filter @sp/agents cli",
     "mcp": "pnpm --silent --filter @sp/mcp-prospect start",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test"

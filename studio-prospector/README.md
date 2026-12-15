@@ -4,7 +4,7 @@ Lead-prospecting system for an animation studio. It finds businesses that need a
 researches them, scores their fit, drafts personalized outreach for **your approval**, and
 tracks everything in a dashboard.
 
-> Status: **Phase 2 of 6**: database, seed data, and the MCP server with tests.
+> Status: **Phase 3 of 6**: database, MCP server, agents and the CLI orchestrator.
 
 ## Layout
 
@@ -113,10 +113,73 @@ To poke at the tools in a browser: `npx @modelcontextprotocol/inspector pnpm --s
 ### Tests
 
 ```bash
-pnpm test     # 68 MCP tests + 15 db tests
+pnpm test     # 110 tests: db, MCP server, agents
 ```
 
 The MCP tests create a throwaway SQLite file in your temp folder (your dev database is never touched)
 and fake every HTTP response, so they need no API keys or network. They cover zod validation for every
 tool, AgentRun logging, dedupe, suppression, the score threshold, draft rules, robots.txt, the ToS
 blocklist, private-address blocking, redirects, Places/Hunter parsing, and a real stdio round trip.
+
+## Agents (`packages/agents`)
+
+Four agents built on the Claude Agent SDK. Each has its own system prompt and talks to the world only
+through the `prospect` MCP server: built-in tools (Bash, file access, web fetch) are switched off, every
+prospect tool outside its list is hidden, and anything else is denied without prompting. Your
+`~/.claude` settings, hooks and CLAUDE.md files are not loaded.
+
+| Agent | Tools | Job |
+|---|---|---|
+| **Scout** | get_settings, search_businesses, upsert_company, check_suppression | Turns the ICP and location into 3–6 Places queries, skips poor fits, saves up to `--limit` new companies (deduplicated by domain). |
+| **Researcher** | get_lead, fetch_website, save_research | Reads the homepage and up to 4 more pages (6 max), records video use and quality, triggers and pain points. |
+| **Scorer** | get_lead, get_settings, find_email, upsert_contact, check_suppression | Finds a contact via Hunter if needed, then reports *evidence*: industry fit, current video, budget signals, triggers. |
+| **Copywriter** | get_lead, get_settings, check_suppression, create_message_draft | Writes the initial email (≤ 90-word pitch, one concrete animation idea, portfolio link) and two follow-ups, all as drafts. |
+
+**Scores are computed by code, not by the model.** The Scorer returns evidence; `computeScore` in
+`packages/db/src/scoring.ts` turns it into points, so equal evidence always gets the same score:
+
+| Part | Max | Points |
+|---|---|---|
+| Industry fit | 25 | core ICP industry 25 · adjacent 14 · outside 3 |
+| No or weak video | 25 | none 25 · amateur 20 · dated 15 · polished live action 8 · already animated 2 |
+| Budget signals | 20 | 5 per distinct signal with evidence (funding, 50+ staff, several locations, marketing team, paid ads…); capped at 4 for very small businesses |
+| Recent triggers | 20 | launch, funding or rebrand 10 · hiring marketers or expansion 7 · other 3; older than ~6 months counts a third; one per type |
+| Contact found | 10 | email ≥ 80% confidence 10 · ≥ 50% 7 · unknown confidence 6 · lower 4 · none 0 |
+
+Below the minimum score in Settings (default 60), a lead becomes `disqualified` with the reason recorded.
+
+### Running the pipeline
+
+```bash
+pnpm agents run --icp "B2B SaaS companies with a complex product" --location "Austin, TX" --limit 25
+pnpm agents continue                    # push existing new/researched/qualified leads further
+pnpm agents continue --id <companyId>   # just one lead
+pnpm agents rerun <agentRunId>          # re-run a past run (see the Agent runs log)
+pnpm agents --help
+```
+
+The Orchestrator runs the Scout once, then takes each lead through Research → Score → Copy, three
+leads at a time (`--concurrency`). Failed agent calls are retried with backoff (`--retries`, default 2);
+a lead that still fails is recorded and the run moves on. Every agent, and every MCP tool call it
+makes, is logged to `AgentRun` under the run, with tokens, cost and errors. Ctrl-C stops after the calls in flight.
+
+**Cost cap.** `--cap` (or `RUN_COST_CAP_USD`, default $2) limits what one run spends on Claude. Each
+agent call gets a slice of the remaining budget as its SDK `maxBudgetUsd`, and no new call starts once
+too little is left; leads not reached are reported as skipped. The SDK checks its budget between model
+turns, so a call can overshoot its slice by part of a turn: treat the cap as a close limit, not an exact one.
+Google Places and Hunter bill you separately and are not counted.
+
+**Model.** `claude-opus-5-5` by default. Set `PROSPECT_MODEL` in `.env`, or pass `--model`, to use another.
+
+**Credentials.** Set `ANTHROPIC_API_KEY` in `.env`. Without it, the Agent SDK falls back to whatever
+Claude credentials it finds on the machine (for example your Claude Code login), and usage is billed there.
+
+**Never sends.** The agents can only create drafts. Re-running an agent for a lead that was already
+contacted is refused, and re-running the Copywriter replaces only unapproved drafts.
+
+### Tests
+
+The agents' tests replace the SDK's `query()` with a fake that plays each agent by calling the real MCP
+tools against a throwaway database. They cover the tool allowlists, AgentRun logging, the whole pipeline,
+dedupe, `--limit`, retries and backoff, no retry on budget stops, the cost cap, the concurrency limit,
+continue and rerun, and the score formula. No API calls are made.

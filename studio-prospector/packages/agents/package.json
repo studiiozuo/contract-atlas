@@ -9,12 +9,18 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@sp/db": "workspace:*"
+    "@anthropic-ai/claude-agent-sdk": "^0.3.347",
+    "@sp/db": "workspace:*",
+    "@sp/mcp-prospect": "workspace:*",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
+  },
+  "exports": {
+    ".": "./src/index.ts"
   }
 }
