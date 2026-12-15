@@ -1,0 +1,77 @@
+import { z } from "zod";
+
+// Shapes of the Json columns, shared by the MCP server, agents and dashboard.
+
+export const COMPANY_STATUSES = [
+  "new", "researched", "qualified", "contacted", "replied", "won", "lost", "disqualified",
+] as const;
+export const MESSAGE_TYPES = ["initial", "followup1", "followup2"] as const;
+export const MESSAGE_STATUSES = ["draft", "approved", "rejected", "sent", "bounced", "replied"] as const;
+
+export const VideoEmbed = z.object({
+  provider: z.enum(["youtube", "vimeo", "wistia", "html5", "other"]),
+  url: z.string(),
+});
+export type VideoEmbed = z.infer<typeof VideoEmbed>;
+
+export const TriggerEvent = z.object({
+  type: z.enum(["product_launch", "funding", "hiring_marketers", "rebrand", "expansion", "other"]),
+  detail: z.string(),
+  source: z.string().optional(),
+  date: z.string().optional(),
+});
+export type TriggerEvent = z.infer<typeof TriggerEvent>;
+
+export const SocialPresence = z.record(z.string(), z.string());
+
+export const ScoreComponent = z.object({ points: z.number(), max: z.number(), note: z.string().optional() });
+export const ScoreBreakdown = z.object({
+  industryFit: ScoreComponent,
+  videoGap: ScoreComponent,
+  budgetSignals: ScoreComponent,
+  triggers: ScoreComponent,
+  contactFound: ScoreComponent,
+});
+export type ScoreBreakdown = z.infer<typeof ScoreBreakdown>;
+
+export const Icp = z.object({
+  industries: z.array(z.string()),
+  sizes: z.array(z.string()),
+  locations: z.array(z.string()),
+  notes: z.string(),
+});
+export type Icp = z.infer<typeof Icp>;
+
+export const Offer = z.object({
+  services: z.array(z.string()),
+  priceMin: z.number(),
+  priceMax: z.number(),
+  currency: z.string(),
+  pitch: z.string(),
+});
+export type Offer = z.infer<typeof Offer>;
+
+export const SendSpacing = z.object({ min: z.number().int().positive(), max: z.number().int().positive() });
+
+/** Normalize a URL or bare domain to "example.com" (lowercase, no scheme, no www, no path). */
+export function normalizeDomain(input: string): string | null {
+  const s = input.trim().toLowerCase();
+  if (!s) return null;
+  try {
+    const host = new URL(s.includes("://") ? s : `https://${s}`).hostname;
+    const d = host.replace(/^www\./, "").replace(/\.$/, "");
+    return d.includes(".") ? d : null;
+  } catch {
+    return null;
+  }
+}
+
+const ROLE_LOCALPARTS = new Set([
+  "info", "hello", "contact", "marketing", "sales", "team", "office", "admin", "press",
+  "media", "partnerships", "business", "enquiries", "inquiries", "studio", "support",
+]);
+/** True for shared role inboxes such as info@ or marketing@. */
+export function isRoleAddress(email: string): boolean {
+  const local = email.split("@")[0]?.toLowerCase() ?? "";
+  return ROLE_LOCALPARTS.has(local);
+}

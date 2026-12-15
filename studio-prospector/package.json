@@ -1,0 +1,20 @@
+{
+  "name": "studio-prospector",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "bootstrap": "pnpm install && pnpm db:generate && pnpm db:push && pnpm db:seed",
+    "db:generate": "pnpm --filter @sp/db generate",
+    "db:push": "pnpm --filter @sp/db push",
+    "db:seed": "pnpm --filter @sp/db seed",
+    "db:reset": "pnpm --filter @sp/db reset",
+    "db:studio": "pnpm --filter @sp/db studio",
+    "dev": "pnpm --filter @sp/dashboard dev",
+    "agents": "pnpm --filter @sp/agents cli",
+    "mcp": "pnpm --filter @sp/mcp-prospect start",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  }
+}
