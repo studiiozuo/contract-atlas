@@ -525,7 +525,53 @@
 
   .eg-demo { flex: none; white-space: nowrap; margin-left: auto; margin-right: 8px; padding: 6px 12px; border-radius: 999px; border: 1px dashed rgb(12 13 16 / .3); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; transition: background-color .25s, color .25s; }
   .eg-demo:hover, .eg-demo[aria-pressed="true"] { background: var(--color-bubble); border-color: transparent; color: #fff; }
-  .eg-note { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--color-muted); max-width: 42rem; }
+  /* How an episode unlocks: two routes -> OR -> unlocked, with honest fact chips */
+  .eg-note { margin-top: 14px; padding: 16px; border-radius: 22px; background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-line), 0 18px 40px -30px rgb(12 13 16 / .35); max-width: 44rem; }
+  .eg-h { color: var(--color-muted); margin-bottom: 12px; }
+  .eg-flow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; list-style: none; padding: 0; margin: 0; }
+  .eg-r { display: grid; gap: 2px; align-content: start; padding: 12px; border-radius: 16px; background: var(--color-surf-800); opacity: 0; transform: translateY(10px) scale(.96); transition: opacity .6s var(--ease-out-expo), transform .6s var(--ease-out-expo); }
+  .eg-r b { font: 700 clamp(26px, 6vw, 34px)/1 var(--font-display); letter-spacing: -.03em; color: var(--color-fg); margin-top: 8px; }
+  .eg-r > span:last-child { font-size: 14.5px; line-height: 1.3; color: var(--color-soft); }
+  .eg-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--color-pop-tint); color: var(--color-pop); }
+  .eg-ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .eg-r.is-don .eg-ic { background: var(--color-bubble-tint); color: var(--color-bubble); }
+  .eg-or { display: grid; place-items: center; }
+  .eg-or span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--color-fg); color: var(--color-canvas); font: 600 12px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; scale: 0; transition: scale .5s var(--ease-out-expo) .25s; }
+  /* the arrow and the unlocked tile take the full row on phones */
+  .eg-to { grid-column: 1 / -1; display: grid; place-items: center; height: 26px; }
+  .eg-to i { position: relative; width: 2px; height: 100%; background: repeating-linear-gradient(to bottom, var(--color-pop) 0 4px, transparent 4px 8px); background-size: 100% 16px; animation: eg-flow 1s linear infinite; }
+  .eg-to i::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 8px; height: 8px; border: solid var(--color-pop); border-width: 0 2px 2px 0; translate: -50% 0; rotate: 45deg; }
+  @keyframes eg-flow { to { background-position: 0 16px; } }
+  .eg-r.is-open { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; background: var(--color-pop); color: #fff; box-shadow: 0 16px 30px -18px var(--color-pop); }
+  .eg-r.is-open .eg-ic { grid-row: span 2; width: 44px; height: 44px; border-radius: 14px; background: rgb(255 255 255 / .16); color: #fff; }
+  .eg-r.is-open .eg-ic svg { width: 24px; height: 24px; }
+  .eg-r.is-open b { color: #fff; margin-top: 0; font-size: clamp(24px, 5vw, 30px); }
+  .eg-r.is-open > span:last-child { color: rgb(255 255 255 / .82); }
+  .eg-shackle { transform-box: fill-box; transform-origin: 100% 100%; }
+  .eg-note.is-in .eg-shackle { animation: eg-unlock 3.2s var(--ease-out-expo) 1s infinite; }
+  @keyframes eg-unlock { 0%, 30% { transform: none; } 45%, 80% { transform: translateY(-3px) rotate(-28deg); } 100% { transform: none; } }
+  .eg-note.is-in .eg-r { opacity: 1; transform: none; }
+  .eg-note.is-in .eg-r.is-don { transition-delay: .12s; }
+  .eg-note.is-in .eg-r.is-open { transition-delay: .3s; }
+  .eg-note.is-in .eg-or span { scale: 1; }
+  @media (min-width: 640px) {
+    .eg-note { padding: 18px 20px; }
+    .eg-flow { grid-template-columns: 1fr auto 1fr auto 1.15fr; }
+    .eg-to { grid-column: auto; height: auto; width: 34px; }
+    .eg-to i { width: 100%; height: 2px; background: repeating-linear-gradient(to right, var(--color-pop) 0 4px, transparent 4px 8px); background-size: 16px 100%; animation-name: eg-flow-x; }
+    .eg-to i::after { left: auto; right: -1px; bottom: auto; top: 50%; translate: 0 -50%; rotate: -45deg; }
+    .eg-r.is-open { grid-column: auto; grid-template-columns: 1fr; }
+    .eg-r.is-open .eg-ic { grid-row: auto; }
+    .eg-r.is-open b { margin-top: 8px; }
+  }
+  @keyframes eg-flow-x { to { background-position: 16px 0; } }
+  .eg-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .eg-facts li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; background: var(--color-surf-800); font-size: 14px; line-height: 1.25; color: var(--color-soft); }
+  .eg-facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-muted); }
+  .eg-facts li.is-real { background: var(--color-ok-tint); color: var(--color-ok); font-weight: 600; }
+  .eg-facts li.is-real::before { background: var(--color-ok-dot); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-ok-dot) 25%, transparent); animation: pulse-dot 2.2s ease-in-out infinite; }
+  .eg-thx { margin-top: 12px; font-weight: 600; color: var(--color-fg); }
+  @media (prefers-reduced-motion: reduce) { .eg-r, .eg-or span { transition: none !important; } .eg-to i, .eg-shackle, .eg-facts li::before { animation: none !important; } }
   .eps-lock-goal { width: min(200px, 80%); margin-top: 10px; display: grid; gap: 6px; justify-items: center; }
   .eps-lock-goal span { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: rgb(255 255 255 / .8); }
   .eps-lock-goal i { display: block; width: 100%; height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--ep) var(--w, 0%), rgb(255 255 255 / .2) var(--w, 0%)); }

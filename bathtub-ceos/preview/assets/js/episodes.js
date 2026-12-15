@@ -111,9 +111,33 @@
   function renderNote() {
     const el = $("[data-eg-note]"); if (!el) return;
     const g = items[1] && items[1].goal;
-    el.textContent = !g ? "" : season.preview
-      ? `Each episode unlocks for everyone per ${g.unit_goal} episode merch sales or donation reached. Counts are real: this preview has no sales yet because the merch is still in draft and no supplier is confirmed. Donations are payments to the studio, not tax-deductible.`
-      : `Each episode unlocks for everyone per ${g.unit_goal} episode merch sales or donation reached. Counts come from paid orders, minus refunds${season.counted ? `, last counted ${new Date(season.counted * 1000).toLocaleString()}` : ""}. Donations are payments to the studio, not tax-deductible. Thank you for your support in our story.`;
+    if (!g) { el.innerHTML = ""; return; }
+    // Real totals only (never the demo fill).
+    const sold = items.reduce((n, it) => n + ((it.goal && it.goal.units) || 0), 0);
+    const ico = {
+      bag: '<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+      heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+      lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path class="eg-shackle" d="M8 11V8a4 4 0 0 1 8 0"/>',
+    };
+    const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
+    const route = (k, big, small, cls) => `<li class="eg-r ${cls}"><span class="eg-ic">${svg(k)}</span><b>${big}</b><span>${small}</span></li>`;
+    const donate = g.chip_goal > 0 ? money(g, g.chip_goal) : "Goal";
+    const facts = season.preview
+      ? [["is-real", `${sold} sold so far · real count`], ["", "Merch is still in draft"], ["", "No supplier confirmed yet"], ["", "Donations aren't tax-deductible"]]
+      : [["is-real", "Counted from paid orders, minus refunds"], season.counted ? ["", `Last counted ${new Date(season.counted * 1000).toLocaleString()}`] : null, ["", "Donations aren't tax-deductible"]].filter(Boolean);
+    el.innerHTML = `
+      <p class="eg-h mono">How an episode unlocks</p>
+      <ol class="eg-flow" aria-label="Each episode unlocks for everyone after ${g.unit_goal} episode merch sales or when its donation goal is reached.">
+        ${route("bag", g.unit_goal, "episode merch sales", "is-merch")}
+        <li class="eg-or" aria-hidden="true"><span>or</span></li>
+        ${route("heart", donate, "in donations", "is-don")}
+        <li class="eg-to" aria-hidden="true"><i></i></li>
+        ${route("lock", "Unlocked", "for everyone", "is-open")}
+      </ol>
+      <ul class="eg-facts">${facts.map(([c, t]) => `<li class="${c}">${t}</li>`).join("")}</ul>
+      ${season.preview ? "" : '<p class="eg-thx">Thank you for your support in our story.</p>'}`;
+    if (!reduced) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { el.classList.add("is-in"); io.disconnect(); } }), { threshold: 0.4 }); io.observe(el); }
+    else el.classList.add("is-in");
     const d = $("[data-eg-demo]"); if (d) d.hidden = !season.preview;
   }
   const demoBtn = $("[data-eg-demo]");
