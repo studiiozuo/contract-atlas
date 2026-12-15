@@ -43,11 +43,11 @@ def grade(im):
     return Image.fromarray((b.clip(0, 1) * 255).round().astype(np.uint8))
 
 
-def save(src, dst, width, q=80, alpha=False, graded=False):
+def save(src, dst, width, q=80, alpha=False, graded=False, trim=True):
     im = Image.open(src).convert("RGBA" if alpha else "RGB")
     if graded:
         im = grade(im)
-    if alpha:  # trim transparent padding
+    if alpha and trim:  # trim transparent padding
         box = im.split()[-1].point(lambda v: 255 if v > 20 else 0).getbbox()
         if box: im = im.crop(box)
     if im.width > width:
@@ -70,7 +70,11 @@ for f in sorted(RAW.glob("*.png")):
         g = re.match(r"mk-(.+)-(%s)-(front|back)$" % "|".join(COLOURS), n)
         if g:
             pid, col, side = g.groups()
-            m["product"][f"{pid}:{col}:{side}"] = save(f, OUT / "p" / f"{pid}-{col}-{side}.webp", 900, 80)
+            # Prefer the background-removed cut-out (scripts/cutout-products.py). The 4:5 canvas
+            # is kept untrimmed so every garment keeps the same scale across the catalogue.
+            cut = ROOT / "higgsfield/cutout" / f.name
+            src, alpha = (cut, True) if cut.exists() else (f, False)
+            m["product"][f"{pid}:{col}:{side}"] = save(src, OUT / "p" / f"{pid}-{col}-{side}.webp", 900, 82, alpha=alpha, trim=False)
 
 vid = RAW / "hero.mp4"
 if vid.exists():

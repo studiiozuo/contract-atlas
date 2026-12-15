@@ -60,7 +60,7 @@
         <div class="face face-back" data-face="back">${visual(p, c, "back")}</div>
         <a class="pcard-link" href="${esc(BC_URL.productIn(p.id, c.id))}" data-pdp-link tabindex="-1" aria-hidden="true"></a>
         <div class="pcard-top">
-          <span class="tag">${esc(p.availability)}${p.status === "published" ? "" : " · Draft"}</span>
+          <span class="tag">${esc(p.availability)}${p.status === "published" ? "" : p.status === "approved" ? " · Approved" : " · Draft"}</span>
           <button class="wish" data-wish aria-pressed="${saved}" aria-label="Save ${esc(p.name)}">${heart}</button>
         </div>
         <div class="pcard-bottom">
@@ -367,7 +367,7 @@
         ${piece(main, "left-[2%] top-[7%] w-[60%] drop-shadow-[0_30px_30px_rgba(0,0,0,.35)] -rotate-3")}
         ${piece(rest[0], "right-[4%] top-[3%] w-[36%] drop-shadow-[0_20px_20px_rgba(0,0,0,.3)] rotate-6")}
         ${rest[1] ? piece(rest[1], "right-[2%] bottom-[2%] w-[40%] drop-shadow-[0_20px_20px_rgba(0,0,0,.3)] rotate-[-4deg]") : ""}
-        <span class="absolute left-4 bottom-4 mono text-canvas/70">${esc(l.name)} · flat lay · draft mockups</span>
+        <span class="absolute left-4 bottom-4 mono text-canvas/70">${esc(l.name)} · flat lay · mockups</span>
         ${l.items.map((it, i) => `<button class="hotspot" style="left:${it.x}%;top:${it.y}%" data-hot="${i}" aria-expanded="false" aria-label="Show ${esc(byId(it.id).name)}"><span>+</span></button>`).join("")}
         <div class="absolute z-10 hidden w-[min(260px,80%)] p-3 rounded-2xl bg-canvas/90 backdrop-blur border hairline" data-pop></div>`;
       $("[data-look-name]").textContent = l.name;
@@ -433,7 +433,7 @@
       if (st.sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
       if (st.sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
       renderProducts(host, list, st.color);
-      $("[data-result-count]").textContent = `${list.length} draft piece${list.length === 1 ? "" : "s"}${st.color ? ` in ${COLORS[st.color].name}` : ""}`;
+      $("[data-result-count]").textContent = `${list.length} pre-release piece${list.length === 1 ? "" : "s"}${st.color ? ` in ${COLORS[st.color].name}` : ""}`;
       if (!list.length) host.innerHTML = `<p class="col-span-full text-muted">Nothing in that combination yet.</p>`;
       revealCards();
     }

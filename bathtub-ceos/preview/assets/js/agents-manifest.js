@@ -2,9 +2,9 @@
 window.BC_AGENT_MANIFEST = {
  "schema": 1,
  "built": {
-  "at": "2026-12-15T09:19:04+00:00",
+  "at": "2026-12-15T09:45:02+00:00",
   "by": "local build",
-  "commit": "88f40dd",
+  "commit": "be83e09",
   "branch": "claude/nifty-allen-7oxacz",
   "run": null
  },
@@ -55,8 +55,8 @@ window.BC_AGENT_MANIFEST = {
    "sources": [
     {
      "path": "preview/assets/js/pages.js",
-     "lines": 257,
-     "kb": 20.5
+     "lines": 249,
+     "kb": 20.2
     },
     {
      "path": "preview/assets/js/mockups.js",
@@ -64,11 +64,11 @@ window.BC_AGENT_MANIFEST = {
      "kb": 35.5
     }
    ],
-   "lines": 584,
+   "lines": 576,
    "code": {
-    "sha": "88f40dd",
-    "at": "2026-12-15T09:16:03+00:00",
-    "commits": 12
+    "sha": "be83e09",
+    "at": "2026-12-15T09:21:43+00:00",
+    "commits": 13
    },
    "avatar": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" class=\"av\"><defs><linearGradient id=\"av554ba0\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FF926F\"/><stop offset=\"1\" stop-color=\"#FF5722\"/><\/linearGradient><\/defs><line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"14\" stroke=\"#A63916\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle class=\"av-bubble\" cx=\"32\" cy=\"6\" r=\"4\" fill=\"#fff\" stroke=\"#A63916\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"14\" width=\"44\" height=\"38\" rx=\"15\" fill=\"url(#av554ba0)\"/><rect x=\"10\" y=\"14\" width=\"44\" height=\"38\" rx=\"15\" fill=\"none\" stroke=\"#A63916\" stroke-opacity=\".35\" stroke-width=\"1.5\"/><rect x=\"7\" y=\"28\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#A63916\"/><rect x=\"53\" y=\"28\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#A63916\"/><rect x=\"16\" y=\"24\" width=\"32\" height=\"18\" rx=\"9\" fill=\"#A63916\"/><g class=\"av-eyes\"><circle cx=\"25\" cy=\"33\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"39\" cy=\"33\" r=\"3.6\" fill=\"#fff\"/><\/g><circle cx=\"51\" cy=\"51\" r=\"9\" fill=\"#A63916\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M51 46.5a2 2 0 1 1 2 2v1.5l5 3.5h-14l5-3.5\" stroke=\"#fff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>"
   },

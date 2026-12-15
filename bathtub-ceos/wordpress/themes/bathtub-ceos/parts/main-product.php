@@ -16,9 +16,9 @@ defined( 'ABSPATH' ) || exit;
         <div class="pdp-stage" data-pdp-stage data-side="front">
           <div class="pdp-face" data-pdp-face="front"></div>
           <div class="pdp-face" data-pdp-face="back"></div>
-          <span class="tag absolute left-4 top-4 z-10" data-pdp-badge>Pre-release · Draft</span>
+          <span class="tag absolute left-4 top-4 z-10" data-pdp-badge>Pre-release · Approved</span>
           <button class="flip absolute right-4 bottom-4 z-10" data-pdp-flip aria-label="Show back">Back ↻</button>
-          <span class="absolute left-4 bottom-4 z-10 mono text-muted" data-pdp-render>Draft mockup render</span>
+          <span class="absolute left-4 bottom-4 z-10 mono text-muted" data-pdp-render>Product render</span>
         </div>
         <div class="grid grid-cols-2 gap-3 mt-3" role="group" aria-label="Views" data-pdp-thumbs></div>
       </div>

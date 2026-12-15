@@ -56,7 +56,7 @@
   const PREVIEW = {
     season: 1, total: 11, owned: false, loggedIn: false, login: "", preview: true,
     pass: { on_sale: false, price: "", url: "" },
-    // Real counts only: merch is still in draft with no confirmed supplier, so nothing has sold.
+    // Real counts only: merch is approved but not on sale (no confirmed supplier), so nothing has sold.
     episodes: Array.from({ length: 11 }, (_, i) => ({ n: i + 1, title: "", summary: "", minutes: 0, poster: "", ready: false, free: false, locked: true,
       goal: { units: 0, unit_goal: 240, chipped: 0, chip_goal: 0, currency: "$", merch_linked: false, merch_url: "", chip_url: "", unlocked: false, unlocked_by: "" } })),
   };
@@ -121,7 +121,7 @@
     const route = (k, big, small, cls) => `<li class="eg-r ${cls}"><span class="eg-ic">${svg(k)}</span><b>${big}</b><span>${small}</span></li>`;
     const donate = g.chip_goal > 0 ? money(g, g.chip_goal) : "Goal";
     const facts = season.preview
-      ? [["", "No sales to count yet"], ["", "Merch is still in draft"], ["", "No supplier confirmed yet"], ["", "Donations aren't tax-deductible"]]
+      ? [["", "No sales to count yet"], ["", "Merch not on sale yet"], ["", "No supplier confirmed yet"], ["", "Donations aren't tax-deductible"]]
       : [["is-real", "Counted from paid orders, minus refunds"], season.counted ? ["", `Last counted ${new Date(season.counted * 1000).toLocaleString()}`] : null, ["", "Donations aren't tax-deductible"]].filter(Boolean);
     // MilestoneCounter: merch sales only (money is a separate route), from real counts only.
     const next = items.filter((it) => it.key !== "clip" && it.locked && it.goal && it.goal.unit_goal > 0 && !it.goal.unlocked)
@@ -134,7 +134,7 @@
         <p class="milestone-label"><span class="tl">Sales to unlock${live ? ` · Episode ${next.n}` : ""}</span><span class="tl text-muted">${live ? "Live count" : "Live progress unavailable"}</span></p>
         <p class="milestone-value" ${live ? `aria-label="${msNow} of ${msGoal} episode merch sales"` : `aria-label="Live progress unavailable. Goal: ${msGoal} episode merch sales"`}>${live ? `<span data-ms-now>${msNow}</span>` : `<span class="ms-na">--</span>`}<small>/${msGoal}</small></p>
         <span class="milestone-bar" aria-hidden="true"><i></i></span>
-        <p class="milestone-note">${live ? "Merch sales only. Donations count toward their own goal." : "Merch is still in draft and not on sale, so there are no sales to count yet. This counter shows real orders once the shop is live."}</p>
+        <p class="milestone-note">${live ? "Merch sales only. Donations count toward their own goal." : "Merch is approved but not on sale yet, so there are no sales to count yet. This counter shows real orders once the shop is live."}</p>
       </div>`;
     el.innerHTML = `${milestone}
       <p class="eg-h mono">How an episode unlocks</p>

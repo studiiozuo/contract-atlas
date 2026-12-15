@@ -32,7 +32,9 @@
     sizes: type === "tee" ? TEE_SIZES : type === "hoodie" ? HOODIE_SIZES : type === "robe" ? ["S/M", "L/XL"] : ["One size"],
     tagline,
     collection: "drop-001",
-    status: "draft",                 // draft | approved | published
+    // Founder approved all Drop 001 pieces on 2026-12-15 (see approvals/approval-log.jsonl).
+    // Approved ≠ published: ordering stays off until a supplier is confirmed and payments are set up.
+    status: "approved",              // draft | approved | published
     supplier: "unconfirmed",         // unconfirmed | validated
     availability: "Pre-release",     // never "In stock" until supplier confirms
     ...extra,

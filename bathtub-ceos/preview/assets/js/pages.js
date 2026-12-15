@@ -8,7 +8,7 @@
   const page = document.body.dataset.page;
   if (page !== "product" && !document.querySelector("[data-fit-slots]")) return;
   const { PRODUCTS, OFFICES, byId } = window.BC_DATA;
-  const { visual, mockupSVG, photoOf, esc } = window.BC_MOCKUPS;
+  const { visual, mockupSVG, esc } = window.BC_MOCKUPS;
   const SHOP = window.BC_SHOP;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -55,14 +55,16 @@
     $("[data-pdp-price]").textContent = money(p.price);
     $("[data-pdp-type]").textContent = TYPE[p.type];
     const live = p.status === "published", sup = p.supplier === "validated";
-    $("[data-pdp-badge]").textContent = live ? p.availability : `${p.availability} · Draft`;
+    const approved = p.status === "approved";
+    $("[data-pdp-badge]").textContent = live ? p.availability : `${p.availability} · ${approved ? "Approved" : "Draft"}`;
     const supTag = $("[data-pdp-supplier]"); supTag.textContent = sup ? "Supplier confirmed" : "Supplier unconfirmed"; supTag.classList.toggle("tag-warn", !sup);
     if (live) $("[data-pdp-price-note]").textContent = "Approved price";
     if (live) $("[data-pdp-notice]").innerHTML = "<b>Approved by the founder.</b> Ordering opens soon. The preview bag is local to this browser — nothing is charged or reserved.";
+    else if (approved) $("[data-pdp-notice]").innerHTML = `<b>Approved by the founder.</b> Not on sale yet: ${sup ? "ordering opens soon" : "we're still confirming a supplier, so nothing is made or in stock"}. The preview bag is local to this browser — nothing is charged or reserved.`;
     $("[data-pdp-details]").innerHTML = `<ul>${DETAILS[p.type].map((d) => `<li>${esc(d)}</li>`).join("")}</ul><p class="fine text-muted mt-3">Targets for the supplier brief — not verified specs.</p>`;
     const T = SIZE_ROWS[p.type];
     $("[data-pdp-sizetable]").innerHTML = `<table class="size-table"><thead><tr>${T.cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${T.rows.map((r) => `<tr>${r.map((v, i) => (i ? `<td>${v}${typeof v === "number" ? " cm" : i === 1 && p.type !== "cap" ? " cm" : ""}</td>` : `<th scope="row" class="!text-fg !text-[14px]">${v}</th>`)).join("")}</tr>`).join("")}</tbody></table><p class="fine text-muted mt-3">Estimated garment measurements, ±2 cm. Final chart comes from the confirmed supplier blank.</p>`;
-    $("[data-pdp-meta]").innerHTML = [["SKU", p.sku], ["Status", live ? "Approved · live" : "Draft — awaiting approval"], ["Supplier", sup ? "Confirmed" : "Unconfirmed"], ["Availability", p.availability]].map(([k, v]) => `<dt>${k}</dt><dd class="text-fg">${esc(v)}</dd>`).join("");
+    $("[data-pdp-meta]").innerHTML = [["SKU", p.sku], ["Status", live ? "Approved · live" : approved ? "Approved · pre-release" : "Draft — awaiting approval"], ["Supplier", sup ? "Confirmed" : "Unconfirmed"], ["Availability", p.availability]].map(([k, v]) => `<dt>${k}</dt><dd class="text-fg">${esc(v)}</dd>`).join("");
     $("[data-pdp-bar-name]").textContent = p.name;
 
     const stage = $("[data-pdp-stage]");
@@ -72,7 +74,7 @@
       $('[data-pdp-face="front"]').innerHTML = visual(p, c, "front");
       $('[data-pdp-face="back"]').innerHTML = visual(p, c, "back");
       const isPhoto = /<img/.test($('[data-pdp-face="front"]').innerHTML);
-      $("[data-pdp-render]").textContent = isPhoto ? "AI mockup render · draft artwork" : "Vector mockup · draft artwork";
+      $("[data-pdp-render]").textContent = isPhoto ? "Product render" : "Vector mockup";
       $("[data-pdp-thumbs]").innerHTML = ["front", "back"].map((s) => `<button class="pdp-thumb" data-pdp-view="${s}" aria-pressed="${st.side === s}" aria-label="Show ${s}"><div>${visual(p, c, s)}</div><span>${s}</span></button>`).join("");
       $("[data-pdp-color-name]").textContent = c.name;
       $$("[data-pdp-colors] .swatch").forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === c.id));
@@ -163,27 +165,17 @@
     top: (hasLayer) => (hasLayer ? "right:4%;top:28%;width:48%;height:58%;--r:5deg;transform:rotate(5deg)" : "left:20%;top:22%;width:60%;height:70%;--r:0deg"),
     head: (hasLayer) => (hasLayer ? "right:8%;top:5%;width:28%;height:24%;--r:9deg;transform:rotate(9deg)" : "left:34%;top:3%;width:32%;height:24%;--r:-4deg;transform:rotate(-4deg)"),
   };
-  // Photo renders sit on their own studio backdrop, so they can't be layered as cut-outs:
-  // they're dealt as overlapping 4:5 cards instead. Pieces without a render keep the drawn cut-out.
-  const PHOTO_POS = {
-    layer: "left:3%;top:21%;width:50%;height:62.5%;--r:-6deg;transform:rotate(-6deg)",
-    top: (hasLayer) => (hasLayer ? "right:3%;top:30%;width:50%;height:62.5%;--r:5deg;transform:rotate(5deg)" : "left:17%;top:20%;width:56%;height:70%;--r:-2deg;transform:rotate(-2deg)"),
-    head: (hasLayer) => (hasLayer ? "right:7%;top:3%;width:30%;height:37.5%;--r:7deg;transform:rotate(7deg)" : "right:5%;top:4%;width:32%;height:40%;--r:8deg;transform:rotate(8deg)"),
-  };
   function renderStage(changed) {
     const stage = $("[data-fit-stage]");
     const L = pick("layer"), T = pick("top"), Hd = pick("head");
-    const pos = (sid, x, hasLayer) => {
-      const set = photoOf(x.p, x.c, "front") ? PHOTO_POS : POS;
-      return typeof set[sid] === "function" ? set[sid](hasLayer) : set[sid];
-    };
+    // Product renders are background-removed cut-outs, so they layer like the drawn mockups.
+    const pos = (sid, hasLayer) => (typeof POS[sid] === "function" ? POS[sid](hasLayer) : POS[sid]);
     const piece = (sid, x) => {
       if (!x) return "";
-      const photo = !!photoOf(x.p, x.c, "front");
-      return `<a href="${esc(BC_URL.productIn(x.p.id, x.c.id))}" class="fit-piece ${photo ? "is-photo" : ""} ${changed === sid || changed === "all" ? "is-in" : ""}" data-piece="${sid}" style="${pos(sid, x, !!L)}" aria-label="View ${esc(x.p.name)} in ${esc(x.c.name)}">${visual(x.p, x.c, "front", { eager: true })}</a>`;
+      return `<a href="${esc(BC_URL.productIn(x.p.id, x.c.id))}" class="fit-piece ${changed === sid || changed === "all" ? "is-in" : ""}" data-piece="${sid}" style="${pos(sid, !!L)}" aria-label="View ${esc(x.p.name)} in ${esc(x.c.name)}">${visual(x.p, x.c, "front", { eager: true })}</a>`;
     };
     stage.innerHTML = `${piece("layer", L)}${piece("top", T)}${piece("head", Hd)}
-      <span class="fit-note mono">Draft renders · not in stock</span>`;
+      <span class="fit-note mono">Product renders · pre-release</span>`;
     stage.setAttribute("aria-label", `Fit: ${[Hd, T, L].filter(Boolean).map((x) => `${x.p.name} in ${x.c.name}`).join(", ")}`);
     const items = [Hd, T, L].filter(Boolean);
     $("[data-fit-total]").textContent = money(items.reduce((s, x) => s + x.p.price, 0));

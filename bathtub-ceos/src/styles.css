@@ -221,7 +221,7 @@
   .prod-name { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
   .prod-name:hover, .prod-name:focus-visible { color: var(--color-pop); text-decoration-color: currentColor; }
   a.fit-piece { cursor: pointer; }
-  a.fit-piece.is-photo:hover { box-shadow: 0 28px 48px -12px rgb(49 84 255 / .45), 0 0 0 2px var(--color-pop); }
+  a.fit-piece:hover { transform: rotate(var(--r, 0deg)) translateY(-6px) scale(1.03); }
   a.fit-piece:focus-visible { outline: 3px solid var(--color-pop); outline-offset: 3px; }
   .pcard-top { position: absolute; inset: 12px 12px auto 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; z-index: 2; }
   .pcard-bottom { position: absolute; inset: auto 12px 12px 12px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
@@ -786,10 +786,10 @@
 /* ===== Phase 1.5 · photography, 3D & motion layer ===== */
 @layer components {
   /* Higgsfield photos */
-  .mk-photo { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
-  .pcard-media .face:has(> .mk-photo) { padding: 0; }
-  .pcard-media:has(.mk-photo) { background: var(--color-surf-700); }
-  .pcard-media:has(.mk-photo)::before { display: none; }
+  /* Product renders are background-removed cut-outs: they sit on the site's own surfaces. */
+  .mk-photo { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; filter: drop-shadow(0 18px 22px rgb(10 20 60 / .18)); }
+  .pcard-media .face:has(> .mk-photo) { padding: 2% 2% 8%; }
+  .fit-piece .mk-photo { filter: none; }
   .hero-art img, .hero-art video { scale: 1.08; object-position: 50% 35%; translate: calc(var(--hx, 0) * -18px) calc(var(--hy, 0) * -14px); transition: translate .8s var(--ease-out-expo); }
   .hero-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgb(242 241 236 / .55)); }
   .hero-emblem { translate: calc(var(--hx, 0) * 26px) calc(var(--hy, 0) * 20px); transition: translate .8s var(--ease-out-expo); filter: drop-shadow(0 18px 30px rgb(10 20 60 / .22)); }
@@ -993,8 +993,6 @@
   .fit-piece > * { width: 100%; height: 100%; }
   .fit-piece img { object-fit: contain; }
   .fit-piece.is-in { animation: fitIn .55s var(--ease-out-expo); }
-  .fit-piece.is-photo { filter: none; border-radius: 1.25rem; overflow: hidden; background: #e7e5df; border: 4px solid #fff; box-shadow: 0 22px 40px -12px rgb(10 20 60 / .38), 0 2px 6px rgb(10 20 60 / .12); }
-  .fit-piece.is-photo img { object-fit: cover; display: block; }
   .fit-note { position: absolute; left: 1rem; bottom: 1rem; z-index: 5; padding: .35rem .7rem; border-radius: 999px; background: rgb(242 242 237 / .88); color: var(--color-ink, #101114); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(6px); }
   @keyframes fitIn { from { opacity: 0; transform: translateY(18px) scale(.94) rotate(var(--r, 0deg)); } }
   .fit-slot { display: grid; grid-template-columns: 64px 1fr auto; gap: .85rem; align-items: center; padding: .6rem; border-radius: 1.2rem; background: var(--color-surf-900); border: 1px solid rgb(16 17 20 / .08); }

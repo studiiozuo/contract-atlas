@@ -289,7 +289,7 @@
   function mockupSVG(product, color, side = "front", opts = {}) {
     const g = G[product.type]; const f = color.hex; const id = "m" + (++uid);
     const art = opts.blank ? "" : placeArt(product.art, side, color, product.type);
-    const label = `${product.name} — ${color.name}, ${side} (draft mockup)`;
+    const label = `${product.name} — ${color.name}, ${side} (vector mockup)`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" role="img" aria-label="${esc(label)}">
       <defs>
         <linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
@@ -318,7 +318,7 @@
   function visual(product, color, side = "front", { eager = false } = {}) {
     const src = photoOf(product, color, side);
     if (!src) return mockupSVG(product, color, side);
-    const alt = `${product.name} — ${color.name}, ${side} (AI-rendered draft mockup)`;
+    const alt = `${product.name} — ${color.name}, ${side} (AI product render)`;
     return `<img class="mk-photo" src="${esc(src)}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">`;
   }
 
