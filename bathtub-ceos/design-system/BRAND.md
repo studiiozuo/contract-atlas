@@ -61,7 +61,7 @@ The scale is fluid and modular: 17px × 1.2 at 360px, rising to 18.5px × 1.25 a
 
 ## Components
 
-- **Kicker:** one cobalt dot, then a mono caps label.
+- **Kicker:** one cobalt dot, then a Michroma caps label.
 - **Primary button:** cobalt with a carbon offset shadow.
 - **Secondary button:** a ghost outline, or carbon fill when it sits on cobalt.
 - **Cards:** paper on canvas, with a `line` border or a soft shadow.
