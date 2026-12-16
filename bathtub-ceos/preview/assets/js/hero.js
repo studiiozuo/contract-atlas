@@ -87,8 +87,8 @@
   mods.forEach((m) => m.setAttribute("aria-label", $(".cx-mod-tx", m).textContent.trim()));
   // desktop: pills fan out left of the phone (x = pill's right edge); phones: icon arc
   const LAYOUT = {
-    wide:  [[41, 0], [34, 12], [31, 24], [34, 36], [41, 48]],
-    phone: [[6, 103], [26, 106], [46, 107], [66, 106], [86, 103]],
+    wide:  [[39, 4], [32, 18], [32, 32], [39, 46]],
+    phone: [[12, 104], [37, 107], [63, 107], [88, 104]],
   };
   // Modules start inside the phone and fly out to their slots once the hero is ready.
   let launched = false;
@@ -132,15 +132,52 @@
     m.addEventListener("focus", () => { if (m.matches(":focus-visible")) decode(m); });
   });
 
-  /* magnetic modules (mouse only) */
-  if (fine && !reduce) {
+  /* ---------------- module circles: spring-physics magnet, jelly squash, liquid ripple ----------------
+     Techniques picked from the open-source scan in docs/ui-effects-scan.md (spring magnet buttons,
+     gooey/jelly morphs, liquid-glass lenses, border beams, ripples). Re-implemented here in plain JS + CSS,
+     no library added. */
+  if (!reduce) {
+    const K = 0.16, DAMP = 0.72;                       // spring stiffness / damping
     mods.forEach((m) => {
-      m.addEventListener("pointermove", (e) => {
-        const r = m.getBoundingClientRect();
-        m.style.setProperty("--mgx", ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + "px");
-        m.style.setProperty("--mgy", ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + "px");
+      const ic = $(".cx-mod-ic", m);
+      const s = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0 };
+      const tick = () => {
+        s.vx = (s.vx + (s.tx - s.x) * K) * DAMP; s.vy = (s.vy + (s.ty - s.y) * K) * DAMP;
+        s.x += s.vx; s.y += s.vy;
+        const sp = Math.min(1, Math.hypot(s.vx, s.vy) / 6), ang = Math.atan2(s.vy, s.vx);
+        m.style.setProperty("--mgx", s.x.toFixed(2) + "px"); m.style.setProperty("--mgy", s.y.toFixed(2) + "px");
+        // jelly: stretch along the direction of travel, squash across it
+        ic.style.setProperty("--jr", ang.toFixed(3) + "rad");
+        ic.style.setProperty("--jx", (1 + sp * 0.22).toFixed(3)); ic.style.setProperty("--jy", (1 - sp * 0.16).toFixed(3));
+        if (Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) + Math.abs(s.vx) + Math.abs(s.vy) > 0.05) s.raf = requestAnimationFrame(tick);
+        else { s.raf = 0; ic.style.setProperty("--jx", 1); ic.style.setProperty("--jy", 1); }
+      };
+      const kick = () => { if (!s.raf) s.raf = requestAnimationFrame(tick); };
+      if (fine) {
+        m.addEventListener("pointermove", (e) => {
+          if (e.pointerType !== "mouse") return;
+          const r = ic.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+          s.tx = dx * 0.32; s.ty = dy * 0.42; kick();
+          // cursor-tracked specular glint on the glass
+          ic.style.setProperty("--lx", (50 + (dx / r.width) * 70).toFixed(1) + "%");
+          ic.style.setProperty("--ly", (50 + (dy / r.height) * 70).toFixed(1) + "%");
+        });
+        m.addEventListener("pointerleave", () => { s.tx = 0; s.ty = 0; kick(); ic.style.removeProperty("--lx"); ic.style.removeProperty("--ly"); });
+      }
+      // press: squash, then the spring flings it back; release: a liquid ripple + gooey droplets
+      m.addEventListener("pointerdown", () => { s.vy += 3.2; kick(); m.classList.add("is-press"); });
+      const up = () => m.classList.remove("is-press");
+      m.addEventListener("pointerup", up); m.addEventListener("pointercancel", up); m.addEventListener("pointerleave", up);
+      m.addEventListener("click", () => {
+        const fx = document.createElement("span"); fx.className = "cx-splash"; fx.setAttribute("aria-hidden", "true");
+        fx.innerHTML = '<i class="cx-ring"></i><span class="cx-goo">' + Array.from({ length: 6 }, (_, k) => {
+          const a = (k / 6) * Math.PI * 2 + Math.random() * 0.6, d = 26 + Math.random() * 16;
+          return `<b style="--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d).toFixed(1)}px;--s:${(0.5 + Math.random() * 0.6).toFixed(2)}"></b>`;
+        }).join("") + "</span>";
+        ic.append(fx);
+        setTimeout(() => fx.remove(), 900);
       });
-      m.addEventListener("pointerleave", () => { m.style.setProperty("--mgx", "0px"); m.style.setProperty("--mgy", "0px"); });
     });
   }
 
@@ -219,7 +256,6 @@
 
   /* ---------------- notifications (simulated) ---------------- */
   const NOTES = [
-    ["✦", "Storyboard for Ep 04 rendered", "Animation studio"],
     ["◎", "Agent Nova drafted 12 captions", "AI workforce"],
     ["▲", "Ad set A beat B by 14%", "Command center"],
     ["✎", "3 product pages waiting for your approval", "Commerce"],
@@ -241,16 +277,6 @@
   /* ---------------- module dashboards ---------------- */
   const kpi = (label, val, real) => `<div class="cx-kpi${real ? " is-real" : ""}"><span>${label}</span><b>${val}</b></div>`;
   const PANELS = {
-    studio: () => ({
-      t: "AI Animation Studio", s: "Render queue for Season 1 · demo",
-      b: `<div class="cx-frames">${Array.from({ length: 8 }, (_, k) => `<span class="${k < 5 ? "done" : ""}" style="--k:${k}"></span>`).join("")}</div>
-          <ul class="cx-rows">
-            <li>Ep 04 · storyboard<span class="cx-chip ok">Rendered</span><div class="cx-prog"><b style="--w:100%"></b></div></li>
-            <li>Ep 05 · animatic<span class="cx-chip blue">Rendering</span><div class="cx-prog"><b style="--w:62%"></b></div></li>
-            <li>Ep 06 · voice pass<span class="cx-chip wait">Queued</span><div class="cx-prog"><b style="--w:8%"></b></div></li>
-          </ul>
-          <a class="cx-cta" href="#episodes">Watch Season 1 →</a>`,
-    }),
     workforce: () => ({
       t: "AI Workforce", s: "100 agents, 1 human · demo status",
       b: `<div class="cx-kpis">${kpi("Online", online + "/100")}${kpi("Tasks today", fmt(tasks))}</div>

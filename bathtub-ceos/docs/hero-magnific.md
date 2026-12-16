@@ -117,3 +117,19 @@ implements that directly, with no new dependency and no code copied:
 
 Both run at ~30 fps, pause off-screen, fall back silently without WebGL, and are off under
 prefers-reduced-motion.
+
+## Module circles (phone modules)
+
+The AI Animation Studio circle was removed; four modules remain (Workforce, Commerce, Media, Command).
+Effects were chosen from an open-source scan (`python3 scripts/find-ui-effects.py` writes
+`docs/ui-effects-scan.md`: GitHub repos pushed in the last 18 months plus npm, permissive licences only).
+The leading trends were liquid glass, spring-physics magnetic buttons, gooey/jelly morphs, border beams
+and ripples. Those libraries are mostly React-only, so the techniques are re-implemented in plain JS/CSS
+in `hero.js` and `styles.css`, with no new dependency:
+
+- Glass circle with a cursor-tracked specular glint (frosted `backdrop-filter`).
+- Border beam: a lime-to-blue arc travels round each rim (`@property --cx-beam`), faster on hover/open.
+- Spring magnet + jelly: a damped spring pulls the circle toward the cursor; it stretches along its
+  direction of travel and squashes on press.
+- Click splash: a lime ripple ring plus droplets through an SVG goo filter.
+- Idle bob on staggered beats. Everything is off with reduced motion.
