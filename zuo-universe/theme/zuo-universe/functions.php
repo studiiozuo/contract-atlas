@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZUO_VERSION', '1.0.0' );
+define( 'ZUO_VERSION', '1.0.2' );
 define( 'ZUO_DIR', get_template_directory() );
 define( 'ZUO_URI', get_template_directory_uri() );
 

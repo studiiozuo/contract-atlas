@@ -1,13 +1,13 @@
 {
   "root": "assets",
   "count": 33,
-  "total_bytes": 2052331,
+  "total_bytes": 2052702,
   "unlicensed": [],
   "files": [
     {
       "path": "css/main.css",
-      "bytes": 43796,
-      "sha256": "7bcd457898008b1cbab6b5a58493cecb4e426c25f7f1dca8e12e6989e4da8f0b",
+      "bytes": 44167,
+      "sha256": "9a017e4a301d59f0d23bf4dd562c40d4c3c971be514e5d969ebe3710df71b396",
       "license": "Original theme code (GPL-2.0-or-later)"
     },
     {

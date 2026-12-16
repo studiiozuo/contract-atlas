@@ -41,7 +41,7 @@ scripts/dev-wp.sh serve          # http://127.0.0.1:8089  (admin: /wp-admin, use
 cd frontend && npm ci && npm run build      # builds into theme/zuo-universe/assets/dist
 ```
 
-Package an installable theme: `scripts/package-theme.sh` → `dist-zip/zuo-universe-1.0.0.zip`.
+Package an installable theme: `scripts/package-theme.sh` → `dist-zip/zuo-universe-1.0.2.zip`.
 
 ## Tests
 

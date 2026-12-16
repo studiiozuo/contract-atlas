@@ -156,10 +156,16 @@ p { margin: 0 0 1em; }
 .zuo-nav__index { color: var(--zuo-accent); margin-right: 6px; }
 .zuo-header__tools { display: flex; align-items: center; gap: 10px; }
 
-@media (max-width: 1520px) {
+/* The header CTA duplicates the nav's Contact link; it only fits on very wide screens. */
+@media (max-width: 1920px) {
 	.zuo-header__tools .zuo-btn { display: none; }
 }
-@media (max-width: 1280px) {
+@media (max-width: 1200px) {
+	.zuo-header__inner { gap: 16px; }
+	.zuo-nav__list { gap: 2px; }
+	.zuo-nav__list a { padding: 8px 7px; letter-spacing: .05em; }
+}
+@media (max-width: 1400px) {
 	.zuo-nav__index { display: none; }
 	.zuo-header__tools .zuo-btn { display: none; }
 }
@@ -531,10 +537,13 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--z
 .zuo-iconbtn { min-width: 40px; min-height: 40px; display: inline-grid; place-items: center; border-radius: 999px; border: 1px solid var(--zuo-line-strong); background: transparent; color: var(--zuo-ti-2); cursor: pointer; padding: 0 12px; white-space: nowrap; font: 500 .66rem/1 var(--zuo-f-mono); letter-spacing: .1em; text-transform: uppercase; }
 .zuo-iconbtn { grid-auto-flow: column; gap: 6px; }
 .zuo-iconbtn__icon { display: none; }
-@media (max-width: 1060px) {
+/* Text labels only fit beside the full nav on wide screens; below that, icon buttons. */
+@media (max-width: 1520px) {
 	.zuo-iconbtn__icon { display: block; }
 	.zuo-iconbtn__text { display: none; }
 	.zuo-iconbtn { padding: 0; width: 40px; }
+}
+@media (max-width: 1060px) {
 	.zuo-header__tools { gap: 6px; margin-left: auto; }
 	.zuo-header__inner { gap: 12px; }
 }

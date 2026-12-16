@@ -184,6 +184,24 @@ add_action(
 	}
 );
 
+/**
+ * Environment routes carry no posts of their own; without this, WP::handle_404()
+ * marks them 404 whenever the main query is empty (e.g. a site with no blog posts).
+ * Disabled environments are still turned into 404s by the template_include filter.
+ */
+add_filter(
+	'pre_handle_404',
+	static function ( bool $preempt, WP_Query $q ): bool {
+		if ( $q->is_main_query() && $q->get( 'zuo_env' ) ) {
+			status_header( 200 );
+			return true;
+		}
+		return $preempt;
+	},
+	10,
+	2
+);
+
 /** Document title for environments. */
 add_filter(
 	'document_title_parts',

@@ -86,3 +86,11 @@ The in-memory rate limiter is per process. If you run several workers, put a sha
 - [ ] Capability scores reviewed, or hidden (Settings → Metrics)
 - [ ] Timeline entries verified (only `verified` entries show dates)
 - [ ] [SECURITY.md](SECURITY.md) checklist complete
+
+## Current staging site (WordPress.com)
+
+- Site: `left-jellyfish-collective.wpcomstaging.com`, a private WordPress.com preview site created for this theme. Only the owner (or anyone with the owner's share link) can see it; anonymous visitors get the Coming Soon page.
+- Installed with the WordPress.com MCP: `wpcom-theme-upload-request` → upload the ZIP → `wpcom-theme-upload` (sha256-checked, `overwrite: true` for updates) → `wpcom-switch-theme`.
+- Preview sites expire 30 days after the last edit unless a plan is added; WordPress.com emails a reminder beforehand.
+- Before real use: set inquiry recipients under **Zuo Universe → Settings** and configure outgoing mail; replace the seed content with your own work.
+- The e2e suite can target it with `ZUO_BASE_URL`, but only once it is public: the Coming Soon page blocks anonymous test browsers, and the inquiry test submits one real inquiry.
