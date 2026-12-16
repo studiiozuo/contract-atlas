@@ -82,7 +82,7 @@ for `@prisma/adapter-pg`. Enums and Json columns already work on both.
 10 fictional companies on the reserved `.example` TLD (nothing real can be emailed), spread
 across every status, with research, scores, draft/approved/sent messages, timeline events,
 agent runs (including one failure), and two suppression entries. Settings are seeded with the
-studio (Bathtub CEOs) and offer (12-episode short-form social drama series, $3,000 per season
+studio (Bathtub CEOs) and offer (12-episode drama series for social media stories, about 90 seconds an episode, $3,000 per season
 with website and merch management). The portfolio URL, sender name and email, and postal
 address are placeholders until you set them on the Settings page (or edit
 `packages/db/src/seed.ts` and re-seed); sending is refused until they're real.

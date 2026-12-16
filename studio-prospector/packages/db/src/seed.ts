@@ -176,9 +176,9 @@ async function main() {
         notes: "Companies with a product or process that is hard to show with live footage, and some marketing budget.",
       },
       offer: {
-        services: ["Short-form social media drama series (12 episodes per season)", "Website management", "Merch management"],
+        services: ["Short-form drama series for social media stories (12 episodes of about 90 seconds per season)", "Website management", "Merch management"],
         priceMin: 3000, priceMax: 3000, currency: "USD",
-        pitch: "A 12-episode short-form drama series for your social channels, $3,000 per season, with website and merch management included.",
+        pitch: "A 12-episode drama series for your social media stories, about 90 seconds an episode, $3,000 per season with website and merch management included.",
       },
       tone: "Warm, plain-spoken, specific. No hype, no fake familiarity, no 'just checking in'.",
       dailySendCap: 30,
