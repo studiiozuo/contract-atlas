@@ -97,3 +97,21 @@ There is still no Magnific connection in this workspace, so nothing here claims 
    `python3 scripts/import-magnific-hero.py path/to/result.png`.
    It reuses the render's cut-out mask, so edges and the phone anchor stay the same.
 4. `npm run build`, check the page, commit.
+
+## Live foam effects (and the open-source scan behind them)
+
+`scripts/find-bubble-effects.py` searches GitHub and npm for bubble / foam / thin-film effects
+with licences a commercial site can ship and writes `docs/bubble-effects-scan.md`. The common
+thread in the projects that model real soap film (e.g. thin-film iridescence simulations,
+iridescent metaball shaders) is thin-film interference. Rather than add a library, the hero
+implements that directly, with no new dependency and no code copied:
+
+- **Living foam** (WebGL, `livingFoam` in `assets/js/hero.js`): Voronoi bubble walls, per-cell
+  dome normals with a glint lit from the pointer, faint thin-film colour at cell rims, cells that
+  pop and re-form. Masked by `hero-bath-foam.webp` (written by `build-hero-bubble.py`).
+- **Rising bubbles** (canvas): sprites coloured by thin-film reflectance at 650 / 532 / 450 nm for
+  a water film (n ≈ 1.33) whose thickness drains toward the top, with Fresnel rims, a window
+  reflection, swirl and wobble; hover or tap pops them.
+
+Both run at ~30 fps, pause off-screen, fall back silently without WebGL, and are off under
+prefers-reduced-motion.

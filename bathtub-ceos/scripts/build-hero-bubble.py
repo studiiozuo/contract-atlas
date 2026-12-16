@@ -233,5 +233,11 @@ for w in (640, 960, 1400):
     r = out.resize((w, round(out.height * w / out.width)), Image.LANCZOS)
     r.save(OUT / f"hero-bath-{w}.webp", "WEBP", quality=84, method=6)
     r.save(OUT / f"hero-bath-{w}.avif", "AVIF", quality=62)
+# data texture for the live foam shader (assets/js/hero.js): R = foam coverage (phone excluded), G = foam brightness
+fm = np.clip(cov_all * (1 - phone_vis), 0, 1)
+lum = np.clip((img.mean(axis=2) - 170) / 85, 0, 1) * fm
+tex = np.dstack([fm * 255, lum * 255, np.zeros_like(fm)]).astype(np.uint8)
+tex = Image.fromarray(tex, "RGB").crop(box)
+tex.resize((384, round(tex.height * 384 / tex.width)), Image.LANCZOS).save(OUT / "hero-bath-foam.webp", "WEBP", quality=80, method=6)
 print(f"size {out.width}x{out.height}  aspect {out.width / out.height:.4f}  phone at {px:.1f}% , {py:.1f}%")
 for p in sorted(OUT.glob("hero-bath-*")): print(f"  {p.name}  {p.stat().st_size // 1024} KB")

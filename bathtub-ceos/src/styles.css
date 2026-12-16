@@ -1816,3 +1816,11 @@
   @media (max-width: 1023px) { .cx-sticker { right: 12%; bottom: 22%; width: 82px; } }
   @media (prefers-reduced-motion: reduce) { .cx-sheen, .cx-fizz { display: none; } .cx-sticker, .cx-sticker svg { animation: none; } }
 }
+
+/* ===== Hero · living foam (WebGL thin-film shimmer, masked to the foam) ===== */
+@layer components {
+  .cx-foam { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 1.2s ease .4s;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%); mask-image: linear-gradient(90deg, transparent 0, #000 9%); }
+  .cx-foam.is-on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .cx-foam { display: none; } }
+}

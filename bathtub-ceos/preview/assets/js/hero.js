@@ -380,6 +380,102 @@
   if (img && !img.complete) { img.addEventListener("load", start, { once: true }); img.addEventListener("error", start, { once: true }); setTimeout(start, 2500); }
   else start();
 
+  /* ---------------- living foam: WebGL thin-film shimmer over the foam (decorative) ----------------
+     Foam is drawn as Voronoi cells (bubble walls meet like real foam), each cell a small dome with
+     a thin-film interference colour (the physics behind soap-bubble rainbows: reflectance of a
+     water film for red/green/blue wavelengths at its thickness), a glint that follows the pointer's
+     light, and cells that now and then pop and re-form. Masked to the foam by hero-bath-foam.webp
+     (R = foam coverage, G = how lit the foam is), which scripts/build-hero-bubble.py writes. */
+  (function livingFoam() {
+    const cv = $("[data-cx-foam]");
+    if (!cv || reduce) return;
+    const gl = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
+    if (!gl) return;
+    const VS = "attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
+    const FS = `precision mediump float;
+varying vec2 v;uniform sampler2D M;uniform vec2 R;uniform float T;uniform vec2 L;
+vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}
+vec3 film(float d){vec3 ph=6.2832*1.33*d/vec3(650.,532.,450.);return .5-.5*cos(2.*ph);}
+// nearest two feature points: x=F1, y=F2, zw = offset to the nearest cell centre; id via out
+vec4 vor(vec2 p,out float id){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;vec2 c=vec2(0.);id=0.;
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=h2(i+g);
+  vec2 q=g+.5+.36*sin(T*.32+6.2832*o)-f;float d=length(q);
+  if(d<a){b=a;a=d;c=q;id=fract(o.x*7.13+o.y*3.71);}else if(d<b)b=d;}
+ return vec4(a,b,c);}
+vec4 cell(vec2 p,float k,out float rim){float id;vec4 r=vor(p,id);
+ float w=1.-smoothstep(0.,.07,r.y-r.x);                       // wall between bubbles
+ float rad=max(.2,(r.x+r.y)*.5);float u=clamp(r.x/rad,0.,1.);   // 0 centre -> 1 edge
+ vec3 n=normalize(vec3(-r.zw/rad*1.25,sqrt(max(0.,1.-u*u))+.15));
+ vec3 l=normalize(vec3(L,.9));float s=pow(max(dot(reflect(-l,n),vec3(0.,0.,1.)),0.),70.);
+ float ph=fract(T*.045+id*17.3);float pop=smoothstep(.965,.985,ph)*(1.-smoothstep(.985,1.,ph));   // pops, then re-forms
+ float gone=smoothstep(.975,.99,ph)*(1.-smoothstep(.99,1.,ph));
+ float th=260.+520.*fract(id*5.1+T*.025)+160.*u;                 // film thickness, nm
+ vec3 fc=mix(vec3(1.),film(th),.55);float fr=pow(u,3.);                   // fresnel: colour lives at the rims
+ rim=w;float a=(fr*.10*k+s*.85)*(1.-gone)+pop*.45*smoothstep(.6,1.,u);
+ vec3 col=(fc*fr*.10*k+vec3(s*.85))*(1.-gone)+vec3(pop*.45*smoothstep(.6,1.,u));
+ return vec4(col,a);}
+void main(){vec4 m=texture2D(M,v);float f=m.r;if(f<.03)discard;float lit=m.g;
+ vec2 asp=vec2(R.x/R.y,1.);vec2 q=v*asp;
+ q+=.004*vec2(sin(T*.6+v.y*40.),cos(T*.5+v.x*36.));             // the foam breathes
+ float r1,r2;vec4 a=cell(q*78.+vec2(0.,T*.01),.7,r1);vec4 b=cell(q*34.+3.7,1.,r2);
+ vec3 col=a.rgb*.55+b.rgb;float al=a.a*.55+b.a;
+ float wall=max(r1*.4,r2);al+=wall*.035;
+ float g=.35+.65*lit;col*=g;al*=g;
+ al=clamp(al,0.,.6)*f;col=min(col,vec3(1.))*f;
+ gl_FragColor=vec4(col*.9,al*.9);}`;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    let prog;
+    try { prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); }
+    catch (e) { cv.remove(); return; }
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.remove(); return; }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uR = gl.getUniformLocation(prog, "R"), uT = gl.getUniformLocation(prog, "T"), uL = gl.getUniformLocation(prog, "L");
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const tex = gl.createTexture();
+    let ready = false, on = false, raf = 0, last = 0, lx = -0.6, ly = 0.55, tlx = -0.6, tly = 0.55;
+    const im = new Image();
+    im.onload = () => {
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      ready = true; cv.classList.add("is-on"); run(vis);
+    };
+    // next to the hero image, wherever it is served from (preview or WordPress theme)
+    const hi = $(".cx-person-in img");
+    im.src = (hi.currentSrc || hi.src).replace(/hero-bath-\d+\.(webp|avif)/, "hero-bath-foam.webp");
+    function size() {
+      const r = cv.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1);
+      cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
+      gl.viewport(0, 0, cv.width, cv.height);
+    }
+    function frame(t) {
+      raf = on ? requestAnimationFrame(frame) : 0;
+      if (t - last < 32) return;                        // ~30 fps is plenty for foam
+      last = t;
+      lx += (tlx - lx) * 0.08; ly += (tly - ly) * 0.08;
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t / 1000); gl.uniform2f(uL, lx, ly);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    function run(v) { v = v && ready && !document.hidden; if (v === on) return; on = v; if (on && !raf) raf = requestAnimationFrame(frame); }
+    // the pointer is the light: glints slide across the foam as it moves
+    stage.addEventListener("pointermove", (e) => {
+      const r = cv.getBoundingClientRect();
+      tlx = ((e.clientX - r.left) / r.width) * 2 - 1; tly = 1 - ((e.clientY - r.top) / r.height) * 2;
+      tlx *= 1.4; tly = tly * 1.4 + 0.3;
+    });
+    stage.addEventListener("pointerleave", () => { tlx = -0.6; tly = 0.55; });
+    let vis = true;
+    size(); new ResizeObserver(size).observe(cv);
+    new IntersectionObserver(([en]) => { vis = en.isIntersecting; run(vis); }).observe(cv);
+    document.addEventListener("visibilitychange", () => run(vis));
+    cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); run(false); cv.remove(); });
+  })();
+
   /* ---------------- bubble bath: rising bubbles you can pop (decorative) ---------------- */
   (function fizz() {
     const cv = $("[data-cx-fizz]");
@@ -408,20 +504,36 @@
         life: rand(6, 11), film: FILM[(Math.random() * FILM.length) | 0], film2: FILM[(Math.random() * FILM.length) | 0], spin: rand(-1, 1),
       });
     }
+    // Each bubble is a pre-rendered thin-film sprite: reflectance of a ~1.33-index water film for
+    // red / green / blue at its thickness, thinner at the top as the film drains, swirled, with
+    // Fresnel (colour strongest at the rim, clear in the middle) and a window reflection.
+    const film = (d) => [650, 532, 450].map((l) => 0.5 - 0.5 * Math.cos(2 * 6.2832 * 1.33 * d / l));
+    const SPR = Array.from({ length: 6 }, (_, k) => {
+      const S = 96, c = document.createElement("canvas"); c.width = c.height = S;
+      const g = c.getContext("2d"), id = g.createImageData(S, S), D = id.data;
+      const sw = rand(2, 5), base = rand(120, 260), span = rand(520, 820), ph = rand(0, 6.28);
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+        const nx = (x + .5) / S * 2 - 1, ny = (y + .5) / S * 2 - 1, r2 = nx * nx + ny * ny;
+        if (r2 > 1) continue;
+        const z = Math.sqrt(1 - r2), ang = Math.atan2(ny, nx);
+        const d = base + span * Math.pow((ny + 1) / 2, 0.85) + 70 * Math.sin(ang * sw + ph + r2 * 4);
+        const [cr, cg, cb] = film(d);
+        const fr = 0.05 + 0.95 * Math.pow(1 - z, 2.4);
+        const edge = Math.min(1, (1 - Math.sqrt(r2)) * S / 2.2);
+        const win = Math.exp(-(((nx + .42) / .2) ** 2 + ((ny + .5) / .12) ** 2)) + .5 * Math.exp(-(((nx - .35) / .07) ** 2 + ((ny - .55) / .05) ** 2));
+        const a = Math.min(1, fr * 0.95 + 0.05 + win) * edge, i = (y * S + x) * 4;
+        D[i] = 255 * Math.min(1, cr * (1 - win) + win); D[i + 1] = 255 * Math.min(1, cg * (1 - win) + win);
+        D[i + 2] = 255 * Math.min(1, cb * (1 - win) + win); D[i + 3] = 255 * a;
+      }
+      g.putImageData(id, 0, 0);
+      return c;
+    });
     function draw(b, a) {
-      const { x, y, r } = b;
-      ctx.save(); ctx.globalAlpha = a;
-      // thin film: a faint fill, a colour-shifting rim, two glints
-      const g = ctx.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
-      g.addColorStop(0, "rgba(255,255,255,0.05)"); g.addColorStop(.75, "rgba(255,255,255,0.08)"); g.addColorStop(1, "rgba(255,255,255,0.35)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
-      const rot = b.ph * .4 + b.age * b.spin;
-      const lg = ctx.createLinearGradient(x + Math.cos(rot) * r, y + Math.sin(rot) * r, x - Math.cos(rot) * r, y - Math.sin(rot) * r);
-      lg.addColorStop(0, `rgba(${b.film},0.85)`); lg.addColorStop(.5, "rgba(255,255,255,0.25)"); lg.addColorStop(1, `rgba(${b.film2},0.85)`);
-      ctx.strokeStyle = lg; ctx.lineWidth = Math.max(1, r * .12); ctx.beginPath(); ctx.arc(x, y, r * .94, 0, 6.2832); ctx.stroke();
-      ctx.fillStyle = "rgba(255,255,255,0.9)";
-      ctx.beginPath(); ctx.ellipse(x - r * .42, y - r * .45, r * .2, r * .12, -0.7, 0, 6.2832); ctx.fill();
-      ctx.globalAlpha = a * .6; ctx.beginPath(); ctx.arc(x + r * .38, y + r * .48, r * .07, 0, 6.2832); ctx.fill();
+      const s = b.spr || (b.spr = SPR[(Math.random() * SPR.length) | 0]);
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(b.x, b.y);
+      ctx.rotate(Math.sin(b.age * .7 * b.spin + b.ph) * .5);          // the film swirls
+      const w = 1 + Math.sin(b.age * 5 + b.ph) * .03;                    // and wobbles
+      ctx.drawImage(s, -b.r * w, -b.r / w, b.r * 2 * w, b.r * 2 / w);
       ctx.restore();
     }
     function pop(b, word) {
