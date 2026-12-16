@@ -18,7 +18,7 @@ Run     python3 scripts/build-hero-bubble.py      (HERO_DEBUG=out.png also saves
 import os, pathlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from scipy.ndimage import binary_fill_holes, binary_opening, binary_dilation
+from scipy.ndimage import binary_fill_holes, binary_opening, binary_dilation, gaussian_filter
 from rembg import remove, new_session
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -185,7 +185,7 @@ for i in rng.choice(len(yy), 30000, replace=False):
     d = np.sqrt(x * x + y * y) / r
     ring = np.exp(-((d - 0.95) / 0.12) ** 2) * (0.5 + 0.5 * np.clip((y + x * .3) / r, 0, 1))
     glint = np.exp(-(((x + .38 * r) / (.2 * r)) ** 2 + ((y + .42 * r) / (.2 * r)) ** 2))
-    pat = 1 - 0.035 * ring + 0.05 * glint
+    pat = 1 - 0.02 * ring + 0.03 * glint
     T[cy - s:cy + s + 1, cx - s:cx + s + 1] *= pat
 img = img * np.where(cov_all > 0, 1 + (T - 1) * (1 - phone_vis), 1)[..., None]
 
@@ -218,7 +218,11 @@ sh = np.roll(np.asarray(sh).astype(np.float32) / 255, int(7 * S), axis=0)
 cast = np.clip(sh - cov_all, 0, 1) * 0.22
 img = img * (1 - cast[..., None])
 
-alpha = np.maximum(np.maximum(alpha, cov_all), pa)
+# the foam dissolves into the page: a soft outward feather, filled with foam white (never source pixels)
+feather = np.clip(gaussian_filter(cov_all, 7 * S) * 1.6, 0, 1)
+halo = (feather > cov_all) & (alpha < 0.5) & (pa < 0.5)
+img[halo] = np.array([240, 243, 249], np.float32)
+alpha = np.maximum(np.maximum(np.maximum(alpha, cov_all), pa), np.where(halo, feather, 0))
 out = Image.fromarray(img.astype(np.uint8)).convert("RGBA")
 out.putalpha(Image.fromarray((np.clip(alpha, 0, 1) * 255).astype(np.uint8)))
 box = out.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()

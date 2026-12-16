@@ -63,7 +63,6 @@ defined( 'ABSPATH' ) || exit;
             </picture>
             <span class="cx-screen" aria-hidden="true"></span>
             <span class="cx-sheen" aria-hidden="true"></span>
-            <canvas class="cx-foam" data-cx-foam aria-hidden="true"></canvas>
             <canvas class="cx-fizz" data-cx-fizz aria-hidden="true"></canvas>
             <span class="cx-sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cx-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text textLength="272" lengthAdjust="spacing"><textPath href="#cx-ring" textLength="272" lengthAdjust="spacing">BUBBLE MODE · DROP 001 · SOAK &amp; SCALE ·</textPath></text></svg><b>Soak.<br>Scale.</b></span>
             <div class="cx-mods" role="group" aria-label="Phone modules — open one to see a demo dashboard">

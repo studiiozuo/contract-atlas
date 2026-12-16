@@ -380,187 +380,123 @@
   if (img && !img.complete) { img.addEventListener("load", start, { once: true }); img.addEventListener("error", start, { once: true }); setTimeout(start, 2500); }
   else start();
 
-  /* ---------------- living foam: WebGL thin-film shimmer over the foam (decorative) ----------------
-     Foam is drawn as Voronoi cells (bubble walls meet like real foam), each cell a small dome with
-     a thin-film interference colour (the physics behind soap-bubble rainbows: reflectance of a
-     water film for red/green/blue wavelengths at its thickness), a glint that follows the pointer's
-     light, and cells that now and then pop and re-form. Masked to the foam by hero-bath-foam.webp
-     (R = foam coverage, G = how lit the foam is), which scripts/build-hero-bubble.py writes. */
-  (function livingFoam() {
-    const cv = $("[data-cx-foam]");
-    if (!cv || reduce) return;
-    const gl = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
-    if (!gl) return;
-    const VS = "attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
-    const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-varying vec2 v;uniform sampler2D M;uniform sampler2D N;uniform vec2 R;uniform float T;uniform vec2 L;
-// randomness comes from a 64x64 noise texture: identical on every GPU, whatever its float precision
-vec2 h2(vec2 p){return texture2D(N,(p+.5)/64.).xy;}
-vec3 film(float d){vec3 ph=6.2832*1.33*d/vec3(650.,532.,450.);return .5-.5*cos(2.*ph);}
-// nearest two feature points: x=F1, y=F2, zw = offset to the nearest cell centre; id via out
-vec4 vor(vec2 p,out float id){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;vec2 c=vec2(0.);id=0.;
- for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=h2(i+g);
-  vec2 q=g+.5+.36*sin(T*.32+6.2832*o)-f;float d=length(q);
-  if(d<a){b=a;a=d;c=q;id=fract(o.x*7.13+o.y*3.71);}else if(d<b)b=d;}
- return vec4(a,b,c);}
-vec4 cell(vec2 p,float k,out float rim){float id;vec4 r=vor(p,id);
- float w=1.-smoothstep(0.,.07,r.y-r.x);                       // wall between bubbles
- float rad=max(.2,(r.x+r.y)*.5);float u=clamp(r.x/rad,0.,1.);   // 0 centre -> 1 edge
- vec3 n=normalize(vec3(-r.zw/rad*1.25,sqrt(max(0.,1.-u*u))+.15));
- vec3 l=normalize(vec3(L,.9));float s=pow(max(dot(reflect(-l,n),vec3(0.,0.,1.)),0.),70.);
- float ph=fract(T*.045+id*17.3);float pop=smoothstep(.965,.985,ph)*(1.-smoothstep(.985,1.,ph));   // pops, then re-forms
- float gone=smoothstep(.975,.99,ph)*(1.-smoothstep(.99,1.,ph));
- float th=260.+520.*fract(id*5.1+T*.025)+160.*u;                 // film thickness, nm
- vec3 fc=mix(vec3(1.),film(th),.55);float fr=pow(u,3.);                   // fresnel: colour lives at the rims
- rim=w;float a=(fr*.10*k+s*.85)*(1.-gone)+pop*.45*smoothstep(.6,1.,u);
- vec3 col=(fc*fr*.10*k+vec3(s*.85))*(1.-gone)+vec3(pop*.45*smoothstep(.6,1.,u));
- return vec4(col,a);}
-void main(){vec4 m=texture2D(M,v);float f=m.r;if(f<.03)discard;float lit=m.g;
- vec2 asp=vec2(R.x/R.y,1.);vec2 q=v*asp;
- q+=.004*vec2(sin(T*.6+v.y*40.),cos(T*.5+v.x*36.));             // the foam breathes
- float r1,r2;vec4 a=cell(q*78.+vec2(0.,T*.01),.7,r1);vec4 b=cell(q*34.+3.7,1.,r2);
- vec3 col=a.rgb*.55+b.rgb;float al=a.a*.55+b.a;
- float wall=max(r1*.4,r2);al+=wall*.035;
- float g=.35+.65*lit;col*=g;al*=g;
- al=clamp(al,0.,.6)*f;col=min(col,vec3(1.))*f;
- gl_FragColor=vec4(col*.9,al*.9);}`;
-    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
-    let prog;
-    try { prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); }
-    catch (e) { cv.remove(); return; }
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.remove(); return; }
-    gl.useProgram(prog);
-    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const uR = gl.getUniformLocation(prog, "R"), uT = gl.getUniformLocation(prog, "T"), uL = gl.getUniformLocation(prog, "L");
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    const tex = gl.createTexture();
-    // noise texture on unit 1 (cell randomness); the foam mask goes on unit 0
-    const noise = new Uint8Array(64 * 64 * 4); for (let i = 0; i < noise.length; i++) noise[i] = (Math.random() * 256) | 0;
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, noise);
-    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST));
-    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.REPEAT));
-    gl.uniform1i(gl.getUniformLocation(prog, "N"), 1); gl.uniform1i(gl.getUniformLocation(prog, "M"), 0);
-    gl.activeTexture(gl.TEXTURE0);
-    let ready = false, on = false, raf = 0, last = 0, lx = -0.6, ly = 0.55, tlx = -0.6, tly = 0.55;
-    const im = new Image();
-    im.onload = () => {
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      ready = true; cv.classList.add("is-on"); run(vis);
-    };
-    // next to the hero image, wherever it is served from (preview or WordPress theme)
-    const hi = $(".cx-person-in img");
-    im.src = (hi.currentSrc || hi.src).replace(/hero-bath-\d+\.(webp|avif)/, "hero-bath-foam.webp");
-    function size() {
-      const r = cv.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1);
-      cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
-      gl.viewport(0, 0, cv.width, cv.height);
-    }
-    function frame(t) {
-      raf = on ? requestAnimationFrame(frame) : 0;
-      if (t - last < 32) return;                        // ~30 fps is plenty for foam
-      last = t;
-      if (!fine) {
-        const mx = parseFloat(hero.style.getPropertyValue("--mx")) || 0, my = parseFloat(hero.style.getPropertyValue("--my")) || 0;
-        tlx = -0.5 + Math.sin(t / 2600) * 0.9 + mx * 1.2; tly = 0.5 + Math.cos(t / 3400) * 0.5 - my * 0.8;
-      }
-      lx += (tlx - lx) * 0.08; ly += (tly - ly) * 0.08;
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (t / 1000) % 600); gl.uniform2f(uL, lx, ly);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-    function run(v) { v = v && ready && !document.hidden; if (v === on) return; on = v; if (on && !raf) raf = requestAnimationFrame(frame); }
-    // the pointer is the light: glints slide across the foam as it moves
-    stage.addEventListener("pointermove", (e) => {
-      const r = cv.getBoundingClientRect();
-      tlx = ((e.clientX - r.left) / r.width) * 2 - 1; tly = 1 - ((e.clientY - r.top) / r.height) * 2;
-      tlx *= 1.4; tly = tly * 1.4 + 0.3;
-    });
-    stage.addEventListener("pointerleave", () => { tlx = -0.6; tly = 0.55; });
-    let vis = true;
-    size(); new ResizeObserver(size).observe(cv);
-    new IntersectionObserver(([en]) => { vis = en.isIntersecting; run(vis); }).observe(cv);
-    document.addEventListener("visibilitychange", () => run(vis));
-    cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); run(false); cv.remove(); });
-  })();
-
-  /* ---------------- bubble bath: rising bubbles you can pop (decorative) ---------------- */
-  (function fizz() {
+  /* ---------------- bubble bath: a living foam crown, surface bubbles, rising film bubbles ----------------
+     One 2D canvas, pre-rendered sprites, ~60 fps on phones. Decorative only.
+     - crown: soft foam puffs along the top of the foam that breathe and bob; their feathered edges
+       dissolve the foam into the page
+     - surface: little bubbles swell on the foam, shimmer, then pop
+     - rising: thin-film bubbles leave the crown, drift up and dissolve (fade, swell, soften)
+     - mist: a faint haze lifts off the foam
+     Where the foam is comes from hero-bath-foam.webp (R = foam coverage, G = how lit it is),
+     written by scripts/build-hero-bubble.py. Hover or tap pops bubbles; a tap that misses blows new ones. */
+  (function bubbleBath() {
     const cv = $("[data-cx-fizz]");
     if (!cv || reduce || !cv.getContext) return;
     const ctx = cv.getContext("2d");
     const WORDS = ["Ship it", "Scale", "Automate", "Soak", "Launch", "+1 idea", "Delegate", "CEO mode"];
     const TONES = ["", "is-blue", "is-gold"];
-    const FILM = [[255, 150, 215], [120, 225, 255], [255, 228, 130], [175, 155, 255], [150, 255, 200]];
-    let W = 0, H = 0, dpr = 1, bubbles = [], bits = [], on = false, t0 = 0, raf = 0, last = 0, px = -1e4, py = -1e4, wi = 0;
-    // the canvas overhangs the image (left -8%, top -30%, 116% x 130%); foam crown sits ~8-30% down the image
-    const imgX = (x) => (0.08 + x * 1) / 1.16, imgY = (y) => (0.30 + y * 1) / 1.30;
-    function size() {
-      const r = cv.getBoundingClientRect();
-      dpr = Math.min(2, devicePixelRatio || 1);
-      W = r.width; H = r.height;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function spawn(initial) {
-      const big = Math.random() < 0.18;
-      const r = (big ? rand(14, 26) : rand(5, 12)) * Math.max(fine ? 0.65 : 1, Math.min(1.2, W / 620));
-      const fx = rand(0.06, 0.94);
-      bubbles.push({
-        x: imgX(fx) * W, y: initial ? rand(0.05, 0.6) * H : imgY(rand(0.1, 0.26) + Math.abs(fx - 0.5) * 0.22) * H,
-        r, vy: -rand(14, 34) * (big ? 0.7 : 1), ph: rand(0, 6.28), amp: rand(6, 18), age: 0,
-        life: rand(6, 11), film: FILM[(Math.random() * FILM.length) | 0], film2: FILM[(Math.random() * FILM.length) | 0], spin: rand(-1, 1),
-      });
-    }
-    // Each bubble is a pre-rendered thin-film sprite: reflectance of a ~1.33-index water film for
-    // red / green / blue at its thickness, thinner at the top as the film drains, swirled, with
-    // Fresnel (colour strongest at the rim, clear in the middle) and a window reflection.
-    const film = (d) => [650, 532, 450].map((l) => 0.5 - 0.5 * Math.cos(2 * 6.2832 * 1.33 * d / l));
-    const SPR = Array.from({ length: 6 }, (_, k) => {
-      const S = 96, c = document.createElement("canvas"); c.width = c.height = S;
-      const g = c.getContext("2d"), id = g.createImageData(S, S), D = id.data;
-      const sw = rand(2, 5), base = rand(120, 260), span = rand(520, 820), ph = rand(0, 6.28);
+    let W = 0, H = 0, dpr = 1, on = false, raf = 0, last = 0, px = -1e4, py = -1e4, wi = 0, T = 0;
+    let crown = [], surface = [], puffs = [], micro = [], rising = [], mist = [], bits = [];
+    // the canvas overhangs the image (left -8%, top -30%, 116% x 130%): image fractions -> canvas px
+    const cx = (fx) => (0.08 + fx) / 1.16 * W, cy = (fy) => (0.30 + fy) / 1.30 * H;
+    const iw = () => W / 1.16;                     // image width in canvas px
+
+    /* ---- sprites ---- */
+    const mk = (S, fn) => { const c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d"); const id = g.createImageData(S, S); fn(id.data, S); g.putImageData(id, 0, 0); return c; };
+    const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    // a foam puff: a soft, lit sphere whose rim fades out, so the foam dissolves into the page
+    const PUFF = [[0, 0, 0], [6, -2, -6], [-4, 0, 6]].map(([tr, tg, tb]) => mk(128, (D, S) => {
       for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-        const nx = (x + .5) / S * 2 - 1, ny = (y + .5) / S * 2 - 1, r2 = nx * nx + ny * ny;
-        if (r2 > 1) continue;
-        const z = Math.sqrt(1 - r2), ang = Math.atan2(ny, nx);
-        const d = base + span * Math.pow((ny + 1) / 2, 0.85) + 70 * Math.sin(ang * sw + ph + r2 * 4);
-        const [cr, cg, cb] = film(d).map((c) => 0.45 + 0.55 * c);   // soap film is pale, not neon
-        const fr = 0.03 + 0.8 * Math.pow(1 - z, 3);
-        const edge = Math.min(1, (1 - Math.sqrt(r2)) * S / 2.2);
-        const win = Math.exp(-(((nx + .42) / .2) ** 2 + ((ny + .5) / .12) ** 2)) + .5 * Math.exp(-(((nx - .35) / .07) ** 2 + ((ny - .55) / .05) ** 2));
-        const a = Math.min(1, fr * 0.95 + 0.05 + win) * edge, i = (y * S + x) * 4;
-        D[i] = 255 * Math.min(1, cr * (1 - win) + win); D[i + 1] = 255 * Math.min(1, cg * (1 - win) + win);
-        D[i + 2] = 255 * Math.min(1, cb * (1 - win) + win); D[i + 3] = 255 * a;
+        const nx = (x + .5) / S * 2 - 1, ny = (y + .5) / S * 2 - 1, r = Math.hypot(nx, ny);
+        if (r >= 1) continue;
+        const z = Math.sqrt(1 - Math.min(1, r * r)), nl = -.6 * nx - .6 * ny + .53 * z;
+        const w = Math.pow(Math.max(0, (nl + .7) / 1.7), .85);
+        const spec = Math.exp(-(((nx + .36) / .2) ** 2 + ((ny + .4) / .16) ** 2)) * .5;
+        const i = (y * S + x) * 4, v = (c, s) => Math.min(255, s + (c - s) * w + 255 * spec);
+        D[i] = v(255, 206 + tr); D[i + 1] = v(255, 214 + tg); D[i + 2] = v(255, 230 + tb);
+        D[i + 3] = 255 * (1 - sstep(.62, 1, r)) * .96;
       }
-      g.putImageData(id, 0, 0);
-      return c;
+    }));
+    // thin-film soap bubble: reflectance of a water film (n 1.33) for 650/532/450 nm at a thickness
+    // that drains toward the top, swirled; Fresnel puts the colour at the rim; a window glint
+    const film = (d) => [650, 532, 450].map((l) => .45 + .55 * (.5 - .5 * Math.cos(2 * 6.2832 * 1.33 * d / l)));
+    const FILM = Array.from({ length: 6 }, () => {
+      const sw = rand(2, 5), base = rand(120, 260), span = rand(520, 820), ph = rand(0, 6.28);
+      return mk(96, (D, S) => {
+        for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+          const nx = (x + .5) / S * 2 - 1, ny = (y + .5) / S * 2 - 1, r2 = nx * nx + ny * ny;
+          if (r2 > 1) continue;
+          const z = Math.sqrt(1 - r2), ang = Math.atan2(ny, nx);
+          const [cr, cg, cb] = film(base + span * Math.pow((ny + 1) / 2, .85) + 70 * Math.sin(ang * sw + ph + r2 * 4));
+          const fr = .03 + .8 * Math.pow(1 - z, 3), edge = Math.min(1, (1 - Math.sqrt(r2)) * S / 2.2);
+          const win = Math.exp(-(((nx + .42) / .2) ** 2 + ((ny + .5) / .12) ** 2)) + .5 * Math.exp(-(((nx - .35) / .07) ** 2 + ((ny - .55) / .05) ** 2));
+          const i = (y * S + x) * 4;
+          D[i] = 255 * Math.min(1, cr * (1 - win) + win); D[i + 1] = 255 * Math.min(1, cg * (1 - win) + win);
+          D[i + 2] = 255 * Math.min(1, cb * (1 - win) + win); D[i + 3] = 255 * Math.min(1, fr + win) * edge;
+        }
+      });
     });
-    function draw(b, a) {
-      const s = b.spr || (b.spr = SPR[(Math.random() * SPR.length) | 0]);
-      ctx.save(); ctx.globalAlpha = a; ctx.translate(b.x, b.y);
-      ctx.rotate(Math.sin(b.age * .7 * b.spin + b.ph) * .5);          // the film swirls
-      const w = 1 + Math.sin(b.age * 5 + b.ph) * .03;                    // and wobbles
-      ctx.drawImage(s, -b.r * w, -b.r / w, b.r * 2 * w, b.r * 2 / w);
-      ctx.restore();
+    // the same bubbles, softened (drawn tiny, scaled back up): used as a bubble dissolves
+    const SOFT = FILM.map((s) => { const c = document.createElement("canvas"); c.width = c.height = 20; c.getContext("2d").drawImage(s, 0, 0, 20, 20); return c; });
+    const MIST = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,.55)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return c; })();
+
+    /* ---- where the foam is ---- */
+    function readMask(im) {
+      const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0);
+      const { data, width: mw, height: mh } = g.getImageData(0, 0, c.width, c.height);
+      const R = (x, y) => data[(y * mw + x) * 4], G = (x, y) => data[(y * mw + x) * 4 + 1];
+      const cols = 46;
+      for (let k = 0; k <= cols; k++) {
+        const x = Math.min(mw - 1, Math.round(k / cols * (mw - 1)));
+        for (let y = 0; y < mh * .7; y++) if (R(x, y) > 150) { crown.push([x / mw, y / mh]); break; }
+      }
+      for (let n = 0; n < 4000 && surface.length < 500; n++) {
+        const x = (Math.random() * mw) | 0, y = (Math.random() * mh) | 0;
+        if (R(x, y) > 230 && G(x, y) > 60) surface.push([x / mw, y / mh]);
+      }
     }
+    function build() {
+      puffs = [];
+      // two staggered rows of puffs along the crown, bigger at the top; sorted back to front
+      crown.forEach(([fx, fy], i) => {
+        for (const row of [0, 1]) {
+          const r = (row ? rand(.03, .05) : rand(.038, .062));
+          puffs.push({ fx: fx + rand(-.008, .008) + (row ? .01 : 0), fy: fy + r * (row ? 1.25 : .42), r, ph: rand(0, 6.28), sp: rand(.5, .95), s: PUFF[(Math.random() * PUFF.length) | 0] });
+        }
+      });
+      puffs.sort((a, b) => a.fy - b.fy);
+    }
+
+    /* ---- spawners ---- */
+    function riseFrom(x, y, big) {
+      const r = (big ? rand(10, 20) : rand(4, 10)) * Math.max(fine ? .8 : 1.05, Math.min(1.25, W / 620));
+      rising.push({ x, y, r, vy: -rand(16, 34), ph: rand(0, 6.28), amp: rand(6, 16), age: 0, life: rand(5, 9), spin: rand(-1, 1), k: (Math.random() * FILM.length) | 0 });
+    }
+    function riseFromCrown() {
+      if (!crown.length) return;
+      const [fx, fy] = crown[(Math.random() * crown.length) | 0];
+      riseFrom(cx(fx) + rand(-6, 6), cy(fy) + rand(0, 8), Math.random() < .22);
+    }
+    function microSpawn() {
+      if (!surface.length) return;
+      const [fx, fy] = surface[(Math.random() * surface.length) | 0];
+      micro.push({ x: cx(fx), y: cy(fy), r: rand(2.5, 6.5) * Math.max(1, W / 700), age: 0, hold: rand(1.4, 3.2), k: (Math.random() * FILM.length) | 0 });
+    }
+    function mistSpawn() {
+      if (!crown.length) return;
+      const [fx, fy] = crown[(Math.random() * crown.length) | 0];
+      mist.push({ x: cx(fx), y: cy(fy), r: iw() * rand(.1, .18), age: 0, life: rand(6, 10), dx: rand(-6, 6) });
+    }
+
     function pop(b, word) {
       b.dead = true;
-      for (let i = 0; i < 9; i++) {
-        const an = (i / 9) * 6.2832 + rand(-.2, .2), sp = rand(60, 150);
-        bits.push({ x: b.x + Math.cos(an) * b.r, y: b.y + Math.sin(an) * b.r, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 30, age: 0, c: b.film });
+      for (let i = 0; i < 8; i++) {
+        const an = (i / 8) * 6.2832 + rand(-.2, .2), sp = rand(50, 130);
+        bits.push({ x: b.x + Math.cos(an) * b.r, y: b.y + Math.sin(an) * b.r, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 30, age: 0 });
       }
       bits.push({ ring: true, x: b.x, y: b.y, r: b.r, age: 0 });
-      if (word && (b.r > 9 || b.tap)) {
+      if (word && (b.r > 8 || b.tap)) {
         const host = cv.parentElement, hr = host.getBoundingClientRect(), cr = cv.getBoundingClientRect();
         const el = document.createElement("span");
         el.className = "cx-pop " + TONES[wi % TONES.length];
@@ -571,74 +507,119 @@ void main(){vec4 m=texture2D(M,v);float f=m.r;if(f<.03)discard;float lit=m.g;
         setTimeout(() => el.remove(), 1400);
       }
     }
+
+    /* ---- frame ---- */
     function frame(t) {
-      const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+      raf = on ? requestAnimationFrame(frame) : 0;
+      const dt = Math.min(.05, (t - (last || t)) / 1000); last = t; T += dt;
       ctx.clearRect(0, 0, W, H);
-      const want = W < 500 ? 16 : 26;
-      if (bubbles.length < want && Math.random() < 0.08) spawn(false);
-      for (const b of bubbles) {
-        b.age += dt;
-        b.y += b.vy * dt;
-        b.x += Math.sin(b.ph + b.age * 1.6) * b.amp * dt;
-        // a gentle pull toward the pointer, a firm pop on contact
-        const dx = px - b.x, dy = py - b.y, d = Math.hypot(dx, dy);
-        if (d < 140) { b.x += dx / d * 12 * dt; b.y += dy / d * 8 * dt; }
-        if (d < b.r + 6) pop(b, true);
-        if (b.y < -b.r * 2 || b.age > b.life) b.dead = true;
-        const fadeIn = Math.min(1, b.age / .6), fadeOut = Math.min(1, (b.life - b.age) / 1.2), top = Math.min(1, (b.y + b.r) / (H * .18));
-        if (!b.dead) draw(b, Math.max(0, Math.min(fadeIn, fadeOut, top)));
-        else if (b.age > b.life - .05 && Math.random() < .5) pop(b, false);   // some pop by themselves
+      const unit = iw();
+
+      // mist (behind everything)
+      if (mist.length < 5 && Math.random() < dt * .8) mistSpawn();
+      for (const m of mist) {
+        m.age += dt; const k = m.age / m.life;
+        if (k >= 1) { m.dead = true; continue; }
+        const a = Math.sin(k * Math.PI) * .22, rr = m.r * (1 + k * .8);
+        ctx.globalAlpha = a; ctx.drawImage(MIST, m.x + m.dx * m.age - rr, m.y - k * unit * .22 - rr, rr * 2, rr * 2);
       }
-      bubbles = bubbles.filter((b) => !b.dead);
+      mist = mist.filter((m) => !m.dead);
+
+      // the breathing crown
+      for (const p of puffs) {
+        const b = 1 + .055 * Math.sin(T * p.sp * 1.6 + p.ph), r = p.r * unit * b;
+        const x = cx(p.fx) + Math.sin(T * p.sp * .7 + p.ph) * unit * .004, y = cy(p.fy) + Math.sin(T * p.sp + p.ph * 1.3) * unit * .005;
+        ctx.globalAlpha = 1; ctx.drawImage(p.s, x - r, y - r * .9, r * 2, r * 1.8);
+      }
+
+      // surface bubbles: swell, shimmer, pop
+      if (micro.length < (W < 500 ? 14 : 22) && Math.random() < dt * 9) microSpawn();
+      for (const m of micro) {
+        m.age += dt;
+        const grow = Math.min(1, m.age / .7), popping = m.age > m.hold;
+        if (popping) { bits.push({ ring: true, x: m.x, y: m.y, r: m.r, age: 0 }); m.dead = true; continue; }
+        const r = m.r * (grow * (2 - grow)) * (1 + .06 * Math.sin(m.age * 9));
+        ctx.globalAlpha = .95; ctx.drawImage(FILM[m.k], m.x - r, m.y - r, r * 2, r * 2);
+      }
+      micro = micro.filter((m) => !m.dead);
+
+      // rising bubbles leave the crown and dissolve
+      if (rising.length < (W < 500 ? 14 : 22) && Math.random() < dt * 2.2) riseFromCrown();
+      for (const b of rising) {
+        b.age += dt; b.y += b.vy * dt; b.x += Math.sin(b.ph + b.age * 1.6) * b.amp * dt;
+        const dx = px - b.x, dy = py - b.y, d = Math.hypot(dx, dy);
+        if (d < 140 && d > 0) { b.x += dx / d * 12 * dt; b.y += dy / d * 8 * dt; }
+        if (d < b.r + 6) { pop(b, true); continue; }
+        const k = b.age / b.life;
+        if (k >= 1 || b.y < -b.r * 3) { b.dead = true; continue; }
+        const fadeIn = Math.min(1, b.age / .7), dis = sstep(.5, 1, k);            // dissolve over the last half
+        const r = b.r * (1 + dis * .45), wob = 1 + Math.sin(b.age * 5 + b.ph) * .03;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.sin(b.age * .7 * b.spin + b.ph) * .5);
+        ctx.globalAlpha = fadeIn * (1 - dis); ctx.drawImage(FILM[b.k], -r * wob, -r / wob, r * 2 * wob, r * 2 / wob);
+        ctx.globalAlpha = fadeIn * dis * (1 - dis) * 1.6; ctx.drawImage(SOFT[b.k], -r * 1.15, -r * 1.15, r * 2.3, r * 2.3);
+        ctx.restore();
+      }
+      rising = rising.filter((b) => !b.dead);
+
+      // pop debris
       for (const p of bits) {
         p.age += dt;
         if (p.ring) {
-          const k = p.age / .35;
-          ctx.strokeStyle = `rgba(255,255,255,${(1 - k) * .9})`; ctx.lineWidth = 1.5;
+          const k = p.age / .35; if (k >= 1) { p.dead = true; continue; }
+          ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(255,255,255,${(1 - k) * .85})`; ctx.lineWidth = 1.4;
           ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + k * .8), 0, 6.2832); ctx.stroke();
-          if (k >= 1) p.dead = true;
         } else {
           p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-          const a = 1 - p.age / .55;
-          ctx.fillStyle = `rgba(${p.c},${Math.max(0, a)})`;
-          ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 6.2832); ctx.fill();
-          if (a <= 0) p.dead = true;
+          const a = 1 - p.age / .5; if (a <= 0) { p.dead = true; continue; }
+          ctx.globalAlpha = a; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 6.2832); ctx.fill();
         }
       }
       bits = bits.filter((p) => !p.dead);
-      raf = on ? requestAnimationFrame(frame) : 0;
+      ctx.globalAlpha = 1;
     }
-    function run(v) {
-      v = v && !document.hidden;
-      if (v === on) return;
-      on = v; last = 0;
-      if (on && !raf) raf = requestAnimationFrame(frame);
+
+    function size() {
+      const r = cv.getBoundingClientRect();
+      dpr = Math.min(2, devicePixelRatio || 1);
+      const nw = r.width, nh = r.height;
+      if (W && Math.abs(nw - W) < 1 && Math.abs(nh - H) < 1) return;
+      const sx = W ? nw / W : 1, sy = H ? nh / H : 1;
+      [rising, micro, bits].forEach((L) => L.forEach((b) => { b.x *= sx; b.y *= sy; }));
+      W = nw; H = nh; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    function run(v) { v = v && ready && !document.hidden; if (v === on) return; on = v; last = 0; if (on && !raf) raf = requestAnimationFrame(frame); }
+
     const local = (e) => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; };
     stage.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") local(e); });
     stage.addEventListener("pointerleave", () => { px = py = -1e4; });
-    // taps and clicks pop the bubble under the finger (and never steal clicks from modules);
-    // on touch screens a tap that misses blows a few fresh bubbles from that spot instead
+    // taps and clicks pop the bubble under the finger (never stealing clicks from modules);
+    // on touch screens a tap that misses blows a few fresh bubbles from that spot
     stage.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button, a")) return;
       const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       let best = null, bd = 1e9;
-      for (const b of bubbles) { const d = Math.hypot(b.x - x, b.y - y) - b.r; if (d < bd) { bd = d; best = b; } }
+      for (const b of rising.concat(micro)) { const d = Math.hypot(b.x - x, b.y - y) - b.r; if (d < bd) { bd = d; best = b; } }
       const reach = e.pointerType === "mouse" ? 28 : 48;
       if (best && bd < reach) { best.tap = true; pop(best, true); return; }
       if (e.pointerType === "mouse") return;
       bits.push({ ring: true, x, y, r: 10, age: 0 });
-      for (let i = 0; i < 4; i++) {
-        spawn(false);
-        const b = bubbles[bubbles.length - 1];
-        b.x = x + rand(-18, 18); b.y = y + rand(-10, 10); b.vy = -rand(40, 70); b.r *= rand(1, 1.3);
-      }
+      for (let i = 0; i < 4; i++) riseFrom(x + rand(-18, 18), y + rand(-10, 10), i === 0);
     });
-    size();
-    for (let i = 0; i < 10; i++) spawn(true);
+
+    let ready = false, vis = true;
+    const mask = new Image();
+    mask.onload = () => {
+      try { readMask(mask); } catch (e) { crown = []; surface = []; }
+      size(); build();
+      for (let i = 0; i < 8; i++) { riseFromCrown(); const b = rising[rising.length - 1]; if (b) { b.age = rand(0, 3); b.y -= rand(0, H * .25); } }
+      ready = true; run(vis);
+    };
+    // next to the hero image, wherever it is served from (preview or WordPress theme)
+    const hi = $(".cx-person-in img");
+    mask.src = (hi.currentSrc || hi.src).replace(/hero-bath-\d+\.(webp|avif)/, "hero-bath-foam.webp");
     new ResizeObserver(size).observe(cv);
     new IntersectionObserver(([en]) => { vis = en.isIntersecting; run(vis); }).observe(cv);
-    let vis = true;
     document.addEventListener("visibilitychange", () => run(vis));
   })();
 

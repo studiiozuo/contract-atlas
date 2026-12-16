@@ -106,9 +106,11 @@ thread in the projects that model real soap film (e.g. thin-film iridescence sim
 iridescent metaball shaders) is thin-film interference. Rather than add a library, the hero
 implements that directly, with no new dependency and no code copied:
 
-- **Living foam** (WebGL, `livingFoam` in `assets/js/hero.js`): Voronoi bubble walls, per-cell
-  dome normals with a glint lit from the pointer, faint thin-film colour at cell rims, cells that
-  pop and re-form. Masked by `hero-bath-foam.webp` (written by `build-hero-bubble.py`).
+- **Foam crown** (canvas, `bubbleBath` in `assets/js/hero.js`): soft, lit foam puffs along the top
+  edge of the foam (found from `hero-bath-foam.webp`) that breathe and bob; their feathered rims, plus
+  a feathered edge baked into the image, dissolve the foam into the page. Small bubbles swell on the
+  foam surface and pop, and a faint mist lifts off it. (An earlier WebGL cell shader was dropped: it
+  read as grey lines on phones.)
 - **Rising bubbles** (canvas): sprites coloured by thin-film reflectance at 650 / 532 / 450 nm for
   a water film (n ≈ 1.33) whose thickness drains toward the top, with Fresnel rims, a window
   reflection, swirl and wobble; hover or tap pops them.
