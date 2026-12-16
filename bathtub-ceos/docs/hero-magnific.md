@@ -149,3 +149,14 @@ in `hero.js` and `styles.css`, with no new dependency:
 - Auto-enlarge: when the visitor starts an episode, `eps-pov.js` dollies the camera in on the phone
   (about 2x on desktop, to nearly full width on phones) and eases back out after a pause. The muted
   autoplay preview keeps the wide shot. Reduced motion jumps without the dolly.
+
+### In-water POV (v2)
+
+The founder asked for the hands to belong to someone lying in the tub. Two new
+in-water versions were generated with vidIQ image generation (24 credits,
+approved). Version 1 was chosen: a cream and pale-blue bathroom, with wet,
+sudsy forearms rising out of the foam. It is kept at `higgsfield/raw/pov-tub-water.jpg`,
+and the alternative at `pov-tub-water-alt.jpg`. It was processed with the same local
+`scripts/build-pov-player.py` pass (Real-ESRGAN x4plus, not Magnific). The screen
+quad is now `[[46.143,32.595],[61.743,32.335],[61.572,46.094],[45.703,45.703]]`.
+The earlier robe photo stays at `higgsfield/raw/pov-tub.jpg`.
