@@ -2,9 +2,9 @@
 window.BC_AGENT_MANIFEST = {
  "schema": 1,
  "built": {
-  "at": "2026-12-16T04:29:56+00:00",
+  "at": "2026-12-16T06:09:41+00:00",
   "by": "local build",
-  "commit": "0e93416",
+  "commit": "061b1c6",
   "branch": "claude/nifty-allen-7oxacz",
   "run": null
  },
@@ -94,9 +94,9 @@ window.BC_AGENT_MANIFEST = {
    ],
    "lines": 152,
    "code": {
-    "sha": "632119d",
-    "at": "2026-12-16T04:13:25+00:00",
-    "commits": 1
+    "sha": "061b1c6",
+    "at": "2026-12-16T04:31:48+00:00",
+    "commits": 2
    },
    "avatar": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" class=\"av\"><defs><linearGradient id=\"avd3de82\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#65C28D\"/><stop offset=\"1\" stop-color=\"#12A150\"/><\/linearGradient><\/defs><line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"14\" stroke=\"#0C6934\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle class=\"av-bubble\" cx=\"32\" cy=\"6\" r=\"4\" fill=\"#fff\" stroke=\"#0C6934\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"14\" width=\"44\" height=\"38\" rx=\"15\" fill=\"url(#avd3de82)\"/><rect x=\"10\" y=\"14\" width=\"44\" height=\"38\" rx=\"15\" fill=\"none\" stroke=\"#0C6934\" stroke-opacity=\".35\" stroke-width=\"1.5\"/><rect x=\"7\" y=\"28\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#0C6934\"/><rect x=\"53\" y=\"28\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#0C6934\"/><rect x=\"16\" y=\"24\" width=\"32\" height=\"18\" rx=\"9\" fill=\"#0C6934\"/><g class=\"av-eyes\"><path d=\"M21 35q4-6 8 0M35 35q4-6 8 0\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><\/g><circle cx=\"51\" cy=\"51\" r=\"9\" fill=\"#0C6934\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M47.5 53v-3a3 3 0 0 1 3-3M53.5 53v-3a3 3 0 0 1 3-3\" stroke=\"#fff\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><\/svg>"
   },
