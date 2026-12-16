@@ -162,8 +162,9 @@ async function main() {
   await prisma.settings.create({
     data: {
       id: "default",
-      // Placeholders: fill these in on the Settings page (or edit here and re-seed).
-      studioName: "[STUDIO NAME]",
+      // Portfolio, sender and postal address are still to be announced: placeholders until then.
+      // Fill them in on the Settings page (or edit here and re-seed). Sending is refused while any remain.
+      studioName: "Bathtub CEOs",
       portfolioUrl: "https://your-portfolio.example",
       senderName: process.env.SENDER_NAME ?? "Your Name",
       senderEmail: process.env.SENDER_EMAIL ?? "you@yourstudio.example",
@@ -175,9 +176,9 @@ async function main() {
         notes: "Companies with a product or process that is hard to show with live footage, and some marketing budget.",
       },
       offer: {
-        services: ["Explainer videos", "2D motion graphics", "3D product animation", "Social ads"],
-        priceMin: 3000, priceMax: 15000, currency: "USD",
-        pitch: "Short animated videos that make a complicated product obvious in under 90 seconds.",
+        services: ["Short-form social media drama series (12 episodes per season)", "Website management", "Merch management"],
+        priceMin: 3000, priceMax: 3000, currency: "USD",
+        pitch: "A 12-episode short-form drama series for your social channels, $3,000 per season, with website and merch management included.",
       },
       tone: "Warm, plain-spoken, specific. No hype, no fake familiarity, no 'just checking in'.",
       dailySendCap: 30,

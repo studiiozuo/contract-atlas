@@ -81,9 +81,11 @@ for `@prisma/adapter-pg`. Enums and Json columns already work on both.
 
 10 fictional companies on the reserved `.example` TLD (nothing real can be emailed), spread
 across every status, with research, scores, draft/approved/sent messages, timeline events,
-agent runs (including one failure), and two suppression entries. The studio name and
-portfolio URL are placeholders (`[STUDIO NAME]`); set them on the Settings page once it exists,
-or edit `packages/db/src/seed.ts` and re-seed.
+agent runs (including one failure), and two suppression entries. Settings are seeded with the
+studio (Bathtub CEOs) and offer (12-episode short-form social drama series, $3,000 per season
+with website and merch management). The portfolio URL, sender name and email, and postal
+address are placeholders until you set them on the Settings page (or edit
+`packages/db/src/seed.ts` and re-seed); sending is refused until they're real.
 
 ## MCP server (`packages/mcp-prospect`)
 
