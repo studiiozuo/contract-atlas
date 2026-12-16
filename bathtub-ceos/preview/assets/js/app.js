@@ -7,7 +7,7 @@
    localStorage.
    ========================================================================== */
 {
-  const { PRODUCTS, OFFICES, AGENTS, LOOKS, FEED, TICKER, CEO_MESSAGES, COLORS, byId } = window.BC_DATA;
+  const { PRODUCTS, AGENTS, FEED, TICKER, CEO_MESSAGES, COLORS, byId } = window.BC_DATA;
   const { mockupSVG, visual, esc } = window.BC_MOCKUPS;
   const SC = window.BC_SCENES;
   const IMG = window.BC_IMG || { office: {}, look: {}, feed: {}, product: {} };
@@ -294,39 +294,6 @@
       setTimeout(() => { s.innerHTML = notifHTML(next); s.style.opacity = "1"; s.style.transform = "none"; }, 380);
     }, 3200);
 
-    // Office selector
-    const tabs = $("[data-office-tabs]");
-    tabs.innerHTML = OFFICES.map((o, i) => `<button class="chip" role="tab" id="tab-${o.id}" aria-selected="${i === 0}" aria-controls="office-panel" data-office="${o.id}" tabindex="${i === 0 ? 0 : -1}"><svg width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg>${esc(o.label)}</button>`).join("");
-    $("[data-office-panel]").id = "office-panel";
-    let office = null;
-    function selectOffice(id, focus = false) {
-      const o = OFFICES.find((x) => x.id === id); if (!o || office === id) return; office = id;
-      $$("[data-office]", tabs).forEach((t) => { const on = t.dataset.office === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
-      $("[data-office-panel]").setAttribute("aria-labelledby", `tab-${id}`);
-      const host = $("[data-office-stage]"); const old = $$(".office-scene", host);
-      const scene = document.createElement("div"); scene.className = "office-scene"; scene.style.opacity = "0"; scene.innerHTML = IMG.office[id] ? photo(IMG.office[id], `${o.label} office (AI-generated campaign image)`) : SC.office(id);
-      old[old.length - 1].after(scene);
-      requestAnimationFrame(() => requestAnimationFrame(() => { scene.style.opacity = "1"; }));
-      setTimeout(() => old.forEach((x) => x.remove()), 750);
-      const set = (sel, v) => { $(sel).textContent = v; };
-      set("[data-office-status]", `> ${o.status}`); set("[data-office-slogan]", o.slogan); set("[data-office-sub]", o.sub);
-      const items = o.outfit.map(byId);
-      $("[data-office-outfit]").innerHTML = items.map((p) => { const c = p.colors[0]; return `<a href="${esc(BC_URL.productIn(p.id, c.id))}" class="block group"><div class="aspect-[4/5] rounded-xl ${c.tone === "light" ? "bg-surf-700" : "bg-surf-700"} p-2 transition-transform group-hover:-translate-y-1">${visual(p, c, "front")}</div><p class="text-[14px] leading-tight mt-2 grotesk font-medium">${esc(p.name)}</p><p class="text-[14px] text-muted">${money(p.price)}</p></a>`; }).join("");
-      set("[data-office-total]", `${items.length} pieces · ${money(items.reduce((s, p) => s + p.price, 0))}`);
-      if (!reduced && window.gsap) gsap.fromTo("[data-office-panel] > *", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "expo.out" });
-    }
-    tabs.addEventListener("click", (e) => { const t = e.target.closest("[data-office]"); if (t) selectOffice(t.dataset.office); });
-    tabs.addEventListener("keydown", (e) => {
-      const i = OFFICES.findIndex((o) => o.id === office);
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const n = (i + (e.key === "ArrowRight" ? 1 : -1) + OFFICES.length) % OFFICES.length; selectOffice(OFFICES[n].id, true); }
-    });
-    $("[data-office-add]").addEventListener("click", () => {
-      const o = OFFICES.find((x) => x.id === office);
-      o.outfit.forEach((id) => { const p = byId(id); addToBag(id, p.colors[0].id, defaultSize(p) || p.sizes[0], 1, true); });
-      toast(`${o.label} fit added · size M where available — adjust in bag`); bump("[data-bag-count]");
-    });
-    selectOffice(OFFICES[0].id);
-
     // Agents
     $("[data-agents]").innerHTML = AGENTS.map((a) => `<div class="agent-node" data-agent="${a.id}">
       <div class="flex items-center justify-between gap-2 mb-2">
@@ -353,6 +320,10 @@
 
     // Feed
     // Stories as a dropdown list: one row per story, one open at a time (native <details>, keyboard-friendly)
+    // the feed bar: story count and a running line of titles
+    const fc = $("[data-feed-count]"); if (fc) fc.textContent = FEED.length;
+    const ft = $("[data-feed-tick]");
+    if (ft) { const line = FEED.map((f) => esc(f.title)).join('<i aria-hidden="true">✦</i>'); ft.innerHTML = `<span>${line}<i aria-hidden="true">✦</i></span><span>${line}<i aria-hidden="true">✦</i></span>`; }
     $("[data-feed]").innerHTML = FEED.map((f, i) => `<details class="feed-row" name="feed" ${i === 0 ? "open" : ""}>
       <summary class="feed-sum">
         <span class="feed-n mono">${String(i + 1).padStart(2, "0")}</span>

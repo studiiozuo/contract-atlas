@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BATHTUB CEOs — Run empires from anywhere</title>
-<meta name="claude:search" content="Storefront preview for BATHTUB CEOs, a streetwear label for AI-powered solo founders. Browse the Drop 001 tees, hoodies, bathrobe and cap, switch garment colours, pick an office environment, flip on CEO Mode and fill a preview bag. Bright, playful Gen Z design on warm cream with electric violet, bubblegum pink and sunshine accents and a gradient bathtub-and-AI-spark logo. Includes CEO Studio, a brand lab to swipe-train a brand voice, generate slogans, design merch and pin concepts for approval.">
+<meta name="claude:search" content="Storefront preview for BATHTUB CEOs, a streetwear label for AI-powered solo founders. Browse the Drop 001 tees, hoodies, bathrobe and cap, switch garment colours, flip on CEO Mode and fill a preview bag. Bright, playful Gen Z design on warm cream with electric violet, bubblegum pink and sunshine accents and a gradient bathtub-and-AI-spark logo. Includes CEO Studio, a brand lab to swipe-train a brand voice, generate slogans, design merch and pin concepts for approval.">
 <meta name="description" content="BATHTUB CEOs — premium streetwear for the AI generation. Drop 001: The Office Is Everywhere.">
 <meta name="theme-color" content="#F2F2ED">
 <meta property="og:title" content="BATHTUB CEOs — Run empires from anywhere">
@@ -428,36 +428,6 @@
     </div>
   </section>
 
-  <!-- ===== E · OFFICE SELECTOR ===== -->
-  <section class="py-16 sm:py-24 border-t hairline" aria-labelledby="office-title" id="offices">
-    <div class="wrap">
-      <div class="mb-8" data-reveal>
-        <p class="kicker mb-3">Interactive · Pick a location</p>
-        <h2 id="office-title" class="display display-lg">Where's your <span class="text-pop accent-ceo">office?</span></h2>
-      </div>
-      <div class="chip-rail mb-5" role="tablist" aria-label="Office environments" data-office-tabs></div>
-      <div class="office-stage grain" data-office-stage data-clip>
-        <div class="office-scene" data-office-scene></div>
-        <div class="absolute inset-0 -z-[1] bg-gradient-to-t from-canvas via-canvas/40 to-transparent lg:bg-gradient-to-r lg:from-canvas/95 lg:via-canvas/25 lg:to-transparent"></div>
-        <div class="relative grid lg:grid-cols-[1fr_440px] gap-8 p-5 sm:p-10 min-h-[600px] lg:min-h-[640px] items-end" role="tabpanel" data-office-panel aria-live="polite">
-          <div class="office-copy">
-            <p class="office-status mono" data-office-status></p>
-            <p class="display display-md max-w-xl" data-office-slogan></p>
-            <p class="grotesk text-lg text-soft mt-3" data-office-sub></p>
-          </div>
-          <div class="surface !bg-canvas/85 backdrop-blur-md p-4 sm:p-5">
-            <div class="flex items-center justify-between mb-3">
-              <p class="mono text-muted">Recommended fit</p>
-              <p class="grotesk font-semibold" data-office-total></p>
-            </div>
-            <div class="grid grid-cols-3 gap-3" data-office-outfit></div>
-            <button class="btn btn-lime w-full mt-4" data-office-add>Add this fit to bag</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== F · AI ENTREPRENEUR CULTURE ===== -->
   <section class="section-ink py-16 sm:py-28 relative overflow-hidden" aria-labelledby="agents-title" id="culture">
     <div class="wrap">
@@ -492,18 +462,26 @@
     </div>
   </section>
 
-  <!-- ===== H · CEO CULTURE FEED ===== -->
-  <section class="py-16 sm:py-24 border-t hairline" aria-labelledby="feed-title" id="feed">
-    <div class="wrap">
-      <div class="flex flex-wrap items-end justify-between gap-6 mb-8" data-reveal>
-        <div>
-          <p class="kicker mb-3">The feed</p>
-          <h2 id="feed-title" class="display display-lg">CEO <span class="text-pop accent-ceo">culture</span></h2>
+  <!-- ===== H · CEO CULTURE FEED — a bar across the page that drops down ===== -->
+  <section class="feed-sec" aria-labelledby="feed-title" id="feed">
+    <details class="feed-bar" data-feed-bar>
+      <summary class="feed-bar-sum">
+        <span class="feed-bar-in">
+          <span class="feed-bar-k mono">The feed</span>
+          <span id="feed-title" class="feed-bar-t">CEO <em>culture</em></span>
+          <span class="feed-bar-tick" aria-hidden="true"><span data-feed-tick></span></span>
+          <span class="feed-bar-n mono"><b data-feed-count>7</b> stories · in development</span>
+          <span class="feed-bar-cta mono"><span class="feed-bar-open">Open</span><span class="feed-bar-close">Close</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </span>
+      </summary>
+      <div class="feed-bar-panel">
+        <div class="wrap">
+          <p class="fine text-muted mb-4">Editorial concepts — stories in development, not yet published.</p>
+          <div class="feed-acc" data-feed></div>
         </div>
-        <p class="fine text-muted max-w-xs">Editorial concepts — stories in development, not yet published.</p>
       </div>
-      <div class="feed-acc" data-feed data-reveal></div>
-    </div>
+    </details>
   </section>
 
   <!-- ===== ABOUT / MANIFESTO ===== -->

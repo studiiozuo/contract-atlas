@@ -1824,3 +1824,46 @@
   .cx-foam.is-on { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .cx-foam { display: none; } }
 }
+
+/* ===== CEO Culture · full-width drop-down bar ===== */
+@layer components {
+  .feed-sec { border-top: 1px solid rgb(16 17 20 / .1); }
+  .feed-bar { position: relative; }
+  .feed-bar-sum { list-style: none; cursor: pointer; display: block; position: relative; overflow: hidden; color: #fff; background: #3154FF; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+  .feed-bar-sum::-webkit-details-marker { display: none; }
+  /* lime wipe on hover / focus / open */
+  .feed-bar-sum::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #C8FF28; transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease-cine, cubic-bezier(.2, .8, .2, 1)); }
+  .feed-bar-sum:hover::before, .feed-bar-sum:focus-visible::before, .feed-bar[open] .feed-bar-sum::before { transform: scaleX(1); }
+  .feed-bar-sum:hover, .feed-bar-sum:focus-visible, .feed-bar[open] .feed-bar-sum { color: #101114; }
+  .feed-bar-sum:focus-visible { outline: 3px solid #3154FF; outline-offset: -3px; }
+  .feed-bar-in { display: grid; grid-template-columns: auto auto 1fr auto auto; align-items: center; gap: clamp(12px, 2.4vw, 32px); padding: clamp(18px, 2.6vw, 30px) clamp(16px, 4vw, 56px); transition: color .4s; }
+  .feed-bar-k { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
+  .feed-bar-t { font: 800 clamp(26px, 4.2vw, 56px)/.95 var(--font-display, var(--font-sans)); letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; }
+  .feed-bar-t em { font-style: italic; font-family: var(--font-serif, Georgia, serif); font-weight: 400; text-transform: none; color: #C8FF28; }
+  .feed-bar-sum:hover .feed-bar-t em, .feed-bar[open] .feed-bar-t em { color: #101114; }
+  /* running line of story titles */
+  .feed-bar-tick { min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .feed-bar-tick > span { display: inline-flex; white-space: nowrap; animation: feed-tick 38s linear infinite; }
+  .feed-bar-tick > span > span { display: inline-flex; font: 500 15px/1.2 var(--font-sans); opacity: .9; }
+  .feed-bar-tick i { font-style: normal; margin: 0 .9em; color: #C8FF28; }
+  .feed-bar-sum:hover .feed-bar-tick i, .feed-bar[open] .feed-bar-tick i { color: #3154FF; }
+  .feed-bar-sum:hover .feed-bar-tick > span { animation-duration: 18s; }
+  @keyframes feed-tick { to { transform: translateX(-50%); } }
+  .feed-bar-n { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; white-space: nowrap; }
+  .feed-bar-n b { font-weight: 700; }
+  .feed-bar-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 18px; border-radius: 999px; border: 1.5px solid currentColor; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  .feed-bar-cta svg { transition: transform .45s var(--ease-cine, ease); }
+  .feed-bar-close { display: none; }
+  .feed-bar[open] .feed-bar-open { display: none; }
+  .feed-bar[open] .feed-bar-close { display: inline; }
+  .feed-bar[open] .feed-bar-cta svg { transform: rotate(180deg); }
+  .feed-bar-panel { padding: clamp(20px, 3vw, 40px) 0 clamp(32px, 5vw, 64px); background: #F2F2ED; border-bottom: 1px solid rgb(16 17 20 / .1); }
+  .feed-bar[open] .feed-bar-panel { animation: feed-drop .6s var(--ease-cine, cubic-bezier(.2, .8, .2, 1)); transform-origin: top; }
+  @keyframes feed-drop { from { opacity: 0; transform: translateY(-14px) scaleY(.96); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+  @media (max-width: 1023px) {
+    .feed-bar-in { grid-template-columns: 1fr auto; grid-template-areas: "k cta" "t cta" "tick tick" "n n"; row-gap: 6px; }
+    .feed-bar-k { grid-area: k; } .feed-bar-t { grid-area: t; } .feed-bar-cta { grid-area: cta; } .feed-bar-tick { grid-area: tick; margin-top: 8px; } .feed-bar-n { grid-area: n; }
+  }
+  @media (max-width: 479px) { .feed-bar-cta { padding: 0 12px; } .feed-bar-open, .feed-bar-close { display: none !important; } .feed-bar-cta { width: 44px; justify-content: center; padding: 0; } }
+  @media (prefers-reduced-motion: reduce) { .feed-bar-tick > span, .feed-bar[open] .feed-bar-panel { animation: none; } .feed-bar-sum::before { transition: none; } }
+}
