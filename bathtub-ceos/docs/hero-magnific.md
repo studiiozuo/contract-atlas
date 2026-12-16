@@ -133,3 +133,16 @@ in `hero.js` and `styles.css`, with no new dependency:
   direction of travel and squashes on press.
 - Click splash: a lime ripple ring plus droplets through an SVG goo filter.
 - Idle bob on staggered beats. Everything is off with reduced motion.
+
+## Season 1 player: over-the-shoulder POV
+
+- Photo: AI-generated with vidIQ image generation (2 versions, 24 credits, founder-approved), prompted
+  with a flat chroma-green phone screen. Source kept in `higgsfield/raw/pov-tub.jpg` (alt: `pov-tub-alt.jpg`).
+- Magnific is not connected, so it was **not** used. Detail pass: Real-ESRGAN x4plus (BSD-3,
+  github.com/xinntao/Real-ESRGAN) run locally via spandrel, brought to 2x and blended 70 %.
+- `python3 scripts/build-pov-player.py higgsfield/raw/pov-tub.jpg` finds the green screen's four
+  corners, paints the screen dark, exports `img/pov-tub-{960,1600,2400}` and `img/pov-tub.json`.
+  Paste the JSON into `data-quad` in `src/partials/episodes.html` when the photo changes.
+- `assets/js/eps-pov.js` sizes the photo around the player and warps the live player onto the phone
+  with a CSS `matrix3d` homography, so every button stays clickable. The scene is labelled
+  "AI-generated scene" on the page.

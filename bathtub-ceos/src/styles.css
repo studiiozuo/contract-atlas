@@ -1961,3 +1961,34 @@
 }
 @layer components { .eps-badge { left: auto; right: 14px; } }
 @layer components { .eps-sheet { left: 36px; } .eps-mini { left: 40px; } }
+
+/* ===== Season 1 player: over-the-shoulder POV (eps-pov.js maps the player onto the photo's phone) ===== */
+@layer components {
+  @media (min-width: 1024px) {
+    .eps-grid:has(.eps-stage.is-pov) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head head" "stage stage" "copy list"; }
+  }
+  .eps-stage.is-pov { display: block; padding: 0; perspective: none; height: clamp(330px, 92vw, 460px); margin-inline: calc(50% - 50vw); width: 100vw; }
+  @media (min-width: 768px) { .eps-stage.is-pov { margin-inline: 0; width: auto; height: clamp(420px, 44vw, 620px); } }
+  .eps-pov { position: absolute; inset: 0; overflow: hidden; background: #E9E4DA; }
+  @media (min-width: 768px) { .eps-pov { border-radius: 32px; box-shadow: 0 40px 80px -40px rgb(16 24 64 / .45), inset 0 0 0 1px rgb(16 17 20 / .06); } }
+  .eps-pov-img { position: absolute; max-width: none; user-select: none; pointer-events: none; }
+  .eps-pov::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 58% 50%, transparent 55%, rgb(16 17 20 / .22)); }
+  .eps-pov-note { position: absolute; z-index: 3; right: 12px; bottom: 10px; padding: 4px 9px; border-radius: 999px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgb(16 17 20 / .45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .eps-stage.is-pov .eps-ambi, .eps-stage.is-pov .eps-emblem, .eps-stage.is-pov .eps-key { display: none; }
+  .eps-stage.is-pov .eps-phone {
+    position: absolute; left: 0; top: 0; z-index: 2; margin: 0; padding: 0; background: none; border-radius: 0;
+    box-shadow: none; transform-origin: 0 0; transform: var(--pov-m, none) !important; animation: none; transition: none;
+    visibility: hidden;
+  }
+  .eps-stage.is-pov.is-pov-ready .eps-phone { visibility: visible; }
+  .eps-stage.is-pov .eps-screen { border: 0; border-radius: 22px / 46px; box-shadow: 0 0 0 1px rgb(0 0 0 / .5); }
+  .eps-stage.is-pov .eps-hint { position: absolute; z-index: 3; left: 12px; bottom: 10px; margin: 0; padding: 4px 9px; border-radius: 999px; font-size: 10.5px; color: #fff; background: rgb(16 17 20 / .45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .eps-stage.is-pov .eps-hint span { color: #fff; }
+  /* the camera breathes a little, as if you were really leaning in */
+  @media (prefers-reduced-motion: no-preference) {
+    .eps-stage.is-pov .eps-pov, .eps-stage.is-pov .eps-phone { }
+    .eps-stage.is-pov { animation: pov-breathe 10s ease-in-out infinite; transform-origin: 58% 50%; }
+    @keyframes pov-breathe { 50% { scale: 1.012; } }
+  }
+}
+@layer components { .eps-pov-note { top: 10px; bottom: auto; } }

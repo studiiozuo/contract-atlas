@@ -99,7 +99,14 @@ defined( 'ABSPATH' ) || exit;
         <h2 id="eps-title" class="display section-heading eps-title no-split" data-split><span class="t-sm"><span>Watch</span> <span>the</span></span> <span class="t-xl">Series<i>.</i></span></h2>
       </div>
 
-      <div class="eps-stage" data-hero-art-wrap>
+      <div class="eps-stage is-pov" data-hero-art-wrap data-eps-pov-stage>
+        <div class="eps-pov" data-eps-pov data-quad='{"w":4096,"h":2304,"corners_pct":[[45.068,35.2],[64.551,37.326],[63.525,53.602],[43.823,50.694]],"source":"AI-generated(vidIQimagegeneration),upscaledlocally"}'>
+          <picture>
+            <source type="image/avif" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-960.avif 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-1600.avif 1600w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-2400.avif 2400w" sizes="1800px">
+            <img class="eps-pov-img" data-eps-pov-img src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-1600.webp" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-960.webp 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-1600.webp 1600w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-2400.webp 2400w" sizes="1800px" width="4096" height="2304" alt="Over-the-shoulder view of a CEO in a white robe and black cap relaxing in a bubble bath, watching the episode on a phone held sideways (AI-generated photo)" decoding="async" draggable="false">
+          </picture>
+          <span class="eps-pov-note mono">AI-generated scene</span>
+        </div>
         <div class="eps-ambi" aria-hidden="true"><img data-eps-ambi-a alt=""><img data-eps-ambi-b alt=""></div>
         <div class="eps-phone" data-eps-phone>
           <span class="eps-key k-action" aria-hidden="true"></span><span class="eps-key k-vol1" aria-hidden="true"></span><span class="eps-key k-vol2" aria-hidden="true"></span><span class="eps-key k-power" aria-hidden="true"></span>

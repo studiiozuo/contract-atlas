@@ -1,0 +1,23 @@
+{
+  "w": 4096,
+  "h": 2304,
+  "corners_pct": [
+    [
+      45.068,
+      35.2
+    ],
+    [
+      64.551,
+      37.326
+    ],
+    [
+      63.525,
+      53.602
+    ],
+    [
+      43.823,
+      50.694
+    ]
+  ],
+  "source": "AI-generated (vidIQ image generation), upscaled locally"
+}
