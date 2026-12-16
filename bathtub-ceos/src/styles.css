@@ -1783,3 +1783,36 @@
   @keyframes cx-dotring { to { box-shadow: 0 0 0 9px rgb(49 84 255 / 0); } }
   @media (prefers-reduced-motion: reduce) { .cx-spark-dot { animation: none; } }
 }
+
+/* ===== Hero · bubble bath ad effects (rising bubbles, pops, sheen, sticker) ===== */
+@layer components {
+  .cx-screen { left: 53.9%; top: 5.9%; width: 22%; }
+  .cx-fizz { position: absolute; left: -8%; top: -30%; width: 116%; height: 130%; pointer-events: none; z-index: 1; }
+  .cx-mods { z-index: 2; }
+  /* a gloss sweep that only lands on the tub and foam: the image itself is the mask */
+  .cx-sheen { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+    background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .0) 42%, rgb(255 255 255 / .95) 50%, rgb(255 255 255 / 0) 58%, transparent 62%) no-repeat;
+    background-size: 260% 100%; background-position: 130% 0;
+    -webkit-mask: url("img/hero-bath-640.webp") 0 0 / 100% 100% no-repeat; mask: url("img/hero-bath-640.webp") 0 0 / 100% 100% no-repeat;
+    animation: cx-sheen 5.5s cubic-bezier(.6, 0, .2, 1) 2.2s infinite; }
+  @keyframes cx-sheen { 0% { background-position: 130% 0; } 38%, 100% { background-position: -30% 0; } }
+  /* ad sticker */
+  .cx-sticker { position: absolute; right: 2%; bottom: 14%; width: clamp(84px, 17%, 118px); aspect-ratio: 1; display: grid; place-items: center; pointer-events: none; z-index: 2;
+    border-radius: 50%; background: #C8FF28; color: #101114; box-shadow: 0 14px 30px -12px rgb(16 17 20 / .45), inset 0 0 0 2px rgb(16 17 20 / .9);
+    rotate: -10deg; animation: cx-stick-in .9s cubic-bezier(.34, 1.56, .64, 1) 1.6s backwards, cx-bob 4.8s ease-in-out 2.5s infinite alternate; }
+  .cx-sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: cx-spin 16s linear infinite; }
+  .cx-sticker text { font: 700 9.5px/1 var(--font-mono, ui-monospace, monospace); letter-spacing: .14em; fill: #101114; }
+  .cx-sticker b { font: 800 clamp(12px, 1.3vw, 15px)/.95 var(--font-display, var(--font-sans)); text-align: center; letter-spacing: -.01em; text-transform: uppercase; }
+  @keyframes cx-spin { to { rotate: 360deg; } }
+  @keyframes cx-stick-in { from { scale: 0; rotate: -120deg; opacity: 0; } }
+  @keyframes cx-bob { to { translate: 0 -8px; rotate: -4deg; } }
+  /* pop words float out of popped bubbles */
+  .cx-pop { position: absolute; z-index: 3; pointer-events: none; translate: -50% -50%; padding: .2rem .55rem; border-radius: 999px; white-space: nowrap;
+    font: 700 12px/1.2 var(--font-mono, ui-monospace, monospace); letter-spacing: .06em; text-transform: uppercase; color: #101114; background: #C8FF28;
+    box-shadow: 0 8px 20px -8px rgb(16 17 20 / .5); animation: cx-popword 1.3s cubic-bezier(.2, .8, .2, 1) forwards; }
+  .cx-pop.is-blue { background: #3154FF; color: #fff; }
+  .cx-pop.is-gold { background: #D6BE8A; }
+  @keyframes cx-popword { 0% { opacity: 0; scale: .4; } 18% { opacity: 1; scale: 1.08; } 30% { scale: 1; } 100% { opacity: 0; translate: -50% -190%; } }
+  @media (max-width: 1023px) { .cx-sticker { right: 12%; bottom: 22%; width: 82px; } }
+  @media (prefers-reduced-motion: reduce) { .cx-sheen, .cx-fizz { display: none; } .cx-sticker, .cx-sticker svg { animation: none; } }
+}

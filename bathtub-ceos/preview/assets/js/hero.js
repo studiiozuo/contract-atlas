@@ -30,7 +30,7 @@
   const stage = $("[data-cx-stage]");
   const personIn = $(".cx-person-in");
   const panel = $("[data-cx-panel]");
-  const PHONE = { x: 56.9, y: 17.5 }; // phone position inside the founder image, in %
+  const PHONE = { x: 53.9, y: 5.9 }; // phone screen position inside the tub image, in % (scripts/build-hero-bubble.py prints it)
 
   /* ---------------- parallax: pointer, touch drag, device tilt ---------------- */
   let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
@@ -375,10 +375,133 @@
     }, 2600);
     setInterval(() => { if (!document.hidden) pushNote(); }, 4200);
   }
-  // wait for the founder image so modules don't land before the person
+  // wait for the tub image so modules don't land before the scene
   const img = $(".cx-person-in img");
   if (img && !img.complete) { img.addEventListener("load", start, { once: true }); img.addEventListener("error", start, { once: true }); setTimeout(start, 2500); }
   else start();
+
+  /* ---------------- bubble bath: rising bubbles you can pop (decorative) ---------------- */
+  (function fizz() {
+    const cv = $("[data-cx-fizz]");
+    if (!cv || reduce || !cv.getContext) return;
+    const ctx = cv.getContext("2d");
+    const WORDS = ["Ship it", "Scale", "Automate", "Soak", "Launch", "+1 idea", "Delegate", "CEO mode"];
+    const TONES = ["", "is-blue", "is-gold"];
+    const FILM = [[255, 150, 215], [120, 225, 255], [255, 228, 130], [175, 155, 255], [150, 255, 200]];
+    let W = 0, H = 0, dpr = 1, bubbles = [], bits = [], on = false, t0 = 0, raf = 0, last = 0, px = -1e4, py = -1e4, wi = 0;
+    // the canvas overhangs the image (left -8%, top -30%, 116% x 130%); foam crown sits ~8-30% down the image
+    const imgX = (x) => (0.08 + x * 1) / 1.16, imgY = (y) => (0.30 + y * 1) / 1.30;
+    function size() {
+      const r = cv.getBoundingClientRect();
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function spawn(initial) {
+      const big = Math.random() < 0.18;
+      const r = (big ? rand(14, 26) : rand(4, 12)) * Math.max(0.65, Math.min(1.2, W / 620));
+      const fx = rand(0.06, 0.94);
+      bubbles.push({
+        x: imgX(fx) * W, y: initial ? rand(0.05, 0.6) * H : imgY(rand(0.1, 0.26) + Math.abs(fx - 0.5) * 0.22) * H,
+        r, vy: -rand(14, 34) * (big ? 0.7 : 1), ph: rand(0, 6.28), amp: rand(6, 18), age: 0,
+        life: rand(6, 11), film: FILM[(Math.random() * FILM.length) | 0], film2: FILM[(Math.random() * FILM.length) | 0], spin: rand(-1, 1),
+      });
+    }
+    function draw(b, a) {
+      const { x, y, r } = b;
+      ctx.save(); ctx.globalAlpha = a;
+      // thin film: a faint fill, a colour-shifting rim, two glints
+      const g = ctx.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
+      g.addColorStop(0, "rgba(255,255,255,0.05)"); g.addColorStop(.75, "rgba(255,255,255,0.08)"); g.addColorStop(1, "rgba(255,255,255,0.35)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+      const rot = b.ph * .4 + b.age * b.spin;
+      const lg = ctx.createLinearGradient(x + Math.cos(rot) * r, y + Math.sin(rot) * r, x - Math.cos(rot) * r, y - Math.sin(rot) * r);
+      lg.addColorStop(0, `rgba(${b.film},0.85)`); lg.addColorStop(.5, "rgba(255,255,255,0.25)"); lg.addColorStop(1, `rgba(${b.film2},0.85)`);
+      ctx.strokeStyle = lg; ctx.lineWidth = Math.max(1, r * .12); ctx.beginPath(); ctx.arc(x, y, r * .94, 0, 6.2832); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.beginPath(); ctx.ellipse(x - r * .42, y - r * .45, r * .2, r * .12, -0.7, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha = a * .6; ctx.beginPath(); ctx.arc(x + r * .38, y + r * .48, r * .07, 0, 6.2832); ctx.fill();
+      ctx.restore();
+    }
+    function pop(b, word) {
+      b.dead = true;
+      for (let i = 0; i < 9; i++) {
+        const an = (i / 9) * 6.2832 + rand(-.2, .2), sp = rand(60, 150);
+        bits.push({ x: b.x + Math.cos(an) * b.r, y: b.y + Math.sin(an) * b.r, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 30, age: 0, c: b.film });
+      }
+      bits.push({ ring: true, x: b.x, y: b.y, r: b.r, age: 0 });
+      if (word && b.r > 9) {
+        const host = cv.parentElement, hr = host.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+        const el = document.createElement("span");
+        el.className = "cx-pop " + TONES[wi % TONES.length];
+        el.textContent = WORDS[wi++ % WORDS.length];
+        el.style.left = ((cr.left - hr.left + b.x) / hr.width * 100) + "%";
+        el.style.top = ((cr.top - hr.top + b.y) / hr.height * 100) + "%";
+        host.appendChild(el);
+        setTimeout(() => el.remove(), 1400);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+      ctx.clearRect(0, 0, W, H);
+      const want = W < 500 ? 16 : 26;
+      if (bubbles.length < want && Math.random() < 0.08) spawn(false);
+      for (const b of bubbles) {
+        b.age += dt;
+        b.y += b.vy * dt;
+        b.x += Math.sin(b.ph + b.age * 1.6) * b.amp * dt;
+        // a gentle pull toward the pointer, a firm pop on contact
+        const dx = px - b.x, dy = py - b.y, d = Math.hypot(dx, dy);
+        if (d < 140) { b.x += dx / d * 12 * dt; b.y += dy / d * 8 * dt; }
+        if (d < b.r + 6) pop(b, true);
+        if (b.y < -b.r * 2 || b.age > b.life) b.dead = true;
+        const fadeIn = Math.min(1, b.age / .6), fadeOut = Math.min(1, (b.life - b.age) / 1.2), top = Math.min(1, (b.y + b.r) / (H * .18));
+        if (!b.dead) draw(b, Math.max(0, Math.min(fadeIn, fadeOut, top)));
+        else if (b.age > b.life - .05 && Math.random() < .5) pop(b, false);   // some pop by themselves
+      }
+      bubbles = bubbles.filter((b) => !b.dead);
+      for (const p of bits) {
+        p.age += dt;
+        if (p.ring) {
+          const k = p.age / .35;
+          ctx.strokeStyle = `rgba(255,255,255,${(1 - k) * .9})`; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + k * .8), 0, 6.2832); ctx.stroke();
+          if (k >= 1) p.dead = true;
+        } else {
+          p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          const a = 1 - p.age / .55;
+          ctx.fillStyle = `rgba(${p.c},${Math.max(0, a)})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 6.2832); ctx.fill();
+          if (a <= 0) p.dead = true;
+        }
+      }
+      bits = bits.filter((p) => !p.dead);
+      raf = on ? requestAnimationFrame(frame) : 0;
+    }
+    function run(v) {
+      v = v && !document.hidden;
+      if (v === on) return;
+      on = v; last = 0;
+      if (on && !raf) raf = requestAnimationFrame(frame);
+    }
+    const local = (e) => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; };
+    stage.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") local(e); });
+    stage.addEventListener("pointerleave", () => { px = py = -1e4; });
+    // taps and clicks pop the bubble under the finger (and never steal clicks from modules)
+    stage.addEventListener("pointerdown", (e) => {
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let best = null, bd = 1e9;
+      for (const b of bubbles) { const d = Math.hypot(b.x - x, b.y - y) - b.r; if (d < bd) { bd = d; best = b; } }
+      if (best && bd < 28) pop(best, true);
+    });
+    size();
+    for (let i = 0; i < 10; i++) spawn(true);
+    new ResizeObserver(size).observe(cv);
+    new IntersectionObserver(([en]) => { vis = en.isIntersecting; run(vis); }).observe(cv);
+    let vis = true;
+    document.addEventListener("visibilitychange", () => run(vis));
+  })();
 
   /* ---------------- scroll-driven exit (GSAP ScrollTrigger) ---------------- */
   if (!reduce && window.gsap && window.ScrollTrigger) {

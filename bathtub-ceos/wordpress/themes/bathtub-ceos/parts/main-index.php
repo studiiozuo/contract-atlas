@@ -54,14 +54,17 @@ defined( 'ABSPATH' ) || exit;
           <span class="cx-demo">Demo</span>
         </div>
 
-        <!-- the founder -->
+        <!-- the bubble bath -->
         <figure class="cx-person" data-d="0.18" data-cx-person>
           <div class="cx-person-in">
             <picture class="cx-img">
-              <source type="image/avif" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-640.avif 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-960.avif 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-1400.avif 1400w" sizes="(min-width: 1024px) 560px, 92vw">
-              <img src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-960.webp" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-640.webp 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-960.webp 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-1400.webp 1400w" sizes="(min-width: 1024px) 560px, 92vw" width="1688" height="2038" alt="A founder in a white robe with a small gold BC monogram, sitting in a clawfoot bathtub and working on a smartphone (AI-generated campaign image)" fetchpriority="high" decoding="async">
+              <source type="image/avif" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-640.avif 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.avif 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-1400.avif 1400w" sizes="(min-width: 1024px) 560px, 92vw">
+              <img src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-640.webp 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-1400.webp 1400w" sizes="(min-width: 1024px) 560px, 92vw" width="1744" height="1906" alt="A clawfoot bathtub with gold feet, heaped with bubble bath, a smartphone propped in the foam (AI-generated tub with rendered foam)" fetchpriority="high" decoding="async">
             </picture>
             <span class="cx-screen" aria-hidden="true"></span>
+            <span class="cx-sheen" aria-hidden="true"></span>
+            <canvas class="cx-fizz" data-cx-fizz aria-hidden="true"></canvas>
+            <span class="cx-sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cx-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text textLength="272" lengthAdjust="spacing"><textPath href="#cx-ring" textLength="272" lengthAdjust="spacing">BUBBLE MODE · DROP 001 · SOAK &amp; SCALE ·</textPath></text></svg><b>Soak.<br>Scale.</b></span>
             <div class="cx-mods" role="group" aria-label="Phone modules — open one to see a demo dashboard">
               <button type="button" class="cx-mod" data-cx-mod="studio" style="--i:0" aria-expanded="false" aria-controls="cx-panel"><span class="cx-mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg></span><span class="cx-mod-tx">AI Animation Studio</span><span class="cx-mod-sh" aria-hidden="true">Studio</span></button>
               <button type="button" class="cx-mod" data-cx-mod="workforce" style="--i:1" aria-expanded="false" aria-controls="cx-panel"><span class="cx-mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="2.6"/><circle cx="16" cy="9" r="2.6"/><path d="M3.5 18c.6-3 2.4-4.5 4.5-4.5s3.9 1.5 4.5 4.5M11.5 18c.6-3 2.4-4.5 4.5-4.5s3.9 1.5 4.5 4.5"/></svg></span><span class="cx-mod-tx">AI Workforce</span><span class="cx-mod-sh" aria-hidden="true">Workforce</span></button>
@@ -71,8 +74,8 @@ defined( 'ABSPATH' ) || exit;
             </div>
           </div>
           <div class="cx-reflect" aria-hidden="true"><picture class="cx-img">
-              <source type="image/avif" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-640.avif 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-960.avif 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-1400.avif 1400w" sizes="(min-width: 1024px) 560px, 92vw">
-              <img src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-960.webp" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-640.webp 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-960.webp 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-ceo-1400.webp 1400w" sizes="(min-width: 1024px) 560px, 92vw" width="1688" height="2038" alt="" loading="lazy" decoding="async">
+              <source type="image/avif" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-640.avif 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.avif 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-1400.avif 1400w" sizes="(min-width: 1024px) 560px, 92vw">
+              <img src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-640.webp 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-1400.webp 1400w" sizes="(min-width: 1024px) 560px, 92vw" width="1744" height="1906" alt="" loading="lazy" decoding="async">
             </picture></div>
         </figure>
 

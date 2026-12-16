@@ -62,3 +62,19 @@ Running Magnific costs credits, so it needs founder approval first (see
   only a smartphone.
 - Never present the dashboard numbers next to the founder as real. They are
   simulated in `preview/assets/js/hero.js` and labelled "Demo" on the page.
+
+## Update — bubble bath hero (no person)
+
+The hero no longer shows the founder. `scripts/build-hero-bubble.py` starts from the same
+AI-generated tub render, keeps the clawfoot tub, clears everything above the foam line and
+paints the inside of the tub with procedurally rendered bubble bath (shaded foam puffs, a fine
+bubble texture and a few thin-film bubbles), with a drawn smartphone propped in the foam.
+No body parts remain in the image. Output: `preview/assets/img/hero-bath-*.{avif,webp}`.
+Cost: none (local Python: rembg, NumPy, SciPy, Pillow). Higgsfield was not used for this
+version (the account had 0.25 credits; a new render was quoted at 2).
+
+    python3 scripts/build-hero-bubble.py
+
+The rising, poppable bubbles, the gloss sweep and the "Bubble mode" sticker are live effects
+in `assets/js/hero.js` and `src/styles.css`; they are decorative and switch off under
+prefers-reduced-motion.
