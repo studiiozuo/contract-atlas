@@ -1519,8 +1519,8 @@
   /* phones: cards tuck in, far layer moves into the module dashboards, panel drops below the stage */
   @media (max-width: 639px) {
     /* phones: modules dock under the founder (on the water), cards take the empty left sky */
-    .cx-stage { aspect-ratio: 1 / 1.42; margin-bottom: 78px; }
-    .cx-note { bottom: -70px !important; }
+    .cx-stage { aspect-ratio: 1 / 1.2; margin-bottom: 44px; }
+    .cx-note { bottom: -40px !important; }
     .cx-panel { margin-top: 8px !important; }
     .cx-person { left: 4%; right: -6%; top: 3%; }
     .cx-chart, .cx-team { display: none; }
@@ -2007,4 +2007,30 @@
   .eps-watch .mono { font-size: 11px; font-weight: 400; letter-spacing: .04em; opacity: .7; }
   .eps-watch-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #101114; background: var(--color-sun); }
   @media (prefers-reduced-motion: reduce) { .eps-dock-tip { animation: none; } .eps-dock.is-anim .eps-dock-in { transition: none; } }
+}
+
+/* ===== Hero module icons: flat 2D, each with its own little animation ===== */
+@layer components {
+  .cx-mod-ic { background: #EEF1FF; color: #3154FF; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 1.5px #3154FF, 3px 3px 0 #A9B9FF; }
+  .cx-mod-ic::before { inset: -7px; padding: 0; background: none; -webkit-mask: none; mask: none; border: 1.5px dashed rgb(49 84 255 / .4); opacity: 1; animation: ai-spin 16s linear calc(var(--i, 0) * -4s) infinite; }
+  @keyframes ai-spin { to { rotate: 360deg; } }
+  .cx-mod:hover .cx-mod-ic, .cx-mod:focus-visible .cx-mod-ic { background: #3154FF; color: #fff; box-shadow: 0 0 0 1.5px #3154FF, 4px 4px 0 #A9B9FF; }
+  .cx-mod:hover .cx-mod-ic::before { animation-duration: 4s; border-color: #3154FF; }
+  .cx-mod[aria-expanded="true"] .cx-mod-ic { background: #D6BE8A; color: #15130E; box-shadow: 0 0 0 1.5px #A98544, 3px 3px 0 #101114; }
+  .cx-mod-ic svg * { transform-box: fill-box; }
+  .ai-p1, .ai-p2 { transform-origin: 50% 100%; animation: ai-nod 2.4s ease-in-out infinite; }
+  .ai-p2 { animation-delay: -1.2s; }
+  @keyframes ai-nod { 50% { transform: translateY(-1.8px); } }
+  .ai-bag { transform-origin: 50% 100%; animation: ai-hop 2.8s ease-in-out infinite; }
+  @keyframes ai-hop { 0%, 55%, 100% { transform: none; } 66% { transform: translateY(-2.2px) rotate(-7deg); } 78% { transform: translateY(0) rotate(5deg); } 88% { transform: rotate(-2deg); } }
+  .ai-spark { transform-origin: 50% 50%; animation: ai-tw 2.8s ease-in-out infinite; }
+  @keyframes ai-tw { 0%, 55%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 72% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+  .ai-play { transform-origin: 50% 50%; animation: ai-pulse 1.8s ease-in-out infinite; }
+  @keyframes ai-pulse { 50% { transform: scale(1.3); } }
+  .ai-b { transform-origin: 50% 100%; animation: ai-bar 1.5s ease-in-out infinite alternate; }
+  .ai-b2 { animation-delay: -.4s; } .ai-b3 { animation-delay: -.8s; } .ai-b4 { animation-delay: -1.2s; }
+  @keyframes ai-bar { from { transform: scaleY(.4); } to { transform: scaleY(1); } }
+  .cx-mod-ic svg { width: 22px; height: 22px; }
+  @media (max-width: 639px) { .cx-mod-ic svg { width: 25px; height: 25px; } .cx-hero { padding-bottom: 20px; } }
+  @media (prefers-reduced-motion: reduce) { .cx-mod-ic::before, .cx-mod-ic svg * { animation: none !important; } }
 }
