@@ -190,3 +190,12 @@ The founder asked for a real person holding the screen in the hero tub. No credi
 In the hero, `eps-dock.js` lays the live player onto that screen under the hands layer, so the
 thumbs sit over the picture. The hands follow the tub's bob and sway toward the pointer. Pressing
 play lifts the player out to actual size while the hands sink back into the foam.
+
+## Tub finish: light-blue matte marble (free, local)
+
+`scripts/tub_marble.py` re-surfaces the exposed outer wall of the clawfoot tub before the foam is stamped
+(`scripts/build-hero-bubble.py` calls it by default; `HERO_TUB_FINISH=enamel` keeps the original cream enamel).
+It keeps the render's form shading but flattens glossy highlights (matte), fills the wall with a light warm blue
+from the site palette (`--color-sun` family), and draws turbulence-warped fbm marble veins in deeper blue plus
+thin white quartz veins. The gold claw feet are masked out (saturated warm pixels, closed and hole-filled) and
+only the main wall component is recoloured, so floor shadows under the feet stay clear. numpy + scipy only.

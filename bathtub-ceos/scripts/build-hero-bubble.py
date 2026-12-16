@@ -17,7 +17,9 @@ Output  preview/assets/img/hero-bath-<w>.{avif,webp}; prints the phone's positio
 Run     python3 scripts/build-hero-bubble.py      (HERO_DEBUG=out.png also saves the full-size cut-out)
 """
 import os, pathlib
+import sys
 import numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import binary_fill_holes, binary_opening, binary_dilation, gaussian_filter
 from rembg import remove, new_session
@@ -66,6 +68,9 @@ solid = alpha > .5
 alpha[~binary_dilation(binary_opening(solid, structure=(xx_ ** 2 + yy_ ** 2) <= 225), iterations=3)] = 0   # stray floor-tile slivers
 
 img = np.asarray(rgb).astype(np.float32).copy()
+if os.environ.get("HERO_TUB_FINISH", "marble") == "marble":     # HERO_TUB_FINISH=enamel keeps the source's cream enamel
+    import tub_marble                                            # light-blue matte marble on the exposed outer wall
+    img = tub_marble.apply(img, alpha * (1 - region), scale=S)
 cov_all = np.zeros((H, W), np.float32)
 LIT = np.array([255, 255, 255], np.float32)
 SHD = np.array([212, 220, 235], np.float32)
