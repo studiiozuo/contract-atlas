@@ -392,9 +392,14 @@
     const gl = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
     if (!gl) return;
     const VS = "attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
-    const FS = `precision mediump float;
-varying vec2 v;uniform sampler2D M;uniform vec2 R;uniform float T;uniform vec2 L;
-vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}
+    const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 v;uniform sampler2D M;uniform sampler2D N;uniform vec2 R;uniform float T;uniform vec2 L;
+// randomness comes from a 64x64 noise texture: identical on every GPU, whatever its float precision
+vec2 h2(vec2 p){return texture2D(N,(p+.5)/64.).xy;}
 vec3 film(float d){vec3 ph=6.2832*1.33*d/vec3(650.,532.,450.);return .5-.5*cos(2.*ph);}
 // nearest two feature points: x=F1, y=F2, zw = offset to the nearest cell centre; id via out
 vec4 vor(vec2 p,out float id){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;vec2 c=vec2(0.);id=0.;
@@ -435,6 +440,14 @@ void main(){vec4 m=texture2D(M,v);float f=m.r;if(f<.03)discard;float lit=m.g;
     const uR = gl.getUniformLocation(prog, "R"), uT = gl.getUniformLocation(prog, "T"), uL = gl.getUniformLocation(prog, "L");
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const tex = gl.createTexture();
+    // noise texture on unit 1 (cell randomness); the foam mask goes on unit 0
+    const noise = new Uint8Array(64 * 64 * 4); for (let i = 0; i < noise.length; i++) noise[i] = (Math.random() * 256) | 0;
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, noise);
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST));
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.REPEAT));
+    gl.uniform1i(gl.getUniformLocation(prog, "N"), 1); gl.uniform1i(gl.getUniformLocation(prog, "M"), 0);
+    gl.activeTexture(gl.TEXTURE0);
     let ready = false, on = false, raf = 0, last = 0, lx = -0.6, ly = 0.55, tlx = -0.6, tly = 0.55;
     const im = new Image();
     im.onload = () => {
@@ -456,9 +469,13 @@ void main(){vec4 m=texture2D(M,v);float f=m.r;if(f<.03)discard;float lit=m.g;
       raf = on ? requestAnimationFrame(frame) : 0;
       if (t - last < 32) return;                        // ~30 fps is plenty for foam
       last = t;
+      if (!fine) {
+        const mx = parseFloat(hero.style.getPropertyValue("--mx")) || 0, my = parseFloat(hero.style.getPropertyValue("--my")) || 0;
+        tlx = -0.5 + Math.sin(t / 2600) * 0.9 + mx * 1.2; tly = 0.5 + Math.cos(t / 3400) * 0.5 - my * 0.8;
+      }
       lx += (tlx - lx) * 0.08; ly += (tly - ly) * 0.08;
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t / 1000); gl.uniform2f(uL, lx, ly);
+      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (t / 1000) % 600); gl.uniform2f(uL, lx, ly);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     function run(v) { v = v && ready && !document.hidden; if (v === on) return; on = v; if (on && !raf) raf = requestAnimationFrame(frame); }
@@ -496,7 +513,7 @@ void main(){vec4 m=texture2D(M,v);float f=m.r;if(f<.03)discard;float lit=m.g;
     }
     function spawn(initial) {
       const big = Math.random() < 0.18;
-      const r = (big ? rand(14, 26) : rand(4, 12)) * Math.max(0.65, Math.min(1.2, W / 620));
+      const r = (big ? rand(14, 26) : rand(5, 12)) * Math.max(fine ? 0.65 : 1, Math.min(1.2, W / 620));
       const fx = rand(0.06, 0.94);
       bubbles.push({
         x: imgX(fx) * W, y: initial ? rand(0.05, 0.6) * H : imgY(rand(0.1, 0.26) + Math.abs(fx - 0.5) * 0.22) * H,
@@ -517,8 +534,8 @@ void main(){vec4 m=texture2D(M,v);float f=m.r;if(f<.03)discard;float lit=m.g;
         if (r2 > 1) continue;
         const z = Math.sqrt(1 - r2), ang = Math.atan2(ny, nx);
         const d = base + span * Math.pow((ny + 1) / 2, 0.85) + 70 * Math.sin(ang * sw + ph + r2 * 4);
-        const [cr, cg, cb] = film(d);
-        const fr = 0.05 + 0.95 * Math.pow(1 - z, 2.4);
+        const [cr, cg, cb] = film(d).map((c) => 0.45 + 0.55 * c);   // soap film is pale, not neon
+        const fr = 0.03 + 0.8 * Math.pow(1 - z, 3);
         const edge = Math.min(1, (1 - Math.sqrt(r2)) * S / 2.2);
         const win = Math.exp(-(((nx + .42) / .2) ** 2 + ((ny + .5) / .12) ** 2)) + .5 * Math.exp(-(((nx - .35) / .07) ** 2 + ((ny - .55) / .05) ** 2));
         const a = Math.min(1, fr * 0.95 + 0.05 + win) * edge, i = (y * S + x) * 4;
@@ -543,7 +560,7 @@ void main(){vec4 m=texture2D(M,v);float f=m.r;if(f<.03)discard;float lit=m.g;
         bits.push({ x: b.x + Math.cos(an) * b.r, y: b.y + Math.sin(an) * b.r, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 30, age: 0, c: b.film });
       }
       bits.push({ ring: true, x: b.x, y: b.y, r: b.r, age: 0 });
-      if (word && b.r > 9) {
+      if (word && (b.r > 9 || b.tap)) {
         const host = cv.parentElement, hr = host.getBoundingClientRect(), cr = cv.getBoundingClientRect();
         const el = document.createElement("span");
         el.className = "cx-pop " + TONES[wi % TONES.length];
@@ -600,12 +617,22 @@ void main(){vec4 m=texture2D(M,v);float f=m.r;if(f<.03)discard;float lit=m.g;
     const local = (e) => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; };
     stage.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") local(e); });
     stage.addEventListener("pointerleave", () => { px = py = -1e4; });
-    // taps and clicks pop the bubble under the finger (and never steal clicks from modules)
+    // taps and clicks pop the bubble under the finger (and never steal clicks from modules);
+    // on touch screens a tap that misses blows a few fresh bubbles from that spot instead
     stage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, a")) return;
       const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       let best = null, bd = 1e9;
       for (const b of bubbles) { const d = Math.hypot(b.x - x, b.y - y) - b.r; if (d < bd) { bd = d; best = b; } }
-      if (best && bd < 28) pop(best, true);
+      const reach = e.pointerType === "mouse" ? 28 : 48;
+      if (best && bd < reach) { best.tap = true; pop(best, true); return; }
+      if (e.pointerType === "mouse") return;
+      bits.push({ ring: true, x, y, r: 10, age: 0 });
+      for (let i = 0; i < 4; i++) {
+        spawn(false);
+        const b = bubbles[bubbles.length - 1];
+        b.x = x + rand(-18, 18); b.y = y + rand(-10, 10); b.vy = -rand(40, 70); b.r *= rand(1, 1.3);
+      }
     });
     size();
     for (let i = 0; i < 10; i++) spawn(true);
