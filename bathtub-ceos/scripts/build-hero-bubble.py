@@ -223,6 +223,9 @@ out = Image.fromarray(img.astype(np.uint8)).convert("RGBA")
 out.putalpha(Image.fromarray((np.clip(alpha, 0, 1) * 255).astype(np.uint8)))
 box = out.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()
 out = out.crop(box)
+out.save(ROOT / "higgsfield/raw/bubble-render.png")      # full-size cut-out: alpha for scripts/import-magnific-hero.py
+flat = Image.new("RGBA", out.size, (242, 242, 237, 255)); flat.alpha_composite(out)
+flat.convert("RGB").save(ROOT / "higgsfield/raw/bubble-for-magnific.png")   # hand-off for a manual Magnific pass
 if DEBUG: out.save(DEBUG)
 px = (PH_C[0] - box[0]) / out.width * 100
 py = (PH_C[1] - ph * .18 - box[1]) / out.height * 100

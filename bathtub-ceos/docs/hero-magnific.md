@@ -78,3 +78,22 @@ version (the account had 0.25 credits; a new render was quoted at 2).
 The rising, poppable bubbles, the gloss sweep and the "Bubble mode" sticker are live effects
 in `assets/js/hero.js` and `src/styles.css`; they are decorative and switch off under
 prefers-reduced-motion.
+
+### Magnific pass for the bubble bath hero (manual — not run by the build)
+
+There is still no Magnific connection in this workspace, so nothing here claims Magnific ran.
+
+1. `python3 scripts/build-hero-bubble.py` writes `higgsfield/raw/bubble-for-magnific.png`
+   (1744×1906, the hero on a flat #F2F2ED background).
+2. In Magnific (Upscaler), suggested starting settings:
+   - Scale 2×, Optimized for: **3D renders** (falls back to "Standard")
+   - Creativity **2–3** (higher starts inventing new shapes in the foam and on the phone)
+   - HDR **2**, Resemblance **5–6**, Fractality **2**, Engine: **Illusio** or **Sharpy**
+   - Prompt: "photoreal bubble bath foam heaped in a white enamel clawfoot bathtub,
+     fine soap bubbles, iridescent highlights, gold claw feet, smartphone resting in the foam,
+     soft daylight, no people"
+   - Do not crop or change the aspect ratio.
+3. Download the PNG and run
+   `python3 scripts/import-magnific-hero.py path/to/result.png`.
+   It reuses the render's cut-out mask, so edges and the phone anchor stay the same.
+4. `npm run build`, check the page, commit.
