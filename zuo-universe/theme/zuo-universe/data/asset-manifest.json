@@ -1,7 +1,7 @@
 {
   "root": "assets",
-  "count": 33,
-  "total_bytes": 2052702,
+  "count": 39,
+  "total_bytes": 2494611,
   "unlicensed": [],
   "files": [
     {
@@ -12,80 +12,92 @@
     },
     {
       "path": "dist/.vite/manifest.json",
-      "bytes": 5368,
-      "sha256": "98581c0d01bd4efe29994792826f2143325239f2c24c2b5afdd166f08ae091dd",
+      "bytes": 7160,
+      "sha256": "115a339452bbc37f25d9dfd68f33c37851497eef07f96e89eabd88f7d62d3467",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/Command-DPefDwpC.js",
-      "bytes": 6855,
-      "sha256": "36249a60c1421e49bef95225c1e4fd1d963216b65ee50598a4c3f4afedc7fb8c",
+      "path": "dist/assets/Command-Do2Eg1Fl.js",
+      "bytes": 6857,
+      "sha256": "9bf173bbdf53b6bb79bdb12b5e864ace968ea8b5e499bf6d91e4beeb5170e892",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/Compare-2Oe0TbSW.js",
-      "bytes": 1553,
-      "sha256": "e97e368e2f212985de479d12f517d03528fe7d7be351e2d84b62433f28448b69",
+      "path": "dist/assets/Compare-BpvTfq_m.js",
+      "bytes": 1555,
+      "sha256": "ad2c4543d5e44b775e8bc0e64c716a78a96cb52d9bb69f68d6c2e9ce7a65a642",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/Controls-Dhp2p1zm.js",
-      "bytes": 2076,
-      "sha256": "435600c505ff2c527dd8a4d1e87b995a5c24d2e9fabb33476759fe4f4318f914",
+      "path": "dist/assets/Controls-CVoe7FM9.js",
+      "bytes": 2078,
+      "sha256": "ffa32cdd90e00e4f981cee4a3b5409ba4d79376b8b1ebdee9df2169cfdd2f4b4",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/Economics-0ldr0vej.js",
-      "bytes": 2274,
-      "sha256": "ecef3197dec2c86a2aa1933f6e49a32f905e82230f9e6f975210f23808a7cde3",
+      "path": "dist/assets/Economics-DsZQvvMI.js",
+      "bytes": 2276,
+      "sha256": "72543c130980e1a44df1a94d2e0a509f973b1efc8d2cfd4e60f57168b5b1e509",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/Inquiry-BheC33Jb.js",
-      "bytes": 3066,
-      "sha256": "fec59dfa8bd6cb583c869b5de15e26b362b75882a63c4b95d46bdcdf26634acf",
+      "path": "dist/assets/Effects-DZ5eieD9.js",
+      "bytes": 773,
+      "sha256": "28d4c460dbbb5ae30ff3fe312cbbce263cad1fee24c28a012cad1a0f19deddcf",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/Intro-DSAMP9kQ.js",
-      "bytes": 4824,
-      "sha256": "86e10caa9d5a8373fe8a14ff141135d73a80136664e6c85431414c81fd698ec6",
+      "path": "dist/assets/EffectsHigh-uOCTzSPg.js",
+      "bytes": 693,
+      "sha256": "3e9b3ec6050ecc21e6429a64e6dc4a0017ebcae992345a57c5275caad25ef8e9",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/Pipeline-DVLKHR7e.js",
-      "bytes": 632,
-      "sha256": "dd6815b4038eb04be67c03fc28d2c4666a3c077276824e20a66a0f58a8d99990",
+      "path": "dist/assets/Inquiry-De-nm8M9.js",
+      "bytes": 3068,
+      "sha256": "916971eddb61f4c86b93847d22019960017105540dafd42864f595295b058354",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/Player-DK3hVemC.js",
-      "bytes": 2685,
-      "sha256": "b2e90c0ae3ff228d781a87d3e70642fd11203f97ddd9eadf538af1b97ed29b59",
+      "path": "dist/assets/Intro-BI3x3R91.js",
+      "bytes": 4929,
+      "sha256": "7f1377c8f4e982c44fea1df823c279cb91645eb5f74d81cb0be825b8f57eeb59",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/Radar-BdVaSI0m.js",
-      "bytes": 3557,
-      "sha256": "1d1fa984e621d20bd996955fbc6c2f80deffeda2026aa3dc7ee66cf26005778b",
+      "path": "dist/assets/Pipeline-BmmL0E9c.js",
+      "bytes": 634,
+      "sha256": "da9073d98b16878ef5eb6b5ff99f851f3c8b8ef4585bd6c2d4ec1fc180a041b6",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/SceneIslands-CUQrFlvA.js",
-      "bytes": 32355,
-      "sha256": "0dfc31c8ade3b4a67d84d4493bde5c3bf0e0835d52d02c626978d195674cf8d9",
+      "path": "dist/assets/Player-CAj4Ti2_.js",
+      "bytes": 2687,
+      "sha256": "5a39f6a37812b5c804e7c81edbcf2cb4475e963fd167d0bd4788343318ceb2e6",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/Timeline-CGyu9kNH.js",
-      "bytes": 2148,
-      "sha256": "fc1e524e6556343c8f11a3129c459502360f0024259e8c51c5329965f9f87367",
+      "path": "dist/assets/Radar-BVjO8RMl.js",
+      "bytes": 3559,
+      "sha256": "e64b6e5345eb6b307474f8c36cf9349f8f68a042c17d76a09e90e33e14867e25",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/common-tEH2AOVn.js",
-      "bytes": 15199,
-      "sha256": "dad3b4de16225a8cf9e90d057e94f1183512913e96cc0fa1032265d7072689d7",
+      "path": "dist/assets/SceneIslands-D72jO5ZH.js",
+      "bytes": 35008,
+      "sha256": "8673f1f0b2546bbd2c61b7f5ec3b08d96c2387c79e3fb659752fbc6d3346a002",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Timeline-DrwUJw_j.js",
+      "bytes": 2185,
+      "sha256": "755f022d623a7ae9c2ea720145d42d3cde775af458dcf9eefac685fa0f4fba4f",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/common-tLaprJ-d.js",
+      "bytes": 41189,
+      "sha256": "98d467e38c2cf92202306d0094a775246ca52715a52a91b53b50c78957597326",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
@@ -95,39 +107,57 @@
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
+      "path": "dist/assets/defineProperty-D36W847_.js",
+      "bytes": 728,
+      "sha256": "0c61fc3cb99d8cb59f976e85b4b464ee15faf0bde9d119c381b5cc0c2976ce22",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
       "path": "dist/assets/economics-DF60ZWYR.js",
       "bytes": 606,
       "sha256": "be9def5d71898adba287255a3d0e6d4e12a48172b7506de83de1e6df239cea74",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/hooks-CfD_vTFg.js",
-      "bytes": 287,
-      "sha256": "3da82f90f9c221bee11876baba15bd064473bde40d808673c7f5023f7268ab82",
+      "path": "dist/assets/fx-NYRmyYcj.js",
+      "bytes": 172676,
+      "sha256": "ec22c002823f5fa81a23ef54cc2732ddffa14ad39339bf13ab6ef00fbbba4bc4",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/main-BfZc9nAt.js",
-      "bytes": 10607,
-      "sha256": "07a3345e67b75c497e5c9b0d964db20909913948ab2f20b988d497f792e5180d",
+      "path": "dist/assets/fx-ao-Cmfev6yt.js",
+      "bytes": 205062,
+      "sha256": "9991a58c2634ac0f322e7a86c500ba7bf27af07ec447edcd6f761bf98574d12b",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/motion-Cq-XEsd1.js",
-      "bytes": 137834,
-      "sha256": "7f72990ff2e91946380068b4e0dda73ded8e841c3ecf939cd5e01bc0a4d11907",
+      "path": "dist/assets/hooks-Bwo-OZWV.js",
+      "bytes": 289,
+      "sha256": "65c5bc45b0750b2662fb6023dc3960b2c011774224036b60838903406b489edc",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/r3f-BiGsvCwV.js",
-      "bytes": 1019210,
-      "sha256": "e9a9540accde4405ab80580f7afdf363494361b2a8424fc13950883f191ea88c",
+      "path": "dist/assets/main-CSmMpYzX.js",
+      "bytes": 10660,
+      "sha256": "eba2a719681b70526f2848642b699d6e42757147d491899c27a0e3587b57242d",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/react-7OIRYRjb.js",
-      "bytes": 206613,
-      "sha256": "ee9395c68ef04f4514ad216657dadea0d44d1d6c0aff66706c37ac406a615a38",
+      "path": "dist/assets/motion-zH9v2TfP.js",
+      "bytes": 137112,
+      "sha256": "349f0ece60075f3c50a63dc30ae9ff00e42b271512bf368047975cdd467a59b4",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/r3f-BbTwBNtX.js",
+      "bytes": 300919,
+      "sha256": "b89a3f9024ed5d2eb3eb9acbc91e6ea5564dff81f72b162bbfd3a297d1b71b3c",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/react-BVNDMNQo.js",
+      "bytes": 218352,
+      "sha256": "ef33d48fb5116fcfd5e7ee4cf3794edd34b87f6975d33153196a9ec2f8730fdd",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
@@ -137,9 +167,15 @@
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {
-      "path": "dist/assets/three-DAAVvjfg.js",
-      "bytes": 6259,
-      "sha256": "59a35ec1237811f5c5e39a695a0b097804e5a4cc834775a917dc1b3c4e4eee59",
+      "path": "dist/assets/three-Dt4iN02u.js",
+      "bytes": 743198,
+      "sha256": "0e3a9a045047e46ef2600bb1abf831d0ebb78d1219c8857613298cd8b0139020",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/with-selector-DOusLJh3.js",
+      "bytes": 1664,
+      "sha256": "aa526ac885e991ed4629af4375c13967e53bb96525ebba4c3c18969ddaca9c34",
       "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
     },
     {

@@ -52,8 +52,11 @@ status, discipline. Fields are declared once in `zuo_fields()`; the meta boxes, 
 ## Device tiers
 `frontend/src/lib/device.ts` picks **high / medium / low / static** from WebGL2 support, GPU renderer
 string, `deviceMemory`, core count, screen size, Save-Data and reduced motion. A visitor override is
-stored in `zuo:prefs`. The tier sets DPR range, particle count and geometry detail. At runtime
-`PerformanceMonitor` lowers DPR when FPS drops.
+stored in `zuo:prefs`. The tier sets DPR range, particle count, geometry detail, material quality
+(transmission, iridescence, anisotropy on medium/high) and post-processing (none on low; bloom and
+grading on medium; plus ambient occlusion on high). Effects are lazy chunks (`fx`, `fx-ao`), so a tier
+never downloads code it doesn't run; `e2e/tiers.spec.ts` checks this. At runtime `PerformanceMonitor`
+lowers DPR when FPS drops and, if the device keeps struggling, switches post-processing off.
 
 ## Shared numbers
 The economics formula exists in PHP (`zuo_economics`), TypeScript (`lib/economics.ts`) and Python

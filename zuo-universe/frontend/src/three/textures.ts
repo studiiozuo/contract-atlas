@@ -75,3 +75,22 @@ export async function fontsReady(): Promise<void> {
     /* ignore */
   }
 }
+
+/** Window-grid facade texture (emissive). */
+export function facadeTexture(color: string): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 512;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, 128, 512);
+  for (let y = 8; y < 512; y += 16) for (let x = 8; x < 128; x += 20) {
+    if (Math.random() < 0.55) {
+      g.fillStyle = Math.random() < 0.25 ? color : `rgba(200,210,225,${0.25 + Math.random() * 0.4})`;
+      g.fillRect(x, y, 10, 6);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}

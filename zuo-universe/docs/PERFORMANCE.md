@@ -13,27 +13,35 @@ The numbers are **measured**, not estimated, under these conditions:
 Optimisations in place: server-rendered LCP text (no JS on the critical path); preloaded woff2 fonts;
 lazy islands (400 px margin); code-split chunks (react / r3f / d3 / motion); render loop paused off-screen
 and in hidden tabs; canvas unmounted after 15 s off-screen; adaptive DPR; tiered particles and geometry
-detail; no HDR, Draco or CDN downloads; static fallback.
+detail; no HDR, Draco or CDN downloads; static fallback. Post-processing is split into lazy chunks per
+tier (low: none; medium: `fx`, ~78 KB gzipped; high: `fx` + `fx-ao`, ~184 KB gzipped) and is switched
+off at runtime if the device can't hold frame rate.
+
+**About the FPS column.** Since the 1.1 visual upgrade (refraction, bloom, ambient occlusion, HDR
+pipeline), software rendering is much slower than before (for example 15 → 3 FPS on the desktop home
+page), because SwiftShader runs every pass on the CPU. These figures are not representative of GPUs;
+they are kept as a relative worst case. LCP and CLS are unaffected because the page text is
+server-rendered and the 3D loads after it.
 
 
-- measured: 2026-12-16T09:28:39.579Z
+- measured: 2026-12-16T11:08:26.079Z
 - browser: Chromium 158.0.8127.88
 - server: PHP built-in server + SQLite (local, uncached)
 - gpu: SwiftShader software WebGL (no GPU in CI) - real devices render faster
 
 | Page | Device | Renderer | FCP ms | LCP ms | CLS | FPS (median) | Long tasks | JS KiB | Transfer KiB |
 |---|---|---|---|---|---|---|---|---|---|
-| / | desktop | ANGLE  ), SwiftShader driver) | 160 | 160 | 0.002 | 15 | 53 | 1,402 | 1,552 |
-| /animation-studio/ | desktop | ANGLE  ), SwiftShader driver) | 192 | 192 | 0.004 | 30 | 6 | 1,397 | 1,547 |
-| /engineering-lab/ | desktop | ANGLE  ), SwiftShader driver) | 192 | 192 | 0.006 | 60 | 12 | 1,397 | 1,547 |
-| /ip-gallery/ | desktop | ANGLE  ), SwiftShader driver) | 168 | 168 | 0.008 | 10 | 116 | 1,397 | 1,655 |
-| /venture-district/ | desktop | ANGLE  ), SwiftShader driver) | 196 | 196 | 0.010 | 10 | 175 | 1,397 | 1,547 |
-| /command-center/ | desktop | ANGLE  ), SwiftShader driver) | 208 | 208 | 0.012 | 20 | 126 | 1,404 | 1,555 |
-| / | iphone | ANGLE  ), SwiftShader driver) | 156 | 156 | 0.000 | 60 | 2 | 1,402 | 1,552 |
-| /animation-studio/ | iphone | ANGLE  ), SwiftShader driver) | 120 | 120 | 0.000 | 60 | 4 | 1,397 | 1,547 |
-| /engineering-lab/ | iphone | ANGLE  ), SwiftShader driver) | 164 | 164 | 0.000 | 30 | 24 | 1,397 | 1,547 |
-| /ip-gallery/ | iphone | ANGLE  ), SwiftShader driver) | 140 | 140 | 0.000 | 30 | 16 | 1,397 | 1,655 |
-| /venture-district/ | iphone | ANGLE  ), SwiftShader driver) | 144 | 144 | 0.000 | 12 | 185 | 1,397 | 1,547 |
-| /command-center/ | iphone | ANGLE  ), SwiftShader driver) | 172 | 172 | 0.000 | 30 | 12 | 1,404 | 1,555 |
+| / | desktop | ANGLE  ), SwiftShader driver) | 160 | 160 | 0.002 | 3 | 15 | 1,631 | 1,784 |
+| /animation-studio/ | desktop | ANGLE  ), SwiftShader driver) | 392 | 392 | 0.004 | 7 | 58 | 1,626 | 1,779 |
+| /engineering-lab/ | desktop | ANGLE  ), SwiftShader driver) | 212 | 212 | 0.006 | 7 | 87 | 1,626 | 1,779 |
+| /ip-gallery/ | desktop | ANGLE  ), SwiftShader driver) | 212 | 212 | 0.008 | 3 | 64 | 1,626 | 1,887 |
+| /venture-district/ | desktop | ANGLE  ), SwiftShader driver) | 492 | 492 | 0.010 | 4 | 60 | 1,626 | 1,779 |
+| /command-center/ | desktop | ANGLE  ), SwiftShader driver) | 584 | 584 | 0.012 | 4 | 102 | 1,634 | 1,787 |
+| / | iphone | ANGLE  ), SwiftShader driver) | 144 | 144 | 0.000 | 10 | 45 | 1,631 | 1,784 |
+| /animation-studio/ | iphone | ANGLE  ), SwiftShader driver) | 132 | 132 | 0.000 | 15 | 88 | 1,626 | 1,779 |
+| /engineering-lab/ | iphone | ANGLE  ), SwiftShader driver) | 116 | 116 | 0.000 | 15 | 138 | 1,626 | 1,779 |
+| /ip-gallery/ | iphone | ANGLE  ), SwiftShader driver) | 172 | 172 | 0.000 | 8 | 112 | 1,626 | 1,887 |
+| /venture-district/ | iphone | ANGLE  ), SwiftShader driver) | 180 | 180 | 0.000 | 3 | 70 | 1,626 | 1,779 |
+| /command-center/ | iphone | ANGLE  ), SwiftShader driver) | 412 | 412 | 0.000 | 6 | 126 | 1,634 | 1,787 |
 
 Budget: LCP ≤ 2500 ms, CLS ≤ 0.1. 0 of 12 measurements over budget.

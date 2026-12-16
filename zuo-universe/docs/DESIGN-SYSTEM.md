@@ -44,8 +44,17 @@ table · pipeline (9 stages) · timeline · custom video player (`.zuo-vp`) · b
 (`.zuo-cmp`) · command center (`.zuo-cc`) · forms (`.zuo-form`, chips, honeypot) · notices.
 
 ## 3D art direction
-- Materials: chrome (metalness 1, roughness 0.15), brushed titanium, smoked glass, and electric-blue
-  emissive light. RoomEnvironment PMREM gives reflections without HDR downloads.
+- Centrepiece (`NeoCore`): a liquid-metal sphere displaced on the GPU by animated simplex noise (normals
+  rebuilt per vertex), inside a gimbal of refractive glass rings, traced by thin HDR light orbits.
+- Materials (`three/materials.ts`), physically based: liquid chrome with a thin-film iridescent sheen,
+  anisotropic brushed titanium, refractive glass with chromatic dispersion and tinted absorption, and
+  HDR "glow" colours (> 1.0) that are the only things the bloom pass lights up. Low tier swaps in cheap
+  approximations (no transmission, no iridescence or anisotropy).
+- Lighting: a procedural studio rig (`Stage.tsx`): softbox overhead, tall strip lights, an accent ring,
+  front strip panels and a warm kicker, baked once into the environment map. No HDR downloads.
+- Image pipeline: half-float HDR render → ambient occlusion (high) → thresholded bloom → AgX filmic tone
+  mapping → vignette → light film grain. Medium skips AO; low renders straight to screen with AgX. The
+  canvas is opaque (scene background = page colour) so refraction has something to refract.
 - Shaders (`frontend/src/three/shaders`): particle convergence/dispersal, fading grid floor, volumetric
   beams, portal surfaces, scanline screens.
 - Motion: slow drift (0.04–0.1 rad/s), gentle pointer parallax, and a 3–5 s intro. All of it stops with

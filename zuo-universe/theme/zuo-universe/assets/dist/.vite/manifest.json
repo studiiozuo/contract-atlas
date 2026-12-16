@@ -1,208 +1,251 @@
 {
-  "_common-tEH2AOVn.js": {
-    "file": "assets/common-tEH2AOVn.js",
+  "_common-tLaprJ-d.js": {
+    "file": "assets/common-tLaprJ-d.js",
     "name": "common",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js",
+      "_react-BVNDMNQo.js",
       "src/main.tsx",
-      "_three-DAAVvjfg.js"
+      "_defineProperty-D36W847_.js",
+      "_three-Dt4iN02u.js",
+      "_r3f-BbTwBNtX.js"
+    ],
+    "dynamicImports": [
+      "src/three/Effects.tsx",
+      "src/three/EffectsHigh.tsx"
     ]
   },
   "_d3-DemScSgh.js": {
     "file": "assets/d3-DemScSgh.js",
     "name": "d3"
   },
+  "_defineProperty-D36W847_.js": {
+    "file": "assets/defineProperty-D36W847_.js",
+    "name": "defineProperty"
+  },
   "_economics-DF60ZWYR.js": {
     "file": "assets/economics-DF60ZWYR.js",
     "name": "economics"
   },
-  "_hooks-CfD_vTFg.js": {
-    "file": "assets/hooks-CfD_vTFg.js",
+  "_fx-NYRmyYcj.js": {
+    "file": "assets/fx-NYRmyYcj.js",
+    "name": "fx",
+    "imports": [
+      "_rolldown-runtime-BLXQ4ufn.js",
+      "_r3f-BbTwBNtX.js",
+      "_react-BVNDMNQo.js",
+      "_three-Dt4iN02u.js"
+    ]
+  },
+  "_fx-ao-Cmfev6yt.js": {
+    "file": "assets/fx-ao-Cmfev6yt.js",
+    "name": "fx-ao",
+    "imports": [
+      "_three-Dt4iN02u.js",
+      "_fx-NYRmyYcj.js",
+      "_defineProperty-D36W847_.js"
+    ]
+  },
+  "_hooks-Bwo-OZWV.js": {
+    "file": "assets/hooks-Bwo-OZWV.js",
     "name": "hooks",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js",
+      "_react-BVNDMNQo.js",
       "src/main.tsx"
     ]
   },
-  "_motion-Cq-XEsd1.js": {
-    "file": "assets/motion-Cq-XEsd1.js",
+  "_motion-zH9v2TfP.js": {
+    "file": "assets/motion-zH9v2TfP.js",
     "name": "motion",
     "imports": [
-      "_rolldown-runtime-BLXQ4ufn.js"
+      "_rolldown-runtime-BLXQ4ufn.js",
+      "_defineProperty-D36W847_.js"
     ]
   },
-  "_r3f-BiGsvCwV.js": {
-    "file": "assets/r3f-BiGsvCwV.js",
+  "_r3f-BbTwBNtX.js": {
+    "file": "assets/r3f-BbTwBNtX.js",
     "name": "r3f",
     "imports": [
-      "_rolldown-runtime-BLXQ4ufn.js"
+      "_rolldown-runtime-BLXQ4ufn.js",
+      "_react-BVNDMNQo.js",
+      "_three-Dt4iN02u.js",
+      "_with-selector-DOusLJh3.js",
+      "_common-tLaprJ-d.js"
     ]
   },
-  "_react-7OIRYRjb.js": {
-    "file": "assets/react-7OIRYRjb.js",
+  "_react-BVNDMNQo.js": {
+    "file": "assets/react-BVNDMNQo.js",
     "name": "react",
     "imports": [
-      "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js"
+      "_rolldown-runtime-BLXQ4ufn.js"
     ]
   },
   "_rolldown-runtime-BLXQ4ufn.js": {
     "file": "assets/rolldown-runtime-BLXQ4ufn.js",
     "name": "rolldown-runtime"
   },
-  "_three-DAAVvjfg.js": {
-    "file": "assets/three-DAAVvjfg.js",
+  "_three-Dt4iN02u.js": {
+    "file": "assets/three-Dt4iN02u.js",
     "name": "three",
     "imports": [
-      "_r3f-BiGsvCwV.js"
+      "_rolldown-runtime-BLXQ4ufn.js"
+    ]
+  },
+  "_with-selector-DOusLJh3.js": {
+    "file": "assets/with-selector-DOusLJh3.js",
+    "name": "with-selector",
+    "imports": [
+      "_rolldown-runtime-BLXQ4ufn.js",
+      "_react-BVNDMNQo.js"
     ]
   },
   "src/islands/Command.tsx": {
-    "file": "assets/Command-DPefDwpC.js",
+    "file": "assets/Command-Do2Eg1Fl.js",
     "name": "Command",
     "src": "src/islands/Command.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js",
+      "_react-BVNDMNQo.js",
       "_economics-DF60ZWYR.js",
       "src/main.tsx"
     ]
   },
   "src/islands/Compare.tsx": {
-    "file": "assets/Compare-2Oe0TbSW.js",
+    "file": "assets/Compare-BpvTfq_m.js",
     "name": "Compare",
     "src": "src/islands/Compare.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js"
+      "_react-BVNDMNQo.js"
     ]
   },
   "src/islands/Controls.tsx": {
-    "file": "assets/Controls-Dhp2p1zm.js",
+    "file": "assets/Controls-CVoe7FM9.js",
     "name": "Controls",
     "src": "src/islands/Controls.tsx",
     "isDynamicEntry": true,
     "imports": [
       "src/main.tsx",
-      "_hooks-CfD_vTFg.js",
-      "_r3f-BiGsvCwV.js"
+      "_hooks-Bwo-OZWV.js",
+      "_react-BVNDMNQo.js"
     ]
   },
   "src/islands/Economics.tsx": {
-    "file": "assets/Economics-0ldr0vej.js",
+    "file": "assets/Economics-DsZQvvMI.js",
     "name": "Economics",
     "src": "src/islands/Economics.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js",
+      "_react-BVNDMNQo.js",
       "_economics-DF60ZWYR.js"
     ]
   },
   "src/islands/Inquiry.tsx": {
-    "file": "assets/Inquiry-BheC33Jb.js",
+    "file": "assets/Inquiry-De-nm8M9.js",
     "name": "Inquiry",
     "src": "src/islands/Inquiry.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js"
+      "_react-BVNDMNQo.js"
     ]
   },
   "src/islands/Intro.tsx": {
-    "file": "assets/Intro-DSAMP9kQ.js",
+    "file": "assets/Intro-BI3x3R91.js",
     "name": "Intro",
     "src": "src/islands/Intro.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js",
-      "_react-7OIRYRjb.js",
-      "_common-tEH2AOVn.js",
+      "_react-BVNDMNQo.js",
+      "_common-tLaprJ-d.js",
+      "_three-Dt4iN02u.js",
+      "_r3f-BbTwBNtX.js",
       "src/main.tsx"
     ],
     "dynamicImports": [
-      "_motion-Cq-XEsd1.js"
+      "_motion-zH9v2TfP.js"
     ]
   },
   "src/islands/Pipeline.tsx": {
-    "file": "assets/Pipeline-DVLKHR7e.js",
+    "file": "assets/Pipeline-BmmL0E9c.js",
     "name": "Pipeline",
     "src": "src/islands/Pipeline.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js",
+      "_react-BVNDMNQo.js",
       "src/main.tsx"
     ]
   },
   "src/islands/Player.tsx": {
-    "file": "assets/Player-DK3hVemC.js",
+    "file": "assets/Player-CAj4Ti2_.js",
     "name": "Player",
     "src": "src/islands/Player.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js",
+      "_react-BVNDMNQo.js",
       "src/main.tsx"
     ]
   },
   "src/islands/Radar.tsx": {
-    "file": "assets/Radar-BdVaSI0m.js",
+    "file": "assets/Radar-BVjO8RMl.js",
     "name": "Radar",
     "src": "src/islands/Radar.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
       "_d3-DemScSgh.js",
-      "_r3f-BiGsvCwV.js",
+      "_react-BVNDMNQo.js",
       "src/main.tsx",
-      "_hooks-CfD_vTFg.js"
+      "_hooks-Bwo-OZWV.js"
     ]
   },
   "src/islands/SceneIslands.tsx": {
-    "file": "assets/SceneIslands-CUQrFlvA.js",
+    "file": "assets/SceneIslands-D72jO5ZH.js",
     "name": "SceneIslands",
     "src": "src/islands/SceneIslands.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js",
-      "_common-tEH2AOVn.js",
+      "_react-BVNDMNQo.js",
+      "_common-tLaprJ-d.js",
       "src/main.tsx",
-      "_hooks-CfD_vTFg.js"
+      "_three-Dt4iN02u.js",
+      "_hooks-Bwo-OZWV.js",
+      "_r3f-BbTwBNtX.js"
     ]
   },
   "src/islands/Timeline.tsx": {
-    "file": "assets/Timeline-CGyu9kNH.js",
+    "file": "assets/Timeline-DrwUJw_j.js",
     "name": "Timeline",
     "src": "src/islands/Timeline.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_r3f-BiGsvCwV.js",
+      "_react-BVNDMNQo.js",
       "src/main.tsx"
     ],
     "dynamicImports": [
-      "_motion-Cq-XEsd1.js"
+      "_motion-zH9v2TfP.js"
     ]
   },
   "src/main.tsx": {
-    "file": "assets/main-BfZc9nAt.js",
+    "file": "assets/main-CSmMpYzX.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_react-7OIRYRjb.js",
-      "_r3f-BiGsvCwV.js"
+      "_react-BVNDMNQo.js"
     ],
     "dynamicImports": [
-      "_motion-Cq-XEsd1.js",
+      "_motion-zH9v2TfP.js",
       "src/islands/SceneIslands.tsx",
       "src/islands/Controls.tsx",
       "src/islands/Intro.tsx",
@@ -214,6 +257,31 @@
       "src/islands/Timeline.tsx",
       "src/islands/Command.tsx",
       "src/islands/Inquiry.tsx"
+    ]
+  },
+  "src/three/Effects.tsx": {
+    "file": "assets/Effects-DZ5eieD9.js",
+    "name": "Effects",
+    "src": "src/three/Effects.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-BLXQ4ufn.js",
+      "_r3f-BbTwBNtX.js",
+      "_fx-NYRmyYcj.js",
+      "_react-BVNDMNQo.js"
+    ]
+  },
+  "src/three/EffectsHigh.tsx": {
+    "file": "assets/EffectsHigh-uOCTzSPg.js",
+    "name": "EffectsHigh",
+    "src": "src/three/EffectsHigh.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-BLXQ4ufn.js",
+      "_fx-NYRmyYcj.js",
+      "_fx-ao-Cmfev6yt.js",
+      "_react-BVNDMNQo.js",
+      "src/three/Effects.tsx"
     ]
   }
 }

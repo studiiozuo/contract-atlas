@@ -3,7 +3,7 @@ import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { monogramPoints } from '../three/monogram';
 import { accentColor, COLORS, particleMaterial } from '../three/materials';
-import { Beams, ChromeStructure, Dust, GridFloor, KeyLights, PointerParallax } from '../three/common';
+import { Beams, Dust, GridFloor, KeyLights, NeoCore, PointerParallax } from '../three/common';
 
 /** Home hero backdrop: the assembled monogram hovering in an architectural void. */
 export function HeroScene({ count, accent, detail, motion }: { count: number; accent: string; detail: number; motion: boolean }) {
@@ -28,7 +28,7 @@ export function HeroScene({ count, accent, detail, motion }: { count: number; ac
     <>
       <KeyLights accent={acc} />
       <group position={[4.6, -0.5, -2.6]} rotation={[0, -0.35, 0]} scale={0.6}>
-        <ChromeStructure scale={1.05} detail={detail} speed={motion ? 0.08 : 0} />
+        <NeoCore scale={1.15} detail={detail} speed={motion ? 0.08 : 0} accent={acc} />
         <points geometry={geo} material={mat} frustumCulled={false} />
       </group>
       <GridFloor accent={acc} y={-3.2} />

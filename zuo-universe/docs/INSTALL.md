@@ -11,7 +11,7 @@
 
 ## Option A: upload the ZIP
 
-1. Build it with `scripts/package-theme.sh`, or use `dist-zip/zuo-universe-1.0.2.zip`.
+1. Build it with `scripts/package-theme.sh`, or use `dist-zip/zuo-universe-1.1.0.zip`.
 2. WordPress admin → Appearance → Themes → Add New → Upload Theme → choose the ZIP → Activate.
 3. On activation the theme imports `data/seed.json` once: ventures, agents, skills, series placeholders,
    merch and timeline entries. You can re-run it from **Zuo Universe → Overview → Import starter content**.

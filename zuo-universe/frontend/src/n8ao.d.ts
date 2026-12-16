@@ -1,0 +1,10 @@
+/** Minimal typings for the parts of n8ao (ISC) this theme uses; the package ships none. */
+declare module 'n8ao' {
+  import type { Pass } from 'postprocessing';
+  import type { Camera, Scene } from 'three';
+  export class N8AOPostPass extends Pass {
+    constructor(scene: Scene, camera: Camera, width?: number, height?: number);
+    configuration: Record<string, unknown>;
+    setQualityMode(mode: 'Performance' | 'Low' | 'Medium' | 'High' | 'Ultra'): void;
+  }
+}

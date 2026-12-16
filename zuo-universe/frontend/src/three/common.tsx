@@ -1,8 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { beamMaterial, chromeMaterial, COLORS, gridMaterial, tick } from './materials';
+import { beamMaterial, COLORS, glassMaterial, glowMaterial, gridMaterial, liquidMetalMaterial, tick } from './materials';
 
 export function GridFloor({ accent, y = -2, size = 120, fade = 0.06 }: { accent: THREE.Color; y?: number; size?: number; fade?: number }) {
   const mat = useMemo(() => gridMaterial(accent, fade), [accent, fade]);
@@ -56,52 +55,62 @@ export function Dust({ count = 400, spread = 30, color = '#c3c8d2' }: { count?: 
   );
 }
 
-/** Rotating metallic geometric structure (nested icosahedral frames). */
-export function ChromeStructure({ scale = 1, detail = 1, speed = 0.12 }: { scale?: number; detail?: number; speed?: number }) {
-  const g = useRef<THREE.Group>(null);
-  const chrome = useMemo(() => chromeMaterial(0.08), []);
-  const edges = useMemo(() => {
-    const geos = [new THREE.IcosahedronGeometry(2.6, 0), new THREE.OctahedronGeometry(1.9, 0), new THREE.DodecahedronGeometry(3.3, 0)];
-    return geos.map((geo) => {
-      const e = new THREE.EdgesGeometry(geo);
-      geo.dispose();
-      return e;
-    });
-  }, []);
-  const tubes = useMemo(() => {
-    // Thicken edges into chrome struts.
-    const out: THREE.BufferGeometry[] = [];
-    edges.forEach((e, idx) => {
-      if (idx === 2 && detail < 0.6) return;
-      const pos = e.getAttribute('position');
-      for (let i = 0; i < pos.count; i += 2) {
-        const a = new THREE.Vector3().fromBufferAttribute(pos, i);
-        const b = new THREE.Vector3().fromBufferAttribute(pos, i + 1);
-        const len = a.distanceTo(b);
-        const geo = new THREE.CylinderGeometry(0.03 + idx * 0.005, 0.03 + idx * 0.005, len, detail > 0.6 ? 8 : 5);
-        geo.translate(0, len / 2, 0);
-        const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
-        geo.applyMatrix4(new THREE.Matrix4().compose(a, q, new THREE.Vector3(1, 1, 1)));
-        out.push(geo);
-      }
-    });
-    const merged = mergeGeometries(out);
-    out.forEach((o) => o.dispose());
-    return merged;
-  }, [edges, detail]);
+/**
+ * The centrepiece: a morphing liquid-metal core inside a gimbal of refractive glass rings,
+ * traced by thin HDR light orbits and satellites that the bloom pass turns into glow.
+ * `speed` 0 freezes everything (reduced motion).
+ */
+export function NeoCore({ scale = 1, detail = 1, speed = 0.12, accent }: { scale?: number; detail?: number; speed?: number; accent: THREE.Color }) {
+  const root = useRef<THREE.Group>(null);
+  const gimbalA = useRef<THREE.Group>(null);
+  const gimbalB = useRef<THREE.Group>(null);
+  const orbit = useRef<THREE.Group>(null);
+  const time = useRef(0);
+  const metal = useMemo(() => liquidMetalMaterial(), []);
+  const glass = useMemo(() => glassMaterial('#7fa6ff'), []);
+  const glowAccent = useMemo(() => glowMaterial(accent, 6), [accent]);
+  const glowWhite = useMemo(() => glowMaterial('#e4ecff', 2.6), []);
+  const glowFaint = useMemo(() => glowMaterial(accent, 2.2, 0.55), [accent]);
+  const geos = useMemo(() => ({
+    core: new THREE.IcosahedronGeometry(1.25, detail > 0.6 ? 48 : detail > 0.5 ? 28 : 14),
+    ring: new THREE.TorusGeometry(2.05, 0.1, detail > 0.6 ? 32 : 16, detail > 0.6 ? 180 : 96),
+    ringThin: new THREE.TorusGeometry(2.05, 0.035, 12, detail > 0.6 ? 180 : 96),
+    orbitA: new THREE.TorusGeometry(2.6, 0.008, 6, 256),
+    orbitB: new THREE.TorusGeometry(2.95, 0.005, 6, 256),
+    bead: new THREE.SphereGeometry(0.045, 16, 12),
+  }), [detail]);
   useEffect(() => () => {
-    edges.forEach((e) => e.dispose());
-    tubes.dispose();
-    chrome.dispose();
-  }, [edges, tubes, chrome]);
+    Object.values(geos).forEach((g) => g.dispose());
+    [metal, glass, glowAccent, glowWhite, glowFaint].forEach((m) => m.dispose());
+  }, [geos, metal, glass, glowAccent, glowWhite, glowFaint]);
   useFrame((_, dt) => {
-    if (!g.current) return;
-    g.current.rotation.y += dt * speed;
-    g.current.rotation.x += dt * speed * 0.35;
+    const k = speed > 0 ? 1 : 0;
+    time.current += dt * k;
+    metal.uniforms.uTime.value = time.current;
+    const s = speed * 4;
+    if (gimbalA.current) { gimbalA.current.rotation.x += dt * s * 0.35; gimbalA.current.rotation.y += dt * s * 0.2; }
+    if (gimbalB.current) { gimbalB.current.rotation.y -= dt * s * 0.28; gimbalB.current.rotation.z += dt * s * 0.16; }
+    if (orbit.current) orbit.current.rotation.y += dt * s * 0.5;
+    if (root.current) root.current.rotation.y += dt * speed * 0.4;
   });
+  const beads = detail > 0.6 ? 3 : 2;
   return (
-    <group ref={g} scale={scale}>
-      <mesh geometry={tubes} material={chrome} />
+    <group ref={root} scale={scale}>
+      <mesh geometry={geos.core} material={metal} />
+      <group ref={gimbalA} rotation={[0.9, 0.2, 0]}>
+        <mesh geometry={geos.ring} material={glass} />
+      </group>
+      <group ref={gimbalB} rotation={[-0.4, 0, 1.1]}>
+        <mesh geometry={detail > 0.6 ? geos.ring : geos.ringThin} material={glass} scale={1.14} />
+      </group>
+      <group ref={orbit} rotation={[0.42, 0, 0.18]}>
+        <mesh geometry={geos.orbitA} material={glowAccent} rotation-x={Math.PI / 2} />
+        <mesh geometry={geos.orbitB} material={glowFaint} rotation-x={Math.PI / 2} />
+        {Array.from({ length: beads }, (_, i) => {
+          const a = (i / beads) * Math.PI * 2;
+          return <mesh key={i} geometry={geos.bead} material={i ? glowWhite : glowAccent} position={[Math.cos(a) * 2.6, 0, Math.sin(a) * 2.6]} scale={i ? 0.8 : 1.3} />;
+        })}
+      </group>
     </group>
   );
 }
@@ -129,6 +138,7 @@ export function KeyLights({ accent }: { accent: THREE.Color }) {
       <directionalLight position={[6, 10, 6]} intensity={1.4} color="#e9eef7" />
       <pointLight position={[-6, 3, 4]} intensity={30} distance={30} color={accent} />
       <pointLight position={[6, -2, -6]} intensity={14} distance={30} color="#9aa1ae" />
+      <directionalLight position={[-4, 6, -10]} intensity={1.1} color="#9cc0ff" />
     </>
   );
 }

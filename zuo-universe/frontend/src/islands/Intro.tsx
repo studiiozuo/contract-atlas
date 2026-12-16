@@ -78,7 +78,7 @@ export function Intro({ ctx }: IslandProps) {
 
   return createPortal(
     <div className="zuo-intro" ref={overlay} role="region" aria-label="Opening sequence">
-      <Stage tier={ctx.tier} camera={{ position: [0, 0, 16], fov: 45 }} fog={[14, 60]} always onContextLost={finish}>
+      <Stage tier={ctx.tier} camera={{ position: [0, 0, 16], fov: 45 }} fog={[14, 60]} background="#020203" always onContextLost={finish}>
         <IntroScene state={state} count={s.particles} accent={ctx.data.experience.accent} />
       </Stage>
       <div className="zuo-intro__copy" ref={copy} style={{ transform: 'translateY(12px)' }} aria-hidden="true">

@@ -2,8 +2,8 @@ import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { Environment } from '../lib/types';
-import { accentColor, chromeMaterial, portalMaterial, tick, titaniumMaterial } from '../three/materials';
-import { Beams, ChromeStructure, Dust, GridFloor, KeyLights } from '../three/common';
+import { accentColor, chromeMaterial, glowMaterial, portalMaterial, tick, titaniumMaterial } from '../three/materials';
+import { Beams, Dust, GridFloor, KeyLights, NeoCore } from '../three/common';
 import { FONT, textTexture } from '../three/textures';
 import { chime } from '../lib/audio';
 
@@ -17,8 +17,9 @@ function Portal({ env, angle, active, onHover, onSelect, detail }: {
 }) {
   const acc = useMemo(() => accentColor('#3d8bff'), []);
   const membrane = useMemo(() => portalMaterial(acc), [acc]);
-  const frame = useMemo(() => chromeMaterial(0.16), []);
-  const plinth = useMemo(() => titaniumMaterial(), []);
+  const frame = useMemo(() => titaniumMaterial(), []);
+  const plinth = useMemo(() => chromeMaterial(0.22, '#8d94a2'), []);
+  const strip = useMemo(() => glowMaterial(acc, 1.6), [acc]);
   const label = useMemo(
     () => textTexture({
       width: 768, height: 256, padding: 36, frame: false, background: '#07090d',
@@ -29,12 +30,13 @@ function Portal({ env, angle, active, onHover, onSelect, detail }: {
     }),
     [env],
   );
-  useEffect(() => () => { membrane.dispose(); frame.dispose(); plinth.dispose(); label.dispose(); }, [membrane, frame, plinth, label]);
+  useEffect(() => () => { membrane.dispose(); frame.dispose(); plinth.dispose(); strip.dispose(); label.dispose(); }, [membrane, frame, plinth, strip, label]);
   const hover = useRef(0);
   const group = useRef<THREE.Group>(null);
   useFrame(({ clock }, dt) => {
     hover.current = THREE.MathUtils.damp(hover.current, active ? 1 : 0, 6, dt);
     membrane.uniforms.uHover.value = hover.current;
+    strip.color.copy(acc).multiplyScalar(1.4 + hover.current * 5); // light strips flare when the portal is active
     tick([membrane], clock.elapsedTime);
     if (group.current) group.current.position.y = Math.sin(clock.elapsedTime * 0.6 + angle) * 0.08 + hover.current * 0.25;
   });
@@ -59,7 +61,11 @@ function Portal({ env, angle, active, onHover, onSelect, detail }: {
         <mesh position={[0, -T / 2, 0]} material={frame}><boxGeometry args={[W + T * 2, T, T * 2]} /></mesh>
         <mesh position={[-W / 2 - T / 2, H / 2, 0]} material={frame}><boxGeometry args={[T, H, T * 2]} /></mesh>
         <mesh position={[W / 2 + T / 2, H / 2, 0]} material={frame}><boxGeometry args={[T, H, T * 2]} /></mesh>
-        {detail > 0.6 && <mesh position={[0, H + 0.45, 0]} material={frame} rotation-z={Math.PI / 4}><boxGeometry args={[0.35, 0.35, 0.35]} /></mesh>}
+        {/* Inner light strips, set just inside the frame. */}
+        <mesh position={[0, H - 0.03, 0.13]} material={strip}><boxGeometry args={[W - 0.06, 0.025, 0.02]} /></mesh>
+        <mesh position={[-W / 2 + 0.03, H / 2, 0.13]} material={strip}><boxGeometry args={[0.025, H - 0.06, 0.02]} /></mesh>
+        <mesh position={[W / 2 - 0.03, H / 2, 0.13]} material={strip}><boxGeometry args={[0.025, H - 0.06, 0.02]} /></mesh>
+        {detail > 0.6 && <mesh position={[0, H + 0.45, 0]} material={strip} rotation-z={Math.PI / 4}><octahedronGeometry args={[0.16, 0]} /></mesh>}
       </group>
       <mesh position={[0, -0.35, 0]} material={plinth}><boxGeometry args={[W + 1, 0.5, 1.6]} /></mesh>
       <mesh position={[0, -0.34, 0.81]}>
@@ -160,7 +166,7 @@ export function NexusScene({ portals, accent, detail, motion, focusKey, onSelect
         ))}
       </group>
       <group position={[0, 1.8, 0]}>
-        <ChromeStructure scale={0.55} detail={detail} speed={motion ? 0.15 : 0} />
+        <NeoCore scale={0.62} detail={detail} speed={motion ? 0.15 : 0} accent={acc} />
       </group>
       <GridFloor accent={acc} y={-0.6} />
       <Beams accent={acc} positions={[[0, -0.6, 0]]} height={18} radius={3.2} intensity={0.32} />

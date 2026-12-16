@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { monogramPoints, scatterPoints } from '../three/monogram';
 import { accentColor, COLORS, particleMaterial } from '../three/materials';
-import { ChromeStructure, Dust, KeyLights } from '../three/common';
+import { Dust, KeyLights, NeoCore } from '../three/common';
 
 export interface IntroState { progress: number; disperse: number; cameraZ: number; structure: number }
 
@@ -52,7 +52,7 @@ export function IntroScene({ state, count, accent }: { state: IntroState; count:
     <>
       <KeyLights accent={acc} />
       <group ref={structure}>
-        <ChromeStructure scale={1} speed={0.45} />
+        <NeoCore scale={1.1} speed={0.45} accent={acc} />
       </group>
       <points geometry={geo} material={mat} frustumCulled={false} />
       <Dust count={200} spread={24} />

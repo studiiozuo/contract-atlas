@@ -12,6 +12,7 @@ import screenFrag from './screen.frag?raw';
 const withNoise = (src: string) => `${noise}\n${src}`;
 
 export const shaders = {
+  noiseLib: noise,
   particles: { vertexShader: withNoise(particlesVert), fragmentShader: particlesFrag },
   grid: { vertexShader: gridVert, fragmentShader: gridFrag },
   beam: { vertexShader: beamVert, fragmentShader: withNoise(beamFrag) },

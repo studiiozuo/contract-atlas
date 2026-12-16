@@ -2,7 +2,7 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { WorkflowEdge, WorkflowNode } from '../lib/types';
-import { accentColor, chromeMaterial } from '../three/materials';
+import { accentColor, chromeMaterial, richMaterials } from '../three/materials';
 import { Dust, GridFloor, KeyLights, PointerParallax } from '../three/common';
 import { FONT, textTexture } from '../three/textures';
 
@@ -97,7 +97,7 @@ export function AgentsScene({ nodes, edges, selected, filter, onSelect, accent, 
     <>
       <KeyLights accent={acc} />
       <group ref={g} onPointerMissed={() => onSelect(null)}>
-        <lineSegments geometry={lineGeo}><lineBasicMaterial vertexColors transparent opacity={0.85} /></lineSegments>
+        <lineSegments geometry={lineGeo}><lineBasicMaterial vertexColors transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} /></lineSegments>
         {nodes.map((n) => {
           const p = pos.get(n.id)!;
           const dim = (connected && !connected.has(n.id)) || !visible(n);
@@ -112,9 +112,15 @@ export function AgentsScene({ nodes, edges, selected, filter, onSelect, accent, 
                 material={n.kind === 'service' ? chrome : undefined}
                 scale={isSel ? 1.5 : 1}
               >
-                {n.kind === 'service' ? <boxGeometry args={[0.42, 0.42, 0.42]} /> : <icosahedronGeometry args={[n.category === 'orchestration' ? 0.42 : 0.24, detail > 0.6 ? 2 : 1]} />}
-                {n.kind !== 'service' && <meshStandardMaterial color={color} emissive={color} emissiveIntensity={dim ? 0.05 : 0.6} metalness={0.4} roughness={0.3} transparent opacity={dim ? 0.3 : 1} />}
+                {n.kind === 'service' ? <boxGeometry args={[0.42, 0.42, 0.42]} /> : <sphereGeometry args={[n.category === 'orchestration' ? 0.3 : 0.17, detail > 0.6 ? 32 : 16, detail > 0.6 ? 24 : 12]} />}
+                {n.kind !== 'service' && <meshBasicMaterial color={new THREE.Color(color).multiplyScalar(dim ? 0.25 : isSel ? 5 : 2.2)} toneMapped={false} transparent opacity={dim ? 0.35 : 1} />}
               </mesh>
+              {n.kind !== 'service' && richMaterials() && !dim && (
+                <mesh scale={isSel ? 1.5 : 1} raycast={() => null}>
+                  <sphereGeometry args={[(n.category === 'orchestration' ? 0.42 : 0.24) * 1.55, 32, 24]} />
+                  <meshPhysicalMaterial color={color} transparent opacity={0.16} roughness={0.08} metalness={0} clearcoat={1} envMapIntensity={1.6} depthWrite={false} />
+                </mesh>
+              )}
               <Label text={n.label} dim={!!dim} hub={n.category === 'orchestration' || isSel} />
             </group>
           );
