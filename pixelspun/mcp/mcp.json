@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/var/lib/pixelspun"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--headless"]
+    }
+  },
+  "_notes": [
+    "Already connected in your Claude account (no config needed here): WordPress.com (pixelspun.com), Higgsfield, vidIQ, Gmail, Wix, GoDaddy.",
+    "The worker never calls MCP tools itself. Claude Code uses them: WordPress MCP to deploy the plugin/page, vidIQ/Higgsfield MCP to check balances (POST /api/providers/{id}/status records the observation).",
+    "filesystem MCP lets Claude Code inspect renders and analysis JSON on the worker; playwright MCP drives dashboard checks."
+  ]
+}
