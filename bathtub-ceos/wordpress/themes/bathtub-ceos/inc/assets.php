@@ -28,6 +28,7 @@ add_action(
 			'bc-app'     => array( 'js/app.js', array( 'bc-scenes', 'gsap-st', 'lenis' ) ),
 			'bc-motion'  => array( 'js/motion.js', array( 'bc-app' ) ),
 			'bc-slogan'  => array( 'js/slogan.js', array( 'bc-app' ) ),
+			'bc-bathbg'  => array( 'js/bathbg.js', array() ),
 			'bc-pages'   => array( 'js/pages.js', array( 'bc-app' ) ),
 			'bc-agents-manifest' => array( 'js/agents-manifest.js', array() ),
 			'bc-console' => array( 'js/console.js', array( 'bc-app', 'bc-agents-manifest' ) ),

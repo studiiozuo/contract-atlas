@@ -21,6 +21,7 @@ defined( 'ABSPATH' ) || exit;
 <body <?php body_class(); ?> data-page="<?php echo esc_attr( bc_page_id() ); ?>">
 <?php wp_body_open(); ?>
 <?php bc_status_bar(); ?>
+<div class="bath-bg" data-bath-bg aria-hidden="true"><i class="bath-caustic"></i><i class="bath-caustic is-b"></i></div>
 <!-- ===== Icon sprite ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></symbol>

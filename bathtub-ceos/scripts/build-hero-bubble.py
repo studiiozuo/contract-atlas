@@ -135,11 +135,11 @@ grad = np.broadcast_to(grad, (sh_, sw, 3)).astype(np.uint8)
 scr = Image.fromarray(np.dstack([grad, np.full((sh_, sw), 255, np.uint8)]), "RGBA")
 sd = ImageDraw.Draw(scr)
 sd.text((sw * .12, sh_ * .14), "", fill=(255, 255, 255))
-for i, (wid, col) in enumerate([(.30, (200, 255, 40)), (.66, (242, 242, 237)), (.50, (242, 242, 237)), (.40, (214, 190, 138))]):
+for i, (wid, col) in enumerate([(.30, (169, 185, 255)), (.66, (242, 242, 237)), (.50, (242, 242, 237)), (.40, (214, 190, 138))]):
     y = sh_ * (.20 + i * .075)
     sd.rounded_rectangle((sw * .12, y, sw * (.12 + wid), y + sh_ * .03), 6 * big, fill=col + (235,))
 pts = [(.12 + j * .076, .62 - .16 * v) for j, v in enumerate([.2, .35, .3, .5, .45, .7, .62, .9, 1.0, .95, 1.1])]
-sd.line([(sw * x, sh_ * y) for x, y in pts], fill=(200, 255, 40, 255), width=3 * big, joint="curve")
+sd.line([(sw * x, sh_ * y) for x, y in pts], fill=(169, 185, 255, 255), width=3 * big, joint="curve")
 for i in range(4):
     x = sw * (.12 + i * .2); y = sh_ * .78
     sd.rounded_rectangle((x, y, x + sw * .14, y + sw * .14), 9 * big, fill=(242, 242, 237, 70))
