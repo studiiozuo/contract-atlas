@@ -2060,3 +2060,28 @@
   .eps-dock.is-anim .eps-phone { transition: border-radius .9s, padding .9s; }
   @media (prefers-reduced-motion: reduce) { .eps-held, .eps-dock.is-anim .eps-phone { transition: none; } }
 }
+
+/* ---- mobile menu sheet: compact one-line links, staggered entrance, tap sweep ---- */
+@layer components {
+  .menu-list { gap: 2px; counter-reset: none; }
+  .menu-link { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 4px; white-space: nowrap;
+    font-family: var(--font-display); font-weight: 700; letter-spacing: var(--track-tight); line-height: 1;
+    font-size: clamp(1.7rem, 8.4vw, 3.2rem); color: var(--color-ink, #101114); border-bottom: 1px solid rgb(16 17 20 / .08); overflow: hidden;
+    opacity: 0; transform: translateY(28px); }
+  .menu-link::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #EEF1FF, rgb(169 185 255 / .55));
+    transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); border-radius: 10px; }
+  .menu-n { font-size: 11px; letter-spacing: .12em; color: #3154FF; min-width: 22px; transform: translateY(-.55em); }
+  .menu-t { display: inline-block; transition: transform .35s cubic-bezier(.2,.8,.2,1), color .25s; }
+  .menu-arw { margin-left: auto; color: #3154FF; opacity: 0; transform: translateX(-12px); transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); flex: none; }
+  .menu-link:hover::before, .menu-link:focus-visible::before, .menu-link:active::before { transform: scaleX(1); }
+  .menu-link:hover .menu-t, .menu-link:focus-visible .menu-t, .menu-link:active .menu-t { transform: translateX(6px); color: #3154FF; }
+  .menu-link:hover .menu-arw, .menu-link:focus-visible .menu-arw, .menu-link:active .menu-arw { opacity: 1; transform: none; }
+  .menu-sheet.is-open .menu-link { animation: menu-in .7s cubic-bezier(.2,.8,.2,1) calc(.12s + var(--i) * .07s) forwards; }
+  .menu-sheet.is-open .menu-link .menu-t { animation: menu-skew .7s cubic-bezier(.2,.8,.2,1) calc(.12s + var(--i) * .07s) backwards; }
+  @keyframes menu-in { to { opacity: 1; transform: none; } }
+  @keyframes menu-skew { from { transform: skewX(-12deg); filter: blur(3px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-link { opacity: 1; transform: none; }
+    .menu-sheet.is-open .menu-link, .menu-sheet.is-open .menu-link .menu-t { animation: none; }
+  }
+}
