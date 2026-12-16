@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "network": {
+    "nodes": [
+      {
+        "id": "atlas-commander",
+        "label": "Atlas Commander",
+        "kind": "agent",
+        "category": "orchestration",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "federal-scout",
+        "label": "Federal Scout",
+        "kind": "agent",
+        "category": "research",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "defense-scout",
+        "label": "Defense Scout",
+        "kind": "agent",
+        "category": "research",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "document-intel",
+        "label": "Document Intelligence",
+        "kind": "agent",
+        "category": "research",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "competitive-intel",
+        "label": "Competitive Intelligence",
+        "kind": "agent",
+        "category": "analytics",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "financial-analyst",
+        "label": "Financial Analyst",
+        "kind": "agent",
+        "category": "analytics",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "eligibility-analyst",
+        "label": "Eligibility Analyst",
+        "kind": "agent",
+        "category": "qa",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "risk-intel",
+        "label": "Risk Intelligence",
+        "kind": "agent",
+        "category": "qa",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "proposal-architect",
+        "label": "Proposal Architect",
+        "kind": "agent",
+        "category": "creative",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "business-dev",
+        "label": "Business Development",
+        "kind": "agent",
+        "category": "marketing",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "contract-ops",
+        "label": "Contract Operations",
+        "kind": "agent",
+        "category": "deployment",
+        "reality": "working",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "lead-scout",
+        "label": "Lead Scout (demo)",
+        "kind": "agent",
+        "category": "leadgen",
+        "reality": "simulated",
+        "system": "PixelSpun Workforce"
+      },
+      {
+        "id": "site-builder",
+        "label": "Site Builder (demo)",
+        "kind": "agent",
+        "category": "development",
+        "reality": "simulated",
+        "system": "PixelSpun Workforce"
+      },
+      {
+        "id": "qa-reviewer",
+        "label": "QA Reviewer (demo)",
+        "kind": "agent",
+        "category": "qa",
+        "reality": "simulated",
+        "system": "PixelSpun Workforce"
+      },
+      {
+        "id": "deploy-agent",
+        "label": "Deploy Agent (demo)",
+        "kind": "agent",
+        "category": "deployment",
+        "reality": "simulated",
+        "system": "PixelSpun Workforce"
+      },
+      {
+        "id": "svc-queue",
+        "label": "Job queue",
+        "kind": "service",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "svc-db",
+        "label": "Records database",
+        "kind": "service",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "svc-llm",
+        "label": "LLM structured output",
+        "kind": "service",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "human-review",
+        "label": "Founder review",
+        "kind": "human",
+        "system": "Contract Atlas"
+      },
+      {
+        "id": "svc-builder",
+        "label": "Site template library",
+        "kind": "service",
+        "system": "PixelSpun Workforce"
+      },
+      {
+        "id": "human-client",
+        "label": "Client approval",
+        "kind": "human",
+        "system": "PixelSpun Workforce"
+      }
+    ],
+    "edges": [
+      {
+        "from": "atlas-commander",
+        "to": "federal-scout"
+      },
+      {
+        "from": "atlas-commander",
+        "to": "defense-scout"
+      },
+      {
+        "from": "atlas-commander",
+        "to": "document-intel"
+      },
+      {
+        "from": "atlas-commander",
+        "to": "financial-analyst"
+      },
+      {
+        "from": "atlas-commander",
+        "to": "proposal-architect"
+      },
+      {
+        "from": "atlas-commander",
+        "to": "business-dev"
+      },
+      {
+        "from": "atlas-commander",
+        "to": "risk-intel"
+      },
+      {
+        "from": "atlas-commander",
+        "to": "contract-ops"
+      },
+      {
+        "from": "federal-scout",
+        "to": "document-intel"
+      },
+      {
+        "from": "federal-scout",
+        "to": "competitive-intel"
+      },
+      {
+        "from": "defense-scout",
+        "to": "document-intel"
+      },
+      {
+        "from": "document-intel",
+        "to": "eligibility-analyst"
+      },
+      {
+        "from": "document-intel",
+        "to": "proposal-architect"
+      },
+      {
+        "from": "competitive-intel",
+        "to": "risk-intel"
+      },
+      {
+        "from": "financial-analyst",
+        "to": "risk-intel"
+      },
+      {
+        "from": "eligibility-analyst",
+        "to": "proposal-architect"
+      },
+      {
+        "from": "lead-scout",
+        "to": "site-builder"
+      },
+      {
+        "from": "site-builder",
+        "to": "qa-reviewer"
+      },
+      {
+        "from": "qa-reviewer",
+        "to": "deploy-agent"
+      },
+      {
+        "from": "atlas-commander",
+        "to": "svc-queue"
+      },
+      {
+        "from": "svc-queue",
+        "to": "svc-db"
+      },
+      {
+        "from": "document-intel",
+        "to": "svc-llm"
+      },
+      {
+        "from": "proposal-architect",
+        "to": "svc-llm"
+      },
+      {
+        "from": "proposal-architect",
+        "to": "human-review"
+      },
+      {
+        "from": "atlas-commander",
+        "to": "human-review"
+      },
+      {
+        "from": "site-builder",
+        "to": "svc-builder"
+      },
+      {
+        "from": "qa-reviewer",
+        "to": "human-client"
+      },
+      {
+        "from": "human-client",
+        "to": "deploy-agent"
+      }
+    ]
+  },
+  "simulation": {
+    "sample": true,
+    "note": "Illustrative sample values, not measured production data.",
+    "stages": [
+      {
+        "id": "script",
+        "label": "Script",
+        "agent": "Writer agent"
+      },
+      {
+        "id": "board",
+        "label": "Storyboard",
+        "agent": "Board agent"
+      },
+      {
+        "id": "design",
+        "label": "Design",
+        "agent": "Design agent"
+      },
+      {
+        "id": "voice",
+        "label": "Voice",
+        "agent": "Voice agent"
+      },
+      {
+        "id": "frames",
+        "label": "Key frames",
+        "agent": "Image agent"
+      },
+      {
+        "id": "motion",
+        "label": "Animation",
+        "agent": "Motion agent"
+      },
+      {
+        "id": "edit",
+        "label": "Edit",
+        "agent": "Editor agent"
+      },
+      {
+        "id": "qa",
+        "label": "QA review",
+        "agent": "QA agent",
+        "qa": true
+      },
+      {
+        "id": "publish",
+        "label": "Publish",
+        "agent": "Release agent"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "t-script",
+        "stage": "script",
+        "label": "Draft episode script",
+        "minutes": 6,
+        "cost": 0.4,
+        "depends": [],
+        "agent": "Writer agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-beat",
+        "stage": "script",
+        "label": "Punch-up and beat sheet",
+        "minutes": 3,
+        "cost": 0.2,
+        "depends": [
+          "t-script"
+        ],
+        "agent": "Writer agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-board",
+        "stage": "board",
+        "label": "Shot list and storyboard",
+        "minutes": 5,
+        "cost": 0.6,
+        "depends": [
+          "t-beat"
+        ],
+        "agent": "Board agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-chars",
+        "stage": "design",
+        "label": "Character reference sheets",
+        "minutes": 6,
+        "cost": 1.8,
+        "depends": [
+          "t-beat"
+        ],
+        "agent": "Design agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-sets",
+        "stage": "design",
+        "label": "Set and prop references",
+        "minutes": 4,
+        "cost": 1.2,
+        "depends": [
+          "t-board"
+        ],
+        "agent": "Design agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-voice",
+        "stage": "voice",
+        "label": "Voice performance takes",
+        "minutes": 5,
+        "cost": 2.5,
+        "depends": [
+          "t-beat"
+        ],
+        "agent": "Voice agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-frames-a",
+        "stage": "frames",
+        "label": "Generate key frames, act 1",
+        "minutes": 7,
+        "cost": 3.0,
+        "depends": [
+          "t-chars",
+          "t-sets",
+          "t-board"
+        ],
+        "agent": "Image agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-frames-b",
+        "stage": "frames",
+        "label": "Generate key frames, act 2",
+        "minutes": 7,
+        "cost": 3.0,
+        "depends": [
+          "t-chars",
+          "t-sets",
+          "t-board"
+        ],
+        "agent": "Image agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-motion-a",
+        "stage": "motion",
+        "label": "Animate shots, act 1",
+        "minutes": 9,
+        "cost": 14.0,
+        "depends": [
+          "t-frames-a"
+        ],
+        "agent": "Motion agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-motion-b",
+        "stage": "motion",
+        "label": "Animate shots, act 2",
+        "minutes": 9,
+        "cost": 14.0,
+        "depends": [
+          "t-frames-b"
+        ],
+        "agent": "Motion agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-lipsync",
+        "stage": "voice",
+        "label": "Lip-sync pass",
+        "minutes": 4,
+        "cost": 3.0,
+        "depends": [
+          "t-voice",
+          "t-motion-a",
+          "t-motion-b"
+        ],
+        "agent": "Voice agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-edit",
+        "stage": "edit",
+        "label": "Assemble cut, music and sound",
+        "minutes": 8,
+        "cost": 0.5,
+        "depends": [
+          "t-lipsync"
+        ],
+        "agent": "Editor agent",
+        "qaGate": false
+      },
+      {
+        "id": "t-qa",
+        "stage": "qa",
+        "label": "Continuity and quality gate",
+        "minutes": 3,
+        "cost": 0.3,
+        "depends": [
+          "t-edit"
+        ],
+        "qaGate": true,
+        "agent": "QA agent"
+      },
+      {
+        "id": "t-publish",
+        "stage": "publish",
+        "label": "Captions, thumbnail and release",
+        "minutes": 3,
+        "cost": 0.2,
+        "depends": [
+          "t-qa"
+        ],
+        "agent": "Release agent",
+        "qaGate": false
+      }
+    ]
+  }
+}

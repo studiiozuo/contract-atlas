@@ -1,0 +1,11 @@
+.wp/
+frontend/node_modules/
+services/.venv/
+**/__pycache__/
+.pytest_cache/
+dist-zip/
+tests/results/
+frontend/test-results/
+playwright-report/
+services/var/
+.env

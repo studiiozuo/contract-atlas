@@ -1,0 +1,8 @@
+# Pinned runtime + test dependencies for zuo_services (Python >= 3.11).
+fastapi==0.168.1
+starlette==1.10.0
+pydantic==2.14.4
+uvicorn==0.57.0
+pillow==13.0.0
+httpx==0.29.0
+pytest==9.2.0

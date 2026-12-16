@@ -1,0 +1,23 @@
+[project]
+name = "zuo-services"
+version = "1.0.0"
+description = "Python utilities and optional API for the Zuo Universe WordPress theme"
+requires-python = ">=3.11"
+license = "GPL-2.0-or-later"
+dependencies = ["fastapi==0.168.1", "pydantic==2.14.4", "uvicorn==0.57.0", "pillow==13.0.0"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "httpx==0.29.0"]
+
+[project.scripts]
+zuo = "zuo_services.__main__:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["zuo_services"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

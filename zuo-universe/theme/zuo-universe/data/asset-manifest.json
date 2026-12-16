@@ -1,0 +1,206 @@
+{
+  "root": "assets",
+  "count": 33,
+  "total_bytes": 2052331,
+  "unlicensed": [],
+  "files": [
+    {
+      "path": "css/main.css",
+      "bytes": 43796,
+      "sha256": "7bcd457898008b1cbab6b5a58493cecb4e426c25f7f1dca8e12e6989e4da8f0b",
+      "license": "Original theme code (GPL-2.0-or-later)"
+    },
+    {
+      "path": "dist/.vite/manifest.json",
+      "bytes": 5368,
+      "sha256": "98581c0d01bd4efe29994792826f2143325239f2c24c2b5afdd166f08ae091dd",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Command-DPefDwpC.js",
+      "bytes": 6855,
+      "sha256": "36249a60c1421e49bef95225c1e4fd1d963216b65ee50598a4c3f4afedc7fb8c",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Compare-2Oe0TbSW.js",
+      "bytes": 1553,
+      "sha256": "e97e368e2f212985de479d12f517d03528fe7d7be351e2d84b62433f28448b69",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Controls-Dhp2p1zm.js",
+      "bytes": 2076,
+      "sha256": "435600c505ff2c527dd8a4d1e87b995a5c24d2e9fabb33476759fe4f4318f914",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Economics-0ldr0vej.js",
+      "bytes": 2274,
+      "sha256": "ecef3197dec2c86a2aa1933f6e49a32f905e82230f9e6f975210f23808a7cde3",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Inquiry-BheC33Jb.js",
+      "bytes": 3066,
+      "sha256": "fec59dfa8bd6cb583c869b5de15e26b362b75882a63c4b95d46bdcdf26634acf",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Intro-DSAMP9kQ.js",
+      "bytes": 4824,
+      "sha256": "86e10caa9d5a8373fe8a14ff141135d73a80136664e6c85431414c81fd698ec6",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Pipeline-DVLKHR7e.js",
+      "bytes": 632,
+      "sha256": "dd6815b4038eb04be67c03fc28d2c4666a3c077276824e20a66a0f58a8d99990",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Player-DK3hVemC.js",
+      "bytes": 2685,
+      "sha256": "b2e90c0ae3ff228d781a87d3e70642fd11203f97ddd9eadf538af1b97ed29b59",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Radar-BdVaSI0m.js",
+      "bytes": 3557,
+      "sha256": "1d1fa984e621d20bd996955fbc6c2f80deffeda2026aa3dc7ee66cf26005778b",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/SceneIslands-CUQrFlvA.js",
+      "bytes": 32355,
+      "sha256": "0dfc31c8ade3b4a67d84d4493bde5c3bf0e0835d52d02c626978d195674cf8d9",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/Timeline-CGyu9kNH.js",
+      "bytes": 2148,
+      "sha256": "fc1e524e6556343c8f11a3129c459502360f0024259e8c51c5329965f9f87367",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/common-tEH2AOVn.js",
+      "bytes": 15199,
+      "sha256": "dad3b4de16225a8cf9e90d057e94f1183512913e96cc0fa1032265d7072689d7",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/d3-DemScSgh.js",
+      "bytes": 66414,
+      "sha256": "f7f1618122b5ad0bc933f6823c6bc65bf4b52b356fd6c4e2ee3dae67ec06213e",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/economics-DF60ZWYR.js",
+      "bytes": 606,
+      "sha256": "be9def5d71898adba287255a3d0e6d4e12a48172b7506de83de1e6df239cea74",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/hooks-CfD_vTFg.js",
+      "bytes": 287,
+      "sha256": "3da82f90f9c221bee11876baba15bd064473bde40d808673c7f5023f7268ab82",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/main-BfZc9nAt.js",
+      "bytes": 10607,
+      "sha256": "07a3345e67b75c497e5c9b0d964db20909913948ab2f20b988d497f792e5180d",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/motion-Cq-XEsd1.js",
+      "bytes": 137834,
+      "sha256": "7f72990ff2e91946380068b4e0dda73ded8e841c3ecf939cd5e01bc0a4d11907",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/r3f-BiGsvCwV.js",
+      "bytes": 1019210,
+      "sha256": "e9a9540accde4405ab80580f7afdf363494361b2a8424fc13950883f191ea88c",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/react-7OIRYRjb.js",
+      "bytes": 206613,
+      "sha256": "ee9395c68ef04f4514ad216657dadea0d44d1d6c0aff66706c37ac406a615a38",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/rolldown-runtime-BLXQ4ufn.js",
+      "bytes": 779,
+      "sha256": "a48dc314a578fa826f7bf2a99d74dd7a1459021e1a723eaf44bf290ec0e676d6",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "dist/assets/three-DAAVvjfg.js",
+      "bytes": 6259,
+      "sha256": "59a35ec1237811f5c5e39a695a0b097804e5a4cc834775a917dc1b3c4e4eee59",
+      "license": "Compiled bundle - see docs/ASSET-LICENSES.md for bundled libraries"
+    },
+    {
+      "path": "fonts/OFL-jetbrainsmono.txt",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "license": "Licence text"
+    },
+    {
+      "path": "fonts/OFL-manrope.txt",
+      "bytes": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "license": "Licence text"
+    },
+    {
+      "path": "fonts/OFL-unbounded.txt",
+      "bytes": 4392,
+      "sha256": "31e5d4e83955e7103c34570dd49b0570ef490800bd65b42923c0dd02445263b3",
+      "license": "Licence text"
+    },
+    {
+      "path": "fonts/jetbrainsmono-latin.woff2",
+      "bytes": 31432,
+      "sha256": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+      "license": "OFL-1.1 (JetBrains Mono, JetBrains)"
+    },
+    {
+      "path": "fonts/manrope-latin.woff2",
+      "bytes": 24532,
+      "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e",
+      "license": "OFL-1.1 (Manrope, Mikhail Sharanda)"
+    },
+    {
+      "path": "fonts/unbounded-latin.woff2",
+      "bytes": 50904,
+      "sha256": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6",
+      "license": "OFL-1.1 (Unbounded, NaN Studio)"
+    },
+    {
+      "path": "img/og-default.jpg",
+      "bytes": 99360,
+      "sha256": "53297cbf69d6f2f7b9f79647263d4bf8ce7d9c512451cd7d540a1ff1a8fc9eb9",
+      "license": "Original - generated for this theme (GPL-2.0-or-later)"
+    },
+    {
+      "path": "models/duffel-bag.glb",
+      "bytes": 110104,
+      "sha256": "a2f3076744cb9239be90a4328ba8c9d2b26ed6443e16230acd32307044109e23",
+      "license": "Original - generated by zuo_services.procedural (theme GPL-2.0-or-later)"
+    },
+    {
+      "path": "models/trading-card.glb",
+      "bytes": 7668,
+      "sha256": "b4191d61cbc8d6b1a4108cd3cf4b2e49d7e80ae1d7dde08cffe5db9ee527aa08",
+      "license": "Original - generated by zuo_services.procedural (theme GPL-2.0-or-later)"
+    },
+    {
+      "path": "models/vinyl-record.glb",
+      "bytes": 140156,
+      "sha256": "ada8db67aee2a755ba5fbf59f74621cc94e9c1f7b9b2f6f7091622c272c9aa69",
+      "license": "Original - generated by zuo_services.procedural (theme GPL-2.0-or-later)"
+    }
+  ]
+}

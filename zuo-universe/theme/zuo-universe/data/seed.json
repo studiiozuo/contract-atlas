@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "note": "Starter content. Only facts supplied in the project brief or verifiable from the founder's own code and sites are stated. Everything else is marked as awaiting founder material and can be edited in WordPress.",
+  "items": [
+    {
+      "type": "zuo_venture", "slug": "bathtub-ceos", "title": "Bathtub CEOs",
+      "excerpt": "An AI animation studio and entertainment brand.",
+      "fields": {
+        "tagline": "Animation & entertainment",
+        "problem": "Animated storytelling has traditionally required large teams and long schedules, which puts original series and commissioned episodes out of reach for most creators and brands.",
+        "customers": "Brands, creators and businesses commissioning short animated episodes; audiences for original series.",
+        "product": "AI-assisted animated episodes and original series, produced through a documented pipeline from script to distribution.",
+        "dev_status": "Active — founder-led studio",
+        "revenue_model": "Commissioned episodes (founder-reported reference: $500 per 90-second episode) and original intellectual property.",
+        "infrastructure": "Generative image and video models, character reference systems, editing and sound post-production, WordPress.",
+        "url": "https://bathtubceos.com",
+        "tower_height": 8, "tower_color": "#3d8bff", "needs_material": 1, "order": 1
+      },
+      "terms": { "zuo_industry": ["Entertainment"], "zuo_discipline": ["Animation"] }
+    },
+    {
+      "type": "zuo_venture", "slug": "pixelspun", "title": "PixelSpun",
+      "excerpt": "A digital technology agency: websites, automation and AI systems for new businesses.",
+      "fields": {
+        "tagline": "Digital technology agency",
+        "problem": "New and small businesses need a credible web presence and modern automation but cannot justify agency budgets or long timelines.",
+        "customers": "New businesses, local service companies and founders launching digital products.",
+        "product": "Affordable starter websites, custom WordPress builds, immersive 3D sites, AI lead generation and business automation.",
+        "dev_status": "Live — pixelspun.com",
+        "revenue_model": "Project fees for website builds; recurring fees for hosting, care and automation where agreed.",
+        "infrastructure": "WordPress, custom themes, React/Three.js for immersive builds, AI agents for production.",
+        "url": "https://pixelspun.com",
+        "tower_height": 7, "tower_color": "#9fb6d6", "needs_material": 1, "order": 2
+      },
+      "terms": { "zuo_industry": ["Technology"], "zuo_discipline": ["Web development"] }
+    },
+    {
+      "type": "zuo_venture", "slug": "national-bag-grabbers", "title": "National Bag Grabbers",
+      "excerpt": "A music and merchandise brand — NBG tracksuits and original entertainment.",
+      "fields": {
+        "tagline": "Music & merchandise",
+        "problem": "Independent music brands need merchandise and visual identity that feel as considered as the music itself.",
+        "customers": "Fans of the NBG brand and streetwear buyers.",
+        "product": "NBG tracksuits and apparel, brand identity, and animated entertainment concepts.",
+        "dev_status": "In development",
+        "revenue_model": "Apparel and merchandise sales.",
+        "infrastructure": "WordPress e-commerce, apparel manufacturing partners, AI-assisted design.",
+        "url": "",
+        "tower_height": 6, "tower_color": "#c9ccd3", "needs_material": 1, "order": 3
+      },
+      "terms": { "zuo_industry": ["Music", "Apparel"], "zuo_discipline": ["Brand identity"] }
+    },
+    {
+      "type": "zuo_venture", "slug": "contract-atlas", "title": "Contract Atlas",
+      "excerpt": "Government contract intelligence: discover, analyse and pursue public procurement with AI agents and human approval.",
+      "fields": {
+        "tagline": "Government contract intelligence",
+        "problem": "Finding, qualifying and pricing public contracts takes days of reading solicitations, award histories and requirements — too slow for a small company.",
+        "customers": "Small businesses and solo founders pursuing federal, state, municipal and corporate contracts and subcontracts.",
+        "product": "Opportunity radar, eligibility checks, financial modelling, a 19-stage pipeline, proposal studio and an agent center of 18 specialised agents — every outbound action approved by a human.",
+        "dev_status": "Working software in active development",
+        "revenue_model": "Founder to confirm.",
+        "infrastructure": "Next.js, TypeScript, Supabase, SAM.gov and USAspending APIs, Anthropic Claude for document reading and drafting.",
+        "url": "",
+        "tower_height": 9, "tower_color": "#6fa8ff", "needs_material": 0, "order": 4
+      },
+      "terms": { "zuo_industry": ["Government contracting"], "zuo_tech": ["Next.js", "TypeScript", "Supabase", "Claude"] }
+    },
+    {
+      "type": "zuo_venture", "slug": "pixelspun-workforce", "title": "PixelSpun Workforce",
+      "excerpt": "Agentic business operations: AI agents that run repeatable business workflows.",
+      "fields": {
+        "tagline": "Agentic business operations",
+        "problem": "Repeatable operational work — research, outreach, content, reporting — consumes the time a small team needs for clients.",
+        "customers": "Founder to confirm.",
+        "product": "Agent teams that handle defined business workflows with human review.",
+        "dev_status": "Founder to confirm",
+        "revenue_model": "Founder to confirm.",
+        "infrastructure": "Agent orchestration, LLM APIs, workflow automation.",
+        "url": "",
+        "tower_height": 5, "tower_color": "#8ea0b8", "needs_material": 1, "order": 5
+      },
+      "terms": { "zuo_industry": ["Technology"] }
+    },
+
+    {
+      "type": "zuo_series", "slug": "watts-chronicles", "title": "Watts Chronicles",
+      "excerpt": "An animated series from Bathtub CEOs.",
+      "fields": { "status": "pending", "genre": "", "logline": "", "ownership": "Original IP — Bathtub CEOs", "needs_material": 1, "order": 1 },
+      "terms": { "zuo_discipline": ["Animation"] }
+    },
+    {
+      "type": "zuo_series", "slug": "bathtub-ceos-originals", "title": "Bathtub CEOs Original Productions",
+      "excerpt": "Original animated productions from the studio.",
+      "fields": { "status": "pending", "ownership": "Original IP — Bathtub CEOs", "needs_material": 1, "order": 2 },
+      "terms": { "zuo_discipline": ["Animation"] }
+    },
+    {
+      "type": "zuo_series", "slug": "the-odyssey-protocol", "title": "The Odyssey Protocol",
+      "excerpt": "An animated series from Bathtub CEOs.",
+      "fields": { "status": "pending", "ownership": "Original IP — Bathtub CEOs", "needs_material": 1, "order": 3 },
+      "terms": { "zuo_discipline": ["Animation"] }
+    },
+    {
+      "type": "zuo_series", "slug": "journey-to-the-west", "title": "Journey to the West Adaptations",
+      "excerpt": "Animated adaptations of the classic sixteenth-century Chinese novel.",
+      "fields": { "status": "pending", "genre": "Mythic adventure", "ownership": "Adaptation of a public-domain classic; adaptation artwork by Bathtub CEOs. No claim to third-party film or game versions.", "needs_material": 1, "order": 4 },
+      "terms": { "zuo_discipline": ["Animation"] }
+    },
+    {
+      "type": "zuo_series", "slug": "corporate-thriller-anime", "title": "Original Corporate Thriller Anime",
+      "excerpt": "An original anime-style corporate thriller.",
+      "fields": { "status": "pending", "genre": "Corporate thriller · anime", "ownership": "Original IP — Bathtub CEOs", "needs_material": 1, "order": 5 },
+      "terms": { "zuo_discipline": ["Animation"] }
+    },
+    {
+      "type": "zuo_series", "slug": "nbg-animated", "title": "NBG Animated Entertainment",
+      "excerpt": "Animated entertainment for the National Bag Grabbers brand.",
+      "fields": { "status": "pending", "ownership": "Original IP — National Bag Grabbers", "needs_material": 1, "order": 6 },
+      "terms": { "zuo_discipline": ["Animation"] }
+    },
+
+    {
+      "type": "zuo_case_study", "slug": "ai-episode-pipeline", "title": "The 90-Second Episode Pipeline",
+      "excerpt": "How a single director takes an episode from concept to distribution with AI — the method, and the founder-reported numbers.",
+      "content": "<p>This case study documents the studio's production method. Episode-specific footage, frames and final deliverables will be added from founder-supplied material.</p>",
+      "fields": {
+        "status": "pending", "kind": "studio",
+        "overview": "A repeatable pipeline for short animated episodes: one director, AI generation for frames and motion, conventional editing and sound for finish.",
+        "workflow": "Concept → Script → Character references → Storyboard → AI generation → Editing → Sound → Quality control → Distribution.",
+        "consistency_method": "Founder to document: reference sheets, locked prompts and seeds, and per-shot review against the character sheet.",
+        "production_time": "Founder-reported: about 1 hour per 90-second episode.",
+        "direct_cost": "Founder-reported: about $100 in direct costs per episode.",
+        "needs_material": 1
+      },
+      "terms": { "zuo_discipline": ["Animation"] }
+    },
+
+    {
+      "type": "zuo_project", "slug": "contract-atlas-platform", "title": "Contract Atlas — Procurement Intelligence Platform",
+      "excerpt": "A working agentic platform for discovering and pursuing public contracts, built by the founder.",
+      "content": "<p>Contract Atlas finds open contracts and subcontracting leads, checks eligibility, models the money and runs a pipeline from discovery to collected revenue. AI agents do the reading and drafting; a human approves everything that leaves the building.</p>",
+      "fields": {
+        "status": "in-progress", "environment": "lab",
+        "summary": "Eighteen specialised agents — scouts, analysts, drafters and an orchestrator — coordinated through a job queue with per-agent budgets and an approvals queue.",
+        "problem": "Reading solicitations, award history and eligibility requirements by hand is too slow for a one-person company.",
+        "solution": "Deterministic scoring and financial modelling, with AI agents for document reading, eligibility review and drafting. Every record links back to its public source; unverified claims are flagged.",
+        "stack": "Next.js, TypeScript, Supabase, SAM.gov API, USAspending API, Anthropic Claude",
+        "role": "Founder, architect and developer",
+        "code_sample": "// Every agent declares its contract up front (sanitised excerpt)\nexport interface AgentDefinition {\n  id: string;\n  role: string;\n  tools: string[];\n  input: string;\n  output: string;\n  defaultBudgetUsd: number; // monthly cap\n  verification: string;     // how its output is checked\n}",
+        "needs_material": 0, "order": 1
+      },
+      "terms": { "zuo_project_category": ["Agentic systems"], "zuo_tech": ["Next.js", "TypeScript", "Supabase", "Claude"] }
+    },
+    {
+      "type": "zuo_project", "slug": "pixelspun-workforce-agents", "title": "PixelSpun Workforce — Agent Operations",
+      "excerpt": "Agent teams for repeatable business workflows.",
+      "fields": { "status": "pending", "environment": "lab", "summary": "Details to be supplied by the founder.", "needs_material": 1, "order": 2 },
+      "terms": { "zuo_project_category": ["Agentic systems"] }
+    },
+    {
+      "type": "zuo_project", "slug": "customer-acquisition-agents", "title": "Automated Customer Acquisition Agents",
+      "excerpt": "Agents that research prospects and draft outreach for human approval.",
+      "fields": { "status": "pending", "environment": "lab", "needs_material": 1, "order": 3 },
+      "terms": { "zuo_project_category": ["Agentic systems"] }
+    },
+    {
+      "type": "zuo_project", "slug": "ai-website-pipeline", "title": "AI Website Production Pipeline",
+      "excerpt": "From brief to deployed WordPress site with agent assistance.",
+      "fields": { "status": "pending", "environment": "lab", "needs_material": 1, "order": 4 },
+      "terms": { "zuo_project_category": ["Agentic systems", "Web development"] }
+    },
+    {
+      "type": "zuo_project", "slug": "animation-automation", "title": "Animation Production Automation",
+      "excerpt": "Automation around the studio pipeline: asset tracking, versioning and delivery.",
+      "fields": { "status": "pending", "environment": "lab", "needs_material": 1, "order": 5 },
+      "terms": { "zuo_project_category": ["Agentic systems", "Animation"] }
+    },
+    {
+      "type": "zuo_project", "slug": "lead-generation-dashboards", "title": "Lead Generation Dashboards",
+      "excerpt": "Dashboards that track sourced leads through to conversations.",
+      "fields": { "status": "pending", "environment": "lab", "needs_material": 1, "order": 6 },
+      "terms": { "zuo_project_category": ["Agentic systems"] }
+    },
+    {
+      "type": "zuo_project", "slug": "content-distribution", "title": "Content Distribution Systems",
+      "excerpt": "Publishing finished episodes and posts across channels.",
+      "fields": { "status": "pending", "environment": "lab", "needs_material": 1, "order": 7 },
+      "terms": { "zuo_project_category": ["Agentic systems"] }
+    },
+    {
+      "type": "zuo_project", "slug": "pixelspun-com", "title": "PixelSpun.com",
+      "excerpt": "The agency's own site: affordable starter websites for new businesses.",
+      "fields": {
+        "status": "completed", "environment": "agency",
+        "summary": "The PixelSpun agency website, offering affordable starter websites for new businesses.",
+        "problem": "New businesses need a professional site quickly and affordably.",
+        "solution": "A WordPress site presenting packaged starter-website offers.",
+        "stack": "WordPress",
+        "external_url": "https://pixelspun.com",
+        "role": "Founder",
+        "needs_material": 1, "order": 1
+      },
+      "terms": { "zuo_project_category": ["Web development"], "zuo_tech": ["WordPress"] }
+    },
+    {
+      "type": "zuo_project", "slug": "zuo-universe", "title": "The Zuo Universe (this site)",
+      "excerpt": "A custom WordPress theme with WebGL environments, React islands and a Python service layer.",
+      "content": "<p>This portfolio is itself a case study in immersive web development: server-rendered WordPress content, progressively enhanced with React Three Fiber scenes, GLSL shaders, GSAP transitions and adaptive rendering for phones.</p>",
+      "fields": {
+        "status": "completed", "environment": "agency",
+        "summary": "Custom theme, no page builder. Every environment is an indexable page that works without JavaScript; 3D is layered on top and scaled to the device.",
+        "problem": "Immersive 3D portfolios are usually slow, inaccessible and invisible to search engines.",
+        "solution": "Server-rendered content first, WebGL as enhancement: device tiers, adaptive resolution, offscreen suspension, reduced-motion support and a static fallback.",
+        "stack": "WordPress, PHP, React, TypeScript, Vite, Three.js, React Three Fiber, Drei, GLSL, GSAP, Lenis, D3, Python, FastAPI",
+        "results": "See the performance audit in the theme documentation for measured results.",
+        "role": "Creative direction, design and development",
+        "code_sample": "// Device tiering decides how much of the universe to render\nexport function detectTier(): Tier {\n  if (prefersReducedMotion() || !hasWebGL()) return 'static';\n  const mem = (navigator as any).deviceMemory ?? 4;\n  const cores = navigator.hardwareConcurrency ?? 4;\n  if (mem <= 2 || cores <= 2) return 'low';\n  return isMobile() ? 'medium' : 'high';\n}",
+        "needs_material": 0, "order": 2
+      },
+      "terms": { "zuo_project_category": ["Web development", "Immersive 3D"], "zuo_tech": ["WordPress", "React", "Three.js"] }
+    },
+
+    {"type": "zuo_agent", "slug": "atlas-commander", "title": "Atlas Commander", "fields": {"category": "orchestration", "reality": "working", "system": "Contract Atlas", "purpose": "Chief orchestration agent: coordinates all agents, routes tasks, monitors bottlenecks and writes the daily executive report.", "inputs": "Date; stored, sourced records", "outputs": "Daily report and summary findings", "integrations": "Job queue, all agent read APIs, Claude structured output", "connects_to": "federal-scout, defense-scout, document-intel, financial-analyst, proposal-architect, business-dev, risk-intel, contract-ops"}},
+    {"type": "zuo_agent", "slug": "federal-scout", "title": "Federal Scout", "fields": {"category": "research", "reality": "working", "system": "Contract Atlas", "purpose": "Discovers active federal solicitations on SAM.gov by the company's NAICS codes and marks only those with future deadlines as verified open.", "inputs": "Days back, NAICS codes or keywords", "outputs": "Opportunities linked to their SAM.gov notices", "integrations": "SAM.gov Opportunities API", "connects_to": "document-intel, competitive-intel"}},
+    {"type": "zuo_agent", "slug": "defense-scout", "title": "Defense Scout", "fields": {"category": "research", "reality": "working", "system": "Contract Atlas", "purpose": "Finds public, non-sensitive DoD procurement in commercial categories and screens out restricted work before any AI model sees it.", "inputs": "Days back", "outputs": "Defense opportunities", "integrations": "SAM.gov Opportunities API, restricted-content screen", "connects_to": "document-intel"}},
+    {"type": "zuo_agent", "slug": "document-intel", "title": "Document Intelligence", "fields": {"category": "research", "reality": "working", "system": "Contract Atlas", "purpose": "Reads public RFPs and statements of work, extracts mandatory requirements and verifies each quoted citation exists in the source.", "inputs": "Opportunity", "outputs": "Requirements with citations", "integrations": "SAM.gov description API, Claude, document store", "connects_to": "eligibility-analyst, proposal-architect"}},
+    {"type": "zuo_agent", "slug": "competitive-intel", "title": "Competitive Intelligence", "fields": {"category": "analytics", "reality": "working", "system": "Contract Atlas", "purpose": "Measures award concentration and apparent competition from public award data only.", "inputs": "Opportunity", "outputs": "Competition signal and findings", "integrations": "USAspending.gov", "connects_to": "risk-intel"}},
+    {"type": "zuo_agent", "slug": "financial-analyst", "title": "Financial Analyst", "fields": {"category": "analytics", "reality": "working", "system": "Contract Atlas", "purpose": "Models revenue, cost, cash flow and peak working capital across conservative, base and optimistic scenarios — deterministically.", "inputs": "Opportunity", "outputs": "Financial model", "integrations": "Deterministic financial engine", "connects_to": "risk-intel"}},
+    {"type": "zuo_agent", "slug": "eligibility-analyst", "title": "Eligibility Analyst", "fields": {"category": "qa", "reality": "working", "system": "Contract Atlas", "purpose": "Checks registrations, NAICS, size, set-asides and certifications; never marks an unverified qualification as satisfied.", "inputs": "Opportunity, company profile", "outputs": "Compliance updates", "integrations": "Company profile, requirement store", "connects_to": "proposal-architect"}},
+    {"type": "zuo_agent", "slug": "risk-intel", "title": "Risk Intelligence", "fields": {"category": "qa", "reality": "working", "system": "Contract Atlas", "purpose": "Assesses financial, delivery, contractual and regulatory risk for an opportunity.", "inputs": "Opportunity, financial model", "outputs": "Executive analysis and risks", "integrations": "Claude", "connects_to": ""}},
+    {"type": "zuo_agent", "slug": "proposal-architect", "title": "Proposal Architect", "fields": {"category": "creative", "reality": "working", "system": "Contract Atlas", "purpose": "Drafts proposals, capability statements and compliance matrices for human review, flagging unsupported claims. Nothing is submitted automatically.", "inputs": "Opportunity, document kind", "outputs": "Proposal draft version", "integrations": "Claude, company profile, requirement store", "connects_to": ""}},
+    {"type": "zuo_agent", "slug": "business-dev", "title": "Business Development", "fields": {"category": "marketing", "reality": "working", "system": "Contract Atlas", "purpose": "Drafts professional outreach — supplier quote requests and clarification questions — for the founder to approve and send.", "inputs": "Opportunity", "outputs": "Outreach drafts", "integrations": "Claude", "connects_to": ""}},
+    {"type": "zuo_agent", "slug": "contract-ops", "title": "Contract Operations", "fields": {"category": "deployment", "reality": "working", "system": "Contract Atlas", "purpose": "Tracks awarded contracts, milestones and invoices through to collected revenue.", "inputs": "Awarded contracts", "outputs": "Milestone and invoice status", "integrations": "Contract store", "connects_to": ""}},
+    {"type": "zuo_agent", "slug": "lead-scout", "title": "Lead Scout (demo)", "fields": {"category": "leadgen", "reality": "simulated", "system": "PixelSpun Workforce — demonstration model", "purpose": "Illustrates how a lead-generation agent would research businesses without a website and queue them for review.", "inputs": "Region, industry", "outputs": "Prospect list for human review", "integrations": "Sample data only", "connects_to": "site-builder"}},
+    {"type": "zuo_agent", "slug": "site-builder", "title": "Site Builder (demo)", "fields": {"category": "development", "reality": "simulated", "system": "PixelSpun Workforce — demonstration model", "purpose": "Illustrates an agent that turns an approved brief into a WordPress staging site for review.", "inputs": "Approved brief", "outputs": "Staging site for review", "integrations": "Sample data only", "connects_to": "qa-reviewer"}},
+    {"type": "zuo_agent", "slug": "qa-reviewer", "title": "QA Reviewer (demo)", "fields": {"category": "qa", "reality": "simulated", "system": "PixelSpun Workforce — demonstration model", "purpose": "Illustrates automated accessibility, link and performance checks before a human signs off.", "inputs": "Staging URL", "outputs": "QA report", "integrations": "Sample data only", "connects_to": "deploy-agent"}},
+    {"type": "zuo_agent", "slug": "deploy-agent", "title": "Deploy Agent (demo)", "fields": {"category": "deployment", "reality": "simulated", "system": "PixelSpun Workforce — demonstration model", "purpose": "Illustrates a deployment step gated on human approval.", "inputs": "Approved QA report", "outputs": "Deployment record", "integrations": "Sample data only", "connects_to": ""}},
+
+    {"type": "zuo_skill", "slug": "creative-direction", "title": "Creative direction", "fields": {"score": 94, "group": "creative", "evidence": "Direction of Bathtub CEOs productions and the visual identity of this site.", "evidence_link": "/animation-studio/", "order": 1}},
+    {"type": "zuo_skill", "slug": "ai-production-efficiency", "title": "AI production efficiency", "fields": {"score": 96, "group": "technical", "evidence": "Founder-reported 90-second episode in about an hour of production time; see the production economics calculator.", "evidence_link": "/animation-studio/#economics", "order": 2}},
+    {"type": "zuo_skill", "slug": "prompt-engineering", "title": "Prompt engineering", "fields": {"score": 93, "group": "technical", "evidence": "Structured agent prompts and verification rules in Contract Atlas.", "evidence_link": "/engineering-lab/", "order": 3}},
+    {"type": "zuo_skill", "slug": "worldbuilding", "title": "Worldbuilding", "fields": {"score": 94, "group": "creative", "evidence": "Original series and brand universes in the studio and IP gallery.", "evidence_link": "/ip-gallery/", "order": 4}},
+    {"type": "zuo_skill", "slug": "character-development", "title": "Character development", "fields": {"score": 90, "group": "creative", "evidence": "Character profiles across original series.", "evidence_link": "/ip-gallery/", "order": 5}},
+    {"type": "zuo_skill", "slug": "ai-workflow-orchestration", "title": "AI workflow orchestration", "fields": {"score": 92, "group": "technical", "evidence": "Eighteen coordinated agents in Contract Atlas; the command center demo.", "evidence_link": "/engineering-lab/", "order": 6}},
+    {"type": "zuo_skill", "slug": "commercialization-strategy", "title": "Commercialization strategy", "fields": {"score": 94, "group": "business", "evidence": "Five ventures with distinct revenue models.", "evidence_link": "/venture-district/", "order": 7}},
+    {"type": "zuo_skill", "slug": "cinematic-direction", "title": "Cinematic direction", "fields": {"score": 82, "group": "craft", "evidence": "Shot design and storyboards in studio case studies.", "evidence_link": "/animation-studio/", "order": 8}},
+    {"type": "zuo_skill", "slug": "character-consistency", "title": "Character consistency", "fields": {"score": 78, "group": "craft", "evidence": "Reference-sheet methodology documented in case studies; an active area of improvement.", "evidence_link": "/animation-studio/", "order": 9}},
+    {"type": "zuo_skill", "slug": "traditional-animation", "title": "Traditional animation fundamentals", "fields": {"score": 65, "group": "craft", "evidence": "Self-assessed as a growth area: AI-first rather than hand-drawn practice.", "evidence_link": "", "order": 10}},
+    {"type": "zuo_skill", "slug": "post-production-sound", "title": "Post-production and sound", "fields": {"score": 72, "group": "craft", "evidence": "Editing and sound stages of the episode pipeline.", "evidence_link": "/animation-studio/", "order": 11}},
+    {"type": "zuo_skill", "slug": "quality-assurance", "title": "Quality assurance", "fields": {"score": 77, "group": "technical", "evidence": "Verification rules on every Contract Atlas agent; this site's automated test suite.", "evidence_link": "/engineering-lab/", "order": 12}},
+
+    {"type": "zuo_merch", "slug": "nbg-tracksuit", "title": "NBG Tracksuits", "excerpt": "The National Bag Grabbers tracksuit line.", "fields": {"collection": "National Bag Grabbers", "status": "pending", "model": "duffel-bag", "model_color": "#1c1f26", "ownership": "Original brand — National Bag Grabbers", "order": 1}},
+    {"type": "zuo_merch", "slug": "rap-trading-cards", "title": "Rap Trading Card Concepts", "excerpt": "Collectible trading card concepts for original artists and characters.", "fields": {"collection": "National Bag Grabbers", "status": "concept", "model": "trading-card", "model_color": "#c9ccd3", "ownership": "Original concept — features original characters only", "order": 2}},
+    {"type": "zuo_merch", "slug": "nbg-music", "title": "NBG Music Releases", "excerpt": "Music and audio identity for the NBG brand.", "fields": {"collection": "National Bag Grabbers", "status": "pending", "model": "vinyl-record", "model_color": "#0b0c10", "ownership": "Original — National Bag Grabbers", "order": 3}},
+    {"type": "zuo_merch", "slug": "streetwear-graphics", "title": "Streetwear Graphics", "excerpt": "Apparel graphics and brand identity systems.", "fields": {"collection": "Apparel", "status": "pending", "model": "", "ownership": "Original artwork", "order": 4}},
+
+    {"type": "zuo_timeline", "slug": "engineering", "title": "Structural engineering education", "excerpt": "University of California, San Diego — Structural Engineering. Systems thinking, load paths and the discipline of verifying every assumption.", "fields": {"era": "Engineering", "date_label": "", "verified": 0, "strand": "technical", "order": 1}},
+    {"type": "zuo_timeline", "slug": "fashion", "title": "Fashion design and wholesale", "excerpt": "Design, sourcing and wholesale — learning what sells and why.", "fields": {"era": "Commerce", "verified": 0, "strand": "business", "order": 2}},
+    {"type": "zuo_timeline", "slug": "apparel-manufacturing", "title": "Apparel manufacturing and merchandise", "excerpt": "Production runs, suppliers and merchandise development.", "fields": {"era": "Commerce", "verified": 0, "strand": "business", "order": 3}},
+    {"type": "zuo_timeline", "slug": "capital-markets", "title": "Capital markets and corporate experience", "excerpt": "Corporate structure, financing and the language of investors.", "fields": {"era": "Finance", "verified": 0, "strand": "business", "order": 4}},
+    {"type": "zuo_timeline", "slug": "digital-business", "title": "Digital business development", "excerpt": "Websites, e-commerce and digital brands — the start of PixelSpun.", "fields": {"era": "Digital", "verified": 0, "strand": "technical", "order": 5}},
+    {"type": "zuo_timeline", "slug": "agent-orchestration", "title": "AI agent orchestration", "excerpt": "Multi-agent systems such as Contract Atlas, with verification built in.", "fields": {"era": "Intelligence", "verified": 0, "strand": "technical", "order": 6}},
+    {"type": "zuo_timeline", "slug": "ai-animation", "title": "AI animation production", "excerpt": "Bathtub CEOs: a one-director animation studio.", "fields": {"era": "Creation", "verified": 0, "strand": "creative", "order": 7}},
+    {"type": "zuo_timeline", "slug": "convergence", "title": "Multidisciplinary venture creation", "excerpt": "Engineering, commerce, creative direction and AI converge: one mind, many ventures.", "fields": {"era": "Convergence", "verified": 0, "strand": "creative", "order": 8}}
+  ]
+}
