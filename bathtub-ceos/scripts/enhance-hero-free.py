@@ -22,6 +22,8 @@ OUT = ROOT / "higgsfield/raw/office-bathtub.enhanced.png"
 W = pathlib.Path.home() / ".sr"
 FACE = (1080, 455, 230)   # face centre x, y and half-size in the 1744 px source
 torch.set_num_threads(4)
+# GFPGAN redraws this face (heavier brows, narrower eyes, waxier skin), so it is off by default.
+FACE_WEIGHT = float(__import__("os").environ.get("FACE_WEIGHT", "0"))
 
 def to_t(im): return torch.from_numpy(np.asarray(im, np.float32) / 255).permute(2, 0, 1)[None]
 def to_im(t): return Image.fromarray((t[0].permute(1, 2, 0).clamp(0, 1).numpy() * 255 + .5).astype(np.uint8))
@@ -54,19 +56,20 @@ up.save(CACHE)
 base = src.resize((sw * 2, sh * 2), Image.LANCZOS)
 img = Image.blend(base, up, 0.7)
 
-# 2 · GFPGAN on the face, feathered in at partial strength
-gfp = ModelLoader().load_from_file(W / "GFPGANv1.4.pth").eval()
+# 2 · GFPGAN on the face, feathered in at partial strength (only when FACE_WEIGHT > 0)
 cx, cy, h = (v * 2 for v in FACE)
 box = (cx - h, cy - h, cx + h, cy + h)
-crop = img.crop(box).resize((512, 512), Image.LANCZOS)
-with torch.inference_mode():
-    f = gfp(to_t(crop))                      # spandrel normalises GFPGAN's input/output itself (0..1)
-    f = (f[0] if isinstance(f, (tuple, list)) else f)
-fixed = to_im(f).resize((2 * h, 2 * h), Image.LANCZOS)
-fixed = Image.blend(img.crop(box), fixed, 0.55)
-yy, xx = np.mgrid[-1:1:2 * h * 1j, -1:1:2 * h * 1j]
-mask = Image.fromarray((np.clip((1 - np.hypot(xx, yy)) * 3, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(h / 12))
-img.paste(fixed, box[:2], mask)
+if FACE_WEIGHT > 0:
+  gfp = ModelLoader().load_from_file(W / "GFPGANv1.4.pth").eval()
+  crop = img.crop(box).resize((512, 512), Image.LANCZOS)
+  with torch.inference_mode():
+      f = gfp(to_t(crop))                      # spandrel normalises GFPGAN's input/output itself (0..1)
+      f = (f[0] if isinstance(f, (tuple, list)) else f)
+  fixed = to_im(f).resize((2 * h, 2 * h), Image.LANCZOS)
+  fixed = Image.blend(img.crop(box), fixed, FACE_WEIGHT)
+  yy, xx = np.mgrid[-1:1:2 * h * 1j, -1:1:2 * h * 1j]
+  mask = Image.fromarray((np.clip((1 - np.hypot(xx, yy)) * 3, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(h / 12))
+  img.paste(fixed, box[:2], mask)
 
 # 3 · fine luminance grain (anti-plastic)
 rng = np.random.default_rng(7)

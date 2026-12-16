@@ -3,13 +3,20 @@
 **Status: Magnific has NOT been run on this image.** No Magnific connector or
 API was available in the build environment, and nothing in this repository
 calls Magnific. The hero currently uses the existing AI-generated campaign
-render (`higgsfield/raw/office-bathtub.png`), cut out locally.
+render (`higgsfield/raw/office-bathtub.png`), sharpened with a free local
+Real-ESRGAN pass and cut out locally. Rebuild it with:
+
+```sh
+python3 scripts/enhance-hero-free.py
+HERO_SRC=higgsfield/raw/office-bathtub.enhanced.png python3 scripts/build-hero-ceo.py
+```
 
 ## What the site uses today
 
 | Step | Tool | Where |
 | --- | --- | --- |
 | Source render (AI-generated campaign image) | Higgsfield, earlier in the project | `higgsfield/raw/office-bathtub.png` (gitignored) |
+| Free detail enhancement: Real-ESRGAN x4plus (BSD-3), brought back to 2×, blended 70 % with a plain upscale, plus fine grain. GFPGAN face restoration is available but **off** because it redrew the face. | Real-ESRGAN via spandrel, local, no cost | `scripts/enhance-hero-free.py` → `higgsfield/raw/office-bathtub.enhanced.png` (gitignored) |
 | Background removal + tub edge seal + hole fill | rembg `isnet-general-use`, scipy | `scripts/build-hero-ceo.py` |
 | Gold "BC" lapel monogram (subtle robe branding) | Pillow, drawn on the robe and shaded by the fabric | `scripts/build-hero-ceo.py` (`BADGE`) |
 | Transparent AVIF + WebP at 640 / 960 / 1400 px | Pillow | `preview/assets/img/hero-ceo-*.{avif,webp}` |
