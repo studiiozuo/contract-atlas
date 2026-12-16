@@ -53,6 +53,28 @@ export type Offer = z.infer<typeof Offer>;
 
 export const SendSpacing = z.object({ min: z.number().int().positive(), max: z.number().int().positive() });
 
+export function isValidTimeZone(tz: string): boolean {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const HHMM = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use 24-hour HH:MM");
+/** Hours in which email may go out, in the sender's time zone. Days: 0 = Sunday … 6 = Saturday. */
+export const SendWindow = z.object({
+  enabled: z.boolean(),
+  days: z.array(z.number().int().min(0).max(6)).max(7),
+  start: HHMM,
+  end: HHMM,
+  timeZone: z.string().refine(isValidTimeZone, "Unknown time zone"),
+}).refine((w) => !w.enabled || (w.days.length > 0 && w.start < w.end), {
+  message: "Pick at least one day, and a start time before the end time",
+});
+export type SendWindow = z.infer<typeof SendWindow>;
+
 /** Normalize a URL or bare domain to "example.com" (lowercase, no scheme, no www, no path). */
 export function normalizeDomain(input: string): string | null {
   const s = input.trim().toLowerCase();

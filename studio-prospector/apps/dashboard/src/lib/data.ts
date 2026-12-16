@@ -125,7 +125,16 @@ export async function getLead(id: string) {
     orderBy: { startedAt: "desc" },
     take: 50,
   });
-  return { company, runs };
+  const inbound = await prisma.inboundMail.findMany({
+    where: { companyId: id, kind: { in: ["reply", "auto_reply", "unsubscribe"] } },
+    orderBy: { receivedAt: "desc" },
+    take: 20,
+  });
+  const emails = company.contacts.flatMap((p) => (p.email ? [p.email.toLowerCase()] : []));
+  const suppressed = new Set(
+    (await prisma.suppression.findMany({ where: { value: { in: emails } }, select: { value: true } })).map((s) => s.value),
+  );
+  return { company, runs, inbound, suppressed };
 }
 
 export async function getPipeline() {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CheckCircle2, CircleAlert, CircleMinus } from "lucide-react";
-import { Icp, Offer } from "@sp/db";
+import { Icp, Offer, SendWindow } from "@sp/db";
 import { identityProblems } from "@sp/sender";
 import { PageHeader, Panel } from "@/components/page-header";
 import { getSettingsPage, keyStatus } from "@/lib/data";
@@ -16,6 +16,10 @@ export default async function SettingsPage() {
   const fu = Array.isArray(s?.followupDays) ? (s.followupDays as number[]) : [4, 9];
   const sp = (s?.sendSpacingSec ?? {}) as { min?: number; max?: number };
   const keys = keyStatus();
+  const serverTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  const saved = SendWindow.safeParse(s?.sendWindow);
+  const win = saved.success ? saved.data : { enabled: false, days: [1, 2, 3, 4, 5], start: "09:00", end: "17:00", timeZone: serverTz };
+  const timeZones = Intl.supportedValuesOf("timeZone");
   const identity = identityProblems(s && { studioName: s.studioName, senderName: s.senderName, senderEmail: s.senderEmail, postalAddress: s.postalAddress, portfolioUrl: s.portfolioUrl });
 
   const initial = {
@@ -40,6 +44,11 @@ export default async function SettingsPage() {
     followup2: String(fu[1] ?? 9),
     spacingMin: String(sp.min ?? 90),
     spacingMax: String(sp.max ?? 420),
+    windowEnabled: win.enabled ? "on" : "",
+    windowDays: win.days.join(","),
+    windowStart: win.start,
+    windowEnd: win.end,
+    windowTz: win.timeZone,
   };
 
   return (
@@ -52,7 +61,7 @@ export default async function SettingsPage() {
         </div>
       )}
       <div className="grid gap-4 xl:grid-cols-[1fr_24rem]">
-        <SettingsForm initial={initial} />
+        <SettingsForm initial={initial} timeZones={timeZones} />
         <div className="grid content-start gap-4">
           <Panel title="API keys" description="Read from .env at the workspace root. Values are never shown.">
             <ul className="grid gap-2.5">

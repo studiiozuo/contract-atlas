@@ -2,6 +2,8 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The e2e suite runs its own server against a throwaway database; keep its build apart.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // The pnpm workspace root (the repo above has its own lockfile).
   outputFileTracingRoot: path.resolve(__dirname, "../.."),
   // @sp/db ships TypeScript source; compile it with the app.

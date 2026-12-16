@@ -2,6 +2,7 @@ import type { PrismaClient } from "@sp/db";
 import type { MailConfig } from "./config.js";
 import { checkInbox, type InboxSource } from "./inbox.js";
 import { planQueue, sentToday } from "./queue.js";
+import { describeWindow, nextOpening, parseWindow } from "./window.js";
 import { identityProblems } from "./render.js";
 import { FatalSendError, identityFor, sendOne, type Mailer } from "./send.js";
 
@@ -82,6 +83,7 @@ export async function runWorker(o: WorkerOpts): Promise<{ sent: number; stoppedB
   let sent = 0;
   let stoppedBecause = "stopped";
   let capLogged = "";
+  let windowLogged = 0;
   let pausedLogged = false;
   try {
     for (;;) {
@@ -112,7 +114,16 @@ export async function runWorker(o: WorkerOpts): Promise<{ sent: number; stoppedB
       } else if (!st.nextSendAt || st.nextSendAt <= t) {
         pausedLogged = false;
         const today = await sentToday(prisma, t);
-        if (today >= settings.dailySendCap) {
+        const win = parseWindow(settings.sendWindow);
+        const opens = nextOpening(win, t);
+        if (opens > t) {
+          // Outside send hours: say when they open, once per closed period.
+          if (windowLogged !== opens.getTime()) {
+            log(`Outside send hours (${describeWindow(win)}); next window opens ${opens.toISOString()}.`);
+            windowLogged = opens.getTime();
+            await prisma.senderState.update({ where: { id: "default" }, data: { nextSendAt: opens } });
+          }
+        } else if (today >= settings.dailySendCap) {
           const key = t.toDateString();
           if (capLogged !== key) { log(`Daily cap of ${settings.dailySendCap} reached; waiting for tomorrow.`); capLogged = key; }
         } else {

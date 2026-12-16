@@ -33,7 +33,7 @@ function F({ name, label, hint, initial, textarea, ...rest }: {
   );
 }
 
-export function SettingsForm({ initial }: { initial: Values }) {
+export function SettingsForm({ initial, timeZones }: { initial: Values; timeZones: string[] }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -89,6 +89,7 @@ export function SettingsForm({ initial }: { initial: Values }) {
           <F initial={initial} name="spacingMax" label="Max gap between sends (s)" type="number" min={10} max={7200} required />
         </div>
         <p className="mt-3 text-xs text-muted-foreground">Follow-ups go only if the lead hasn&apos;t replied, counted from the first email.</p>
+        <SendHours initial={initial} timeZones={timeZones} />
       </Panel>
 
       <div className="flex items-center gap-3">
@@ -96,5 +97,42 @@ export function SettingsForm({ initial }: { initial: Values }) {
         {error && <p role="alert" className="text-sm text-critical">{error}</p>}
       </div>
     </form>
+  );
+}
+
+const DAYS = [[1, "Mon"], [2, "Tue"], [3, "Wed"], [4, "Thu"], [5, "Fri"], [6, "Sat"], [0, "Sun"]] as const;
+
+function SendHours({ initial, timeZones }: { initial: Values; timeZones: string[] }) {
+  const [enabled, setEnabled] = useState(initial.windowEnabled === "on");
+  const days = new Set((initial.windowDays ?? "").split(",").filter(Boolean).map(Number));
+  return (
+    <fieldset className="mt-4 border-t pt-4">
+      <legend className="sr-only">Send hours</legend>
+      <label className="flex items-center gap-2 text-sm font-medium">
+        <input type="checkbox" name="windowEnabled" defaultChecked={enabled} onChange={(e) => setEnabled(e.target.checked)} className="size-4 accent-signal" />
+        Only send during set hours
+      </label>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Outside these hours approved emails wait. The daily cap resets at midnight in this time zone.
+      </p>
+      {/* Kept in the form while off (hidden, not disabled) so the values are saved for next time. */}
+      <div className={`mt-3 grid gap-4 sm:grid-cols-3 ${enabled ? "" : "hidden"}`}>
+        <div className="grid content-start gap-1.5 sm:col-span-3">
+          <span className="text-sm font-medium" id="window-days">Days</span>
+          <div className="flex flex-wrap gap-2" role="group" aria-labelledby="window-days">
+            {DAYS.map(([d, label]) => (
+              <label key={d} className="flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-sm has-[:checked]:border-signal has-[:checked]:bg-signal-soft">
+                <input type="checkbox" name="windowDay" value={d} defaultChecked={days.has(d)} className="size-3.5 accent-signal" />
+                {label}
+              </label>
+            ))}
+          </div>
+        </div>
+        <F initial={initial} name="windowStart" label="Send from" type="time" step={60} required />
+        <F initial={initial} name="windowEnd" label="Send until" type="time" step={60} required />
+        <F initial={initial} name="windowTz" label="Time zone" list="tz-list" required hint="Usually your own, or your leads' if they're elsewhere" />
+        <datalist id="tz-list">{timeZones.map((z) => <option key={z} value={z} />)}</datalist>
+      </div>
+    </fieldset>
   );
 }

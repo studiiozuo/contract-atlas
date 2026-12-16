@@ -153,12 +153,12 @@ export async function runPipeline(o: PipelineOptions): Promise<PipelineSummary> 
       if (c.status === "disqualified") { summary.disqualified++; return; }
 
       const hasEmail = c.contacts.some((p) => p.email);
-      const drafts = new Set(c.messages.map((m) => m.type));
-      if (c.status === "qualified" && hasEmail && drafts.size < 3) {
+      const target = c.status === "qualified" ? await draftTarget(c) : null;
+      if (target) {
         stage = "copy";
-        log(`Copy: ${c.name}`);
-        await attempt(copywriter, `Write the three outreach drafts for this lead (id ${c.id}): ${c.name}`, { companyId }, companyId);
-        const n = await prisma.message.count({ where: { companyId, status: "draft" } });
+        log(`Copy: ${c.name} → ${target.email}`);
+        await attempt(copywriter, `Write the three outreach drafts for this lead (id ${c.id}): ${c.name}, for contact ${target.id} <${target.email}>`, { companyId }, companyId);
+        const n = await prisma.message.count({ where: { companyId, contactId: target.id, status: "draft" } });
         if (n < 3) throw new Error(`Copywriter saved ${n} of 3 drafts`);
         summary.drafted++;
       } else if (c.status === "qualified" && !hasEmail) {
@@ -174,6 +174,29 @@ export async function runPipeline(o: PipelineOptions): Promise<PipelineSummary> 
   await pool(companyIds, o.concurrency ?? 3, processLead);
   if (o.signal?.aborted) summary.status = "cancelled";
   return finishRun(summary, budget, run.id);
+}
+
+type LeadRow = { id: string; domain: string | null; contacts: { id: string; email: string | null; emailConfidence: number | null }[]; messages: { contactId: string | null; status: string }[] };
+
+/**
+ * The contact to draft for, or null when nothing needs drafting. A contact is usable if it
+ * has an email, isn't suppressed and never bounced. Drafts are written once per contact, so
+ * a lead whose first address bounced gets fresh drafts once a new contact is added.
+ */
+export async function draftTarget(c: LeadRow) {
+  const sup = await prisma.suppression.findMany({ select: { value: true } });
+  const blocked = new Set(sup.map((s) => s.value.toLowerCase()));
+  if (c.domain && blocked.has(c.domain.toLowerCase())) return null;
+  const usable = c.contacts
+    .filter((p): p is typeof p & { email: string } => !!p.email)
+    .filter((p) => !blocked.has(p.email.toLowerCase()) && !blocked.has(p.email.split("@")[1]!.toLowerCase()))
+    .filter((p) => !c.messages.some((m) => m.contactId === p.id && m.status === "bounced"))
+    .sort((a, b) => (b.emailConfidence ?? 0) - (a.emailConfidence ?? 0));
+  // A usable contact that already has messages keeps the lead (no second thread); top it up
+  // only if a draft is missing. Rejected drafts count: you turned those down on purpose.
+  const started = usable.find((p) => c.messages.some((m) => m.contactId === p.id));
+  if (started) return c.messages.filter((m) => m.contactId === started.id).length < 3 ? started : null;
+  return usable[0] ?? null;
 }
 
 async function finishRun(summary: PipelineSummary, budget: Budget, runId: string) {

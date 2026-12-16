@@ -3,6 +3,7 @@ import nodemailer from "nodemailer";
 import type { PrismaClient } from "@sp/db";
 import type { MailConfig, TransportConfig } from "./config.js";
 import { planQueue, sentToday } from "./queue.js";
+import { describeWindow, inWindow, parseWindow } from "./window.js";
 import { renderMessage, type Identity } from "./render.js";
 import { unsubscribeUrl } from "./unsubscribe.js";
 
@@ -61,6 +62,8 @@ export async function sendOne(ctx: SendCtx, id: string): Promise<SendOutcome> {
   const settings = await prisma.settings.findUnique({ where: { id: "default" } });
   if (!settings) return { status: "skipped", reason: "Settings are missing" };
   if ((await sentToday(prisma, now)) >= settings.dailySendCap) return { status: "skipped", reason: "Daily cap reached" };
+  const win = parseWindow(settings.sendWindow);
+  if (!inWindow(win, now)) return { status: "skipped", reason: `Outside send hours (${describeWindow(win)})` };
 
   const item = (await planQueue(prisma, now)).find((i) => i.id === id);
   if (!item || item.state !== "ready") return { status: "skipped", reason: item?.reason ?? "Not approved" };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@sp/db";
-import { planQueue, previewMessages, readMailConfig, readiness, sentToday, workerStatus } from "@sp/sender";
+import { describeWindow, inWindow, nextOpening, parseWindow, planQueue, previewMessages, readMailConfig, readiness, sentToday, workerStatus } from "@sp/sender";
 import { Empty, PageHeader, Panel } from "@/components/page-header";
 import { fmtAgo } from "@/lib/format";
 import { ApproveAllButton, EmailCard } from "./email-card";
@@ -26,10 +26,12 @@ export default async function ApprovalsPage() {
     workerStatus(prisma),
     readiness(prisma, mail),
     sentToday(prisma),
-    prisma.settings.findUnique({ where: { id: "default" }, select: { dailySendCap: true, followupDays: true } }),
+    prisma.settings.findUnique({ where: { id: "default" }, select: { dailySendCap: true, followupDays: true, sendWindow: true } }),
   ]);
   const previews = await previewMessages(prisma, mail, drafts.map((d) => d.id));
   const setupProblems = new Set(problems);
+  const win = parseWindow(settings?.sendWindow);
+  const now = new Date();
   const fu = Array.isArray(settings?.followupDays) ? (settings.followupDays as number[]) : [4, 9];
 
   const groups = new Map<string, typeof drafts>();
@@ -51,6 +53,8 @@ export default async function ApprovalsPage() {
           nextSendAt: worker.state?.nextSendAt?.toISOString() ?? null,
           lastInboxCheckAt: worker.state?.lastInboxCheckAt?.toISOString() ?? null,
           lastError: worker.state?.lastError ?? null,
+          sendHours: describeWindow(win),
+          windowOpensAt: inWindow(win, now) ? null : nextOpening(win, now).toISOString(),
           unsubscribeMode: mail.publicBaseUrl ? `one-click page at ${mail.publicBaseUrl}/u/…` : "reply-to-unsubscribe (mailto:), handled by the inbox check",
         }}
       />

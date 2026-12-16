@@ -3,6 +3,7 @@ import { prisma } from "@sp/db";
 import { readMailConfig } from "./config.js";
 import { checkInbox, imapSource } from "./inbox.js";
 import { planQueue, sentToday } from "./queue.js";
+import { describeWindow, inWindow, nextOpening, parseWindow } from "./window.js";
 import { createMailer, identityFor } from "./send.js";
 import { createUnsubscribeServer } from "./server.js";
 import { previewMessages } from "./approval.js";
@@ -37,6 +38,8 @@ async function main() {
     console.log(problems.length ? `Not ready to send:\n- ${problems.join("\n- ")}` : "Ready to send.");
     console.log(`Worker: ${running ? `running (pid ${state?.pid})` : "stopped"}${state?.lastError ? ` · last error: ${state.lastError}` : ""}`);
     console.log(`Sent today: ${await sentToday(prisma)} of ${settings?.dailySendCap ?? "?"}`);
+    const win = parseWindow(settings?.sendWindow);
+    console.log(`Send hours: ${describeWindow(win)}${inWindow(win, new Date()) ? " · open now" : ` · closed, opens ${nextOpening(win, new Date()).toLocaleString()}`}`);
     console.log(`Unsubscribe links: ${mail.publicBaseUrl ? `${mail.publicBaseUrl}/u/...` : "mailto: (reply to unsubscribe)"}`);
     const q = await planQueue(prisma);
     for (const i of q) console.log(`  ${i.state.padEnd(8)} ${i.companyName} · ${i.type}${i.reason ? ` · ${i.reason}` : ""}${i.dueAt && i.state === "waiting" ? ` · ${i.dueAt.toLocaleString()}` : ""}`);

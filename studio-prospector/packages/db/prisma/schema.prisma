@@ -193,6 +193,7 @@ model Settings {
   minScore      Int      @default(60)
   followupDays  Json // [4, 9]
   sendSpacingSec Json // { min: 90, max: 420 }
+  sendWindow    Json? // SendWindow: { enabled, days: [1..5], start: "09:00", end: "17:00", timeZone }; null = any time
   updatedAt     DateTime @updatedAt
 }
 

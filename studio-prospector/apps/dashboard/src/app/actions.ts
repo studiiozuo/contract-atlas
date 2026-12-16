@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import {
-  prisma, COMPANY_STATUSES, Icp, Offer, normalizeDomain, type CompanyStatus,
+  prisma, COMPANY_STATUSES, Icp, Offer, SendWindow, normalizeDomain, isFreeMailDomain, isRoleAddress, type CompanyStatus,
 } from "@sp/db";
 import {
   approveMessages, editMessage, readMailConfig, readiness, rejectMessages, resolveStuck, unapproveMessage, workerStatus,
@@ -21,6 +21,36 @@ function refresh() {
 }
 
 // ─── Leads ──────────────────────────────────────────────────────────────────
+
+const NewContact = z.object({
+  companyId: z.string().min(1).max(64),
+  email: z.email().max(254),
+  name: z.string().trim().max(120).optional(),
+  role: z.string().trim().max(120).optional(),
+});
+
+/** Add a contact by hand, e.g. after the first address bounced. Business addresses only. */
+export async function addContact(input: { companyId: string; email: string; name?: string; role?: string }): Promise<ActionResult> {
+  const p = NewContact.safeParse({ ...input, email: input.email.trim().toLowerCase() });
+  if (!p.success) return fail("Enter a valid email address");
+  const { companyId, email } = p.data;
+  const domain = email.split("@")[1]!;
+  if (isFreeMailDomain(domain)) return fail("That's a personal mailbox; use a business address");
+  const company = await prisma.company.findUnique({ where: { id: companyId }, select: { domain: true, status: true } });
+  if (!company) return fail("Lead not found");
+  const sup = await prisma.suppression.findFirst({ where: { value: { in: [email, domain, ...(company.domain ? [company.domain] : [])] } } });
+  if (sup) return fail(`${sup.value} is on the suppression list (${sup.reason})`);
+  if (await prisma.contact.findFirst({ where: { companyId, email } })) return fail("That contact is already on this lead");
+  await prisma.$transaction([
+    prisma.contact.create({
+      data: { companyId, email, name: p.data.name || null, role: p.data.role || null, emailConfidence: 100, isRoleAddress: isRoleAddress(email) },
+    }),
+    prisma.leadEvent.create({ data: { companyId, kind: "contact_added", detail: `${email} (added manually)` } }),
+  ]);
+  refresh();
+  const next = company.status === "qualified" ? "; use Research, score & draft to write emails for them" : "";
+  return { ok: true, message: `${email} added${next}` };
+}
 
 export async function setLeadStatus(ids: string[], status: CompanyStatus, reason?: string): Promise<ActionResult> {
   const p = z.object({ ids: Ids, status: z.enum(COMPANY_STATUSES), reason: z.string().max(500).optional() })
@@ -167,6 +197,7 @@ const SettingsInput = z.object({
     .refine(([a, b]) => b > a, "The second follow-up must come after the first"),
   sendSpacingSec: z.object({ min: z.number().int().min(10).max(3600), max: z.number().int().min(10).max(7200) })
     .refine((s) => s.max >= s.min, "Maximum spacing is below the minimum"),
+  sendWindow: SendWindow,
 });
 
 export async function saveSettings(form: FormData): Promise<ActionResult> {
@@ -185,10 +216,19 @@ export async function saveSettings(form: FormData): Promise<ActionResult> {
     minScore: n("minScore"),
     followupDays: [n("followup1"), n("followup2")],
     sendSpacingSec: { min: n("spacingMin"), max: n("spacingMax") },
+    sendWindow: {
+      enabled: form.get("windowEnabled") === "on",
+      days: form.getAll("windowDay").map(Number),
+      start: f("windowStart"),
+      end: f("windowEnd"),
+      timeZone: f("windowTz").trim(),
+    },
   });
   if (!p.success) {
     const i = p.error.issues[0]!;
-    return fail(`${i.path.join(".") || "Settings"}: ${i.message}`);
+    const FIELD: Record<string, string> = { sendWindow: "Send hours", sendSpacingSec: "Gap between sends", followupDays: "Follow-ups", offer: "Offer", icp: "Ideal customer" };
+    const where = i.path.length ? (FIELD[String(i.path[0])] ?? i.path.join(".")) : "Settings";
+    return fail(`${where}: ${i.message}`);
   }
   await prisma.settings.upsert({ where: { id: "default" }, update: p.data, create: { id: "default", ...p.data } });
   refresh();

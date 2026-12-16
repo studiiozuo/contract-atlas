@@ -18,6 +18,7 @@
     "sender": "pnpm --silent --filter @sp/sender cli",
     "mcp": "pnpm --silent --filter @sp/mcp-prospect start",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "e2e": "pnpm --filter @sp/dashboard e2e"
   }
 }

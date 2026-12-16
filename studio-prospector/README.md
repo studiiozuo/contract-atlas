@@ -4,17 +4,18 @@ Lead-prospecting system for an animation studio. It finds businesses that need a
 researches them, scores their fit, drafts personalized outreach for **your approval**, and
 tracks everything in a dashboard.
 
-> Status: **Phase 5 of 6**: database, MCP server, agents, CLI orchestrator, dashboard, and approval + sending.
+> Status: **all six phases done**: database, MCP server, agents and CLI, dashboard, approval and sending, polish.
+> Before real use, fill in your studio details: see [First real run](#first-real-run).
 
 ## Layout
 
 ```
 studio-prospector/
-├─ apps/dashboard        Next.js 15 dashboard, shadcn/ui        (Phase 4)
+├─ apps/dashboard        Next.js 15 dashboard, shadcn/ui, Playwright e2e tests
 ├─ packages/db           Prisma 7 schema, client, seed, shared zod types
-├─ packages/mcp-prospect Custom stdio MCP server               (Phase 2)
-├─ packages/agents       Claude Agent SDK agents + CLI        (Phase 3)
-└─ packages/sender       Send queue, inbox reader, unsubscribe page (Phase 5)
+├─ packages/mcp-prospect Custom stdio MCP server
+├─ packages/agents       Claude Agent SDK agents + CLI orchestrator
+└─ packages/sender       Send queue, inbox reader, unsubscribe page
 ```
 
 ## Setup
@@ -23,7 +24,7 @@ Requires Node ≥ 20.19 and pnpm 10.
 
 ```bash
 cd studio-prospector
-cp .env.example .env          # fill in keys later; the defaults work for Phase 1
+cp .env.example .env          # keys can wait: the dashboard and seed data work without them
 pnpm bootstrap                # install, generate Prisma client, create SQLite DB, seed
 pnpm dev                      # dashboard on http://localhost:3000
 ```
@@ -35,11 +36,24 @@ Other commands:
 | `pnpm db:seed` | Wipe and re-seed the dev database |
 | `pnpm db:reset` | Drop all tables, recreate from schema, seed |
 | `pnpm db:studio` | Browse the data in Prisma Studio |
-| `pnpm test` | Run all package tests |
+| `pnpm test` | Run all package tests (no network, no API calls) |
+| `pnpm e2e` | Browser tests of the dashboard against a throwaway database |
 | `pnpm typecheck` | Typecheck every package |
 
 The SQLite file lives at `packages/db/dev.db`. A relative `DATABASE_URL` is always resolved
 against `packages/db`, so the dashboard, agents and MCP server share one database.
+
+## First real run
+
+1. **Settings** page: studio name, sender name and email, postal address, portfolio URL, the ideal
+   customer, your services and price range, tone, score threshold (default 60), daily cap (default 30),
+   follow-up days (default 4 and 9) and send hours.
+2. **`.env`**: `ANTHROPIC_API_KEY`, `GOOGLE_PLACES_API_KEY` (finding businesses), `HUNTER_API_KEY`
+   (optional, finding emails), and the mail settings under [Sending](#sending-packagessender).
+3. Clear out the sample data: `pnpm db:seed` gives you the demo; for an empty start delete the
+   sample leads on the Leads page (select all → Delete). Settings and suppressions stay.
+4. **Run pipeline** on the Overview with a small limit (5) and a low cost cap, read the drafts in the
+   Approval queue, approve the ones you'd send yourself, then **Start sending**.
 
 ## Data model
 
@@ -52,8 +66,10 @@ against `packages/db`, so the dashboard, agents and MCP server share one databas
 | `Message` | type (`initial`/`followup1`/`followup2`), subject, body, status (`draft`/`approved`/`rejected`/`sent`/`bounced`/`replied`), scheduledAt, sentAt |
 | `LeadEvent` | timeline entries for the lead detail page |
 | `AgentRun` | agent, input, output, tokens, cost, status, error, timestamps; child runs link to their orchestrator run |
-| `Settings` | single row: studio name, portfolio, sender identity and postal address, ICP, offer, tone, daily send cap (30), min score (60), follow-up days ([4, 9]), send spacing |
+| `Settings` | single row: studio name, portfolio, sender identity and postal address, ICP, offer, tone, daily send cap (30), min score (60), follow-up days ([4, 9]), send spacing, send hours |
 | `Suppression` | emails and domains never to contact, with the reason (unsubscribe/bounce/manual) |
+| `SenderState` | the send worker's lock, heartbeat, next send time, inbox position and last error |
+| `InboundMail` | replies, bounces and unsubscribes matched to an email you sent, with a short snippet of a reply |
 
 JSON column shapes are defined as zod schemas in `packages/db/src/types.ts`.
 
@@ -200,11 +216,11 @@ pnpm --filter @sp/dashboard build && pnpm --filter @sp/dashboard start
 |---|---|
 | Overview | KPI tiles, the funnel, leads found per week (chart or table view), counts by status, **Run pipeline** |
 | Leads | Search, filter by status / industry / minimum score, sort any column. Bulk: set status, research-score-draft, suppress, delete |
-| Lead detail | Company, contacts, research, score breakdown against your threshold, the email thread with placeholders marked, timeline of events and agent runs |
+| Lead detail | Company, contacts (bounced and suppressed ones marked; **Add contact**), replies from the inbox, research, score breakdown against your threshold, the email thread with placeholders marked, timeline of events and agent runs |
 | Pipeline | Kanban by status. Drag a card (or use space + arrow keys) to change its status; each move is logged on the lead's timeline |
 | Approval queue | Review each draft as written or as the recipient will see it; edit, approve, reject, approve all for a lead. The approved queue with what's ready, waiting or blocked and why. Start / stop the sender |
 | Agent runs | Pipeline runs, agent calls and MCP tool calls with tokens, cost and errors; filter by agent and status; drill into steps, input and output; **Re-run** |
-| Settings | Studio and sender details, ICP, offer, tone, threshold, send cap, follow-up days, send spacing; the suppression list; which API keys are set |
+| Settings | Studio and sender details, ICP, offer, tone, threshold, send cap, follow-up days, send spacing, send hours; the suppression list; which API keys are set |
 
 **Run pipeline and Re-run** start `pnpm agents ...` as a background process, so a run keeps going if you
 close the tab. Its output goes to `.runs/<time>-<command>.log`; progress shows under Agent runs. The
@@ -218,7 +234,24 @@ the reason *unsubscribe* or *complaint* can't be removed from the dashboard, so 
 "Suppress" on a lead adds its domain and disqualifies it. "Delete" erases the lead and everything
 stored about it (for erasure requests); agent run logs keep only its id.
 
+**After a bounce.** The address is suppressed and the lead goes back to *qualified*. Add another
+business address under Contacts on the lead page, then **Research, score & draft**: the copywriter
+writes three new drafts for the new contact (only for that contact, and only once). Personal mailboxes
+and suppressed addresses are refused.
+
 Light and dark mode follow your system setting.
+
+### Browser tests
+
+```bash
+pnpm e2e    # first time on a new machine: pnpm --filter @sp/dashboard exec playwright install chromium
+```
+
+Starts its own dev server on port 3210 against a freshly seeded temp database (never `dev.db`), with
+every API key and mail setting blanked, so nothing can start an agent or send an email. Covers: every
+page renders without console errors, draft editing with live validation, approve and back to draft,
+adding a contact (personal mailbox refused), reply snippets, send hours validation and display, the
+suppression list, and Run pipeline refusing without an API key.
 
 ## Sending (`packages/sender`)
 
@@ -248,13 +281,14 @@ everything again right before each send, and stops at the first sign of trouble.
 | Rule | How |
 |---|---|
 | Only approved email | It reads `approved` rows only. Editing an approved email puts it back to draft |
-| Daily cap | No more than *Daily send cap* emails per calendar day (Settings, default 30) |
+| Daily cap | No more than *Daily send cap* emails per calendar day (Settings, default 30), counted from midnight in the send-hours time zone |
+| Send hours | Only on the chosen days and hours (seeded as Mon–Fri 09:00–17:00 in the server's time zone; Settings → Sending). Outside them approved emails wait, and the Approval queue shows when the window opens. Untick *Only send during set hours* to allow any time |
 | Random spacing | A random gap between *Min* and *Max gap between sends* after each send (default 90–420 s) |
 | Suppression check | The address, its domain and the company's domain are checked right before every send |
 | Follow-ups | Follow-up 1 after *Follow-up 1 after* days (default 4), follow-up 2 after day 9, counted from the first email, sent in the same thread, and only while the lead is *contacted* with no reply |
 | Replies | The inbox is read every 5 minutes. A reply marks the lead *replied* and withdraws its unsent follow-ups. Out-of-office replies don't stop follow-ups |
 | Unsubscribes | A reply asking to unsubscribe, or an email with the subject "unsubscribe", suppresses the address, withdraws everything unsent and marks the lead *lost*. So does the unsubscribe page |
-| Bounces | A rejected recipient or a bounce report marks the email *bounced*, suppresses the address, withdraws its follow-ups, and puts the lead back to *qualified* so you can find another contact. Delay notices are ignored |
+| Bounces | A rejected recipient or a bounce report marks the email *bounced*, suppresses the address, withdraws its follow-ups, and puts the lead back to *qualified* so you can add another contact (see the Dashboard section). Delay notices are ignored |
 | Inbox down | If the inbox hasn't been read successfully for an hour, sending pauses, so opt-outs are never missed |
 | No double sends | Each email is claimed before sending. If a send fails partway and might have gone out, it's flagged *Check needed* and never retried until you choose **It was sent** or **Retry** |
 | Bad login | A failed SMTP or Gmail login stops the sender instead of retrying |

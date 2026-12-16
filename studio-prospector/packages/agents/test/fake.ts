@@ -108,7 +108,8 @@ export function fakeQuery(f: FakeOptions = {}) {
         }, cost);
       } else {
         const lead = await tool("get_lead", { id: companyId });
-        const contactId = lead.contacts[0].id;
+        const named = /for contact (\S+) </.exec(prompt)?.[1];
+        const contactId = named ?? lead.contacts[0].id;
         await tool("create_message_draft", { companyId, contactId, type: "initial", subject: "Idea", body: "Hi there, a short idea. {{portfolioUrl}}" + DRAFT_TAIL });
         await tool("create_message_draft", { companyId, contactId, type: "followup1", subject: "Re: Idea", body: "One more angle." + DRAFT_TAIL });
         await tool("create_message_draft", { companyId, contactId, type: "followup2", subject: "Re: Idea", body: "Closing the loop." + DRAFT_TAIL });

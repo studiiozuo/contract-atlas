@@ -30,7 +30,7 @@ type SeedLead = {
     pains: string[];
   };
   score?: { b: [number, number, number, number, number]; reasoning: string };
-  messages?: { type: MessageType; status: MessageStatus; subject: string; body: string; sentDaysAgo?: number }[];
+  messages?: { type: MessageType; status: MessageStatus; subject: string; body: string; sentDaysAgo?: number; reply?: string }[];
 };
 
 const leads: SeedLead[] = [
@@ -85,7 +85,7 @@ const leads: SeedLead[] = [
     },
     score: { b: [20, 12, 15, 10, 8], reasoning: "3D product animation fits perfectly; existing video is raw footage. Budget signals strong." },
     messages: [
-      { type: "initial", status: "replied", sentDaysAgo: 9, subject: "Showing what the arm 'sees'",
+      { type: "initial", status: "replied", sentDaysAgo: 9, subject: "Showing what the arm 'sees'", reply: "Hi, good timing. We're planning the booth for Automate in June. Could you send rough pricing for a 60-90 second piece? Dana",
         body: "Hi Dana,\n\nYour footage shows the arm working, but not how it decides. A 3D cutaway animation could show the vision system choosing a pick in slow motion, which would suit trade-show screens.\n\nRecent work: {{portfolioUrl}}\n\n{{senderName}}, {{studioName}}\n{{postalAddress}}\nNot interested? Reply \"unsubscribe\" or use {{unsubscribeUrl}}." },
     ],
   },
@@ -102,7 +102,7 @@ const leads: SeedLead[] = [
     },
     score: { b: [18, 25, 15, 10, 8], reasoning: "Clear educational-animation need, expanding, has budget." },
     messages: [
-      { type: "initial", status: "replied", sentDaysAgo: 21, subject: "Animated exercise guides for patients",
+      { type: "initial", status: "replied", sentDaysAgo: 21, subject: "Animated exercise guides for patients", reply: "We'd like to try three exercises as a pilot. Can we set up a call next week?",
         body: "Hi Elena,\n\nYour home-exercise PDFs could become short animated loops patients can follow on their phone.\n\nRecent work: {{portfolioUrl}}\n\n{{senderName}}, {{studioName}}\n{{postalAddress}}\nNot interested? Reply \"unsubscribe\" or use {{unsubscribeUrl}}." },
     ],
   },
@@ -137,7 +137,7 @@ const leads: SeedLead[] = [
     contact: { name: "Sam Patel", role: "Growth Lead", email: "growth@brightsidetutoring.example", confidence: 80 },
     score: { b: [20, 15, 10, 10, 8], reasoning: "Good fit on paper." },
     messages: [
-      { type: "initial", status: "replied", sentDaysAgo: 18, subject: "Animated course trailers",
+      { type: "initial", status: "replied", sentDaysAgo: 18, subject: "Animated course trailers", reply: "Thanks, but we already work with an in-house animator. Good luck!",
         body: "Hi Sam,\n\nShort animated trailers for each course page could lift sign-ups.\n\nRecent work: {{portfolioUrl}}\n\n{{senderName}}, {{studioName}}\n{{postalAddress}}\nNot interested? Reply \"unsubscribe\" or use {{unsubscribeUrl}}." },
     ],
   },
@@ -184,6 +184,7 @@ async function main() {
       minScore: 60,
       followupDays: [4, 9],
       sendSpacingSec: { min: 90, max: 420 },
+      sendWindow: { enabled: true, days: [1, 2, 3, 4, 5], start: "09:00", end: "17:00", timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC" },
     },
   });
 
@@ -245,12 +246,20 @@ async function main() {
 
     for (const m of l.messages ?? []) {
       const sentAt = m.sentDaysAgo !== undefined ? daysAgo(m.sentDaysAgo) : null;
-      await prisma.message.create({
+      const msg = await prisma.message.create({
         data: {
           companyId: company.id, contactId: contact?.id, type: m.type, subject: m.subject, body: m.body,
           status: m.status, sentAt, approvedAt: m.status === "draft" ? null : sentAt ?? new Date(),
         },
       });
+      if (m.reply && sentAt) {
+        await prisma.inboundMail.create({
+          data: {
+            messageId: `<seed.${msg.id}@${l.domain}>`, kind: "reply", fromAddress: contact?.email, companyId: company.id,
+            outboundId: msg.id, snippet: m.reply, receivedAt: new Date(sentAt.getTime() + DAY),
+          },
+        });
+      }
       events.push({ kind: "draft_created", detail: `${m.type} drafted`, at: new Date(createdAt.getTime() + 3 * 3_600_000) });
       if (sentAt) events.push({ kind: "sent", detail: `${m.type} sent`, at: sentAt });
       if (m.status === "replied" && sentAt) events.push({ kind: "replied", detail: "Reply received", at: new Date(sentAt.getTime() + DAY) });

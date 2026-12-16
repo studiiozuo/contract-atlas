@@ -177,6 +177,33 @@ describe("runPipeline", () => {
     expect(s.drafted).toBe(1);
   });
 
+  it("drafts again for a new contact after the first address bounced, once", async () => {
+    await runPipeline({ icp: "SaaS", location: "Austin", limit: 1, queryFn: fakeQuery({ found: [FOUND[0]!] }), sleep: noSleep });
+    const co = await prisma.company.findFirstOrThrow({ include: { contacts: true } });
+    const first = co.contacts[0]!;
+    // What the sender does on a hard bounce.
+    await prisma.message.updateMany({ where: { companyId: co.id, type: "initial" }, data: { status: "bounced" } });
+    await prisma.message.updateMany({ where: { companyId: co.id, status: "draft" }, data: { status: "rejected" } });
+    await prisma.suppression.create({ data: { kind: "email", value: first.email!, reason: "bounce" } });
+
+    let q = fakeQuery();
+    let s = await runPipeline({ continueOnly: true, queryFn: q, sleep: noSleep });
+    expect(q.calls).toHaveLength(0); // nobody left to write to
+    expect(s.drafted).toBe(0);
+
+    const second = await prisma.contact.create({ data: { companyId: co.id, email: `hello@${co.domain}`, emailConfidence: 50 } });
+    q = fakeQuery();
+    s = await runPipeline({ continueOnly: true, queryFn: q, sleep: noSleep });
+    expect(q.calls.map((c) => c.agent)).toEqual(["copywriter"]);
+    expect(q.calls[0]!.prompt).toContain(`for contact ${second.id} <hello@${co.domain}>`);
+    expect(s.drafted).toBe(1);
+    expect(await prisma.message.count({ where: { contactId: second.id, status: "draft" } })).toBe(3);
+
+    q = fakeQuery();
+    await runPipeline({ continueOnly: true, queryFn: q, sleep: noSleep });
+    expect(q.calls).toHaveLength(0);
+  });
+
   it("re-runs a single agent for one lead", async () => {
     await runPipeline({ icp: "SaaS", location: "Austin", queryFn: fakeQuery({ found: [FOUND[0]!] }), sleep: noSleep });
     const scorerRun = await prisma.agentRun.findFirstOrThrow({ where: { agent: "scorer" } });

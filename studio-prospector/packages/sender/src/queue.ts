@@ -1,5 +1,6 @@
 // Which approved emails can go out now, which are waiting, and why.
 import type { PrismaClient } from "@sp/db";
+import { parseWindow, startOfDayIn } from "./window.js";
 
 const DAY = 86_400_000;
 const RESERVED_TLD = /\.(example|test|invalid|localhost)$/i;
@@ -17,14 +18,11 @@ export type QueueItem = {
   dueAt: Date | null;
 };
 
-export function startOfDay(now: Date): Date {
-  const d = new Date(now);
-  d.setHours(0, 0, 0, 0);
-  return d;
-}
-
+/** Emails sent since midnight, in the send window's time zone when one is set (else the server's). */
 export async function sentToday(prisma: PrismaClient, now = new Date()): Promise<number> {
-  return prisma.message.count({ where: { sentAt: { gte: startOfDay(now) } } });
+  const s = await prisma.settings.findUnique({ where: { id: "default" }, select: { sendWindow: true } });
+  const tz = parseWindow(s?.sendWindow)?.timeZone;
+  return prisma.message.count({ where: { sentAt: { gte: startOfDayIn(now, tz) } } });
 }
 
 export function followupDays(raw: unknown): [number, number] {

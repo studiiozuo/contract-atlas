@@ -16,6 +16,9 @@ export type SenderView = {
   nextSendAt: string | null;
   lastInboxCheckAt: string | null;
   lastError: string | null;
+  sendHours: string;
+  /** Set when the send window is closed now. */
+  windowOpensAt: string | null;
   unsubscribeMode: string;
 };
 
@@ -61,7 +64,12 @@ export function SenderPanel({ s }: { s: SenderView }) {
           <div className="mt-1 text-sm">{fmt(s.lastInboxCheckAt)}</div>
         </div>
       </div>
-      <p className="mt-3 text-xs text-muted-foreground">Unsubscribe links: {s.unsubscribeMode}</p>
+      <p className="mt-3 text-xs text-muted-foreground">
+        Send hours: {s.sendHours}
+        {s.windowOpensAt ? <> · <span className="font-medium text-foreground">closed now, opens {fmt(s.windowOpensAt)}</span></> : s.sendHours !== "Any time" ? " · open now" : ""}
+        {" "}(<Link href="/settings" className="underline">change</Link>)
+      </p>
+      <p className="mt-1 text-xs text-muted-foreground">Unsubscribe links: {s.unsubscribeMode}</p>
       {s.lastError && <p className="mt-2 text-xs text-critical">Last error: {s.lastError}</p>}
       {s.problems.length > 0 && (
         <div className="mt-3 rounded-md border border-warning/50 bg-warning/10 px-3 py-2 text-sm">

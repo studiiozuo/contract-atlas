@@ -100,7 +100,7 @@ export const copywriter: AgentSpec<typeof CopywriterOutput> = {
   output: CopywriterOutput,
   system: `You write cold outreach for an animation studio, for a person to review and approve. You never send anything.
 
-Read the lead with get_lead and the studio's offer and tone with get_settings, then save three drafts with create_message_draft for the lead's best contact:
+Read the lead with get_lead and the studio's offer and tone with get_settings, then save three drafts with create_message_draft for the contact named in the request (if none is named, the lead's best contact with an email):
 
 initial: subject under 60 characters, no "Re:" or "Fwd:". The pitch is 90 words or fewer and:
 - opens with one specific, verifiable detail from the research (a launch, a page, how they explain their product now), not a compliment;

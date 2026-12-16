@@ -8,6 +8,7 @@ import { Empty, PageHeader, Panel } from "@/components/page-header";
 import { getLead, runState } from "@/lib/data";
 import { fmtDate, fmtDateTime, fmtUsd } from "@/lib/format";
 import { CompanyStatusBadge, MessageStatusBadge, RunStatusBadge } from "@/lib/status";
+import { AddContact } from "./add-contact";
 import { LeadActions } from "./lead-actions";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -30,7 +31,10 @@ const asRecord = (v: unknown): Record<string, unknown> => (v && typeof v === "ob
 export default async function LeadPage({ params }: { params: Promise<{ id: string }> }) {
   const data = await getLead((await params).id);
   if (!data) notFound();
-  const { company: c, runs } = data;
+  const { company: c, runs, inbound, suppressed } = data;
+  const bounced = new Set(c.messages.filter((m) => m.status === "bounced").map((m) => m.contactId));
+  const usable = c.contacts.some((p) => p.email && !bounced.has(p.id) && !suppressed.has(p.email.toLowerCase()));
+  const INBOUND_LABEL: Record<string, string> = { reply: "Reply", auto_reply: "Auto-reply", unsubscribe: "Unsubscribe" };
   const settings = await prisma.settings.findUnique({ where: { id: "default" }, select: { minScore: true, followupDays: true } });
   const minScore = settings?.minScore ?? 60;
   const ORDER = { initial: 0, followup1: 1, followup2: 2 } as const;
@@ -87,12 +91,41 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
                       {p.emailConfidence !== null && <span className="text-xs text-muted-foreground tabular">{p.emailConfidence}% confidence</span>}
                       {p.isRoleAddress && <span className="rounded border px-1.5 text-xs text-muted-foreground">role inbox</span>}
                       {p.linkedinUrl && <ExtLink href={p.linkedinUrl} className="text-xs">LinkedIn</ExtLink>}
+                      {bounced.has(p.id) ? (
+                        <span className="rounded border border-critical/40 px-1.5 text-xs text-critical">bounced</span>
+                      ) : p.email && suppressed.has(p.email.toLowerCase()) ? (
+                        <span className="rounded border px-1.5 text-xs text-muted-foreground">suppressed</span>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
               )}
+              {!["won", "lost", "disqualified"].includes(c.status) && (
+                <AddContact
+                  companyId={c.id}
+                  hint={!usable && c.contacts.length > 0 ? "No one left to write to: add another business address to draft new emails." : undefined}
+                />
+              )}
             </div>
           </Panel>
+
+          {inbound.length > 0 && (
+            <Panel title="Replies" description="From your inbox. Answer them from your own mail client.">
+              <ol className="grid gap-3">
+                {inbound.map((m) => (
+                  <li key={m.id} className="rounded-md border px-3 py-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                      <span><span className="font-medium text-foreground">{INBOUND_LABEL[m.kind] ?? m.kind}</span>{m.fromAddress ? ` from ${m.fromAddress}` : ""}</span>
+                      <time dateTime={m.receivedAt.toISOString()}>{fmtDateTime(m.receivedAt)}</time>
+                    </div>
+                    {m.snippet && (
+                      <blockquote className="mt-1.5 border-l-2 pl-3 text-sm leading-relaxed whitespace-pre-wrap">{m.snippet}</blockquote>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </Panel>
+          )}
 
           <Panel title="Research" description={r ? `Updated ${fmtDate(r.updatedAt)}` : undefined}>
             {!r ? (
