@@ -2,9 +2,9 @@
 window.BC_AGENT_MANIFEST = {
  "schema": 1,
  "built": {
-  "at": "2026-12-16T08:46:24+00:00",
+  "at": "2026-12-16T09:24:05+00:00",
   "by": "local build",
-  "commit": "9539d55",
+  "commit": "8e678ac",
   "branch": "claude/nifty-allen-7oxacz",
   "run": null
  },

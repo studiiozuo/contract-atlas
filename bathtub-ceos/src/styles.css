@@ -1519,8 +1519,8 @@
   /* phones: cards tuck in, far layer moves into the module dashboards, panel drops below the stage */
   @media (max-width: 639px) {
     /* phones: modules dock under the founder (on the water), cards take the empty left sky */
-    .cx-stage { aspect-ratio: 1 / 1.2; margin-bottom: 44px; }
-    .cx-note { bottom: -40px !important; }
+    .cx-stage { aspect-ratio: 1 / 1.2; margin-bottom: 84px; }
+    .cx-note { bottom: -76px !important; line-height: 1.6; }
     .cx-panel { margin-top: 8px !important; }
     .cx-person { left: 4%; right: -6%; top: 3%; }
     .cx-chart, .cx-team { display: none; }
