@@ -330,6 +330,30 @@
   phoneMq.addEventListener("change", placeModules);
   narrow.addEventListener("change", placePanel);
 
+
+  /* live ticks (demo): smooth roll between values, a gold lift, and a sparkline that keeps moving */
+  function tween(el, a, b, dur = 900) {
+    const t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(a + (b - a) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  function flash(el) { el.classList.remove("is-tick"); void el.offsetWidth; el.classList.add("is-tick"); }
+  const sparkPath = $("[data-cx-spark]"), sparkDot = $("[data-cx-spark-dot]");
+  let spark = [26, 22, 24, 17, 19, 12, 14, 8, 10, 4, 6];
+  function drawSpark() {
+    if (!sparkPath) return;
+    sparkPath.setAttribute("d", "M" + spark.map((y, i) => `${i * 12} ${y}`).join(" L"));
+    if (sparkDot) sparkDot.style.top = (spark[spark.length - 1] / 30 * 100).toFixed(1) + "%";
+  }
+  function pushSpark() {
+    const last = spark[spark.length - 1];
+    const next = Math.max(3, Math.min(27, last + rand(-7, 5)));
+    // keep a gentle upward drift so the demo line reads as growth without running off the chart
+    spark = spark.slice(1).map((y) => Math.min(27, y + 0.6)).concat(Math.round(next));
+    drawSpark();
+  }
+  drawSpark();
+
   /* ---------------- start: counters, live ticks ---------------- */
   function start() {
     if (hero.dataset.cxStarted) return;
@@ -343,7 +367,8 @@
     setTimeout(pushNote, 1600);
     setInterval(() => {
       if (document.hidden) return;
-      rev += Math.round(rand(40, 380)); revEl.textContent = fmt(rev);
+      const from = rev; rev += Math.round(rand(40, 380));
+      tween(revEl, from, rev); flash(revEl); pushSpark();
       tasks += Math.round(rand(1, 6)); tasksEl.textContent = fmt(tasks);
       online = Math.max(94, Math.min(100, online + (Math.random() < 0.5 ? -1 : 1))); onlineEl.textContent = online;
       deltaEl.textContent = (18 + rand(0, 1.4)).toFixed(1);
@@ -363,7 +388,7 @@
     const sst = { trigger: stage, start: "center top", end: "bottom top", scrub: 0.6 };
     gsap.to($("[data-cx-person]"), { scale: 1.06, yPercent: 5, ease: "none", scrollTrigger: { ...sst, start: "top top" } });
     // cards keep their own transform for the pointer tilt, so the scroll lift goes through --sy
-    gsap.to($$(".cx-card, .cx-notes"), { "--sy": (i) => (-50 - i * 24) + "px", opacity: 0, ease: "none", scrollTrigger: sst });
+    gsap.fromTo($$(".cx-card, .cx-notes"), { "--sy": "0px", opacity: 1 }, { "--sy": (i) => (-50 - i * 24) + "px", opacity: 0, ease: "none", immediateRender: false, scrollTrigger: sst });
     gsap.to($(".cx-light"), { opacity: 0.35, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
   }
 })();

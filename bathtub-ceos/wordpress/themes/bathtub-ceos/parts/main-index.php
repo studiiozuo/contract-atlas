@@ -80,7 +80,7 @@ defined( 'ABSPATH' ) || exit;
         <div class="cx-card cx-rev" data-d="0.75">
           <div class="cx-card-h"><span>Revenue today</span><span class="cx-demo">Demo</span></div>
           <p class="cx-big"><span>$</span><b data-cx-rev>0</b></p>
-          <svg class="cx-spark" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 26 L12 22 L24 24 L36 17 L48 19 L60 12 L72 14 L84 8 L96 10 L108 4 L120 6"/></svg>
+          <div class="cx-spark-w" aria-hidden="true"><svg class="cx-spark" viewBox="0 0 120 30" preserveAspectRatio="none"><path data-cx-spark pathLength="1" d="M0 26 L12 22 L24 24 L36 17 L48 19 L60 12 L72 14 L84 8 L96 10 L108 4 L120 6"/></svg><i class="cx-spark-dot" data-cx-spark-dot></i></div>
           <p class="cx-delta mono">▲ <b data-cx-delta>18.4</b>% vs last week</p>
         </div>
         <div class="cx-notes" data-d="0.95" aria-live="polite" data-cx-notes></div>
@@ -400,31 +400,6 @@ defined( 'ABSPATH' ) || exit;
     </div>
   </section>
 
-  <!-- ===== G · SHOP THE LOOK ===== -->
-  <section class="py-16 sm:py-24 border-t hairline" aria-labelledby="look-title" id="looks">
-    <div class="wrap">
-      <div class="flex flex-wrap items-end justify-between gap-6 mb-8" data-reveal>
-        <div>
-          <p class="kicker mb-3">Editorial · Campaign 001</p>
-          <h2 id="look-title" class="display display-lg">Shop the <span class="text-pop accent-ceo">look</span></h2>
-        </div>
-        <div class="chip-rail" role="tablist" aria-label="Looks" data-look-tabs></div>
-      </div>
-      <div class="grid lg:grid-cols-[1.3fr_1fr] gap-6">
-        <div class="relative rounded-[28px] overflow-hidden bg-[#d9d8d1] aspect-square grain" data-look-stage></div>
-        <div class="surface p-5 sm:p-6 flex flex-col">
-          <p class="mono text-muted" data-look-name></p>
-          <p class="grotesk text-2xl font-semibold mt-2" data-look-note></p>
-          <ul class="mt-5 grid gap-3 flex-1" data-look-items></ul>
-          <div class="mt-6 flex items-center justify-between gap-4">
-            <div><p class="mono text-muted">Full look</p><p class="display text-4xl" data-look-total></p></div>
-            <button class="btn btn-lime" data-look-add>Add full look</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== H · CEO CULTURE FEED ===== -->
   <section class="py-16 sm:py-24 border-t hairline" aria-labelledby="feed-title" id="feed">
     <div class="wrap">
@@ -435,7 +410,7 @@ defined( 'ABSPATH' ) || exit;
         </div>
         <p class="fine text-muted max-w-xs">Editorial concepts — stories in development, not yet published.</p>
       </div>
-      <div class="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4" data-feed></div>
+      <div class="feed-acc" data-feed data-reveal></div>
     </div>
   </section>
 

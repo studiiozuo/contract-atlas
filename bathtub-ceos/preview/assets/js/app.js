@@ -347,63 +347,26 @@
     g100.innerHTML = Array.from({ length: 100 }, (_, i) => `<span class="${i === 0 ? "human" : Math.random() < 0.4 ? "on" : ""}"></span>`).join("");
     if (!reduced) setInterval(() => { const cells = g100.children; for (let i = 0; i < 6; i++) { const c = cells[1 + Math.floor(Math.random() * 99)]; c.classList.toggle("on"); } }, 450);
 
-    // Shop the look
-    const lookTabs = $("[data-look-tabs]");
-    lookTabs.innerHTML = LOOKS.map((l, i) => `<button class="chip" role="tab" aria-selected="${i === 0}" data-look="${l.id}">${String(i + 1).padStart(2, "0")}</button>`).join("");
-    let look = LOOKS[0];
-    function renderLook(l) {
-      look = l;
-      $$("[data-look]", lookTabs).forEach((t) => t.setAttribute("aria-selected", t.dataset.look === l.id));
-      const [main, ...rest] = l.items;
-      const piece = (it, cls) => { const p = byId(it.id), c = colorOf(p, it.color); return `<div class="absolute ${cls}">${visual(p, c, "front")}</div>`; };
-      const lp = IMG.look[l.id];
-      const pos = (it) => (lp && it.px != null ? [it.px, it.py] : [it.x, it.y]);
-      $("[data-look-stage]").innerHTML = lp ? `
-        ${photo(lp, `${l.name} (AI-generated lookbook image)`, "absolute inset-0 look-photo")}
-        <span class="absolute left-4 bottom-4 mono text-fg/80 bg-canvas/50 backdrop-blur px-2 py-1 rounded-md">${esc(l.name)} · AI lookbook render · draft</span>
-        ${l.items.map((it, i) => `<button class="hotspot" style="left:${pos(it)[0]}%;top:${pos(it)[1]}%" data-hot="${i}" aria-expanded="false" aria-label="Show ${esc(byId(it.id).name)}"><span>+</span></button>`).join("")}
-        <div class="absolute z-10 hidden w-[min(260px,80%)] p-3 rounded-2xl bg-canvas/90 backdrop-blur border hairline" data-pop></div>` : `
-        <div class="absolute inset-0" style="background:radial-gradient(80% 60% at 35% 40%,#efeee8,transparent 70%),repeating-linear-gradient(0deg,rgba(9,9,9,.04) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(9,9,9,.04) 0 1px,transparent 1px 56px)"></div>
-        ${piece(main, "left-[2%] top-[7%] w-[60%] drop-shadow-[0_30px_30px_rgba(0,0,0,.35)] -rotate-3")}
-        ${piece(rest[0], "right-[4%] top-[3%] w-[36%] drop-shadow-[0_20px_20px_rgba(0,0,0,.3)] rotate-6")}
-        ${rest[1] ? piece(rest[1], "right-[2%] bottom-[2%] w-[40%] drop-shadow-[0_20px_20px_rgba(0,0,0,.3)] rotate-[-4deg]") : ""}
-        <span class="absolute left-4 bottom-4 mono text-canvas/70">${esc(l.name)} · flat lay · mockups</span>
-        ${l.items.map((it, i) => `<button class="hotspot" style="left:${it.x}%;top:${it.y}%" data-hot="${i}" aria-expanded="false" aria-label="Show ${esc(byId(it.id).name)}"><span>+</span></button>`).join("")}
-        <div class="absolute z-10 hidden w-[min(260px,80%)] p-3 rounded-2xl bg-canvas/90 backdrop-blur border hairline" data-pop></div>`;
-      $("[data-look-name]").textContent = l.name;
-      $("[data-look-note]").textContent = l.note;
-      $("[data-look-items]").innerHTML = l.items.map((it, i) => { const p = byId(it.id), c = colorOf(p, it.color); return `<li class="flex items-center gap-3 p-2 rounded-2xl border hairline" data-look-item="${i}">
-        <a href="${esc(BC_URL.productIn(p.id, c.id))}" class="prod-thumb w-16 h-20 shrink-0 rounded-xl bg-surf-700 p-1" tabindex="-1" aria-hidden="true">${visual(p, c, "front")}</a>
-        <div class="flex-1 min-w-0"><p class="grotesk font-semibold leading-tight"><a class="prod-name" href="${esc(BC_URL.productIn(p.id, c.id))}">${esc(p.name)}</a></p><p class="text-sm text-muted">${esc(c.name)} · ${esc(defaultSize(p) || p.sizes[0])}</p></div>
-        <p class="grotesk font-semibold pr-2">${money(p.price)}</p></li>`; }).join("");
-      $("[data-look-total]").textContent = money(l.items.reduce((s, it) => s + byId(it.id).price, 0));
-    }
-    lookTabs.addEventListener("click", (e) => { const t = e.target.closest("[data-look]"); if (t) renderLook(LOOKS.find((l) => l.id === t.dataset.look)); });
-    $("[data-look-stage]").addEventListener("click", (e) => {
-      const h = e.target.closest("[data-hot]"); const pop = $("[data-pop]");
-      if (e.target.closest("[data-pop-add]")) { const it = look.items[+e.target.closest("[data-pop-add]").dataset.popAdd]; const p = byId(it.id); addToBag(it.id, it.color, defaultSize(p) || p.sizes[0]); return; }
-      $$("[data-hot]").forEach((b) => b.setAttribute("aria-expanded", b === h && b.getAttribute("aria-expanded") !== "true"));
-      $$("[data-look-item]").forEach((li) => li.classList.remove("!border-pop"));
-      if (!h || h.getAttribute("aria-expanded") !== "true") { pop.classList.add("hidden"); return; }
-      const it = look.items[+h.dataset.hot]; const p = byId(it.id), c = colorOf(p, it.color);
-      pop.innerHTML = `<p class="mono text-muted">${esc(c.name)}</p><p class="grotesk font-semibold mt-1"><a class="prod-name" href="${esc(BC_URL.productIn(p.id, c.id))}">${esc(p.name)} →</a></p><p class="text-sm text-muted">${esc(p.tagline)}</p><div class="flex items-center justify-between mt-3"><span class="grotesk font-semibold">${money(p.price)}</span><button class="btn btn-lime btn-sm" data-pop-add="${h.dataset.hot}">Add · ${esc(defaultSize(p) || p.sizes[0])}</button></div>`;
-      const [hx, hy] = IMG.look[look.id] && it.px != null ? [it.px, it.py] : [it.x, it.y]; pop.style.left = `${Math.min(hx, 55)}%`; pop.style.top = `${Math.min(hy + 6, 62)}%`; pop.classList.remove("hidden");
-      $(`[data-look-item="${h.dataset.hot}"]`).classList.add("!border-pop");
-    });
-    $("[data-look-add]").addEventListener("click", () => { look.items.forEach((it) => { const p = byId(it.id); addToBag(it.id, it.color, defaultSize(p) || p.sizes[0], 1, true); }); toast(`${look.name.split(" — ")[0]} added · size M where available`); bump("[data-bag-count]"); });
-    renderLook(LOOKS[0]);
-
     // Tools teaser outfit preview
     const to = $("[data-tools-outfit]");
     if (to) to.innerHTML = ["ceo-mode-hoodie", "powered-by-prompts-tee", "ceo-mode-cap"].map((id, i) => { const p = byId(id); const c = i === 2 ? COLORS.lime : p.colors[0]; return `<a href="${esc(BC_URL.productIn(p.id, c.id))}" class="prod-thumb rounded-xl bg-surf-800 p-1.5 grid place-items-center" aria-label="${esc(p.name)} in ${esc(c.name)}">${visual(p, c, "front")}</a>`; }).join("");
 
     // Feed
-    $("[data-feed]").innerHTML = FEED.map((f, i) => `<article class="feed-card ${f.feature ? "md:col-span-2 lg:row-span-2" : i >= 5 ? "lg:col-span-2" : ""}" data-reveal>
-      <a href="#feed" class="feed-cover block ${f.feature ? "lg:aspect-[4/3.6]" : i >= 5 ? "lg:aspect-[2/1]" : ""}" aria-label="${esc(f.title)} (concept)" data-feed-link>${IMG.feed[i + 1] ? photo(IMG.feed[i + 1], `${f.cat} (AI-generated illustration)`, "feed-photo") : SC.cover(f.art, f.cat)}<span class="tag absolute left-3 top-3">${esc(f.cat)}</span></a>
-      <div><p class="mono text-muted">${f.mins} min read · Concept</p>
-      <h3 class="grotesk font-semibold mt-2 ${f.feature ? "text-3xl sm:text-4xl leading-[1.05]" : "text-xl leading-tight"}">${esc(f.title)}</h3>
-      <p class="text-muted mt-2 ${f.feature ? "text-lg" : ""}">${esc(f.dek)}</p></div>
-    </article>`).join("");
+    // Stories as a dropdown list: one row per story, one open at a time (native <details>, keyboard-friendly)
+    $("[data-feed]").innerHTML = FEED.map((f, i) => `<details class="feed-row" name="feed" ${i === 0 ? "open" : ""}>
+      <summary class="feed-sum">
+        <span class="feed-n mono">${String(i + 1).padStart(2, "0")}</span>
+        <span class="feed-meta"><span class="tag">${esc(f.cat)}</span><span class="mono text-muted">${f.mins} min · Concept</span></span>
+        <span class="feed-t grotesk">${esc(f.title)}</span>
+        <span class="feed-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </summary>
+      <div class="feed-body">
+        <a href="#feed" class="feed-cover feed-thumb" aria-label="${esc(f.title)} (concept)" data-feed-link>${IMG.feed[i + 1] ? photo(IMG.feed[i + 1], `${f.cat} (AI-generated illustration)`, "feed-photo") : SC.cover(f.art, f.cat)}</a>
+        <div class="feed-copy"><p class="text-lg text-soft">${esc(f.dek)}</p>
+          <p class="mt-4 fine text-muted">Story in development — not yet published.</p>
+          <a href="#feed" class="btn btn-sm mt-4" data-feed-link>Notify me when it's live</a></div>
+      </div>
+    </details>`).join("");
     document.addEventListener("click", (e) => { if (e.target.closest("[data-feed-link]")) { e.preventDefault(); toast("Story in development — CEO Culture launches with Drop 001", "i-bolt"); } });
 
     // Community signup (no data leaves the browser in the preview)

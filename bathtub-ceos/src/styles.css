@@ -1716,3 +1716,70 @@
   .cx-person-in > .cx-img { -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 34px 34px rgb(16 24 64 / .26)) drop-shadow(0 0 46px rgb(49 84 255 / .09)); }
   .cx-person-in > .cx-img img { filter: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%); mask-image: linear-gradient(90deg, transparent 0, #000 9%); }
 }
+
+/* ===== CEO Culture stories · dropdown list ===== */
+@layer components {
+  .feed-acc { border-top: 1px solid var(--color-fg); }
+  .feed-row { border-bottom: 1px solid rgb(16 17 20 / .14); }
+  .feed-sum { list-style: none; cursor: pointer; display: grid; grid-template-columns: 2.6rem 1fr 2.5rem; grid-template-areas: "n meta chev" "n t chev"; column-gap: 1rem; row-gap: .35rem; align-items: center; padding: 1.25rem .25rem; transition: background .3s, padding .4s var(--ease-cine); border-radius: 14px; }
+  .feed-sum::-webkit-details-marker { display: none; }
+  .feed-n { grid-area: n; align-self: start; padding-top: .2rem; color: var(--color-muted); font-size: 13px; }
+  .feed-meta { grid-area: meta; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .feed-t { grid-area: t; font-weight: 600; font-size: clamp(1.15rem, 1rem + .9vw, 1.75rem); line-height: 1.12; letter-spacing: -.01em; transition: color .25s, translate .4s var(--ease-cine); }
+  .feed-chev { grid-area: chev; justify-self: end; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgb(16 17 20 / .16); transition: rotate .45s var(--ease-cine), background .25s, color .25s, border-color .25s; }
+  .feed-sum:hover .feed-t { color: var(--color-pop); translate: 4px 0; }
+  .feed-sum:hover .feed-chev { border-color: var(--color-pop); color: var(--color-pop); }
+  .feed-sum:focus-visible { outline: 2px solid var(--color-pop); outline-offset: 2px; }
+  .feed-row[open] .feed-chev { rotate: 180deg; background: var(--color-fg); color: var(--color-canvas); border-color: var(--color-fg); }
+  .feed-row[open] .feed-n { color: var(--color-pop); }
+  .feed-body { display: grid; gap: 1.25rem; padding: 0 .25rem 1.6rem 3.6rem; }
+  @media (min-width: 768px) { .feed-body { grid-template-columns: minmax(0, 320px) 1fr; align-items: start; gap: 2rem; } }
+  @media (max-width: 639px) { .feed-sum { grid-template-columns: 2rem 1fr 2.5rem; column-gap: .7rem; } .feed-body { padding-left: 0; } }
+  .feed-thumb { aspect-ratio: 16 / 10; display: block; }
+  .feed-row[open] .feed-body { animation: feed-open .55s var(--ease-cine); }
+  @keyframes feed-open { from { opacity: 0; transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .feed-row[open] .feed-body { animation: none; } .feed-sum, .feed-t, .feed-chev { transition: none; } }
+}
+
+/* ===== Hero objects · depth entrance, float, glass sheen, live ticks ===== */
+@property --fy { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fr { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@layer components {
+  .cx-card { transform: perspective(700px) translateY(calc(var(--sy, 0px) + var(--fy))) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--fr));
+    animation: cx-in 1.1s var(--ease-cine) calc(.55s + var(--k, 0) * .18s) backwards, cx-float var(--fd, 7s) ease-in-out calc(var(--k, 0) * -1.7s) infinite alternate; }
+  .cx-notes { transform: translateY(calc(var(--sy, 0px) + var(--fy))); animation: cx-in 1.1s var(--ease-cine) 1.1s backwards, cx-float 8.5s ease-in-out -3s infinite alternate; }
+  .cx-rev { --k: 0; --fd: 6.4s; } .cx-team { --k: 1; --fd: 8.2s; } .cx-chart { --k: 2; --fd: 7.3s; }
+  @keyframes cx-in { from { opacity: 0; filter: blur(14px); --fy: 28px; } }
+  @keyframes cx-float { from { --fy: -6px; --fr: -.45deg; } to { --fy: 6px; --fr: .45deg; } }
+  /* periodic light sweep across the glass */
+  .cx-card::before { content: ""; position: absolute; inset: -40% -60%; pointer-events: none; z-index: 2; background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / .55) 50%, transparent 58%); transform: translateX(-60%); animation: cx-sheen 7s var(--ease-cine) calc(2s + var(--k, 0) * 1.3s) infinite; }
+  @keyframes cx-sheen { 0%, 70% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+  /* live tick: the number lifts and flashes gold for a moment */
+  .cx-big b, [data-cx-online], [data-cx-tasks] { display: inline-block; font-variant-numeric: tabular-nums; transition: color .5s; }
+  .cx-big b.is-tick { animation: cx-tick .7s var(--ease-cine); }
+  @keyframes cx-tick { 30% { transform: translateY(-3px); color: var(--cx-gold); } }
+  .cx-spark path { transition: d .9s var(--ease-cine), stroke-dashoffset 2.2s var(--ease-cine) .6s; }
+  .cx-spark circle { fill: #3154FF; transition: cy .9s var(--ease-cine); }
+  .cx-spark circle.pulse { fill: rgb(49 84 255 / .25); transform-box: fill-box; transform-origin: center; animation: cx-dot 1.8s ease-out infinite; }
+  @keyframes cx-dot { from { transform: scale(1); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+  /* notifications spring in and their icon pops */
+  .cx-toast { animation: cx-toast-spring .75s cubic-bezier(.2, 1.4, .35, 1) both; }
+  @keyframes cx-toast-spring { from { opacity: 0; transform: translateY(18px) scale(.92); filter: blur(6px); } }
+  .cx-toast i { animation: cx-pop .6s cubic-bezier(.3, 1.8, .4, 1) .2s both; }
+  @keyframes cx-pop { from { transform: scale(0) rotate(-30deg); } }
+  /* bars breathe */
+  .cx-bars i b { position: relative; overflow: hidden; }
+  .cx-bars i b::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .7), transparent); transform: translateX(-100%); animation: cx-bar 2.6s ease-in-out infinite; }
+  .cx-bars li:nth-child(2) i b::after { animation-delay: .4s; } .cx-bars li:nth-child(3) i b::after { animation-delay: .8s; } .cx-bars li:nth-child(4) i b::after { animation-delay: 1.2s; }
+  @keyframes cx-bar { 60%, 100% { transform: translateX(100%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .cx-card, .cx-notes, .cx-card::before, .cx-toast, .cx-toast i, .cx-bars i b::after, .cx-spark circle.pulse, .cx-big b.is-tick { animation: none !important; }
+  }
+}
+@layer components {
+  .cx-spark-w { position: relative; margin-top: 6px; }
+  .cx-spark-w .cx-spark { margin-top: 0; }
+  .cx-spark-dot { position: absolute; right: -3px; top: 20%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #3154FF; box-shadow: 0 0 0 0 rgb(49 84 255 / .45); transition: top .9s var(--ease-cine); animation: cx-dotring 1.8s ease-out infinite; }
+  @keyframes cx-dotring { to { box-shadow: 0 0 0 9px rgb(49 84 255 / 0); } }
+  @media (prefers-reduced-motion: reduce) { .cx-spark-dot { animation: none; } }
+}
