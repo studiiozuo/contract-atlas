@@ -70,6 +70,10 @@ function p7_catalog() {
 	}
 	return $cat;
 }
+/** False when the theme was built WebP-only (tools/build-wp.mjs --no-avif). */
+function p7_has_avif() {
+	return file_exists( get_template_directory() . '/app/assets/renders/storefront-960.avif' );
+}
 function p7_shop() {
 	return function_exists( 'p7_bridge_shop' ) ? p7_bridge_shop() : 'https://www.per7ection.us';
 }
@@ -146,6 +150,7 @@ add_action(
 			'base'       => p7_base_path(),
 			'assetBase'  => trailingslashit( get_template_directory_uri() ) . 'app/',
 			'shopDomain' => p7_shop(),
+			'avif'       => p7_has_avif(),
 			'live'       => array( 'products' => p7_catalog()['products'] ),
 		);
 		echo '<script type="importmap">' . wp_json_encode( array( 'imports' => array( 'three' => p7_asset( 'vendor/three.module.min.js' ) ) ) ) . "</script>\n";
@@ -177,14 +182,15 @@ add_action(
 					continue;
 				}
 				foreach ( $sp['images'] as $im ) {
-					if ( ! empty( $im['duplicate_of'] ) || 'sizechart' === ( $im['kind'] ?? '' ) || empty( $im['avif'] ) ) {
+					if ( ! empty( $im['duplicate_of'] ) || 'sizechart' === ( $im['kind'] ?? '' ) ) {
 						continue;
 					}
 					$set = array();
-					foreach ( $im['avif'] as $w => $path ) {
+					$fmt = p7_has_avif() ? 'avif' : 'webp';
+					foreach ( $im[ $fmt ] as $w => $path ) {
 						$set[] = esc_url( p7_asset( $path ) ) . ' ' . min( (int) $w, (int) $im['w'] ) . 'w';
 					}
-					printf( "<link rel=\"preload\" as=\"image\" type=\"image/avif\" imagesrcset=\"%s\" imagesizes=\"(min-width: 1000px) 55vw, 100vw\" fetchpriority=\"high\">\n", esc_attr( implode( ', ', $set ) ) );
+					printf( "<link rel=\"preload\" as=\"image\" type=\"image/%s\" imagesrcset=\"%s\" imagesizes=\"(min-width: 1000px) 55vw, 100vw\" fetchpriority=\"high\">\n", esc_attr( $fmt ), esc_attr( implode( ', ', $set ) ) );
 					break;
 				}
 				break;

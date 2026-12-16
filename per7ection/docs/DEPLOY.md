@@ -11,6 +11,15 @@ Production deployment needs your approval (Phase 10). Nothing has been deployed 
 
 Rebuild the zips with `npm run vendor && node tools/build-wp.mjs`, or run the whole pipeline with `python3 pipeline/run_pipeline.py --skip backup`.
 
+## Hosted staging (live now, private)
+- **WordPress.com preview:** `agile-soul-bluebird.wpcomstaging.com` (site ID 259805921), on the owner's WordPress.com account. It runs the theme and plugin from this repo (theme built with `node tools/build-wp.mjs --no-avif`, because WordPress.com caps uploads at about 20 MB).
+- **Visibility:** private ("Coming Soon"). Only the share link shows the site. The preview is deleted 30 days after its last edit unless it is launched.
+- **Verified 2026-12-16:**
+  - all routes 200; unknown URLs 404;
+  - `/wp-json/p7/v1/catalog` syncs live from Shopify (`stale: false`);
+  - e2e `remote` target: 24/27. The 3 phone-emulation tests are stopped by WordPress.com's bot challenge ("Checking your browser…") for headless mobile browsers. The same 3 tests pass on the local WordPress copy.
+- **To go live on `www`:** choose a WordPress.com plan (Personal, $48/yr, is the cheapest that keeps uploaded themes and plugins; prices as listed 2026-12-16). Then launch, connect the domain, and do Step 2A below, Shopify side first.
+
 ## Requirements
 WordPress 6.4+ (tested on **7.2**) and PHP 7.4+ (tested on 8.3). Outbound HTTPS to the Shopify storefront domain must be allowed. No database tables or credentials are needed, and there is no WooCommerce or page builder.
 

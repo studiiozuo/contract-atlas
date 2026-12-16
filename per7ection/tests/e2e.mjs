@@ -9,8 +9,13 @@ const { chromium, devices } = require('playwright');
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 const TARGET = process.argv[2] || 'static';
-const BASE = TARGET === 'wp' ? 'http://localhost:8088' : 'http://localhost:4173/';
-const url = (path, q = '') => (TARGET === 'wp' ? `${BASE}${path}${q ? '?' + q : ''}` : `${BASE}${q ? '?' + q : ''}#${path}`);
+//   remote : any hosted copy (path routing), e.g. the WordPress.com preview:
+//            P7_BASE=https://<site> P7_QUERY=share=<token> node tests/e2e.mjs remote
+const REMOTE = TARGET === 'remote';
+const BASE = REMOTE ? process.env.P7_BASE.replace(/\/$/, '') : TARGET === 'wp' ? 'http://localhost:8088' : 'http://localhost:4173/';
+const EXTRA = REMOTE ? process.env.P7_QUERY || '' : '';
+const qs = (q) => [q, EXTRA].filter(Boolean).join('&');
+const url = (path, q = '') => (TARGET !== 'static' ? `${BASE}${path}${qs(q) ? '?' + qs(q) : ''}` : `${BASE}${q ? '?' + q : ''}#${path}`);
 const catalog = JSON.parse(readFileSync(new URL('../app/assets/catalog.json', import.meta.url)));
 const SHOP = 'https://www.per7ection.us';
 const GL = ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'];

@@ -6,7 +6,10 @@ import { execFileSync } from 'node:child_process';
 const root = new URL('../', import.meta.url).pathname;
 const themeApp = `${root}wp/per7ection-district/app`;
 rmSync(themeApp, { recursive: true, force: true });
-cpSync(`${root}app`, themeApp, { recursive: true, filter: (src) => !src.endsWith('/app/index.html') });
+// --no-avif: WebP-only theme for hosts with an upload cap (WordPress.com: ~20 MB per ZIP).
+// The theme detects the missing AVIF files and stops emitting AVIF <source>s.
+const noAvif = process.argv.includes('--no-avif');
+cpSync(`${root}app`, themeApp, { recursive: true, filter: (src) => !src.endsWith('/app/index.html') && !(noAvif && src.endsWith('.avif')) });
 mkdirSync(`${root}dist`, { recursive: true });
 for (const name of ['per7ection-district', 'p7-shopify-bridge']) {
   rmSync(`${root}dist/${name}.zip`, { force: true });
