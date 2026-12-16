@@ -1,7 +1,7 @@
 // Simple token-bucket limiter per upstream host (process-local). Limits are configurable via env:
 // RATE_LIMIT_<HOST>=requests_per_minute, e.g. RATE_LIMIT_SAM_GOV=10
 const buckets = new Map<string, { tokens: number; last: number; perMin: number }>();
-const DEFAULTS: Record<string, number> = { "sam.gov": 10, "usaspending.gov": 60, anthropic: 50, voyage: 60, web: 30 };
+const DEFAULTS: Record<string, number> = { "sam.gov": 10, "usaspending.gov": 60, anthropic: 50, voyage: 60, web: 30, gmail: 60 };
 
 function perMinute(host: string) {
   const env = process.env[`RATE_LIMIT_${host.replace(/[^a-z0-9]/gi, "_").toUpperCase()}`];

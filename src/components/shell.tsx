@@ -170,7 +170,8 @@ export function TopBar() {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  if (path === "/login") return <>{children}</>;
+  // The funding command center and login are full-screen apps with their own chrome.
+  if (path === "/login" || path.startsWith("/funding")) return <>{children}</>;
   return (
     <div className="flex min-h-screen">
       <Sidebar />

@@ -3,7 +3,7 @@
 // Execution lives in ./handlers.ts; the runner (./runner.ts) records every run.
 
 export type Requirement = "ai" | "sam" | "usaspending" | "web" | "profile";
-export type Division = "command" | "government" | "corporate" | "financial" | "supplier" | "proposal";
+export type Division = "command" | "government" | "corporate" | "financial" | "supplier" | "proposal" | "funding";
 
 export interface AgentDefinition {
   id: string;
@@ -179,6 +179,85 @@ export const AGENTS: AgentDefinition[] = [
     tasks: [{ id: "trends", label: "Refresh market trends" }],
     avatar: { initials: "MF", hue: 75 },
   },
+
+  // ---------------------------------------------------------------- Bathtub CEOs funding agents
+  {
+    id: "capital-scout", number: "F1", name: "Capital Scout", division: "funding",
+    role: "Find active funding opportunities for Bathtub CEOs",
+    responsibilities: ["Angels, entertainment & AI investors, family offices, strategics, financiers", "Production contracts, sponsorships, licensing, accelerators and grants", "Prioritise decision-makers who can commit quickly"],
+    tools: ["claude.web_search", "claude.structured", "funding_leads", "funding_sources"],
+    input: "{ category?, query? }", output: "FundingLead[] (status=new) → Lead Intelligence",
+    requires: ["ai"], defaultSchedule: "0 */3 * * *", defaultBudgetUsd: 80,
+    verification: "A lead is stored only if its source URL was returned by the search tool; duplicates are rejected by normalized domain/name.",
+    tasks: [{ id: "scan", label: "Scout for funding opportunities" }],
+    avatar: { initials: "CS", hue: 200 },
+  },
+  {
+    id: "lead-intel", number: "F2", name: "Lead Intelligence", division: "funding",
+    role: "Research each funding lead",
+    responsibilities: ["Decision-maker and published contact channels", "Thesis, check size, portfolio, recent deals", "Requirements, timeline, warm-intro paths, sources, missing data"],
+    tools: ["claude.web_search", "claude.structured", "investor_contacts"],
+    input: "{ leadId }", output: "FundingLead (researched) + InvestorContact[] → Qualification",
+    requires: ["ai"], defaultBudgetUsd: 100,
+    verification: "Contacts are kept only when the exact value was on a retrieved page; they stay unverified until the founder confirms.",
+    tasks: [{ id: "research", label: "Research lead" }],
+    avatar: { initials: "LI", hue: 190 },
+  },
+  {
+    id: "funding-qualifier", number: "F3", name: "Capital Qualification", division: "funding",
+    role: "Score leads 0–100 and rank by closing speed",
+    responsibilities: ["Alignment 25 · speed 30 · access 15 · amount 15 · activity 10 · strategic 5", "Priority tiers and funding priority rules", "Sort by tier, closing speed and contact accessibility"],
+    tools: ["funding engine (deterministic)"],
+    input: "{ leadId? }", output: "Qualification → Outreach",
+    requires: [], defaultBudgetUsd: 0,
+    verification: "Scores are a heuristic ranking, never shown as a probability.",
+    tasks: [{ id: "score", label: "Score leads" }],
+    avatar: { initials: "CQ", hue: 145 },
+  },
+  {
+    id: "funding-outreach", number: "F4", name: "Investor Outreach", division: "funding",
+    role: "Draft personalized outreach for founder approval",
+    responsibilities: ["Email under 150 words + LinkedIn message", "Investor-specific relevance, one call to action", "Compliance screen before approval"],
+    tools: ["claude.structured", "funding_communications"],
+    input: "{ leadId }", output: "Communication drafts (require founder approval)",
+    requires: ["ai"], defaultBudgetUsd: 60,
+    verification: "Nothing is sent without founder approval; claims are limited to verified company facts.",
+    tasks: [{ id: "draft", label: "Draft outreach" }],
+    avatar: { initials: "IO", hue: 260 },
+  },
+  {
+    id: "funding-followup", number: "F5", name: "Follow-Up", division: "funding",
+    role: "Monitor replies and keep conversations moving",
+    responsibilities: ["Read Gmail replies to our threads", "Classify responses and update leads/deals", "Draft follow-ups after set intervals; stop on decline or opt-out"],
+    tools: ["gmail api", "claude.structured"],
+    input: "{}", output: "Communication(inbound) + classification + follow-up drafts",
+    requires: [], defaultSchedule: "*/30 * * * *", defaultBudgetUsd: 30,
+    verification: "Stages move only from real messages; positive replies float to the top of the pipeline.",
+    tasks: [{ id: "monitor", label: "Check replies & follow-ups" }],
+    avatar: { initials: "FU", hue: 300 },
+  },
+  {
+    id: "deal-closer", number: "F6", name: "Deal Closer", division: "funding",
+    role: "Convert interested parties into documented commitments",
+    responsibilities: ["Amount, structure, decision-maker, deadlines", "Questions, documents, objections and next action", "Draft replies from verified facts"],
+    tools: ["claude.structured", "closing_tasks"],
+    input: "{ dealId }", output: "Deal plan + ClosingTask[] + reply draft",
+    requires: ["ai"], defaultBudgetUsd: 60,
+    verification: "Never negotiates binding terms, signs, or accepts capital; securities terms go to counsel.",
+    tasks: [{ id: "prepare", label: "Prepare deal" }],
+    avatar: { initials: "DC", hue: 30 },
+  },
+  {
+    id: "funding-commander", number: "F7", name: "Funding Commander", division: "funding",
+    role: "Coordinate all funding agents toward a first commitment by Dec 24",
+    responsibilities: ["Assign research, scoring, drafting and deal prep", "Find stalled deals, deadlines and duplicate outreach", "Produce the founder's highest-priority closing actions"],
+    tools: ["job queue", "all funding tables"],
+    input: "{}", output: "CommanderBrief",
+    requires: [], defaultSchedule: "5 * * * *", defaultBudgetUsd: 0,
+    verification: "Prioritises live conversations over lead volume.",
+    tasks: [{ id: "cycle", label: "Run command cycle" }],
+    avatar: { initials: "FC", hue: 0 },
+  },
 ];
 
 export const agentById = (id: string) => AGENTS.find((a) => a.id === id);
@@ -190,4 +269,5 @@ export const DIVISIONS: Record<Division, string> = {
   financial: "Financial analysis division",
   supplier: "Supplier networking division",
   proposal: "Proposal preparation division",
+  funding: "Bathtub CEOs funding division",
 };

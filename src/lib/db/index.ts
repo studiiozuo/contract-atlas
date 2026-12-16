@@ -24,6 +24,14 @@ export const COLLECTIONS = [
   "saved_searches",
   "settings",
   "audit_log",
+  // Bathtub CEOs funding command center (supabase/migrations/0002_funding.sql)
+  "funding_leads",
+  "investor_contacts",
+  "funding_deals",
+  "funding_communications",
+  "closing_tasks",
+  "funding_transactions",
+  "funding_sources",
 ] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 
