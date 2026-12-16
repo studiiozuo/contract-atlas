@@ -1,29 +1,29 @@
 {
  "target": "wp",
  "base": "http://localhost:8088",
- "date": "2026-12-16T02:33:15.427Z",
+ "date": "2026-12-16T02:39:58.663Z",
  "passed": 27,
  "total": 27,
  "results": [
   {
    "name": "Home: headline + Shop Now available immediately (no forced intro)",
    "pass": true,
-   "ms": 3633
+   "ms": 1834
   },
   {
    "name": "Home: 3D storefront mounts after load (deferred), poster shown first",
    "pass": true,
-   "ms": 2059
+   "ms": 1855
   },
   {
    "name": "Home: scroll drives entrance; Skip intro jumps to the drop",
    "pass": true,
-   "ms": 7821
+   "ms": 7932
   },
   {
    "name": "Home: Pink/Black colorway toggles accent lighting",
    "pass": true,
-   "ms": 4917
+   "ms": 5052
   },
   {
    "name": "V2 collection: colorway filter shows only Pink pieces, updates accent",
@@ -33,107 +33,107 @@
   {
    "name": "Collection: quick add opens size sheet with real availability",
    "pass": true,
-   "ms": 60
+   "ms": 64
   },
   {
    "name": "PDP: price, sizes and availability match Shopify data",
    "pass": true,
-   "ms": 147
+   "ms": 160
   },
   {
    "name": "PDP: gallery swipe/drag + zoom dialog + size guide (brand size chart)",
    "pass": true,
-   "ms": 977
+   "ms": 978
   },
   {
    "name": "PDP: colorway switch navigates to the sibling product",
    "pass": true,
-   "ms": 2750
+   "ms": 2749
   },
   {
    "name": "Cart: add size → drawer opens, count updates, checkout URL uses real variant ID",
    "pass": true,
-   "ms": 205
+   "ms": 211
   },
   {
    "name": "Cart: persists across reloads; quantity +/- and remove work",
    "pass": true,
-   "ms": 1154
+   "ms": 1131
   },
   {
    "name": "Checkout handoff: Shopify accepts the cart permalink (302 → per7ection.us/cart)",
    "pass": true,
-   "ms": 770
+   "ms": 692
   },
   {
    "name": "Showroom: 3D hall mounts with one accessible hotspot per product",
    "pass": true,
-   "ms": 3189
+   "ms": 3548
   },
   {
    "name": "Showroom: hotspot (keyboard) opens the real product panel",
    "pass": true,
-   "ms": 4657
+   "ms": 4128
   },
   {
    "name": "Showroom: zone buttons + drag-to-look keep rendering without errors",
    "pass": true,
-   "ms": 8762
+   "ms": 8037
   },
   {
    "name": "No-WebGL / 3D off: static poster + gallery showroom, shopping still works",
    "pass": true,
-   "ms": 1281
+   "ms": 400
   },
   {
    "name": "Software-only WebGL (SwiftShader here) auto-falls back to the static renders",
    "pass": true,
-   "ms": 2689
+   "ms": 2688
   },
   {
    "name": "Reduced motion: no scroll-jacked entrance, no 3D",
    "pass": true,
-   "ms": 2699
+   "ms": 2679
   },
   {
    "name": "Mobile (iPhone 13): bottom tab bar, no horizontal overflow on key routes",
    "pass": true,
-   "ms": 3088
+   "ms": 3047
   },
   {
    "name": "Mobile: sticky purchase bar appears after scrolling past Add to bag",
    "pass": true,
-   "ms": 626
+   "ms": 630
   },
   {
    "name": "Mobile Android (Pixel 7): showroom touch swipe-to-look",
    "pass": true,
-   "ms": 1826
+   "ms": 1751
   },
   {
    "name": "Accessibility (axe WCAG 2.1 AA): /",
    "pass": true,
-   "ms": 2606
+   "ms": 2612
   },
   {
    "name": "Accessibility (axe WCAG 2.1 AA): /collections/v2-sweatsuits",
    "pass": true,
-   "ms": 2536
+   "ms": 2554
   },
   {
    "name": "Accessibility (axe WCAG 2.1 AA): /products/per7ection-hoodie-v2-pink",
    "pass": true,
-   "ms": 2559
+   "ms": 2574
   },
   {
    "name": "Accessibility (axe WCAG 2.1 AA): /showroom",
    "pass": true,
-   "ms": 2551
+   "ms": 2541
   },
   {
    "name": "Accessibility (axe WCAG 2.1 AA): /about",
    "pass": true,
-   "ms": 2487
+   "ms": 2479
   },
   {
    "name": "No uncaught JavaScript errors across the run",

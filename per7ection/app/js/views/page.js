@@ -1,5 +1,5 @@
 import { h } from '../ui.js';
-import { asset, links } from '../store.js';
+import { asset, links, shopUrl } from '../store.js';
 
 export default async function page(main, { key, href }) {
   if (key === '404') {
@@ -17,7 +17,7 @@ export default async function page(main, { key, href }) {
     h('h1.display', { 'data-split': true }, pg.title.toUpperCase()),
     pg.paragraphs.map((t, i) => (/^[A-Z][A-Z\s:&'-]+:?$/.test(t) || /:$/.test(t) ? h('h2', t.replace(/:$/, '')) : h('p', { 'data-reveal': i > 1 }, t))),
     extra,
-    h('p.fine', 'Authoritative version: ', h('a', { href: pg.canonical }, pg.canonical.replace('https://', '')))));
+    h('p.fine', 'Authoritative version: ', h('a', { href: shopUrl(pg.canonical) }, shopUrl(pg.canonical).replace('https://', '')))));
   document.title = `${pg.title} — PER7ECTION`;
   return {};
 }

@@ -3,6 +3,8 @@
 // which keeps Shopify checkout, Shop Pay, discount codes, the Bundler set offer and inventory.
 const CFG = window.P7_CONFIG || {};
 export const SHOP = (CFG.shopDomain || 'https://www.per7ection.us').replace(/\/$/, '');
+// Policy/page URLs captured from the live store point at www; after cut-over they live on SHOP.
+export const shopUrl = (u) => String(u).replace(/^https:\/\/(www\.)?per7ection\.us/, SHOP);
 const CART_KEY = 'p7.cart.v1';
 
 let catalog = null;

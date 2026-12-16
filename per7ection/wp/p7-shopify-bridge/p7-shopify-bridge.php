@@ -31,6 +31,7 @@ final class P7_Shopify_Bridge {
 		add_action( 'admin_post_p7_bridge_save', array( __CLASS__, 'save_settings' ) );
 		add_action( 'admin_post_p7_bridge_refresh', array( __CLASS__, 'refresh_now' ) );
 		add_filter( 'redirect_canonical', array( __CLASS__, 'no_canonical_on_routes' ), 10, 2 );
+		add_action( 'template_redirect', array( __CLASS__, 'legacy_shopify_paths' ), 1 );
 		register_activation_hook( __FILE__, array( __CLASS__, 'activate' ) );
 		register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
 	}
@@ -47,6 +48,39 @@ final class P7_Shopify_Bridge {
 
 	public static function shop() {
 		return untrailingslashit( esc_url_raw( self::settings()['shop_domain'] ) );
+	}
+
+	/**
+	 * Cut-over safety (deploy option A): once www points at WordPress and Shopify lives on
+	 * shop.<domain>, old Shopify URLs on www (cart, account, checkout, order status, policies,
+	 * pages, apps, search) must keep working. Store pages that have a District equivalent are
+	 * 301'd to it; everything else Shopify-only is sent to the same path on the storefront.
+	 * Does nothing while the storefront host is this site's own host.
+	 */
+	public static function legacy_shopify_paths() {
+		$shop = wp_parse_url( self::shop() );
+		$home = wp_parse_url( home_url() );
+		if ( empty( $shop['host'] ) || $shop['host'] === ( $home['host'] ?? '' ) ) {
+			return;
+		}
+		$uri  = wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ); // phpcs:ignore
+		$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
+		$map  = array(
+			'/pages/about-us'                 => '/about',
+			'/pages/contact'                  => '/contact',
+			'/policies/shipping-policy'       => '/shipping',
+			'/policies/refund-policy'         => '/returns',
+		);
+		$key = untrailingslashit( $path );
+		if ( isset( $map[ $key ] ) ) {
+			wp_safe_redirect( home_url( $map[ $key ] ), 301, 'P7 Bridge' );
+			exit;
+		}
+		if ( preg_match( '#^/(cart|account|checkouts?|orders|policies|pages|apps|search|services|tools|discount|gift_cards|challenge|password|[0-9]+/(checkouts|orders))(/|$)#', $path ) ) {
+			// 302: these belong to Shopify and may move; not cached as permanent.
+			header( 'Location: ' . esc_url_raw( self::shop() . $uri ), true, 302 );
+			exit;
+		}
 	}
 
 	/* ---------- routing ---------- */

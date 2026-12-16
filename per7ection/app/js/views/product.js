@@ -1,5 +1,5 @@
 import { h, picture, toast, swipeTrack, isTouch, prefersReducedMotion } from '../ui.js';
-import { getCatalog, product, money, siblings, setPartner, addToCart, sizeChart, asset } from '../store.js';
+import { getCatalog, product, money, siblings, setPartner, addToCart, sizeChart, asset, shopUrl } from '../store.js';
 import { card } from './components.js';
 import { openCart, sizeGuide, navigate } from '../main.js';
 
@@ -105,8 +105,8 @@ export default async function productView(main, { handle, href, openProduct }) {
     addBtn,
     partner ? h('a.pdp__partner', { href: href(`/products/${partner.handle}`), 'data-link': true }, 'Complete the set → ', h('b', partner.short), ` ${money(partner.price)}`) : null,
     sec('Description', h('p', p.description), true),
-    sec('Shipping', [h('p', 'Free U.S. shipping. Premade items are on hand — please allow 2–3 days for processing; shipped via USPS for domestic orders.'), h('a', { href: info.shipping.canonical }, 'Full shipping policy')]),
-    sec('Returns', [h('p', info.returns.paragraphs[0]), h('a', { href: info.returns.canonical }, 'Refund policy')]),
+    sec('Shipping', [h('p', 'Free U.S. shipping. Premade items are on hand — please allow 2–3 days for processing; shipped via USPS for domestic orders.'), h('a', { href: shopUrl(info.shipping.canonical) }, 'Full shipping policy')]),
+    sec('Returns', [h('p', info.returns.paragraphs[0]), h('a', { href: shopUrl(info.returns.canonical) }, 'Refund policy')]),
     sec('Questions', h('p', 'Email ', h('a', { href: 'mailto:support@per7ection.net' }, 'support@per7ection.net'), ' — include your order number for order questions.')));
 
   const related = (getCatalog().collections.find((c) => c.handle === p.collections[0])?.products || []).map(product).filter((q) => q && q !== p);

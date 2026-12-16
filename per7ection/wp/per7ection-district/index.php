@@ -103,7 +103,7 @@ $card = function ( $p ) use ( $avail, $price ) {
 		?>
 		<h1 class="display sm"><?php echo esc_html( $pg['title'] ); ?></h1>
 		<?php foreach ( $pg['paragraphs'] as $para ) : ?><p><?php echo esc_html( $para ); ?></p><?php endforeach; ?>
-		<p class="fine">Authoritative version: <a href="<?php echo esc_url( $pg['canonical'] ); ?>"><?php echo esc_html( $pg['canonical'] ); ?></a></p>
+		<p class="fine">Authoritative version: <?php $canon = preg_replace( '#^https://(www\.)?per7ection\.us#', p7_shop(), $pg['canonical'] ); ?><a href="<?php echo esc_url( $canon ); ?>"><?php echo esc_html( $canon ); ?></a></p>
 	<?php elseif ( 'home' === $route || 'showroom' === $route ) : ?>
 		<h1 class="display sm">PER7ECTION — Our lifestyles are per7ect</h1>
 		<p>Los Angeles streetwear, est. 2024. Premade &amp; ready to ship. Free U.S. shipping.</p>
