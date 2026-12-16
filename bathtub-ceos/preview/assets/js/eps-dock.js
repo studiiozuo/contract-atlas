@@ -20,7 +20,11 @@
   const ANIM = 900;
   let open = false, busy = false, visible = true, raf = 0, lastFocus = null, doneT = 0;
 
-  function set(x, y, s, r) {
+  const poster = dock.querySelector("[data-eps-poster]");
+  const REST_W = 440, REST_H = 440 * 9 / 19.5;
+  function set(x, y, s, r, w = REST_W, h = REST_H) {
+    box.style.setProperty("--w", w.toFixed(1) + "px");
+    box.style.setProperty("--h", h.toFixed(1) + "px");
     box.style.setProperty("--x", x.toFixed(1) + "px");
     box.style.setProperty("--y", y.toFixed(1) + "px");
     box.style.setProperty("--s", s.toFixed(4));
@@ -30,11 +34,20 @@
   function restIn(viewport) {
     const a = at.getBoundingClientRect();
     const h = viewport ? { left: 0, top: 0 } : hero.getBoundingClientRect();
-    return [a.left + a.width / 2 - h.left, a.top + a.height / 2 - h.top, Math.max(0.2, a.width / box.offsetWidth), TILT];
+    return [a.left + a.width / 2 - h.left, a.top + a.height / 2 - h.top, Math.max(0.2, a.width / REST_W), TILT];
+  }
+  // open: actual size. The screen takes the episode's own shape (the free clip is portrait 3:4)
+  // and fills as much of the window as it can, so the whole picture shows, uncropped.
+  function aspect() {
+    if (video && video.videoWidth) return video.videoWidth / video.videoHeight;
+    if (poster && poster.naturalWidth) return poster.naturalWidth / poster.naturalHeight;
+    return 16 / 9;
   }
   function openTarget() {
-    const w = Math.min(innerWidth * 0.92, (innerHeight - 120) * 19.5 / 9, 1180);
-    return [innerWidth / 2, innerHeight / 2, w / box.offsetWidth, 0];
+    const a = aspect(), bez = 8;
+    const maxW = Math.min(innerWidth - (innerWidth < 640 ? 16 : 64), 1400), maxH = innerHeight - (innerWidth < 640 ? 84 : 96);
+    let w = Math.min(maxW, (maxH - bez) * a + bez), h = (w - bez) / a + bez;
+    return [innerWidth / 2, innerHeight / 2 + (innerWidth < 640 ? 10 : 0), 1, 0, w, h];
   }
   function loop() {
     raf = 0;
@@ -113,6 +126,10 @@
   }
 
   addEventListener("resize", () => { if (open && !busy) set(...openTarget()); else kick(); }, { passive: true });
+  // a new episode (or its poster) can have another shape: reshape the open player to it
+  const reshape = () => { if (open) { dock.classList.add("is-anim"); set(...openTarget()); settle(() => { if (!busy) dock.classList.remove("is-anim"); }); } };
+  if (video) video.addEventListener("loadedmetadata", reshape);
+  if (poster) poster.addEventListener("load", () => { if (!video || !video.videoWidth) reshape(); });
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) kick(); }, { rootMargin: "120px" }).observe(hero);
   addEventListener("load", kick);
   kick();

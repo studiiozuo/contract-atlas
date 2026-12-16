@@ -1968,10 +1968,10 @@
    Open: pressing play lifts it out to a full-size player in the middle of the screen. */
 @layer components {
   .eps-dock { --ep: var(--color-pop); --ep-ink: #fff; --ease: var(--ease-out-expo, cubic-bezier(.16,1,.3,1)); position: absolute; inset: 0; z-index: 4; pointer-events: none; color: var(--color-fg); }
-  .eps-dock-in { --x: 0px; --y: 0px; --s: .5; --r: -4deg; position: absolute; left: 0; top: 0; width: 440px; transform-origin: 50% 50%; transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) rotate(var(--r)) scale(var(--s)); pointer-events: auto; cursor: pointer; opacity: 0; transition: opacity .6s; will-change: transform; }
+  .eps-dock-in { --x: 0px; --y: 0px; --s: .5; --r: -4deg; --w: 440px; --h: 203px; position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); transform-origin: 50% 50%; transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) rotate(var(--r)) scale(var(--s)); pointer-events: auto; cursor: pointer; opacity: 0; transition: opacity .6s; will-change: transform; }
   .eps-dock.is-ready .eps-dock-in { opacity: 1; }
-  .eps-dock .eps-phone { width: 440px; animation: none; transform: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5), 0 30px 50px -24px rgb(10 20 60 / .55); }
-  @media (min-width: 1024px) { .eps-dock .eps-phone { width: 440px; } }
+  .eps-dock .eps-phone { width: 100%; height: 100%; aspect-ratio: auto; animation: none; transform: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5), 0 30px 50px -24px rgb(10 20 60 / .55); }
+  @media (min-width: 1024px) { .eps-dock .eps-phone { width: 100%; } }
   .eps-dock .eps-ambi { width: 120%; left: 50%; top: 50%; opacity: 0; transition: opacity .8s; }
   .eps-dock-foam { position: absolute; z-index: 3; left: -14%; width: 128%; max-width: none; height: auto; bottom: -38%; pointer-events: none; filter: drop-shadow(0 -6px 10px rgb(10 20 60 / .12)); transition: opacity .45s, translate .6s var(--ease); }
   .eps-dock-tip { position: absolute; z-index: 4; left: 50%; bottom: calc(100% + 14px); translate: -50% 0; scale: calc(1 / var(--s)); transform-origin: 50% 100%; white-space: nowrap; padding: 5px 11px 5px 9px; border-radius: 999px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgb(16 17 20 / .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 20px -8px rgb(0 0 0 / .4); pointer-events: none; transition: opacity .3s; animation: dock-tip 3.2s ease-in-out infinite; }
@@ -1994,7 +1994,15 @@
   .eps-dock.is-open .eps-ambi { opacity: 1; }
   .eps-dock.is-open .eps-phone { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5), 0 60px 120px -40px color-mix(in srgb, var(--ep) 70%, rgb(10 20 60)), 0 40px 80px -30px rgb(0 0 0 / .7); }
   .eps-dock.is-closing .eps-dock-scrim { opacity: 0; }
-  .eps-dock.is-anim .eps-dock-in { transition: transform .9s cubic-bezier(.16, 1, .3, 1), opacity .6s; }
+  .eps-dock.is-anim .eps-dock-in { transition: transform .9s cubic-bezier(.16, 1, .3, 1), width .9s cubic-bezier(.16, 1, .3, 1), height .9s cubic-bezier(.16, 1, .3, 1), opacity .6s; }
+  /* open = actual size: the whole frame shows (no crop), with a slimmer bezel and corners */
+  .eps-dock.is-open .eps-phone { border-radius: 28px; }
+  .eps-dock.is-open .eps-screen { border-radius: 24px; }
+  .eps-dock.is-open .eps-video, .eps-dock.is-open :is(.has-video) .eps-video { object-fit: contain; background: #000; }
+  .eps-dock.is-open .eps-key, .eps-dock.is-open .eps-island { display: none; }
+  .eps-dock.is-open .eps-sheet { left: 12px; }
+  .eps-dock.is-open .eps-mini { left: 16px; }
+  .eps-dock.is-open .eps-dock-x { scale: 1; top: -12px; right: -12px; }
   html.eps-dock-lock { overflow: hidden; }
   /* the nest in the tub image the player sits on (scripts/build-hero-bubble.py prints it) */
   .cx-dock-at { position: absolute; left: 57%; top: 21%; width: 38%; aspect-ratio: 19.5 / 9; translate: -50% -78%; pointer-events: none; }
