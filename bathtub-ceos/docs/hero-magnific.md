@@ -175,3 +175,18 @@ The Season 1 player now lives in the hero tub; the in-tub POV photo scene is gon
   expands it into a full-size player over a dimmed backdrop. Close, Esc or the backdrop sends it
   back into the tub, and sound pauses when it does.
 - The POV photos stay in `higgsfield/raw/` (`pov-tub-water.jpg` and the others) but are no longer published.
+
+### Hands holding the player (free, local)
+
+The founder asked for a real person holding the screen in the hero tub. No credits were spent.
+`scripts/build-hero-hands.py` cuts the wet hands and the phone out of the in-water POV photo
+(`higgsfield/raw/pov-tub-water.jpg`, AI-generated with vidIQ):
+- rembg's open-source `u2net_human_seg` model finds the hands.
+- A YCbCr skin test, kept only where it connects to the hands, grows the mask out to the forearms.
+- The green screen becomes transparent and green spill is removed.
+- The forearms fade into the foam.
+- Output: `hero-hands-{520,900}.webp` and `hero-hands.json`, which holds the screen corners.
+
+In the hero, `eps-dock.js` lays the live player onto that screen under the hands layer, so the
+thumbs sit over the picture. The hands follow the tub's bob and sway toward the pointer. Pressing
+play lifts the player out to actual size while the hands sink back into the foam.

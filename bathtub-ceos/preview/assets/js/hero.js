@@ -87,7 +87,7 @@
   mods.forEach((m) => m.setAttribute("aria-label", $(".cx-mod-tx", m).textContent.trim()));
   // desktop: pills fan out left of the phone (x = pill's right edge); phones: icon arc
   const LAYOUT = {
-    wide:  [[39, 4], [32, 18], [32, 32], [39, 46]],
+    wide:  [[33, 4], [26, 18], [26, 32], [33, 46]],
     phone: [[12, 104], [37, 107], [63, 107], [88, 104]],
   };
   // Modules start inside the phone and fly out to their slots once the hero is ready.
