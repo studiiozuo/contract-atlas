@@ -29,7 +29,6 @@
 
   const stage = $("[data-cx-stage]");
   const personIn = $(".cx-person-in");
-  const beams = $("[data-cx-beams]");
   const panel = $("[data-cx-panel]");
   const PHONE = { x: 56.9, y: 17.5 }; // phone position inside the founder image, in %
 
@@ -84,26 +83,85 @@
 
   /* ---------------- modules emerge from the phone ---------------- */
   const mods = $$("[data-cx-mod]");
+  // a steady accessible name, since the visible label animates
+  mods.forEach((m) => m.setAttribute("aria-label", $(".cx-mod-tx", m).textContent.trim()));
   // desktop: pills fan out left of the phone (x = pill's right edge); phones: icon arc
   const LAYOUT = {
     wide:  [[41, 0], [34, 12], [31, 24], [34, 36], [41, 48]],
     phone: [[6, 103], [26, 106], [46, 107], [66, 106], [86, 103]],
   };
+  // Modules start inside the phone and fly out to their slots once the hero is ready.
+  let launched = false;
   function placeModules() {
     const L = phoneMq.matches ? LAYOUT.phone : LAYOUT.wide;
-    let svg = "";
     mods.forEach((m, i) => {
-      const [x, y] = L[i];
+      const [x, y] = launched || reduce ? L[i] : [PHONE.x, PHONE.y];
       m.style.setProperty("--x", x + "%");
       m.style.setProperty("--y", y + "%");
-      svg += `<line data-i="${i}" x1="${PHONE.x}" y1="${PHONE.y}" x2="${x}" y2="${y}"/>`;
     });
-    beams.innerHTML = svg;
-    syncBeams();
   }
-  function syncBeams() {
-    const open = mods.findIndex((m) => m.getAttribute("aria-expanded") === "true");
-    $$("line", beams).forEach((l, i) => l.classList.toggle("is-on", i === open));
+  function syncBeams() {} // (beams removed: the active module is marked by its own glow)
+
+  /* name effect: each label decodes from glyphs into its name, with a light sweep */
+  const GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&*+=/<>";
+  function decode(m, delay = 0) {
+    if (reduce) return;
+    const els = $$(".cx-mod-tx, .cx-mod-sh", m);
+    els.forEach((el) => {
+      const final = el.dataset.name || (el.dataset.name = el.textContent);
+      if (el._t) cancelAnimationFrame(el._t);
+      const t0 = performance.now() + delay, dur = 520 + final.length * 22;
+      const frame = (t) => {
+        const k = Math.max(0, (t - t0) / dur);
+        if (k >= 1) { el.textContent = final; m.classList.remove("is-decoding"); return; }
+        const shown = Math.floor(k * final.length);
+        el.textContent = final.slice(0, shown) + final.slice(shown).replace(/\S/g, () => GLYPHS[(Math.random() * GLYPHS.length) | 0]);
+        el._t = requestAnimationFrame(frame);
+      };
+      m.classList.add("is-decoding");
+      el._t = requestAnimationFrame(frame);
+    });
+  }
+  function launch() {
+    void hero.offsetWidth;                 // paint the modules inside the phone first, then let them fly
+    setTimeout(() => { launched = true; placeModules(); }, 80);
+    mods.forEach((m, i) => decode(m, 450 + i * 90));
+  }
+  mods.forEach((m) => {
+    m.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") decode(m); });
+    m.addEventListener("focus", () => { if (m.matches(":focus-visible")) decode(m); });
+  });
+
+  /* magnetic modules (mouse only) */
+  if (fine && !reduce) {
+    mods.forEach((m) => {
+      m.addEventListener("pointermove", (e) => {
+        const r = m.getBoundingClientRect();
+        m.style.setProperty("--mgx", ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + "px");
+        m.style.setProperty("--mgy", ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + "px");
+      });
+      m.addEventListener("pointerleave", () => { m.style.setProperty("--mgx", "0px"); m.style.setProperty("--mgy", "0px"); });
+    });
+  }
+
+  /* cards tilt toward the pointer with a moving glare (mouse); a touch gives a short tilt toward the finger */
+  if (!reduce) {
+    $$(".cx-card").forEach((c) => {
+      const tilt = (e) => {
+        const r = c.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        c.classList.add("cx-tilt-on");
+        c.style.setProperty("--ry", ((px - 0.5) * 14).toFixed(2) + "deg");
+        c.style.setProperty("--rx", ((0.5 - py) * 12).toFixed(2) + "deg");
+        c.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+        c.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+        c.style.setProperty("--glare", "1");
+      };
+      const reset = () => { c.classList.remove("cx-tilt-on"); ["--rx", "--ry"].forEach((v) => c.style.setProperty(v, "0deg")); c.style.setProperty("--glare", "0"); };
+      c.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") tilt(e); });
+      c.addEventListener("pointerleave", reset);
+      c.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { tilt(e); setTimeout(reset, 450); } });
+    });
   }
 
   /* ---------------- demo data (simulated) ---------------- */
@@ -277,6 +335,7 @@
     if (hero.dataset.cxStarted) return;
     hero.dataset.cxStarted = "1";
     hero.classList.add("is-ready");
+    requestAnimationFrame(launch);
     countUp(revEl, rev);
     $$("b", barsEl).forEach((b, i) => setTimeout(() => b.style.setProperty("--w", DEPTS[i][1] + "%"), reduce ? 0 : 500 + i * 120));
     pushNote();
@@ -303,7 +362,8 @@
     gsap.to($("[data-cx-copy]"), { yPercent: -14, opacity: 0.2, ease: "none", scrollTrigger: { trigger: $("[data-cx-copy]"), start: "top top", end: "bottom top", scrub: 0.6 } });
     const sst = { trigger: stage, start: "center top", end: "bottom top", scrub: 0.6 };
     gsap.to($("[data-cx-person]"), { scale: 1.06, yPercent: 5, ease: "none", scrollTrigger: { ...sst, start: "top top" } });
-    gsap.to($$(".cx-card, .cx-notes"), { y: (i) => -50 - i * 24, opacity: 0, ease: "none", scrollTrigger: sst });
+    // cards keep their own transform for the pointer tilt, so the scroll lift goes through --sy
+    gsap.to($$(".cx-card, .cx-notes"), { "--sy": (i) => (-50 - i * 24) + "px", opacity: 0, ease: "none", scrollTrigger: sst });
     gsap.to($(".cx-light"), { opacity: 0.35, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
   }
 })();
