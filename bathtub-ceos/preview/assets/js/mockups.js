@@ -165,7 +165,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     QUOTE LAYOUTS — shared by CEO Studio (Slogan Machine / Drop Designer)
+     QUOTE LAYOUTS — used by the quote tees
      and the catalogue quote tees (art id "q01"… with text in BC_DATA.QUOTES).
      ---------------------------------------------------------------------- */
   const QUOTE = (() => {

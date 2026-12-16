@@ -249,7 +249,7 @@
             <li>Ep 05 · animatic<span class="cx-chip blue">Rendering</span><div class="cx-prog"><b style="--w:62%"></b></div></li>
             <li>Ep 06 · voice pass<span class="cx-chip wait">Queued</span><div class="cx-prog"><b style="--w:8%"></b></div></li>
           </ul>
-          <a class="cx-cta" href="studio.html">Open the studio →</a>`,
+          <a class="cx-cta" href="#episodes">Watch Season 1 →</a>`,
     }),
     workforce: () => ({
       t: "AI Workforce", s: "100 agents, 1 human · demo status",

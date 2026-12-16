@@ -32,7 +32,6 @@ function bc_bridge_payload(): array {
 		'urls'     => array(
 			'home'   => bc_url( 'home' ),
 			'shop'   => bc_url( 'shop' ),
-			'studio' => bc_url( 'studio' ),
 			'tools'  => bc_url( 'tools' ),
 		),
 		'assets'   => BC_THEME_URI . '/assets/',

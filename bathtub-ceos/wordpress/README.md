@@ -100,4 +100,4 @@ Cheapest hosting: any managed WordPress host with PHP 8.1+ that allows plugin up
 
 - **Bag hand-off.** The storefront bag is still local to the browser, even when Ordering is on. Wiring it to the WooCommerce Store API cart (`/wp-json/wc/store/v1/cart/add-item`) is the next step, so Ordering should stay off until it's done.
 - **Products are rendered in the browser.** The client renders products from `window.BC_WP`. Single product pages server-render the name, tagline, price and JSON-LD (no `Offer` until ordering is on); the shop has a `<noscript>` list.
-- **CEO Studio and CEO Tools** still run entirely in the browser (localStorage).
+- **CEO Tools** still runs entirely in the browser (localStorage).

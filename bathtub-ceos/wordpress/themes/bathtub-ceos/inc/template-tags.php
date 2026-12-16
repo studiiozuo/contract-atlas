@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * URL for one of the storefront's fixed destinations.
  *
- * @param string $key      home|shop|studio|tools.
+ * @param string $key      home|shop|tools.
  * @param string $fragment Optional "#anchor".
  */
 function bc_url( string $key, string $fragment = '' ): string {
@@ -18,7 +18,6 @@ function bc_url( string $key, string $fragment = '' ): string {
 		case 'shop':
 			$url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
 			break;
-		case 'studio':
 		case 'tools':
 			$page = get_page_by_path( $key );
 			$url  = $page ? get_permalink( $page ) : home_url( '/' . $key . '/' );
@@ -41,9 +40,6 @@ function bc_page_id(): string {
 	}
 	if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
 		return 'shop';
-	}
-	if ( is_page( 'studio' ) ) {
-		return 'studio';
 	}
 	if ( is_page( 'tools' ) ) {
 		return 'tools';

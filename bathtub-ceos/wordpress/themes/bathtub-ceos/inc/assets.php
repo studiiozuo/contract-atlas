@@ -27,7 +27,7 @@ add_action(
 			'lenis'      => array( 'vendor/lenis.min.js', array() ),
 			'bc-app'     => array( 'js/app.js', array( 'bc-scenes', 'gsap-st', 'lenis' ) ),
 			'bc-motion'  => array( 'js/motion.js', array( 'bc-app' ) ),
-			'bc-studio'  => array( 'js/studio.js', array( 'bc-app' ) ),
+			'bc-slogan'  => array( 'js/slogan.js', array( 'bc-app' ) ),
 			'bc-pages'   => array( 'js/pages.js', array( 'bc-app' ) ),
 			'bc-agents-manifest' => array( 'js/agents-manifest.js', array() ),
 			'bc-console' => array( 'js/console.js', array( 'bc-app', 'bc-agents-manifest' ) ),

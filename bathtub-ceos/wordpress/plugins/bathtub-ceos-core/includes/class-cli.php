@@ -45,7 +45,6 @@ final class BC_CLI {
 	 */
 	public function setup(): void {
 		$home = self::page( 'home', 'Home' );
-		self::page( 'studio', 'CEO Studio' );
 		self::page( 'tools', 'CEO Tools' );
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $home );
@@ -59,7 +58,7 @@ final class BC_CLI {
 		update_option( 'woocommerce_feature_order_attribution_enabled', 'no' );
 		flush_rewrite_rules();
 		BC_Audit_Log::record( 'site.setup', 'site', 0 );
-		WP_CLI::success( 'Pages ready: Home (front page), CEO Studio (/studio/), CEO Tools (/tools/). Shop uses the WooCommerce shop page.' );
+		WP_CLI::success( 'Pages ready: Home (front page), CEO Tools (/tools/). Shop uses the WooCommerce shop page.' );
 	}
 
 	/**

@@ -56,10 +56,10 @@ AGENTS = [
     },
     {
         "id": "copywriter", "name": "Copywriter", "color": "#12A150", "tab": "briefing",
-        "role": "Writes slogans in the Slogan machine and CEO Studio.",
+        "role": "Writes slogans in the Slogan machine.",
         "runs": "browser", "eyes": "happy", "badge": "quote",
-        "sources": ["preview/assets/js/studio.js"],
-        "events": ["Spins a slogan", "Runs the Studio machine", "Remixes a design line"],
+        "sources": ["preview/assets/js/slogan.js"],
+        "events": ["Spins a slogan", "Remixes a design line"],
     },
     {
         "id": "scout", "name": "Scout", "color": "#0FA3B1", "tab": "radar", "founder": True,

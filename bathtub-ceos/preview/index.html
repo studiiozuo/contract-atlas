@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BATHTUB CEOs — Run empires from anywhere</title>
-<meta name="claude:search" content="Storefront preview for BATHTUB CEOs, a streetwear label for AI-powered solo founders. Browse the Drop 001 tees, hoodies, bathrobe and cap, switch garment colours, flip on CEO Mode and fill a preview bag. Bright, playful Gen Z design on warm cream with electric violet, bubblegum pink and sunshine accents and a gradient bathtub-and-AI-spark logo. Includes CEO Studio, a brand lab to swipe-train a brand voice, generate slogans, design merch and pin concepts for approval.">
+<meta name="claude:search" content="Storefront preview for BATHTUB CEOs, a streetwear label for AI-powered solo founders. Browse the Drop 001 tees, hoodies, bathrobe and cap, switch garment colours, flip on CEO Mode and fill a preview bag. Bright, playful Gen Z design on warm cream with electric violet, bubblegum pink and sunshine accents and a gradient bathtub-and-AI-spark logo.">
 <meta name="description" content="BATHTUB CEOs — premium streetwear for the AI generation. Drop 001: The Office Is Everywhere.">
 <meta name="theme-color" content="#F2F2ED">
 <meta property="og:title" content="BATHTUB CEOs — Run empires from anywhere">
@@ -59,7 +59,6 @@
       <a class="nav-link" href="shop.html#collections" data-nav="collections">Collections</a>
       <a class="nav-link" href="index.html#culture" data-nav="culture">CEO Culture</a>
       <a class="nav-link" href="index.html#tools" data-nav="tools">CEO Tools</a>
-      <a class="nav-link" href="studio.html" data-nav="studio">Studio <span class="new-pill">New</span></a>
       <a class="nav-link" href="index.html#about" data-nav="about">About</a>
     </nav>
     <div class="ml-auto flex items-center gap-1 sm:gap-2">
@@ -84,7 +83,6 @@
     <a href="shop.html#collections" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">Collections</a>
     <a href="index.html#culture" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Culture</a>
     <a href="index.html#tools" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Tools</a>
-    <a href="studio.html" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Studio</a>
     <a href="index.html#about" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">About</a>
   </nav>
   <div class="wrap pb-[calc(110px+env(safe-area-inset-bottom))] flex items-center justify-between gap-4">
@@ -299,7 +297,7 @@
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-bolt"/></svg></span>
           <span class="ht-text"><span class="ht-name">CEO Mode</span><span class="ht-live" data-live="mode">Off</span></span>
         </button>
-        <button type="button" role="tab" id="tab-studio" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#3154FF">
+        <button type="button" role="tab" id="tab-slogan" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#3154FF">
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-star"/></svg></span>
           <span class="ht-text"><span class="ht-name">Slogan machine</span><span class="ht-live" data-live="slogan">Ship. Sleep. Repeat.</span></span>
         </button>
@@ -358,12 +356,11 @@
         </div>
 
         <!-- Slogan machine -->
-        <div class="hub-panel" role="tabpanel" id="briefing" aria-labelledby="tab-studio" tabindex="0" hidden>
+        <div class="hub-panel" role="tabpanel" id="briefing" aria-labelledby="tab-slogan" tabindex="0" hidden>
           <div class="grid lg:grid-cols-2 gap-10 items-center">
             <div data-stagger>
               <h3 class="hub-title">Help write <span class="hub-acc">the next drop.</span></h3>
-              <p class="hub-lede">Spin a slogan here, then head into CEO Studio to swipe lines, find your brand archetype and vote on what gets printed. Slogans come from a rule-based generator in your browser, not an AI service.</p>
-              <a class="btn btn-ghost mt-7" href="studio.html">Open CEO Studio <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <p class="hub-lede">Spin a slogan and copy the ones you like. Slogans come from a rule-based generator in your browser, not an AI service.</p>
             </div>
             <div class="brief-card slogan-card" data-slogan-card>
               <div class="flex items-center justify-between gap-3"><p class="mono text-muted">Slogan machine</p><span class="tag tone-tag" data-spin-tone>Techy</span></div>
@@ -475,28 +472,6 @@
   </section>
 
   <!-- ===== ABOUT / MANIFESTO ===== -->
-  <!-- ===== CEO STUDIO teaser ===== -->
-  <section class="py-14 sm:py-20 border-t hairline" aria-labelledby="studio-teaser-title" id="studio">
-    <div class="wrap">
-      <div class="studio-teaser">
-        <div class="relative z-10">
-          <p class="kicker !text-fg/70 mb-4">New · CEO Studio</p>
-          <h2 id="studio-teaser-title" class="display display-lg">Build the brand <span class="text-pop">with us.</span></h2>
-          <p class="mt-4 text-lg text-soft max-w-lg">Swipe to train the brand voice, spin a slogan machine, design the next drop live and pin your favourites to the pitch board.</p>
-          <div class="flex flex-wrap gap-3 mt-7"><a href="studio.html" class="btn btn-lime">Open CEO Studio <span class="arrow">→</span></a><a href="studio.html#designer" class="btn btn-ghost">Jump to the designer</a></div>
-        </div>
-        <div class="relative z-10 spin-card slogan-card" data-slogan-card>
-          <div class="flex items-center justify-between"><span class="mono text-muted">Slogan machine</span><span class="tag tone-tag" data-spin-tone>Techy</span></div>
-          <p class="display slogan-out text-[clamp(1.9rem,4vw,3rem)] leading-[1] min-h-[2.2em] mt-4" data-spin-out aria-live="polite">Ship. Sleep. Repeat.</p>
-          <div class="flex gap-2 mt-5">
-            <button type="button" class="btn btn-light flex-1 spin-btn" data-spin-slogan="[data-spin-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
-            <button type="button" class="btn btn-ghost spin-copy" data-spin-copy aria-label="Copy slogan"><svg width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg></button>
-          </div>
-          <p class="mono text-muted spin-count mt-3" data-spin-count></p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="py-16 sm:py-24 border-t hairline" aria-labelledby="about-title" id="about">
     <div class="wrap grid lg:grid-cols-[1fr_1fr] gap-10 items-end">
@@ -671,7 +646,7 @@
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/motion.js" defer></script>
-<script src="assets/js/studio.js" defer></script>
+<script src="assets/js/slogan.js" defer></script>
 <script src="assets/js/pages.js" defer></script>
 <script src="assets/js/agents-manifest.js" defer></script>
 <script src="assets/js/console.js" defer></script>

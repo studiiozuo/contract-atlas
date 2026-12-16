@@ -211,7 +211,7 @@ defined( 'ABSPATH' ) || exit;
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-bolt"/></svg></span>
           <span class="ht-text"><span class="ht-name">CEO Mode</span><span class="ht-live" data-live="mode">Off</span></span>
         </button>
-        <button type="button" role="tab" id="tab-studio" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#3154FF">
+        <button type="button" role="tab" id="tab-slogan" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#3154FF">
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-star"/></svg></span>
           <span class="ht-text"><span class="ht-name">Slogan machine</span><span class="ht-live" data-live="slogan">Ship. Sleep. Repeat.</span></span>
         </button>
@@ -270,12 +270,11 @@ defined( 'ABSPATH' ) || exit;
         </div>
 
         <!-- Slogan machine -->
-        <div class="hub-panel" role="tabpanel" id="briefing" aria-labelledby="tab-studio" tabindex="0" hidden>
+        <div class="hub-panel" role="tabpanel" id="briefing" aria-labelledby="tab-slogan" tabindex="0" hidden>
           <div class="grid lg:grid-cols-2 gap-10 items-center">
             <div data-stagger>
               <h3 class="hub-title">Help write <span class="hub-acc">the next drop.</span></h3>
-              <p class="hub-lede">Spin a slogan here, then head into CEO Studio to swipe lines, find your brand archetype and vote on what gets printed. Slogans come from a rule-based generator in your browser, not an AI service.</p>
-              <a class="btn btn-ghost mt-7" href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>">Open CEO Studio <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <p class="hub-lede">Spin a slogan and copy the ones you like. Slogans come from a rule-based generator in your browser, not an AI service.</p>
             </div>
             <div class="brief-card slogan-card" data-slogan-card>
               <div class="flex items-center justify-between gap-3"><p class="mono text-muted">Slogan machine</p><span class="tag tone-tag" data-spin-tone>Techy</span></div>
@@ -387,28 +386,6 @@ defined( 'ABSPATH' ) || exit;
   </section>
 
   <!-- ===== ABOUT / MANIFESTO ===== -->
-  <!-- ===== CEO STUDIO teaser ===== -->
-  <section class="py-14 sm:py-20 border-t hairline" aria-labelledby="studio-teaser-title" id="studio">
-    <div class="wrap">
-      <div class="studio-teaser">
-        <div class="relative z-10">
-          <p class="kicker !text-fg/70 mb-4">New · CEO Studio</p>
-          <h2 id="studio-teaser-title" class="display display-lg">Build the brand <span class="text-pop">with us.</span></h2>
-          <p class="mt-4 text-lg text-soft max-w-lg">Swipe to train the brand voice, spin a slogan machine, design the next drop live and pin your favourites to the pitch board.</p>
-          <div class="flex flex-wrap gap-3 mt-7"><a href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>" class="btn btn-lime">Open CEO Studio <span class="arrow">→</span></a><a href="<?php echo esc_url( bc_url( 'studio', '#designer' ) ); ?>" class="btn btn-ghost">Jump to the designer</a></div>
-        </div>
-        <div class="relative z-10 spin-card slogan-card" data-slogan-card>
-          <div class="flex items-center justify-between"><span class="mono text-muted">Slogan machine</span><span class="tag tone-tag" data-spin-tone>Techy</span></div>
-          <p class="display slogan-out text-[clamp(1.9rem,4vw,3rem)] leading-[1] min-h-[2.2em] mt-4" data-spin-out aria-live="polite">Ship. Sleep. Repeat.</p>
-          <div class="flex gap-2 mt-5">
-            <button type="button" class="btn btn-light flex-1 spin-btn" data-spin-slogan="[data-spin-out]">Spin a slogan <svg width="18" height="18" aria-hidden="true"><use href="#i-bolt"/></svg></button>
-            <button type="button" class="btn btn-ghost spin-copy" data-spin-copy aria-label="Copy slogan"><svg width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg></button>
-          </div>
-          <p class="mono text-muted spin-count mt-3" data-spin-count></p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="py-16 sm:py-24 border-t hairline" aria-labelledby="about-title" id="about">
     <div class="wrap grid lg:grid-cols-[1fr_1fr] gap-10 items-end">

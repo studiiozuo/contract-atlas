@@ -51,7 +51,7 @@ defined( 'ABSPATH' ) || exit;
         <div class="mt-8 border-t hairline" data-pdp-acc>
           <details class="acc" open><summary>Product details</summary><div class="acc-body" data-pdp-details></div></details>
           <details class="acc" id="size-guide" data-pdp-sizeguide><summary>Size guide <span class="mono text-muted ml-2">estimate</span></summary><div class="acc-body" data-pdp-sizetable></div></details>
-          <details class="acc"><summary>Artwork &amp; print</summary><div class="acc-body"><p>Print artwork is kept as a separate vector file from these mockups. Print method (DTG or screen print) is chosen once a supplier is validated.</p><p class="mt-2"><a class="text-pop underline underline-offset-4" href="<?php echo esc_url( bc_url( 'studio', '#designer' ) ); ?>">Remix this artwork in CEO Studio →</a></p></div></details>
+          <details class="acc"><summary>Artwork &amp; print</summary><div class="acc-body"><p>Print artwork is kept as a separate vector file from these mockups. Print method (DTG or screen print) is chosen once a supplier is validated.</p></div></details>
           <details class="acc"><summary>Shipping &amp; returns</summary><div class="acc-body"><p>Not configured yet. Shipping zones, rates and the returns policy will be published here before any order can be placed.</p></div></details>
         </div>
         <dl class="grid grid-cols-2 gap-x-4 gap-y-2 mt-6 mono text-muted" data-pdp-meta></dl>

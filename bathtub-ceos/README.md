@@ -72,7 +72,7 @@ bathtub-ceos/
 │           ├── mockups.js    # print ARTWORK (separate) + garment MOCKUP renderer
 │           ├── scenes.js     # vector editorial scenes (placeholders for campaign photography)
 │           ├── app.js        # interactions (exposes BC_SHOP bag/wishlist API)
-│           ├── studio.js     # CEO Studio brand lab
+│           ├── slogan.js     # Slogan machine (CEO Tools tab)
 │           └── pages.js      # product detail page, outfit builder
 ├── artwork/                  # print-ready artwork per product × colourway (+ manifest.json)
 ├── woocommerce/              # drop-001-products-draft.csv (WooCommerce importer)
@@ -146,14 +146,14 @@ Founder feedback: the crown logo felt boring and the site felt too dark and edgy
   - The night versions are kept in `higgsfield/raw/night/`.
   - The dark hero video loop was retired, so the hero is now the still photo.
 
-## Phase 1.7: AI logo and CEO Studio
+## Phase 1.7: AI logo and slogan machine
 
 **Logo.** The mascot read as childish, so four modern, AI-themed directions were generated (`higgsfield/raw/logo-ai-{a,b,c,d}.png`, about 5 credits). The founder picked concept C, the circuit-bubble bathtub.
 - It is rebuilt as exact vector geometry in `scripts/build-logo.py` (requires shapely). The script writes `brand/logo/mark.svg`, `mark-white.svg` and `lockup.svg`, plus `paths.json`.
 - The same paths drive the header symbols, the favicon, the page curtain, the badge print layout and the 3D logo (`logo3d.js`). In 3D, the ink tub is extruded and the violet node bubbles float.
 - The mascot sticker and the bubble wordmark are retired.
 
-**CEO Studio** (`studio.html`, `assets/js/studio.js`) is a four-step brand lab. The homepage teaser links to it and has its own slogan spinner.
+**Slogan machine** (`assets/js/slogan.js`) powers the slogan tab in CEO Tools. CEO Studio was removed.
 1. **Vibe check.** Swipe a deck of brand lines by drag, buttons or ← →. Swipes train a five-tone Brand DNA (savage, soft-life, techy, luxe, absurd) and reveal a brand archetype.
 2. **Slogan machine.** Remixes a BATHTUB CEOs phrase bank, weighted by the DNA, with an optional keyword ("I don't do meetings. I do candles."). Results appear with a scramble effect. It is a deterministic in-browser remixer, not an AI service.
 3. **Drop designer.** Live tee, hoodie or cap mockup using the existing mockup engine, with four print styles (poster, terminal, badge, minimal), five blanks and front/back. You can:

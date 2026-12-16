@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CEO Tools — BATHTUB CEOs</title>
-<meta name="claude:search" content="CEO Tools: an outfit builder to mix caps, tees, hoodies and the robe across colourways and add the full fit to the preview bag, the CEO Mode switch, and a slogan machine that leads into CEO Studio.">
+<meta name="claude:search" content="CEO Tools: an outfit builder to mix caps, tees, hoodies and the robe across colourways and add the full fit to the preview bag, the CEO Mode switch, and a slogan machine.">
 <meta name="description" content="Build a full fit from Drop 001, switch on CEO Mode and spin a slogan.">
 <meta name="theme-color" content="#F2F2ED">
 <link rel="preload" href="assets/fonts/tub-display.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,7 +57,6 @@
       <a class="nav-link" href="shop.html#collections" data-nav="collections">Collections</a>
       <a class="nav-link" href="index.html#culture" data-nav="culture">CEO Culture</a>
       <a class="nav-link" href="index.html#tools" data-nav="tools">CEO Tools</a>
-      <a class="nav-link" href="studio.html" data-nav="studio">Studio <span class="new-pill">New</span></a>
       <a class="nav-link" href="index.html#about" data-nav="about">About</a>
     </nav>
     <div class="ml-auto flex items-center gap-1 sm:gap-2">
@@ -82,7 +81,6 @@
     <a href="shop.html#collections" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">Collections</a>
     <a href="index.html#culture" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Culture</a>
     <a href="index.html#tools" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Tools</a>
-    <a href="studio.html" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">CEO Studio</a>
     <a href="index.html#about" class="display text-[15vw] sm:text-7xl hover:text-pop transition-colors">About</a>
   </nav>
   <div class="wrap pb-[calc(110px+env(safe-area-inset-bottom))] flex items-center justify-between gap-4">
@@ -101,7 +99,7 @@
       <p class="kicker mb-4">CEO Tools</p>
       <h1 id="tools-title" class="display display-lg max-w-4xl" data-kinetic>Build the fit. <span class="text-pop accent-ceo">Run the HQ.</span></h1>
       <p class="mt-5 text-lg text-soft max-w-2xl">The CEO Tools: the outfit builder, CEO Mode and the slogan machine. Everything runs in your browser. Nothing you type is uploaded or stored on a server.</p>
-      <div class="flex flex-wrap gap-2 mt-6"><a class="chip" href="#outfit">Outfit builder</a><a class="chip" href="#protocol">CEO Mode</a><a class="chip" href="#briefing">Slogan machine</a><a class="chip" href="studio.html">CEO Studio <span class="new-pill">New</span></a><a class="chip" href="radar.html">Bathtub Radar · founder <span class="new-pill">New</span></a></div>
+      <div class="flex flex-wrap gap-2 mt-6"><a class="chip" href="#outfit">Outfit builder</a><a class="chip" href="#protocol">CEO Mode</a><a class="chip" href="#briefing">Slogan machine</a><a class="chip" href="radar.html">Bathtub Radar · founder <span class="new-pill">New</span></a></div>
     </div>
   </section>
 
@@ -127,7 +125,7 @@
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-bolt"/></svg></span>
           <span class="ht-text"><span class="ht-name">CEO Mode</span><span class="ht-live" data-live="mode">Off</span></span>
         </button>
-        <button type="button" role="tab" id="tab-studio" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#3154FF">
+        <button type="button" role="tab" id="tab-slogan" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#3154FF">
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-star"/></svg></span>
           <span class="ht-text"><span class="ht-name">Slogan machine</span><span class="ht-live" data-live="slogan">Ship. Sleep. Repeat.</span></span>
         </button>
@@ -186,12 +184,11 @@
         </div>
 
         <!-- Slogan machine -->
-        <div class="hub-panel" role="tabpanel" id="briefing" aria-labelledby="tab-studio" tabindex="0" hidden>
+        <div class="hub-panel" role="tabpanel" id="briefing" aria-labelledby="tab-slogan" tabindex="0" hidden>
           <div class="grid lg:grid-cols-2 gap-10 items-center">
             <div data-stagger>
               <h3 class="hub-title">Help write <span class="hub-acc">the next drop.</span></h3>
-              <p class="hub-lede">Spin a slogan here, then head into CEO Studio to swipe lines, find your brand archetype and vote on what gets printed. Slogans come from a rule-based generator in your browser, not an AI service.</p>
-              <a class="btn btn-ghost mt-7" href="studio.html">Open CEO Studio <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <p class="hub-lede">Spin a slogan and copy the ones you like. Slogans come from a rule-based generator in your browser, not an AI service.</p>
             </div>
             <div class="brief-card slogan-card" data-slogan-card>
               <div class="flex items-center justify-between gap-3"><p class="mono text-muted">Slogan machine</p><span class="tag tone-tag" data-spin-tone>Techy</span></div>
@@ -355,7 +352,7 @@
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/motion.js" defer></script>
-<script src="assets/js/studio.js" defer></script>
+<script src="assets/js/slogan.js" defer></script>
 <script src="assets/js/pages.js" defer></script>
 <script src="assets/js/agents-manifest.js" defer></script>
 <script src="assets/js/console.js" defer></script>

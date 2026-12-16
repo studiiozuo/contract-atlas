@@ -56,7 +56,7 @@
     p(13, "executive-hoodie",     "The Executive Hoodie",     "hoodie", 65, "executive",  ["bone", "obsidian"], "Board meeting? Wear this to it."),
     p(14, "signature-ceo-robe",   "Signature CEO Bathrobe",   "robe",   95, "robe",       ["porcelain", "obsidian"], "Where the empire actually gets run.", { featured: true }),
     p(15, "ceo-mode-cap",         "CEO Mode Cap",             "cap",    30, "capceo",     ["obsidian", "porcelain", "lime"], "Status: activated.", { featured: true }),
-    // Quote tees: lines from the CEO Studio Slogan Machine, set in its print layouts (see QUOTES below)
+    // Quote tees: lines from the Slogan Machine, set in its print layouts (see QUOTES below)
     p(16, "fired-my-boss-tee",    "Fired My Boss Tee",        "tee",    35, "q01",        ["obsidian"],  "Fired my boss. Hired 100 agents.", { quote: true }),
     p(17, "soft-life-tee",        "Soft Life Tee",            "tee",    35, "q02",        ["porcelain"], "Soft life. Hard KPIs.", { quote: true }),
     p(18, "ship-sleep-repeat-tee","Ship Sleep Repeat Tee",    "tee",    35, "q03",        ["chrome"],    "Ship. Sleep. Repeat.", { quote: true }),
@@ -137,7 +137,7 @@
   // Page links. Static preview uses the .html files; WordPress overrides them.
   const U = (WP && WP.urls) || {};
   root.BC_URL = {
-    home: U.home || "index.html", shop: U.shop || "shop.html", studio: U.studio || "studio.html", tools: U.tools || "tools.html",
+    home: U.home || "index.html", shop: U.shop || "shop.html", tools: U.tools || "tools.html",
     product: (id) => { const x = PRODUCTS.find((q) => q.id === id); return (x && x.url) || `product.html?id=${encodeURIComponent(id)}`; },
     // Product page opened on a given colourway (product.html reads ?color=).
     productIn: (id, colorId) => { const u = root.BC_URL.product(id); return colorId ? `${u}${u.includes("?") ? "&" : "?"}color=${encodeURIComponent(colorId)}` : u; },

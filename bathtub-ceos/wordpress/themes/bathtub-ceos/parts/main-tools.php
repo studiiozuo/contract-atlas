@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
       <p class="kicker mb-4">CEO Tools</p>
       <h1 id="tools-title" class="display display-lg max-w-4xl" data-kinetic>Build the fit. <span class="text-pop accent-ceo">Run the HQ.</span></h1>
       <p class="mt-5 text-lg text-soft max-w-2xl">The CEO Tools: the outfit builder, CEO Mode and the slogan machine. Everything runs in your browser. Nothing you type is uploaded or stored on a server.</p>
-      <div class="flex flex-wrap gap-2 mt-6"><a class="chip" href="#outfit">Outfit builder</a><a class="chip" href="#protocol">CEO Mode</a><a class="chip" href="#briefing">Slogan machine</a><a class="chip" href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>">CEO Studio <span class="new-pill">New</span></a><?php if ( current_user_can( 'manage_options' ) ) : ?><a class="chip" href="<?php echo esc_url( admin_url( 'admin.php?page=bathtub-ceos-radar' ) ); ?>">Bathtub Radar · founder <span class="new-pill">New</span></a><?php endif; ?></div>
+      <div class="flex flex-wrap gap-2 mt-6"><a class="chip" href="#outfit">Outfit builder</a><a class="chip" href="#protocol">CEO Mode</a><a class="chip" href="#briefing">Slogan machine</a><?php if ( current_user_can( 'manage_options' ) ) : ?><a class="chip" href="<?php echo esc_url( admin_url( 'admin.php?page=bathtub-ceos-radar' ) ); ?>">Bathtub Radar · founder <span class="new-pill">New</span></a><?php endif; ?></div>
     </div>
   </section>
 
@@ -40,7 +40,7 @@ defined( 'ABSPATH' ) || exit;
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-bolt"/></svg></span>
           <span class="ht-text"><span class="ht-name">CEO Mode</span><span class="ht-live" data-live="mode">Off</span></span>
         </button>
-        <button type="button" role="tab" id="tab-studio" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#3154FF">
+        <button type="button" role="tab" id="tab-slogan" aria-controls="briefing" aria-selected="false" tabindex="-1" data-tab="briefing" style="--acc:#3154FF">
           <span class="ht-icon" aria-hidden="true"><svg width="22" height="22"><use href="#i-star"/></svg></span>
           <span class="ht-text"><span class="ht-name">Slogan machine</span><span class="ht-live" data-live="slogan">Ship. Sleep. Repeat.</span></span>
         </button>
@@ -99,12 +99,11 @@ defined( 'ABSPATH' ) || exit;
         </div>
 
         <!-- Slogan machine -->
-        <div class="hub-panel" role="tabpanel" id="briefing" aria-labelledby="tab-studio" tabindex="0" hidden>
+        <div class="hub-panel" role="tabpanel" id="briefing" aria-labelledby="tab-slogan" tabindex="0" hidden>
           <div class="grid lg:grid-cols-2 gap-10 items-center">
             <div data-stagger>
               <h3 class="hub-title">Help write <span class="hub-acc">the next drop.</span></h3>
-              <p class="hub-lede">Spin a slogan here, then head into CEO Studio to swipe lines, find your brand archetype and vote on what gets printed. Slogans come from a rule-based generator in your browser, not an AI service.</p>
-              <a class="btn btn-ghost mt-7" href="<?php echo esc_url( bc_url( 'studio', '' ) ); ?>">Open CEO Studio <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <p class="hub-lede">Spin a slogan and copy the ones you like. Slogans come from a rule-based generator in your browser, not an AI service.</p>
             </div>
             <div class="brief-card slogan-card" data-slogan-card>
               <div class="flex items-center justify-between gap-3"><p class="mono text-muted">Slogan machine</p><span class="tag tone-tag" data-spin-tone>Techy</span></div>
