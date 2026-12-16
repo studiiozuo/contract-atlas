@@ -160,3 +160,18 @@ and the alternative at `pov-tub-water-alt.jpg`. It was processed with the same l
 `scripts/build-pov-player.py` pass (Real-ESRGAN x4plus, not Magnific). The screen
 quad is now `[[46.143,32.595],[61.743,32.335],[61.572,46.094],[45.703,45.703]]`.
 The earlier robe photo stays at `higgsfield/raw/pov-tub.jpg`.
+
+### Player docked in the hero bath
+
+The Season 1 player now lives in the hero tub; the in-tub POV photo scene is gone.
+- `scripts/build-hero-bubble.py` no longer draws a phone in the foam. It leaves a foam nest and
+  prints the nest position. Set `HERO_DRAWN_PHONE=1` to bring back the old drawn phone.
+- `scripts/build-dock-foam.py` (numpy, local, free) renders `dock-foam.webp`, a foam bank that hugs
+  the resting player's bottom edge.
+- `src/partials/player.html` holds the live player and is included in the hero. `episodes.js` still
+  runs it; the Season 1 section keeps the copy and the episode list.
+- `assets/js/eps-dock.js` keeps the player propped in the foam (it follows the bobbing tub through
+  the `.cx-dock-at` nest). Tapping it, pressing play, choosing an episode or "Watch the free clip"
+  expands it into a full-size player over a dimmed backdrop. Close, Esc or the backdrop sends it
+  back into the tub, and sound pauses when it does.
+- The POV photos stay in `higgsfield/raw/` (`pov-tub-water.jpg` and the others) but are no longer published.

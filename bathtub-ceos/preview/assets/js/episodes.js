@@ -1,4 +1,5 @@
-/* BATHTUB CEOs — Season 1 player (home page, below the menu).
+/* BATHTUB CEOs — Season 1 player. The phone rests in the hero bath ([data-eps-player],
+   sized and expanded by eps-dock.js); the episode list and copy stay in the Season 1 section.
    Episodes unlock with a Season pass. On WordPress the list, the lock state
    and the video links come from the server (bc/v1/episodes): a video address
    is only ever given to a viewer allowed to watch, as a short-lived signed
@@ -8,7 +9,17 @@
   "use strict";
   const root = document.querySelector("[data-eps]");
   if (!root) return;
-  const $ = (s, r = root) => r.querySelector(s);
+  // the player itself lives in the hero tub; state classes and colours go to both places
+  const host = document.querySelector("[data-eps-player]") || root;
+  const $ = (s, r) => (r ? r.querySelector(s) : root.querySelector(s) || host.querySelector(s));
+  const both = [root, host].filter((e, i, a) => a.indexOf(e) === i);
+  const cl = {
+    toggle: (c, on) => both.forEach((e) => e.classList.toggle(c, on)),
+    add: (c) => both.forEach((e) => e.classList.add(c)),
+    remove: (c) => both.forEach((e) => e.classList.remove(c)),
+    contains: (c) => host.classList.contains(c),
+  };
+  const prop = (k, v) => both.forEach((e) => e.style.setProperty(k, v));
   const $$ = (s, r = root) => [...r.querySelectorAll(s)];
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -163,7 +174,7 @@
     demo = !demo;
     demoBtn.setAttribute("aria-pressed", String(demo));
     demoBtn.textContent = demo ? "Show real counts" : "Demo the fill";
-    root.classList.toggle("is-demo", demo);
+    cl.toggle("is-demo", demo);
     items.forEach((it, i) => { if (it.goal && !it.demo) { const r = ((i * 37) % 97) / 97; it.demo = { ...it.goal, units: Math.round(40 + r * 190), chip_goal: 500, chipped: Math.round(60 + ((i * 53) % 89) / 89 * 400) }; } });
     renderList(); setLock(items[idx]);
   });
@@ -223,14 +234,14 @@
 
   /* ---------------- player ---------------- */
   function setPlaying(on) {
-    root.classList.toggle("is-playing", on);
+    cl.toggle("is-playing", on);
     [playBtn, big].forEach((b) => b.setAttribute("aria-label", on ? "Pause" : "Play"));
     wake();
   }
   function setLock(it) {
     const locked = it.locked || !it.ready;
     lock.hidden = !locked;
-    root.classList.toggle("is-locked", locked);
+    cl.toggle("is-locked", locked);
     if (!locked) return;
     $("[data-eps-lock-t]").textContent = it.locked ? "Locked" : "Coming soon";
     const g = goalOf(it), rt = g ? routes(g) : [];
@@ -262,7 +273,7 @@
     const d = dir || (i > idx ? 1 : i < idx ? -1 : 0);
     idx = i; const it = items[i], token = ++swapToken;
     video.pause(); setPlaying(false);
-    root.style.setProperty("--ep", it.color); root.style.setProperty("--ep-ink", it.ink);
+    prop("--ep", it.color); prop("--ep-ink", it.ink);
     $("[data-eps-ep]").textContent = it.key === "clip" ? "S1 · Free clip" : `S1 · E${String(it.n).padStart(2, "0")}${it.minutes ? ` · ${it.minutes} min` : ""}`;
     words($("[data-eps-name]"), it.title);
     $("[data-eps-sum]").textContent = it.summary;
@@ -270,13 +281,13 @@
     poster.src = it.poster;
     ambient(it.poster);
     islandSet(it, !!d);
-    seek.value = 0; root.style.setProperty("--p", "0%");
+    seek.value = 0; prop("--p", "0%");
     $("[data-eps-cur]").textContent = "0:00";
     $("[data-eps-dur]").textContent = it.minutes ? fmt(it.minutes * 60) : "0:00";
     setLock(it);
     markActive();
     if (!reduced) { screen.style.setProperty("--dir", d || 1); replay(screen, "is-swap"); }
-    root.classList.remove("has-video");
+    cl.remove("has-video");
     video.removeAttribute("src"); video.load();
     if (it.locked || !it.ready) { if (play) nudge(); return; }
     const src = await sourceFor(it);
@@ -302,12 +313,12 @@
   // seconds; any touch, move or key brings them back. The muted preview keeps them in view.
   let idleT;
   function wake() {
-    root.classList.remove("is-idle"); clearTimeout(idleT);
-    if (wantPlay && root.classList.contains("is-playing")) idleT = setTimeout(() => root.classList.add("is-idle"), 3200);
+    cl.remove("is-idle"); clearTimeout(idleT);
+    if (wantPlay && cl.contains("is-playing")) idleT = setTimeout(() => cl.add("is-idle"), 3200);
   }
   ["pointermove", "pointerdown", "focusin", "keydown"].forEach((t) => phone.addEventListener(t, wake, { passive: true }));
 
-  video.addEventListener("play", () => { setPlaying(true); root.classList.add("has-video"); });
+  video.addEventListener("play", () => { setPlaying(true); cl.add("has-video"); });
   video.addEventListener("pause", () => setPlaying(false));
   video.addEventListener("loadedmetadata", () => { $("[data-eps-dur]").textContent = fmt(video.duration); });
   let seeking = false;
@@ -315,27 +326,28 @@
     if (!video.duration || seeking) return;
     const p = video.currentTime / video.duration;
     seek.value = Math.round(p * 1000);
-    root.style.setProperty("--p", `${(p * 100).toFixed(2)}%`);
+    prop("--p", `${(p * 100).toFixed(2)}%`);
     $("[data-eps-cur]").textContent = fmt(video.currentTime);
   });
   video.addEventListener("ended", () => { if (items[idx].key === "clip") { video.currentTime = 0; start(); } else select(idx + 1, { play: true }); });
   seek.addEventListener("input", () => {
-    seeking = true; root.classList.add("is-seeking");
-    root.style.setProperty("--p", `${seek.value / 10}%`);
+    seeking = true; cl.add("is-seeking");
+    prop("--p", `${seek.value / 10}%`);
     if (video.duration) $("[data-eps-cur]").textContent = fmt(video.duration * seek.value / 1000);
   });
-  seek.addEventListener("change", () => { seeking = false; root.classList.remove("is-seeking"); if (video.duration) video.currentTime = video.duration * seek.value / 1000; });
+  seek.addEventListener("change", () => { seeking = false; cl.remove("is-seeking"); if (video.duration) video.currentTime = video.duration * seek.value / 1000; });
 
   playBtn.addEventListener("click", () => { wantPlay = true; toggle(); });
+  host.addEventListener("eps:play", () => { wantPlay = true; userPaused = false; if (video.paused) toggle(); });
   big.addEventListener("click", () => { wantPlay = true; toggle(); });
   $("[data-eps-prev]").addEventListener("click", () => select(idx - 1, { play: wantPlay }));
   $("[data-eps-next]").addEventListener("click", () => select(idx + 1, { play: wantPlay }));
-  $("[data-eps-list-btn]").addEventListener("click", (e) => { e.preventDefault(); $("#eps-list").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); });
+  $("[data-eps-list-btn]").addEventListener("click", (e) => { e.preventDefault(); host.dispatchEvent(new CustomEvent("eps:close")); $("#eps-list").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); });
   muteBtn.addEventListener("click", () => {
     video.muted = !video.muted;
     muteBtn.setAttribute("aria-pressed", String(!video.muted));
     muteBtn.setAttribute("aria-label", video.muted ? "Turn sound on" : "Mute");
-    root.classList.toggle("is-sound", !video.muted);
+    cl.toggle("is-sound", !video.muted);
   });
   video.muted = true;
   phone.addEventListener("keydown", (e) => {
@@ -346,8 +358,8 @@
   });
   // Tap the picture while playing to show or hide the controls.
   $("[data-eps-media]").addEventListener("click", () => {
-    if (!root.classList.contains("is-playing")) return;
-    if (root.classList.contains("is-idle")) wake(); else { clearTimeout(idleT); root.classList.add("is-idle"); }
+    if (!cl.contains("is-playing")) return;
+    if (cl.contains("is-idle")) wake(); else { clearTimeout(idleT); cl.add("is-idle"); }
   });
 
   // Swipe the screen to change episode; the picture follows your finger a little.
@@ -364,20 +376,6 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) select(idx + (dx < 0 ? 1 : -1), { play: wantPlay, dir: dx < 0 ? 1 : -1 });
   }, { passive: true });
 
-  // Tilt toward the pointer (desktop); the glass sheen follows.
-  if (!reduced && matchMedia("(pointer: fine)").matches) {
-    const stage = $(".eps-stage"); let raf = 0, tx = 0, ty = 0;
-    stage.addEventListener("pointermove", (e) => {
-      const r = stage.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
-      if (!raf) raf = requestAnimationFrame(() => {
-        raf = 0;
-        phone.style.setProperty("--rx", `${(ty * -9).toFixed(2)}deg`); phone.style.setProperty("--ry", `${(tx * 12).toFixed(2)}deg`);
-        phone.style.setProperty("--gx", `${(50 + tx * 80).toFixed(1)}%`);
-      });
-    });
-    stage.addEventListener("pointerleave", () => { phone.style.setProperty("--rx", "0deg"); phone.style.setProperty("--ry", "0deg"); phone.style.setProperty("--gx", "50%"); });
-  }
-
   // Real clock in the status bar.
   const tick = () => { $("[data-eps-clock]").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, ""); };
   tick(); setInterval(tick, 30000);
@@ -390,6 +388,7 @@
     if (resume || (items[idx].key === "clip" && !userPaused && !reduced && !saveData)) { resume = false; start(); }
   }
   new IntersectionObserver((es) => root.classList.toggle("is-inview", es[0].isIntersecting), { rootMargin: "100px" }).observe(root);
+  new IntersectionObserver((es) => host.classList.toggle("is-inview", es[0].isIntersecting), { rootMargin: "100px" }).observe(host);
   new IntersectionObserver(() => {
     if (ratio() < 0.15) { if (!video.paused) { resume = true; video.pause(); } return; }
     autoplay();
@@ -419,6 +418,6 @@
     renderPass(); renderNote(); renderList(); edges();
     await select(0);
     autoplay();
-    root.classList.add("is-ready");
+    cl.add("is-ready");
   });
 })();

@@ -50,9 +50,9 @@ defined( 'ABSPATH' ) || exit;
           <div class="cx-person-in">
             <picture class="cx-img">
               <source type="image/avif" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-640.avif 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.avif 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-1400.avif 1400w" sizes="(min-width: 1024px) 560px, 92vw">
-              <img src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-640.webp 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-1400.webp 1400w" sizes="(min-width: 1024px) 560px, 92vw" width="1744" height="1906" alt="A clawfoot bathtub with gold feet, heaped with bubble bath, a smartphone propped in the foam (AI-generated tub with rendered foam)" fetchpriority="high" decoding="async">
+              <img src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-640.webp 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-1400.webp 1400w" sizes="(min-width: 1024px) 560px, 92vw" width="1744" height="1751" alt="A clawfoot bathtub with gold feet, heaped with bubble bath, and the Season 1 player resting in the foam (AI-generated tub with rendered foam)" fetchpriority="high" decoding="async">
             </picture>
-            <span class="cx-screen" aria-hidden="true"></span>
+            <i class="cx-dock-at" data-cx-dock-at aria-hidden="true"></i>
             <span class="cx-sheen" aria-hidden="true"></span>
             <canvas class="cx-fizz" data-cx-fizz aria-hidden="true"></canvas>
             <span class="cx-sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cx-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text textLength="272" lengthAdjust="spacing"><textPath href="#cx-ring" textLength="272" lengthAdjust="spacing">BUBBLE MODE · DROP 001 · SOAK &amp; SCALE ·</textPath></text></svg><b>Soak.<br>Scale.</b></span>
@@ -69,7 +69,7 @@ defined( 'ABSPATH' ) || exit;
           </div>
           <div class="cx-reflect" aria-hidden="true"><picture class="cx-img">
               <source type="image/avif" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-640.avif 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.avif 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-1400.avif 1400w" sizes="(min-width: 1024px) 560px, 92vw">
-              <img src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-640.webp 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-1400.webp 1400w" sizes="(min-width: 1024px) 560px, 92vw" width="1744" height="1906" alt="" loading="lazy" decoding="async">
+              <img src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-640.webp 640w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-960.webp 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/hero-bath-1400.webp 1400w" sizes="(min-width: 1024px) 560px, 92vw" width="1744" height="1751" alt="" loading="lazy" decoding="async">
             </picture></div>
         </figure>
 
@@ -87,6 +87,62 @@ defined( 'ABSPATH' ) || exit;
         <button type="button" class="cx-motion" data-cx-motion aria-label="Tilt your phone to explore the scene" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9a9 9 0 0 0 0 6M21 9a9 9 0 0 1 0 6"/></svg>Tilt</button>
       </div>
     </div>
+  <!-- Season 1 player, resting in the hero bath (eps-dock.js); it expands when you press play -->
+  <div class="eps-dock" data-eps-player>
+    <div class="eps-dock-scrim" data-eps-dock-close aria-hidden="true"></div>
+    <div class="eps-dock-in" data-eps-dock-in role="group" aria-label="Season 1 player">
+  <div class="eps-ambi" aria-hidden="true"><img data-eps-ambi-a alt=""><img data-eps-ambi-b alt=""></div>
+    <div class="eps-phone" data-eps-phone>
+      <span class="eps-key k-action" aria-hidden="true"></span><span class="eps-key k-vol1" aria-hidden="true"></span><span class="eps-key k-vol2" aria-hidden="true"></span><span class="eps-key k-power" aria-hidden="true"></span>
+      <div class="eps-screen" data-eps-screen>
+        <div class="eps-media" data-eps-media>
+          <img class="eps-poster" data-eps-poster alt="" draggable="false">
+          <video class="eps-video" data-eps-video playsinline preload="none"></video>
+        </div>
+        <div class="eps-sheen" aria-hidden="true"></div>
+
+        <div class="eps-island" data-eps-island aria-hidden="true">
+          <span class="eps-isl-art"><img data-eps-isl-img alt=""></span>
+          <span class="eps-isl-txt" data-eps-isl-txt></span>
+          <span class="eps-isl-eq"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="eps-status" aria-hidden="true"><span data-eps-clock>9:41</span><span class="eps-sig"><i></i><i></i><i></i><i></i><b></b></span></div>
+        <span class="eps-badge" data-eps-badge></span>
+
+        <div class="eps-lock" data-eps-lock hidden>
+          <span class="eps-lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path class="shackle" d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="3.2" fill="currentColor"/></svg></span>
+          <p class="eps-lock-t" data-eps-lock-t>Locked</p>
+          <p class="eps-lock-s" data-eps-lock-s></p>
+          <div class="eps-lock-goal" data-eps-lock-goal hidden></div>
+        </div>
+        <button type="button" class="eps-big" data-eps-big aria-label="Play"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2A1 1 0 0 0 8 5.8z" fill="currentColor"/></svg></button>
+
+        <div class="eps-sheet" data-eps-sheet>
+          <p class="eps-ep" data-eps-ep>S1 · Free clip</p>
+          <p class="eps-name" data-eps-name>Loading…</p>
+          <p class="eps-sum" data-eps-sum></p>
+          <div class="eps-bar">
+            <input type="range" min="0" max="1000" value="0" step="1" class="eps-seek" data-eps-seek aria-label="Seek">
+            <div class="eps-times mono"><span data-eps-cur>0:00</span><span data-eps-dur>0:00</span></div>
+          </div>
+          <div class="eps-ctrls">
+            <button type="button" class="eps-c" data-eps-mute aria-label="Turn sound on" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path class="i-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-x" d="M16 9.5l5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button type="button" class="eps-c" data-eps-prev aria-label="Previous episode"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19 6.6v10.8a1 1 0 0 1-1.55.83L9.6 13a1.2 1.2 0 0 1 0-2l7.85-5.23A1 1 0 0 1 19 6.6z" fill="currentColor"/></svg></button>
+            <button type="button" class="eps-c eps-play" data-eps-play aria-label="Play"><svg class="i-play" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2A1 1 0 0 0 8 5.8z" fill="currentColor"/></svg><svg class="i-pause" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg></button>
+            <button type="button" class="eps-c" data-eps-next aria-label="Next episode"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 6.6v10.8a1 1 0 0 0 1.55.83L14.4 13a1.2 1.2 0 0 0 0-2L6.55 5.77A1 1 0 0 0 5 6.6z" fill="currentColor"/></svg></button>
+            <a class="eps-c" href="#eps-list" data-eps-list-btn aria-label="Show all episodes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h11M4 12h11M4 17.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17.5 14.5v6l4.5-3z" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+        <div class="eps-mini" aria-hidden="true"><i></i></div>
+        <span class="eps-home" aria-hidden="true"></span>
+      </div>
+    </div>
+      <img class="eps-dock-foam" src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/dock-foam.webp" width="1200" height="380" alt="" aria-hidden="true" decoding="async" draggable="false">
+      <button type="button" class="eps-dock-x" data-eps-dock-close aria-label="Close the player"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <span class="eps-dock-tip mono" aria-hidden="true">Tap to watch</span>
+    </div>
+  </div>
+
     <div class="cx-scroll mono" aria-hidden="true"><span>Scroll</span><i></i></div>
   </section>
 
@@ -99,70 +155,13 @@ defined( 'ABSPATH' ) || exit;
         <h2 id="eps-title" class="display section-heading eps-title no-split" data-split><span class="t-sm"><span>Watch</span> <span>the</span></span> <span class="t-xl">Series<i>.</i></span></h2>
       </div>
 
-      <div class="eps-stage is-pov" data-hero-art-wrap data-eps-pov-stage>
-        <div class="eps-pov" data-eps-pov data-quad='{"w":4096,"h":2304,"corners_pct":[[46.143,32.595],[61.743,32.335],[61.572,46.094],[45.703,45.703]],"source":"AI-generated(vidIQimagegeneration),upscaledlocally"}'>
-          <picture>
-            <source type="image/avif" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-960.avif 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-1600.avif 1600w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-2400.avif 2400w" sizes="1800px">
-            <img class="eps-pov-img" data-eps-pov-img src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-1600.webp" srcset="<?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-960.webp 960w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-1600.webp 1600w, <?php echo esc_url( BC_THEME_URI ); ?>/assets/img/pov-tub-2400.webp 2400w" sizes="1800px" width="4096" height="2304" alt="Over-the-shoulder view of a CEO in a black cap lying back in a bubble bath, wet forearms rising out of the foam, watching the episode on a phone held sideways (AI-generated photo)" decoding="async" draggable="false">
-          </picture>
-          <span class="eps-pov-note mono">AI-generated scene</span>
-        </div>
-        <div class="eps-ambi" aria-hidden="true"><img data-eps-ambi-a alt=""><img data-eps-ambi-b alt=""></div>
-        <div class="eps-phone" data-eps-phone>
-          <span class="eps-key k-action" aria-hidden="true"></span><span class="eps-key k-vol1" aria-hidden="true"></span><span class="eps-key k-vol2" aria-hidden="true"></span><span class="eps-key k-power" aria-hidden="true"></span>
-          <div class="eps-screen" data-eps-screen>
-            <div class="eps-media" data-eps-media>
-              <img class="eps-poster" data-eps-poster alt="" draggable="false">
-              <video class="eps-video" data-eps-video playsinline preload="none"></video>
-            </div>
-            <div class="eps-sheen" aria-hidden="true"></div>
-
-            <div class="eps-island" data-eps-island aria-hidden="true">
-              <span class="eps-isl-art"><img data-eps-isl-img alt=""></span>
-              <span class="eps-isl-txt" data-eps-isl-txt></span>
-              <span class="eps-isl-eq"><i></i><i></i><i></i><i></i></span>
-            </div>
-            <div class="eps-status" aria-hidden="true"><span data-eps-clock>9:41</span><span class="eps-sig"><i></i><i></i><i></i><i></i><b></b></span></div>
-            <span class="eps-badge" data-eps-badge></span>
-
-            <div class="eps-lock" data-eps-lock hidden>
-              <span class="eps-lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path class="shackle" d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="3.2" fill="currentColor"/></svg></span>
-              <p class="eps-lock-t" data-eps-lock-t>Locked</p>
-              <p class="eps-lock-s" data-eps-lock-s></p>
-              <div class="eps-lock-goal" data-eps-lock-goal hidden></div>
-            </div>
-            <button type="button" class="eps-big" data-eps-big aria-label="Play"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2A1 1 0 0 0 8 5.8z" fill="currentColor"/></svg></button>
-
-            <div class="eps-sheet" data-eps-sheet>
-              <p class="eps-ep" data-eps-ep>S1 · Free clip</p>
-              <p class="eps-name" data-eps-name>Loading…</p>
-              <p class="eps-sum" data-eps-sum></p>
-              <div class="eps-bar">
-                <input type="range" min="0" max="1000" value="0" step="1" class="eps-seek" data-eps-seek aria-label="Seek">
-                <div class="eps-times mono"><span data-eps-cur>0:00</span><span data-eps-dur>0:00</span></div>
-              </div>
-              <div class="eps-ctrls">
-                <button type="button" class="eps-c" data-eps-mute aria-label="Turn sound on" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path class="i-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-x" d="M16 9.5l5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-                <button type="button" class="eps-c" data-eps-prev aria-label="Previous episode"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19 6.6v10.8a1 1 0 0 1-1.55.83L9.6 13a1.2 1.2 0 0 1 0-2l7.85-5.23A1 1 0 0 1 19 6.6z" fill="currentColor"/></svg></button>
-                <button type="button" class="eps-c eps-play" data-eps-play aria-label="Play"><svg class="i-play" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2A1 1 0 0 0 8 5.8z" fill="currentColor"/></svg><svg class="i-pause" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg></button>
-                <button type="button" class="eps-c" data-eps-next aria-label="Next episode"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 6.6v10.8a1 1 0 0 0 1.55.83L14.4 13a1.2 1.2 0 0 0 0-2L6.55 5.77A1 1 0 0 0 5 6.6z" fill="currentColor"/></svg></button>
-                <a class="eps-c" href="#eps-list" data-eps-list-btn aria-label="Show all episodes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h11M4 12h11M4 17.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17.5 14.5v6l4.5-3z" fill="currentColor"/></svg></a>
-              </div>
-            </div>
-            <div class="eps-mini" aria-hidden="true"><i></i></div>
-            <span class="eps-home" aria-hidden="true"></span>
-          </div>
-        </div>
-        <div class="hero-emblem eps-emblem absolute" data-logo3d data-zoom="1.05" aria-hidden="true"><span class="pop-hint mono" aria-hidden="true">Tap a bubble</span></div>
-        <p class="eps-hint mono" aria-hidden="true"><span>←</span> Swipe the screen to change episode <span>→</span></p>
-      </div>
-
       <div class="eps-copy">
         <p class="eps-say" data-eps-say>
           <span class="say-l"><span class="say-big">Eleven episodes</span></span>
           <span class="say-l">of running it from <span class="say-tub">the tub</span>.</span>
           <span class="say-l">One <mark class="say-hl">Season pass</mark> unlocks them all.</span>
         </p>
+        <button type="button" class="eps-watch" data-eps-watch><span class="eps-watch-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2A1 1 0 0 0 8 5.8z" fill="currentColor"/></svg></span>Watch the free clip <span class="mono">· player lives in the tub</span></button>
 
         <ul class="eps-stats" aria-label="Season facts">
           <li class="st st-a"><span class="st-k tl">No. 01 · Season</span><b data-count="11">11</b><span><em>Episodes</em></span></li>

@@ -9,7 +9,8 @@ cleared and everything inside the rim is painted over.
 Steps   1. cut the tub out of its background (rembg isnet-general-use, local; cached)
         2. foam = a heap of soft, cloud-like puffs lit from the window (upper left), then a fine
            bubble texture and a few glossy, thin-film bubbles on top; small spills over the lip
-        3. a phone propped in the foam (drawn, not photographed), screen on
+        3. a foam nest where the live Season 1 player sits (the page puts the real, working player
+           there; HERO_DRAWN_PHONE=1 brings back the old drawn phone)
         4. trim and export 640 / 960 / 1400 px AVIF + WebP with alpha
 Output  preview/assets/img/hero-bath-<w>.{avif,webp}; prints the phone's position in % of the image,
         which assets/js/hero.js uses to anchor the interface that rises out of the foam.
@@ -25,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "higgsfield/raw/office-bathtub.enhanced.png"
 OUT = ROOT / "preview/assets/img"
 DEBUG = os.environ.get("HERO_DEBUG")
+DRAWN_PHONE = os.environ.get("HERO_DRAWN_PHONE") == "1"
 W, H = 1744, 2336
 S = W / 872                          # guide points below were read off an 872 px wide preview
 rng = np.random.default_rng(11)
@@ -122,46 +124,49 @@ PH_C, PH_ANG = (470 * S, 300 * S), -13
 pw, ph = int(80 * S), int(162 * S)
 big = 4
 R = 16 * big * S
-pl = Image.new("RGBA", (pw * big, ph * big), 0)
-d = ImageDraw.Draw(pl)
-d.rounded_rectangle((0, 0, pw * big - 1, ph * big - 1), R, fill=(96, 98, 104, 255))                     # titanium edge
-d.rounded_rectangle((2 * big, 2 * big, pw * big - 2 * big, ph * big - 2 * big), R - 2 * big, fill=(52, 54, 60, 255))
-d.rounded_rectangle((4 * big, 4 * big, pw * big - 4 * big, ph * big - 4 * big), R - 4 * big, fill=(8, 9, 11, 255))
-sx0, sy0 = 8 * big, 8 * big
-sw, sh_ = pw * big - 16 * big, ph * big - 16 * big
-g = np.linspace(0, 1, sh_)[:, None, None]
-grad = np.array([49, 84, 255]) * (1 - g) ** 1.4 + np.array([16, 17, 20]) * (1 - (1 - g) ** 1.4)
-grad = np.broadcast_to(grad, (sh_, sw, 3)).astype(np.uint8)
-scr = Image.fromarray(np.dstack([grad, np.full((sh_, sw), 255, np.uint8)]), "RGBA")
-sd = ImageDraw.Draw(scr)
-sd.text((sw * .12, sh_ * .14), "", fill=(255, 255, 255))
-for i, (wid, col) in enumerate([(.30, (169, 185, 255)), (.66, (242, 242, 237)), (.50, (242, 242, 237)), (.40, (214, 190, 138))]):
-    y = sh_ * (.20 + i * .075)
-    sd.rounded_rectangle((sw * .12, y, sw * (.12 + wid), y + sh_ * .03), 6 * big, fill=col + (235,))
-pts = [(.12 + j * .076, .62 - .16 * v) for j, v in enumerate([.2, .35, .3, .5, .45, .7, .62, .9, 1.0, .95, 1.1])]
-sd.line([(sw * x, sh_ * y) for x, y in pts], fill=(169, 185, 255, 255), width=3 * big, joint="curve")
-for i in range(4):
-    x = sw * (.12 + i * .2); y = sh_ * .78
-    sd.rounded_rectangle((x, y, x + sw * .14, y + sw * .14), 9 * big, fill=(242, 242, 237, 70))
-m = Image.new("L", (sw, sh_), 0)
-ImageDraw.Draw(m).rounded_rectangle((0, 0, sw - 1, sh_ - 1), R - 8 * big, fill=255)
-pl.paste(scr, (sx0, sy0), m)
-d.rounded_rectangle((pw * big * .36, 12 * big, pw * big * .64, 20 * big), 5 * big, fill=(0, 0, 0, 255))  # island
-glare = Image.new("L", pl.size, 0)
-ImageDraw.Draw(glare).polygon([(0, ph * big * .02), (pw * big * .78, 0), (pw * big * .1, ph * big * .5), (0, ph * big * .56)], fill=40)
-glare = Image.fromarray(np.minimum(np.asarray(glare), np.asarray(pl.getchannel("A"))))
-wl = Image.new("RGBA", pl.size, (255, 255, 255, 255)); wl.putalpha(glare)
-pl = Image.alpha_composite(pl, wl)
-sunk = np.asarray(pl).copy(); sunk[int(sunk.shape[0] * .74):, :, 3] = 0; pl = Image.fromarray(sunk, "RGBA")   # lower quarter sits in the foam
-pl = pl.resize((pw, ph), Image.LANCZOS).rotate(PH_ANG, resample=Image.BICUBIC, expand=True)
-pos = (int(PH_C[0] - pl.width / 2), int(PH_C[1] - pl.height / 2))
-pa = Image.new("L", (W, H), 0); pa.paste(pl.getchannel("A"), pos)
-shadow = np.asarray(pa.filter(ImageFilter.GaussianBlur(14 * S))).astype(np.float32) / 255
-shadow = np.roll(np.roll(shadow, int(16 * S), 0), int(14 * S), 1) * cov_all * .30
-img = img * (1 - shadow[..., None])
-base = Image.fromarray(img.astype(np.uint8)).convert("RGBA")
-base.alpha_composite(pl, pos)
-img = np.asarray(base.convert("RGB")).astype(np.float32)
+if DRAWN_PHONE:
+    pl = Image.new("RGBA", (pw * big, ph * big), 0)
+    d = ImageDraw.Draw(pl)
+    d.rounded_rectangle((0, 0, pw * big - 1, ph * big - 1), R, fill=(96, 98, 104, 255))                     # titanium edge
+    d.rounded_rectangle((2 * big, 2 * big, pw * big - 2 * big, ph * big - 2 * big), R - 2 * big, fill=(52, 54, 60, 255))
+    d.rounded_rectangle((4 * big, 4 * big, pw * big - 4 * big, ph * big - 4 * big), R - 4 * big, fill=(8, 9, 11, 255))
+    sx0, sy0 = 8 * big, 8 * big
+    sw, sh_ = pw * big - 16 * big, ph * big - 16 * big
+    g = np.linspace(0, 1, sh_)[:, None, None]
+    grad = np.array([49, 84, 255]) * (1 - g) ** 1.4 + np.array([16, 17, 20]) * (1 - (1 - g) ** 1.4)
+    grad = np.broadcast_to(grad, (sh_, sw, 3)).astype(np.uint8)
+    scr = Image.fromarray(np.dstack([grad, np.full((sh_, sw), 255, np.uint8)]), "RGBA")
+    sd = ImageDraw.Draw(scr)
+    sd.text((sw * .12, sh_ * .14), "", fill=(255, 255, 255))
+    for i, (wid, col) in enumerate([(.30, (169, 185, 255)), (.66, (242, 242, 237)), (.50, (242, 242, 237)), (.40, (214, 190, 138))]):
+        y = sh_ * (.20 + i * .075)
+        sd.rounded_rectangle((sw * .12, y, sw * (.12 + wid), y + sh_ * .03), 6 * big, fill=col + (235,))
+    pts = [(.12 + j * .076, .62 - .16 * v) for j, v in enumerate([.2, .35, .3, .5, .45, .7, .62, .9, 1.0, .95, 1.1])]
+    sd.line([(sw * x, sh_ * y) for x, y in pts], fill=(169, 185, 255, 255), width=3 * big, joint="curve")
+    for i in range(4):
+        x = sw * (.12 + i * .2); y = sh_ * .78
+        sd.rounded_rectangle((x, y, x + sw * .14, y + sw * .14), 9 * big, fill=(242, 242, 237, 70))
+    m = Image.new("L", (sw, sh_), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, sw - 1, sh_ - 1), R - 8 * big, fill=255)
+    pl.paste(scr, (sx0, sy0), m)
+    d.rounded_rectangle((pw * big * .36, 12 * big, pw * big * .64, 20 * big), 5 * big, fill=(0, 0, 0, 255))  # island
+    glare = Image.new("L", pl.size, 0)
+    ImageDraw.Draw(glare).polygon([(0, ph * big * .02), (pw * big * .78, 0), (pw * big * .1, ph * big * .5), (0, ph * big * .56)], fill=40)
+    glare = Image.fromarray(np.minimum(np.asarray(glare), np.asarray(pl.getchannel("A"))))
+    wl = Image.new("RGBA", pl.size, (255, 255, 255, 255)); wl.putalpha(glare)
+    pl = Image.alpha_composite(pl, wl)
+    sunk = np.asarray(pl).copy(); sunk[int(sunk.shape[0] * .74):, :, 3] = 0; pl = Image.fromarray(sunk, "RGBA")   # lower quarter sits in the foam
+    pl = pl.resize((pw, ph), Image.LANCZOS).rotate(PH_ANG, resample=Image.BICUBIC, expand=True)
+    pos = (int(PH_C[0] - pl.width / 2), int(PH_C[1] - pl.height / 2))
+    pa = Image.new("L", (W, H), 0); pa.paste(pl.getchannel("A"), pos)
+    shadow = np.asarray(pa.filter(ImageFilter.GaussianBlur(14 * S))).astype(np.float32) / 255
+    shadow = np.roll(np.roll(shadow, int(16 * S), 0), int(14 * S), 1) * cov_all * .30
+    img = img * (1 - shadow[..., None])
+    base = Image.fromarray(img.astype(np.uint8)).convert("RGBA")
+    base.alpha_composite(pl, pos)
+    img = np.asarray(base.convert("RGB")).astype(np.float32)
+else:
+    pa = Image.new("L", (W, H), 0)
 pa = np.asarray(pa).astype(np.float32) / 255
 
 # foam collar over the phone's lower part
@@ -244,4 +249,7 @@ tex = np.dstack([fm * 255, lum * 255, np.zeros_like(fm)]).astype(np.uint8)
 tex = Image.fromarray(tex, "RGB").crop(box)
 tex.resize((384, round(tex.height * 384 / tex.width)), Image.LANCZOS).save(OUT / "hero-bath-foam.webp", "WEBP", quality=80, method=6)
 print(f"size {out.width}x{out.height}  aspect {out.width / out.height:.4f}  phone at {px:.1f}% , {py:.1f}%")
+nx = (PH_C[0] - box[0]) / out.width * 100
+ny = (PH_C[1] + ph * .22 - box[1]) / out.height * 100
+print(f"player nest (foam collar centre) at {nx:.1f}% , {ny:.1f}%   (hero.js DOCK / .cx-dock-at)")
 for p in sorted(OUT.glob("hero-bath-*")): print(f"  {p.name}  {p.stat().st_size // 1024} KB")
