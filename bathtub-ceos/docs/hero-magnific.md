@@ -146,3 +146,6 @@ in `hero.js` and `styles.css`, with no new dependency:
 - `assets/js/eps-pov.js` sizes the photo around the player and warps the live player onto the phone
   with a CSS `matrix3d` homography, so every button stays clickable. The scene is labelled
   "AI-generated scene" on the page.
+- Auto-enlarge: when the visitor starts an episode, `eps-pov.js` dollies the camera in on the phone
+  (about 2x on desktop, to nearly full width on phones) and eases back out after a pause. The muted
+  autoplay preview keeps the wide shot. Reduced motion jumps without the dolly.

@@ -1992,3 +1992,8 @@
   }
 }
 @layer components { .eps-pov-note { top: 10px; bottom: auto; } }
+@layer components {
+  .eps-stage.is-pov .eps-pov::after { transition: opacity .9s; }
+  .eps-stage.is-pov-zoom .eps-pov::after { opacity: .2; }
+  .eps-stage.is-pov-zoom { animation-play-state: paused; }
+}

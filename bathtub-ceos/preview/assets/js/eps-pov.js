@@ -33,23 +33,61 @@
     return `matrix3d(${m.map((v) => +v.toFixed(8)).join(",")})`;
   }
 
+  /* z = 0: wide over-the-shoulder shot; z = 1: the camera dollies in on the phone while an episode plays */
+  let z = 0, zFrom = 0, zTo = 0, t0 = 0, raf = 0;
+  const DUR = 950, ease = (t) => 1 - Math.pow(1 - t, 4);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lerp = (a, b, t) => a + (b - a) * t;
+
   function layout() {
     const cw = pov.clientWidth, ch = pov.clientHeight;
     if (!cw || !ch) return;
     const wide = cw >= 900;
-    const S = wide ? Math.min(400, cw * 0.33) : Math.min(360, cw * 0.7);   // on-screen width of the phone's screen
+    const S0 = wide ? Math.min(400, cw * 0.33) : Math.min(360, cw * 0.7);          // at rest
+    const S1 = Math.min(wide ? cw * 0.62 : cw * 0.94, ch * 0.82 * (qw / (dist(Q[0], Q[3]) + dist(Q[1], Q[2])) * 2)); // playing
+    const S = lerp(S0, Math.max(S0, S1), z);   // on-screen width of the phone's screen
     const k = S / qw;
     const Wd = W * k, Hd = H * k;
-    let left = cw * (wide ? 0.66 : 0.56) - qc[0] * k;
+    let left = cw * lerp(wide ? 0.66 : 0.56, 0.5, z) - qc[0] * k;
     let top = ch * 0.5 - qc[1] * k;
     left = Math.min(0, Math.max(cw - Wd, left));
     top = Math.min(0, Math.max(ch - Hd, top));
     Object.assign(img.style, { width: Wd + "px", height: Hd + "px", left: left + "px", top: top + "px" });
-    img.sizes = Math.round(Wd) + "px";
+    if (z === 0) img.sizes = Math.round(Wd) + "px";
     const pw = phone.offsetWidth, ph = phone.offsetHeight;
     const dst = Q.map(([x, y]) => [x * k + left, y * k + top]);
     phone.style.setProperty("--pov-m", matrix(pw, ph, dst));
     stage.classList.add("is-pov-ready");
+  }
+  function zoomTo(target) {
+    if (target === zTo) return;
+    zFrom = z; zTo = target; t0 = performance.now();
+    stage.classList.toggle("is-pov-zoom", target === 1);
+    if (reduce) { z = target; return layout(); }
+    cancelAnimationFrame(raf);
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / DUR);
+      z = lerp(zFrom, zTo, ease(p));
+      layout();
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  // follow the player's real state: zoom in while an episode plays, ease back out when it stops
+  const section = stage.closest(".eps");
+  let outTimer = 0;
+  if (section) {
+    // only a play the visitor starts zooms in; the muted autoplay preview keeps the wide shot
+    let asked = false;
+    section.addEventListener("click", (e) => { if (e.target.closest("[data-eps-play], [data-eps-big], [data-eps-i], [data-eps-next], [data-eps-prev]")) { asked = true; setTimeout(sync, 60); } }, true);
+    section.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "k") { asked = true; setTimeout(sync, 60); } }, true);
+    var sync = () => {
+      clearTimeout(outTimer);
+      if (asked && section.classList.contains("is-playing")) zoomTo(1);
+      else outTimer = setTimeout(() => zoomTo(0), 700);   // a quick pause/skip does not bounce the camera
+    };
+    new MutationObserver(sync).observe(section, { attributes: true, attributeFilter: ["class"] });
+    sync();
   }
   new ResizeObserver(layout).observe(pov);
   addEventListener("resize", layout, { passive: true });
