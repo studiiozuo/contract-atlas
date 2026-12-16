@@ -207,7 +207,7 @@ export interface FundingLead {
   nextAction?: string;
   dealId?: string;
   disqualifiedReason?: string;
-  origin: "capital-scout" | "founder";
+  origin: "capital-scout" | "founder" | "research-import";
   discoveredAt: string;
   researchedAt?: string;
   lastVerifiedAt?: string;
