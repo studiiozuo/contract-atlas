@@ -1,0 +1,24 @@
+{
+  "name": "per7ection-district",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PER7ECTION immersive flagship: static app + WordPress theme + Shopify bridge",
+  "scripts": {
+    "vendor": "node tools/vendor.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node tests/e2e.mjs static", "test:wp": "node tests/e2e.mjs wp", "lighthouse": "node tests/lighthouse.mjs", "build:preview": "node tools/build-preview.mjs",
+    "build:wp": "node tools/build-wp.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.2.0",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@fontsource/archivo-black": "^5.2.0",
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "gsap": "^3.13.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^12.0.0"
+  }
+}

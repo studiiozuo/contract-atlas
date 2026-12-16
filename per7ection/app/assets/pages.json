@@ -1,0 +1,40 @@
+{
+ "about": {
+  "title": "About Us",
+  "paragraphs": [
+   "ABOUT PER7ECTION",
+   "Founded in March of 2024 by Soloman Brown at just 16 years old in Los Angeles, California, PER7ECTION was created with a vision to combine individuality, purpose, and elevated everyday wear. What began as a passion for fashion has grown into an incredible journey of creativity, self-expression, and inspiring others to become a better version of themselves.",
+   "At PER7ECTION, we believe clothing is more than something you wear. It’s a form of self-expression, a conversation starter, and a reflection of your lifestyle. Our pieces combine comfort, quality, and distinctive designs to elevate everyday style.",
+   "The number 7 represents spiritual perfection, completeness, and divine purpose. We believe everyone carries their own form of perfection through God’s purpose. PER7ECTION isn’t about fitting into society’s definition of perfect, but embracing what makes you unique, staying true to yourself, and continuously pushing toward your goals.",
+   "Our mission is to create more than clothing. We’re building a lifestyle that inspires confidence, individuality, and ambition through every piece.",
+   "PER7ECTION is more than what you wear. It’s who you are and who you’re becoming."
+  ],
+  "canonical": "https://www.per7ection.us/pages/about-us"
+ },
+ "contact": {
+  "title": "Contact Us",
+  "paragraphs": [
+   "For any questions regarding your order, shipping, or general inquiries, please contact us at support@per7ection.net .",
+   "Our team is here to assist you and ensure a seamless shopping experience. For order-related inquiries, please include your order number so we can better assist you."
+  ],
+  "canonical": "https://www.per7ection.us/pages/contact"
+ },
+ "shipping": {
+  "title": "Shipping policy",
+  "paragraphs": [
+   "Shipping times:",
+   "PREMADE ITEMS: All Premade items are on hand and ready to ship! Please allow 2-3 days for us to process the order and ship it out. Items are shipped via USPS for domestic orders. Our Transit times are based on USPS posted delivery days and we cannot guarantee receipt of your order in the stated number of days if there are carrier issues, inclement weather or other factors out of our control.",
+   "PRE-ORDER RELEASE: Please allow 3-6 weeks for production and arrival of all items. Production starts after the store closes. Once shipped you will receive a shipping notice. Please allow 3-5 days for your order to arrive once in transit. Pre-Order releases allow small businesses like PER7ECTION to fulfill orders in an easier way by submitting orders to be made after they are placed. We will keep customers updated through sms and on our brand instagram @per7ectionn.",
+   "Lost Packages: We are not responsible for any lost, stolen or damaged packages. The customer takes full responsibility when purchasing. Please contact USPS or your local carrier to locate your package and file a lost package report.",
+   "Incorrect Address: We are NOT responsible for incorrect addresses. Address changes can be made if the order has not shipped yet. If an item fails to deliver due to an incorrect address the buyer will have to pay the fees for the item to be reshipped."
+  ],
+  "canonical": "https://www.per7ection.us/policies/shipping-policy"
+ },
+ "returns": {
+  "title": "Refund policy",
+  "paragraphs": [
+   "All purchases and sales are final. No returns or size changes after shipment. Contact us at support@per7ection.net if you receive the wrong size or product. PER7ECTION is not responsible for any lost, stolen, or damaged packages. Contact shipping carrier for further help."
+  ],
+  "canonical": "https://www.per7ection.us/policies/refund-policy"
+ }
+}

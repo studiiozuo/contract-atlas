@@ -1,0 +1,31 @@
+{
+  "project": "PER7ECTION District - immersive commerce redesign",
+  "budget_usd": 0,
+  "source_of_truth": {
+    "commerce": "Shopify storefront https://www.per7ection.us (products, variants, inventory, checkout, accounts, orders, discounts)",
+    "brand": "backup/<date>/ (verbatim snapshot of the live site, taken before any change)"
+  },
+  "agents": {
+    "A01-brand-intelligence": { "role": "Audit + back up the live store; preserve brand, merchandise and business functions", "owns": ["pipeline/backup.py", "pipeline/extract_pages.py", "pipeline/extract_marks.py", "docs/01-audit.md"] },
+    "A02-creative-director": { "role": "Visual system, architecture, typography, art direction", "owns": ["app/css/p7.css", "docs/02-creative-direction.md"] },
+    "A03-asset-generator": { "role": "Free/CC0 visual assets only; verify licence + cost of every asset", "owns": ["pipeline/render_scenes.mjs", "pipeline/optimize_renders.py", "docs/assets_manifest.json", "docs/03-mcp-and-cost.md"] },
+    "A04-python-3d-engineer": { "role": "Image pipeline, procedural materials, Three.js scenes", "owns": ["pipeline/process_assets.py", "app/js/three/"] },
+    "A05-wp-commerce-engineer": { "role": "Frontend app, WordPress theme, Shopify bridge, checkout handoff", "owns": ["app/js/", "wp/", "tools/build-wp.mjs"] },
+    "A06-quality-assurance": { "role": "Browser, accessibility, performance, link and checkout tests", "owns": ["tests/", "pipeline/check_links.py", "pipeline/perf_report.py", "docs/test-results/"] }
+  },
+  "tasks": [
+    { "id": "backup", "agent": "A01-brand-intelligence", "run": "python3 pipeline/backup.py", "needs": [] },
+    { "id": "brand-copy", "agent": "A01-brand-intelligence", "run": "python3 pipeline/extract_pages.py", "needs": ["backup"] },
+    { "id": "brand-marks", "agent": "A01-brand-intelligence", "run": "python3 pipeline/extract_marks.py", "needs": ["backup"] },
+    { "id": "assets", "agent": "A04-python-3d-engineer", "run": "python3 pipeline/process_assets.py", "needs": ["backup"] },
+    { "id": "vendor", "agent": "A05-wp-commerce-engineer", "run": "node tools/vendor.mjs", "needs": [] },
+    { "id": "serve", "agent": "A06-quality-assurance", "run": "node tools/serve.mjs 4173", "background": true, "needs": ["vendor"] },
+    { "id": "renders", "agent": "A03-asset-generator", "run": "node pipeline/render_scenes.mjs", "needs": ["assets", "brand-marks", "brand-copy", "serve"] },
+    { "id": "optimize-renders", "agent": "A03-asset-generator", "run": "python3 pipeline/optimize_renders.py", "needs": ["renders"] },
+    { "id": "build-wp", "agent": "A05-wp-commerce-engineer", "run": "node tools/build-wp.mjs", "needs": ["optimize-renders"] },
+    { "id": "links", "agent": "A06-quality-assurance", "run": "python3 pipeline/check_links.py", "needs": ["assets"] },
+    { "id": "e2e-static", "agent": "A06-quality-assurance", "run": "node tests/e2e.mjs static", "needs": ["optimize-renders", "serve"] },
+    { "id": "lighthouse", "agent": "A06-quality-assurance", "run": "node tests/lighthouse.mjs", "needs": ["e2e-static"] },
+    { "id": "perf-report", "agent": "A06-quality-assurance", "run": "python3 pipeline/perf_report.py", "needs": ["lighthouse"] }
+  ]
+}

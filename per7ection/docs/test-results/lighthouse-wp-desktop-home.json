@@ -1,0 +1,21 @@
+{
+ "url": "http://localhost:8088/",
+ "preset": "desktop",
+ "fetched": "2026-12-16T02:13:09.722Z",
+ "scores": {
+  "performance": 100,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66
+ },
+ "metrics": {
+  "LCP_ms": 601.6531500000001,
+  "CLS": 0.0042596854302707,
+  "TBT_ms": 0,
+  "FCP_ms": 451.65315,
+  "SI_ms": 451.65315
+ },
+ "lcp_element": "<h1 class=\"display sm\">",
+ "a11y_failures": [],
+ "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+}

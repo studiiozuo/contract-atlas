@@ -1,0 +1,542 @@
+{
+  "source": "https://www.per7ection.us",
+  "taken_utc": "2026-12-16T01:07:42.025927+00:00",
+  "files": [
+    {
+      "product": "per7ection-sweats-v2-pink",
+      "position": 0,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214717.png",
+      "local": "originals/per7ection-sweats-v2-pink/00.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297969967424,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-pink",
+      "position": 1,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_4792.jpg",
+      "local": "originals/per7ection-sweats-v2-pink/01.jpg",
+      "width": 3648,
+      "height": 5472,
+      "image_id": 58298388971840,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-pink",
+      "position": 2,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_222103.png",
+      "local": "originals/per7ection-sweats-v2-pink/02.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298388611392,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-pink",
+      "position": 3,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_222235.png",
+      "local": "originals/per7ection-sweats-v2-pink/03.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298388021568,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-pink",
+      "position": 4,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_222523.png",
+      "local": "originals/per7ection-sweats-v2-pink/04.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298476167488,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-pink",
+      "position": 5,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_3877.jpg",
+      "local": "originals/per7ection-sweats-v2-pink/05.jpg",
+      "width": 4284,
+      "height": 5712,
+      "image_id": 58298279625024,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-pink",
+      "position": 6,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214826_6f0e1b12-6d1d-40fa-83a5-35b878d95459.png",
+      "local": "originals/per7ection-sweats-v2-pink/06.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297969934656,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-hoodie-v2-pink",
+      "position": 0,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214441.png",
+      "local": "originals/per7ection-hoodie-v2-pink/00.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297964036416,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-hoodie-v2-pink",
+      "position": 1,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214246.png",
+      "local": "originals/per7ection-hoodie-v2-pink/01.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297964069184,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-hoodie-v2-pink",
+      "position": 2,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220111.png",
+      "local": "originals/per7ection-hoodie-v2-pink/02.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298226671936,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-hoodie-v2-pink",
+      "position": 3,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_4781.jpg",
+      "local": "originals/per7ection-hoodie-v2-pink/03.jpg",
+      "width": 3648,
+      "height": 5472,
+      "image_id": 58298235978048,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-hoodie-v2-pink",
+      "position": 4,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220009.png",
+      "local": "originals/per7ection-hoodie-v2-pink/04.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298226213184,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-hoodie-v2-pink",
+      "position": 5,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220423.png",
+      "local": "originals/per7ection-hoodie-v2-pink/05.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298226147648,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-hoodie-v2-pink",
+      "position": 6,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_4793.jpg",
+      "local": "originals/per7ection-hoodie-v2-pink/06.jpg",
+      "width": 3648,
+      "height": 5472,
+      "image_id": 58298236010816,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-hoodie-v2-pink",
+      "position": 7,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220528_7fc84496-e300-402e-807d-bf5ce1d9469b.png",
+      "local": "originals/per7ection-hoodie-v2-pink/07.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298236535104,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-hoodie-v2-pink",
+      "position": 8,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220558.png",
+      "local": "originals/per7ection-hoodie-v2-pink/08.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298226082112,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-hoodie-v2-pink",
+      "position": 9,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214848_8b196cc9-e348-4ae0-bd18-d27248e4a908.png",
+      "local": "originals/per7ection-hoodie-v2-pink/09.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297963872576,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-black",
+      "position": 0,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214647.png",
+      "local": "originals/per7ection-sweats-v2-black/00.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297950798144,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-black",
+      "position": 1,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_223416.png",
+      "local": "originals/per7ection-sweats-v2-black/01.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298647183680,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-black",
+      "position": 2,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_223058.png",
+      "local": "originals/per7ection-sweats-v2-black/02.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298646364480,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-black",
+      "position": 3,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_224501.png",
+      "local": "originals/per7ection-sweats-v2-black/03.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298787529024,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-black",
+      "position": 4,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_222749.png",
+      "local": "originals/per7ection-sweats-v2-black/04.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298644758848,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-black",
+      "position": 5,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_223612.png",
+      "local": "originals/per7ection-sweats-v2-black/05.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298645020992,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-black",
+      "position": 6,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_222858.png",
+      "local": "originals/per7ection-sweats-v2-black/06.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298646790464,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-black",
+      "position": 7,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_011505.png",
+      "local": "originals/per7ection-sweats-v2-black/07.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301140500800,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-black",
+      "position": 8,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_3876.jpg",
+      "local": "originals/per7ection-sweats-v2-black/08.jpg",
+      "width": 4284,
+      "height": 5712,
+      "image_id": 58298800701760,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-sweats-v2-black",
+      "position": 9,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214826.png",
+      "local": "originals/per7ection-sweats-v2-black/09.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297950765376,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-v2-hoodie-black",
+      "position": 0,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214405.png",
+      "local": "originals/per7ection-v2-hoodie-black/00.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297944441152,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-v2-hoodie-black",
+      "position": 1,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214320.png",
+      "local": "originals/per7ection-v2-hoodie-black/01.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297944473920,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-v2-hoodie-black",
+      "position": 2,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220708.png",
+      "local": "originals/per7ection-v2-hoodie-black/02.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298195738944,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-v2-hoodie-black",
+      "position": 3,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220738.png",
+      "local": "originals/per7ection-v2-hoodie-black/03.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298195247424,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-v2-hoodie-black",
+      "position": 4,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220907.png",
+      "local": "originals/per7ection-v2-hoodie-black/04.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298194985280,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-v2-hoodie-black",
+      "position": 5,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_224750.png",
+      "local": "originals/per7ection-v2-hoodie-black/05.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298846904640,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-v2-hoodie-black",
+      "position": 6,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_6191.jpg",
+      "local": "originals/per7ection-v2-hoodie-black/06.jpg",
+      "width": 4284,
+      "height": 5712,
+      "image_id": 58298866958656,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-v2-hoodie-black",
+      "position": 7,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_4628.jpg",
+      "local": "originals/per7ection-v2-hoodie-black/07.jpg",
+      "width": 4284,
+      "height": 5712,
+      "image_id": 58298211139904,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-v2-hoodie-black",
+      "position": 8,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220958.png",
+      "local": "originals/per7ection-v2-hoodie-black/08.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298193609024,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-v2-hoodie-black",
+      "position": 9,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214848.png",
+      "local": "originals/per7ection-v2-hoodie-black/09.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297944408384,
+      "variant_ids": []
+    },
+    {
+      "product": "per87ection-signature-nylon-shorts",
+      "position": 0,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214542_ae0f587d-de1a-4799-8b29-8c4b5af686ac.png",
+      "local": "originals/per87ection-signature-nylon-shorts/00.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58298012729664,
+      "variant_ids": []
+    },
+    {
+      "product": "per87ection-signature-nylon-shorts",
+      "position": 1,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005737.png",
+      "local": "originals/per87ection-signature-nylon-shorts/01.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301041967424,
+      "variant_ids": []
+    },
+    {
+      "product": "per87ection-signature-nylon-shorts",
+      "position": 2,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005600.png",
+      "local": "originals/per87ection-signature-nylon-shorts/02.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301042000192,
+      "variant_ids": []
+    },
+    {
+      "product": "per87ection-signature-nylon-shorts",
+      "position": 3,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005945.png",
+      "local": "originals/per87ection-signature-nylon-shorts/03.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301041803584,
+      "variant_ids": []
+    },
+    {
+      "product": "per87ection-signature-nylon-shorts",
+      "position": 4,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005857.png",
+      "local": "originals/per87ection-signature-nylon-shorts/04.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301041836352,
+      "variant_ids": []
+    },
+    {
+      "product": "per87ection-signature-nylon-shorts",
+      "position": 5,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005816.png",
+      "local": "originals/per87ection-signature-nylon-shorts/05.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301041934656,
+      "variant_ids": []
+    },
+    {
+      "product": "per87ection-signature-nylon-shorts",
+      "position": 6,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/BF04F21E-E8C2-4DB9-A444-C16029385E9E.png",
+      "local": "originals/per87ection-signature-nylon-shorts/06.png",
+      "width": 2048,
+      "height": 2048,
+      "image_id": 57049644990784,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-signature-nylon-hoodie",
+      "position": 0,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214519.png",
+      "local": "originals/per7ection-signature-nylon-hoodie/00.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297987039552,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-signature-nylon-hoodie",
+      "position": 1,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_215331.jpg",
+      "local": "originals/per7ection-signature-nylon-hoodie/01.jpg",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58297995460928,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-signature-nylon-hoodie",
+      "position": 2,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005737.png",
+      "local": "originals/per7ection-signature-nylon-hoodie/02.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301041967424,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-signature-nylon-hoodie",
+      "position": 3,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005600.png",
+      "local": "originals/per7ection-signature-nylon-hoodie/03.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301042000192,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-signature-nylon-hoodie",
+      "position": 4,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005857.png",
+      "local": "originals/per7ection-signature-nylon-hoodie/04.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301041836352,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-signature-nylon-hoodie",
+      "position": 5,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005945.png",
+      "local": "originals/per7ection-signature-nylon-hoodie/05.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301041803584,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-signature-nylon-hoodie",
+      "position": 6,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_010131.jpg",
+      "local": "originals/per7ection-signature-nylon-hoodie/06.jpg",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301041738048,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-signature-nylon-hoodie",
+      "position": 7,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005816.png",
+      "local": "originals/per7ection-signature-nylon-hoodie/07.png",
+      "width": 1512,
+      "height": 2016,
+      "image_id": 58301041934656,
+      "variant_ids": []
+    },
+    {
+      "product": "per7ection-signature-nylon-hoodie",
+      "position": 8,
+      "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/54647CCE-28ED-4B05-BC8A-6E680DCB4023.png",
+      "local": "originals/per7ection-signature-nylon-hoodie/08.png",
+      "width": 2048,
+      "height": 2048,
+      "image_id": 57049645023552,
+      "variant_ids": []
+    }
+  ],
+  "errors": [
+    {
+      "path": "/pages/size-guide",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ]
+}

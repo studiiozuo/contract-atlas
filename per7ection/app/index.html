@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PER7ECTION — Our Lifestyles Are Per7ect · Los Angeles</title>
+<meta name="description" content="PER7ECTION — Los Angeles streetwear, est. 2024. Shop the V2 sweatsuit sets in Black and Pink and the Signature Nylon pieces. Free U.S. shipping.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="assets/brand/mark-white.png">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/store.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/three/capability.js">
+<link rel="modulepreload" href="js/views/components.js">
+<link rel="preload" href="assets/catalog.json" as="fetch" crossorigin>
+<link rel="preload" href="assets/pages.json" as="fetch" crossorigin>
+<link rel="preload" href="fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/p7.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script>window.P7_CONFIG = Object.assign({ routing: 'hash', assetBase: '', shopDomain: 'https://www.per7ection.us' }, window.P7_CONFIG || {});</script>
+</head>
+<body>
+<script>if (!location.hash || location.hash === '#/') document.body.dataset.view = 'home';</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr">
+  <a class="hdr__brand" href="#/" data-link aria-label="PER7ECTION home">
+    <img src="assets/brand/mark-white.png" alt="" width="28" height="28"><span>PER<b>7</b>ECTION</span>
+  </a>
+  <nav class="hdr__nav" aria-label="Primary">
+    <a href="#/collections/v2-sweatsuits" data-link>V2 Sets</a>
+    <a href="#/collections/signature-nylon-pieces" data-link>Nylon</a>
+    <a href="#/collections/all" data-link>Shop All</a>
+    <a href="#/showroom" data-link>Showroom</a>
+    <a href="#/about" data-link>About</a>
+  </nav>
+  <div class="hdr__tools">
+    <a class="hdr__icon hide-sm" href="https://www.per7ection.us/account" aria-label="Account (opens per7ection.us)">Account</a>
+    <button class="hdr__cart" id="cartBtn" type="button" aria-controls="cart" aria-expanded="false">Bag <span class="count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker__track"><span>OUR LIFESTYLES ARE PER7ECT</span><span>Los Angeles, CA</span><span>FREE U.S. SHIPPING</span><span>OUR LIFESTYLES ARE PER7ECT</span><span>Los Angeles, CA</span><span>FREE U.S. SHIPPING</span><span>OUR LIFESTYLES ARE PER7ECT</span><span>Los Angeles, CA</span><span>FREE U.S. SHIPPING</span></div></div>
+
+<main id="main" tabindex="-1">
+  <noscript>
+    <section class="wrap noscript">
+      <h1>PER7ECTION</h1>
+      <p>Our lifestyles are per7ect. This experience needs JavaScript — you can shop the full store at
+      <a href="https://www.per7ection.us/collections/all">per7ection.us</a>.</p>
+    </section>
+  </noscript>
+</main>
+
+<footer class="ftr">
+  <div class="ftr__mark"><img src="assets/brand/mark-white.png" alt="PER7ECTION" width="56" height="56" loading="lazy"><p>PER<b>7</b>ECTION<br><small>Founded in Los Angeles · Est. 2024</small></p></div>
+  <nav aria-label="Shop"><h2>Shop</h2><a href="#/collections/v2-sweatsuits" data-link>V2 Sets</a><a href="#/collections/signature-nylon-pieces" data-link>Signature Nylon</a><a href="#/collections/all" data-link>Everything</a><a href="#/showroom" data-link>3D Showroom</a></nav>
+  <nav aria-label="Help"><h2>Help</h2><a href="https://www.per7ection.us/apps/track123">Track your order</a><a href="#/shipping" data-link>Shipping</a><a href="#/returns" data-link>Refund policy</a><a href="#/contact" data-link>Contact</a><a href="https://www.per7ection.us/account">Account</a></nav>
+  <nav aria-label="Follow"><h2>Follow</h2><a href="https://www.instagram.com/per7ectionn/" rel="noopener">Instagram @per7ectionn</a><a href="https://www.tiktok.com/@per7ectionn" rel="noopener">TikTok @per7ectionn</a></nav>
+  <div class="ftr__legal"><span>© PER7ECTION, Los Angeles, California</span><a href="https://www.per7ection.us/policies/privacy-policy">Privacy</a><a href="https://www.per7ection.us/policies/terms-of-service">Terms</a><button type="button" class="linkish" id="toggle3d">3D: on</button></div>
+</footer>
+
+<nav class="tabbar" aria-label="Mobile">
+  <a href="#/" data-link data-tab="home"><i aria-hidden="true">◎</i>Home</a>
+  <a href="#/collections/all" data-link data-tab="shop"><i aria-hidden="true">▦</i>Shop</a>
+  <a href="#/showroom" data-link data-tab="showroom"><i aria-hidden="true">◇</i>Showroom</a>
+  <button type="button" data-tab="bag" id="tabBag"><i aria-hidden="true">◫</i>Bag <span class="count" id="tabCount">0</span></button>
+</nav>
+
+<aside class="drawer" id="cart" aria-label="Shopping bag" aria-hidden="true" inert>
+  <div class="drawer__scrim" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <header><h2 id="cartTitle">Your bag</h2><button type="button" class="x" data-close aria-label="Close bag">✕</button></header>
+    <div class="drawer__body" id="cartBody"></div>
+    <footer class="drawer__foot" id="cartFoot"></footer>
+  </div>
+</aside>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

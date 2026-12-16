@@ -1,0 +1,12 @@
+/*
+Theme Name:   PER7ECTION District
+Theme URI:    https://www.per7ection.us
+Description:  Immersive 3D flagship presentation layer for PER7ECTION. Three.js storefront + showroom, editorial collection and product pages. Commerce (cart, checkout, accounts, orders) stays on Shopify via the PER7ECTION Shopify Bridge plugin. No page builder, no WooCommerce.
+Version:      1.0.0
+Requires at least: 6.4
+Requires PHP: 7.4
+Author:       PER7ECTION
+License:      GPL-2.0-or-later
+Text Domain:  p7-district
+*/
+/* Front-end styles live in app/css/p7.css (enqueued by functions.php). */

@@ -1,0 +1,21 @@
+{
+ "url": "http://localhost:4173/?3d=low#/",
+ "preset": "desktop",
+ "fetched": "2026-12-16T02:15:38.053Z",
+ "scores": {
+  "performance": 66,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100
+ },
+ "metrics": {
+  "LCP_ms": 1029.14025,
+  "CLS": 0,
+  "TBT_ms": 13132.5,
+  "FCP_ms": 483.2955,
+  "SI_ms": 1787.6258997264924
+ },
+ "lcp_element": "<span style=\"--i:1\">",
+ "a11y_failures": [],
+ "note": "Forces the WebGL storefront on; in this sandbox WebGL is CPU-emulated (SwiftShader), so TBT here is a worst case, not a GPU device. Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+}

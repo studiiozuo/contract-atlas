@@ -1,0 +1,21 @@
+{
+ "url": "http://localhost:4173/#/products/per7ection-v2-hoodie-black",
+ "preset": "mobile",
+ "fetched": "2026-12-16T02:15:14.716Z",
+ "scores": {
+  "performance": 85,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100
+ },
+ "metrics": {
+  "LCP_ms": 4067.6994000000004,
+  "CLS": 0.0006592136922690064,
+  "TBT_ms": 0,
+  "FCP_ms": 1958.8497,
+  "SI_ms": 1958.8497
+ },
+ "lcp_element": "<img src=\"http://localhost:4173/assets/img/per7ection-v2-hoodie-black/00-960.avif\" srcset=\"assets/img/per7ection-v2-hoodie-black/00-480.webp 480w, assets/img/per7ect…\" sizes=\"(min-width: 1000px) 55vw, 100vw\" alt=\"PER7ECTION Hoodie &quot;V2&quot; - Black — product photo 1\" width=\"1512\" height=\"2016\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">",
+ "a11y_failures": [],
+ "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+}

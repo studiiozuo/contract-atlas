@@ -1,0 +1,1509 @@
+{
+ "generated_utc": "2026-12-16T01:11:26.704895+00:00",
+ "source": "https://www.per7ection.us (public storefront JSON)",
+ "currency": "USD",
+ "products": [
+  {
+   "id": 15480411783488,
+   "handle": "per7ection-sweats-v2-pink",
+   "title": "PER7ECTION Sweats \"V2\" - Pink",
+   "short": "Sweats V2",
+   "colorway": "Pink",
+   "description": "This drop is special to us because it brings back the very first sweatsuits PER7ECTION ever released. With V2, we wanted to keep the original idea while making it better with a cleaner design, improved fit, and updated look. This set is more than just clothing. It\u2019s a reminder of where PER7ECTION started and how far we\u2019ve come.",
+   "url": "https://www.per7ection.us/products/per7ection-sweats-v2-pink",
+   "options": [
+    "Size"
+   ],
+   "variants": [
+    {
+     "id": 68122523730240,
+     "title": "S",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122523763008,
+     "title": "M",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122523795776,
+     "title": "L",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122523828544,
+     "title": "XL",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    },
+    {
+     "id": 68122523861312,
+     "title": "2XL",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    }
+   ],
+   "price": 75.0,
+   "palette": [
+    "#f399d6",
+    "#f4a0d9",
+    "#ee92d0",
+    "#f2cfe7",
+    "#e586c6"
+   ],
+   "images": [
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-pink/00-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-pink/00-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-pink/00-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-pink/00-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-pink/00.webp",
+     "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoSABgAPu1iqU2ppaOiMAgBMB2JQBdgBDv79rSO1S1RNf4AAP7za/6yGhxLpSGMJIifTW20C6XwC/GBZywz195QwlzEdsHf8AA=",
+     "key": "per7ection-sweats-v2-pink/00",
+     "kind": "packshot",
+     "alt": "PER7ECTION Sweats \"V2\" - Pink - packshot photo 1",
+     "duplicate_of": null,
+     "shopify_image_id": 58297969967424,
+     "variant_ids": []
+    },
+    {
+     "w": 3648,
+     "h": 5472,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-pink/01-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-pink/01-960.webp",
+      "1600": "assets/img/per7ection-sweats-v2-pink/01-1600.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-pink/01-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-pink/01-960.avif",
+      "1600": "assets/img/per7ection-sweats-v2-pink/01-1600.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-pink/01.webp",
+     "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZACdMoACdG3lYMSJrCeF4S4wAP6o3iE9FxGmz3Uhy5hmvdc9k7VExMjfpXOzWhCQ84uvlP3k6q7heqY+DCG4ar4+7dMnm9kOeYdykpQLQFm958BbvWDUPXRmo5ZIKgFystOMZpT3AAAA",
+     "key": "per7ection-sweats-v2-pink/01",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Pink - lifestyle photo 2",
+     "duplicate_of": null,
+     "shopify_image_id": 58298388971840,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-pink/02-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-pink/02-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-pink/02-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-pink/02-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-pink/02.webp",
+     "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAABwBQCdASoSABgAPu1ur1IppiQiqAgBMB2JQBOmWhgxhg3N4FTTIxtsC/3Izolun9brWOwAAOFOjGYK2H6k0TavEhvyEBbcwD3sOtqwWKYOvEYS5kNcAvtD6ACwRw/9tMLHxvQg6lcykf2CtJgrNAHhzmbsQeSGe/zL63NUJhNh9GYj1yabUE5ESsACBUAfglhZPTE3EwOeYBzOQl8bdxEsKBSgdoG7VYRuistqENTz4iLfaz/6Hdgiu2s0NCeBq4cAAA==",
+     "key": "per7ection-sweats-v2-pink/02",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Pink - lifestyle photo 3",
+     "duplicate_of": null,
+     "shopify_image_id": 58298388611392,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-pink/03-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-pink/03-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-pink/03-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-pink/03-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-pink/03.webp",
+     "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASoSABgAPu1qrFEppaQiqAqpMB2JagC7M5Bv/gG1tVM2X4+nEKfwKtyVttKEAAD8gftG2LcRiQszVyIbUtfdRvTIl0GNFwJPjTho6kwW+UZslSnrzjBq7XB+Ka233R1xfO/VlapIT26I1VKbKBm0rl25FisIJD50pvefyLpTfUat4bLezFpXISzqGJBmzZ+wsrKadawlttr4B5hL1NQA34e0Zmk2ePTpHCwmAuAA",
+     "key": "per7ection-sweats-v2-pink/03",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Pink - lifestyle photo 4",
+     "duplicate_of": null,
+     "shopify_image_id": 58298388021568,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-pink/04-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-pink/04-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-pink/04-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-pink/04-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-pink/04.webp",
+     "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAwBQCdASoSABgAPu1ur1KppiQiqAgBMB2JQBOmcmf/AY72s8pPXjbOIf/Un0xlIg8kUAD+vJVIIZT/Bb5iHk+fudnHYtSdeguuEOkkY0eZRyWqw2Ncr3FV+4REPQj+z0Y43nmPzizXPkAVQ823oA82SsXB6pQk614w872IqanvTgIO5ZgPZqMJzGPFMoBcE7wcd6LFSWnS0h6b+Pt2J+xG3EQY+p0V2M9xENllBRng5d40MAAAAA==",
+     "key": "per7ection-sweats-v2-pink/04",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Pink - lifestyle photo 5",
+     "duplicate_of": null,
+     "shopify_image_id": 58298476167488,
+     "variant_ids": []
+    },
+    {
+     "w": 4284,
+     "h": 5712,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-pink/05-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-pink/05-960.webp",
+      "1600": "assets/img/per7ection-sweats-v2-pink/05-1600.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-pink/05-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-pink/05-960.avif",
+      "1600": "assets/img/per7ection-sweats-v2-pink/05-1600.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-pink/05.webp",
+     "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwBACdASoSABgAPu1qqk8ppiOiMBgIATAdiWYAwNwPAo7jEAF4LQFFcYmUscFiMmAA/q+LbOIvcvOr+PEzaPhkv6l3C/+jGYtOMrEvIaSVvftIoNSlWrDU4DwZEfwYI4ptckupI4gtyTGuHjLJw4tOGfXmAAAA",
+     "key": "per7ection-sweats-v2-pink/05",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Pink - lifestyle photo 6",
+     "duplicate_of": null,
+     "shopify_image_id": 58298279625024,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-pink/06-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-pink/06-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-pink/06-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-pink/06-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-pink/06.webp",
+     "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAwCdASoSABgAPu1irE+ppSQiMBgIATAdiWkAAC51pW2iXHsAAP7zadwHEr1zRjbPAAAA",
+     "key": "per7ection-sweats-v2-pink/06",
+     "kind": "sizechart",
+     "alt": "PER7ECTION Sweats \"V2\" - Pink - sizechart photo 7",
+     "duplicate_of": null,
+     "shopify_image_id": 58297969934656,
+     "variant_ids": []
+    }
+   ],
+   "collections": [
+    "v2-sweatsuits"
+   ]
+  },
+  {
+   "id": 15480405098816,
+   "handle": "per7ection-hoodie-v2-pink",
+   "title": "PER7ECTION Hoodie \"V2\" - Pink",
+   "short": "Hoodie V2",
+   "colorway": "Pink",
+   "description": "This drop is special to us because it brings back the very first sweatsuits PER7ECTION ever released. With V2, we wanted to keep the original idea while making it better with a cleaner design, improved fit, and updated look. This set is more than just clothing. It\u2019s a reminder of where PER7ECTION started and how far we\u2019ve come.",
+   "url": "https://www.per7ection.us/products/per7ection-hoodie-v2-pink",
+   "options": [
+    "Size"
+   ],
+   "variants": [
+    {
+     "id": 68122520584512,
+     "title": "S",
+     "price": "80.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122520617280,
+     "title": "M",
+     "price": "80.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122520650048,
+     "title": "L",
+     "price": "80.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122520682816,
+     "title": "XL",
+     "price": "80.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    },
+    {
+     "id": 68122520715584,
+     "title": "2XL",
+     "price": "80.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    }
+   ],
+   "price": 80.0,
+   "palette": [
+    "#f799df",
+    "#f8b6e8",
+    "#e57ec7",
+    "#f7dbf0",
+    "#b03f8a"
+   ],
+   "images": [
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/00-480.webp",
+      "960": "assets/img/per7ection-hoodie-v2-pink/00-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/00-480.avif",
+      "960": "assets/img/per7ection-hoodie-v2-pink/00-960.avif"
+     },
+     "texture": "assets/tex/per7ection-hoodie-v2-pink/00.webp",
+     "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoSABgAPu1kqE2ppaOiMAgBMB2JbAC06CHfjXr1QlhcG2Y0gAAA/vNr+o7fr40Ixzyyxslg7XCA53CVSpwTTpE5SEbnhXxNW+GdZQoaHnE4GA/VfxydLYsvBQAAAA==",
+     "key": "per7ection-hoodie-v2-pink/00",
+     "kind": "packshot",
+     "alt": "PER7ECTION Hoodie \"V2\" - Pink - packshot photo 1",
+     "duplicate_of": null,
+     "shopify_image_id": 58297964036416,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/01-480.webp",
+      "960": "assets/img/per7ection-hoodie-v2-pink/01-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/01-480.avif",
+      "960": "assets/img/per7ection-hoodie-v2-pink/01-960.avif"
+     },
+     "texture": "assets/tex/per7ection-hoodie-v2-pink/01.webp",
+     "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoSABgAPu1kqU2ppaOiMAgBMB2JbAC7ACHgDfNGhPLjxOAAAP7za9P/CLu1tQk+dM4TuVc7io+QunXCVSpDd82ssKm0Bdsz7va8wXedm3R2BkxwwYIAgsjd5G1M+1C3wAA=",
+     "key": "per7ection-hoodie-v2-pink/01",
+     "kind": "packshot",
+     "alt": "PER7ECTION Hoodie \"V2\" - Pink - packshot photo 2",
+     "duplicate_of": null,
+     "shopify_image_id": 58297964069184,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/02-480.webp",
+      "960": "assets/img/per7ection-hoodie-v2-pink/02-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/02-480.avif",
+      "960": "assets/img/per7ection-hoodie-v2-pink/02-960.avif"
+     },
+     "texture": "assets/tex/per7ection-hoodie-v2-pink/02.webp",
+     "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoSABgAPu1sq1EppaOiqAqpMB2JQBdgAgveKdfB5Rry/utDysWt5gAA/upGPKp7a2Yx1JeOWbB/j0kJaSCDmXmye2iGkFiyAcEhMwE0rKeLjvYPYgo6NRKCij4fi7Exfvm+bpAOPMjgIm4TmMo8V6S4M50c/Pkmm2aDPo6y3mAVC9xjV3kPtkycOzipD9WSQAAAAA==",
+     "key": "per7ection-hoodie-v2-pink/02",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Pink - lifestyle photo 3",
+     "duplicate_of": null,
+     "shopify_image_id": 58298226671936,
+     "variant_ids": []
+    },
+    {
+     "w": 3648,
+     "h": 5472,
+     "webp": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/03-480.webp",
+      "960": "assets/img/per7ection-hoodie-v2-pink/03-960.webp",
+      "1600": "assets/img/per7ection-hoodie-v2-pink/03-1600.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/03-480.avif",
+      "960": "assets/img/per7ection-hoodie-v2-pink/03-960.avif",
+      "1600": "assets/img/per7ection-hoodie-v2-pink/03-1600.avif"
+     },
+     "texture": "assets/tex/per7ection-hoodie-v2-pink/03.webp",
+     "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQBOmUABV7DV4P+3YbTWG5S8AAP7pjjlm17EIDiTRDQpHHiLv/URLrMDFeo2RJdsLUCZigY1Z6x1OT6m0MtWzQIDvvF/nkYmEiUt4tGt7i56ufBlHvfHDx3MTOjK1fhNJYzKZvuTSwWOBBqVCoZtZiawAAA==",
+     "key": "per7ection-hoodie-v2-pink/03",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Pink - lifestyle photo 4",
+     "duplicate_of": null,
+     "shopify_image_id": 58298235978048,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/04-480.webp",
+      "960": "assets/img/per7ection-hoodie-v2-pink/04-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/04-480.avif",
+      "960": "assets/img/per7ection-hoodie-v2-pink/04-960.avif"
+     },
+     "texture": "assets/tex/per7ection-hoodie-v2-pink/04.webp",
+     "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoSABgAPu1orlCppaQiqAqpMB2JYwCw7AbXhqxfp7ID5wb60/AAAP7d3YQUyddgbKd0mG5ZyxAykwphn8sIqZFAlC19HTey2ap2vqsF0UyjpNgamDfsBWRJuS9/Ggte0XAzNIEpwajj35h168XhTSvFda7/b18MG/jgjzh45zqn4oZCLOwAAA==",
+     "key": "per7ection-hoodie-v2-pink/04",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Pink - lifestyle photo 5",
+     "duplicate_of": null,
+     "shopify_image_id": 58298226213184,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/05-480.webp",
+      "960": "assets/img/per7ection-hoodie-v2-pink/05-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/05-480.avif",
+      "960": "assets/img/per7ection-hoodie-v2-pink/05-960.avif"
+     },
+     "texture": "assets/tex/per7ection-hoodie-v2-pink/05.webp",
+     "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoSABgAPu1sq1EppaOiqAqpMB2JQAAFro3aqL6+jFmlTkuT/sAA/u+Dlwr9sz7QI9ePraUFF+LmQR3QQ6szo/FVTnLip+LeYfMMwzK5omF/Ulbsq/OYft3UVT/Xdyqhl7JP7/ZuzNNz/NXflRHI1AcVLZcKYkgpnv9VD+l5n3+MxQ8aYn3YQAAA",
+     "key": "per7ection-hoodie-v2-pink/05",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Pink - lifestyle photo 6",
+     "duplicate_of": null,
+     "shopify_image_id": 58298226147648,
+     "variant_ids": []
+    },
+    {
+     "w": 3648,
+     "h": 5472,
+     "webp": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/06-480.webp",
+      "960": "assets/img/per7ection-hoodie-v2-pink/06-960.webp",
+      "1600": "assets/img/per7ection-hoodie-v2-pink/06-1600.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/06-480.avif",
+      "960": "assets/img/per7ection-hoodie-v2-pink/06-960.avif",
+      "1600": "assets/img/per7ection-hoodie-v2-pink/06-1600.avif"
+     },
+     "texture": "assets/tex/per7ection-hoodie-v2-pink/06.webp",
+     "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoQABgAPu1iqU2ppaQiMAgBMB2JZACw7BnOc0nYnhBP/keK6IAA/rsCC9dVvO3lLg15G5UVlcf9aQpG8Cue67+O1H3nClVAFDjU+9DpvUlfP4jdYrMP9Ak2VT6LSj4+oJQI/82bSB5ylsP3N+tCHR0gHs6j76ZtxAAAAA==",
+     "key": "per7ection-hoodie-v2-pink/06",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Pink - lifestyle photo 7",
+     "duplicate_of": null,
+     "shopify_image_id": 58298236010816,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/07-480.webp",
+      "960": "assets/img/per7ection-hoodie-v2-pink/07-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/07-480.avif",
+      "960": "assets/img/per7ection-hoodie-v2-pink/07-960.avif"
+     },
+     "texture": "assets/tex/per7ection-hoodie-v2-pink/07.webp",
+     "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBACdASoSABgAPu1srlIppaQiqAgBMB2JQBOkK5AZT2DtuLlx9G+AXV1kAAD+WHRnwiaZ+puRkTk6gqmnSiNW65aatSf/jXELbN+LnrFhYlP0ZXQ5ThRnS84/cAGFdH2D/QsY3/crjO6IALYSFEbHNBO2UKtUYgpBp5dmObJnyNLca6RF7/nI2KUbsfbL42+/O4HWQs/ITjdKum2H9gH8JJ03oZc0uvMr0idwjibDHTsQAAA=",
+     "key": "per7ection-hoodie-v2-pink/07",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Pink - lifestyle photo 8",
+     "duplicate_of": null,
+     "shopify_image_id": 58298236535104,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/08-480.webp",
+      "960": "assets/img/per7ection-hoodie-v2-pink/08-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/08-480.avif",
+      "960": "assets/img/per7ection-hoodie-v2-pink/08-960.avif"
+     },
+     "texture": "assets/tex/per7ection-hoodie-v2-pink/08.webp",
+     "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JYgCuS68A0hU3cwx9JaWO/IMxT+WbhGHoF+AA/q/voVRF5Vi1c1/fTfxzioU50ShP3Ut5K5GdFh8yQWSNO0R3knn3VZNQM54MXLfwwYaqb4cz+fX1q0CW4RNcAWyR1gWY6XZWtBG6M+TmHEVDRFuhorUkUQH4PKWt+b1PNmHDoVBldFHVSku0f0aiJhAA",
+     "key": "per7ection-hoodie-v2-pink/08",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Pink - lifestyle photo 9",
+     "duplicate_of": null,
+     "shopify_image_id": 58298226082112,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/09-480.webp",
+      "960": "assets/img/per7ection-hoodie-v2-pink/09-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-hoodie-v2-pink/09-480.avif",
+      "960": "assets/img/per7ection-hoodie-v2-pink/09-960.avif"
+     },
+     "texture": "assets/tex/per7ection-hoodie-v2-pink/09.webp",
+     "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAABwAwCdASoSABgAPu1qrlCppaQiqAqpMB2JaQAALnWlaCJobAAA/vNp26k/hye1mOAAAA==",
+     "key": "per7ection-hoodie-v2-pink/09",
+     "kind": "sizechart",
+     "alt": "PER7ECTION Hoodie \"V2\" - Pink - sizechart photo 10",
+     "duplicate_of": null,
+     "shopify_image_id": 58297963872576,
+     "variant_ids": []
+    }
+   ],
+   "collections": [
+    "v2-sweatsuits"
+   ]
+  },
+  {
+   "id": 15480400380224,
+   "handle": "per7ection-sweats-v2-black",
+   "title": "PER7ECTION Sweats \"V2\" - Black",
+   "short": "Sweats V2",
+   "colorway": "Black",
+   "description": "This drop is special to us because it brings back the very first sweatsuits PER7ECTION ever released. With V2, we wanted to keep the original idea while making it better with a cleaner design, improved fit, and updated look. This set is more than just clothing. It\u2019s a reminder of where PER7ECTION started and how far we\u2019ve come.",
+   "url": "https://www.per7ection.us/products/per7ection-sweats-v2-black",
+   "options": [
+    "Size"
+   ],
+   "variants": [
+    {
+     "id": 68122517438784,
+     "title": "S",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    },
+    {
+     "id": 68122517471552,
+     "title": "M",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    },
+    {
+     "id": 68122517504320,
+     "title": "L",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122517537088,
+     "title": "XL",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122517569856,
+     "title": "2XL",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    }
+   ],
+   "price": 75.0,
+   "palette": [
+    "#090909",
+    "#131313",
+    "#020202",
+    "#606060",
+    "#c3c3c3"
+   ],
+   "images": [
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-black/00-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-black/00-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-black/00-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-black/00-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-black/00.webp",
+     "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoSABgAPu1kqk2ppaQiMAgBMB2JaQAAW+yy5rcVPMlXcHhAAP7zdH+wT9A9+C5x5zFmTwAFn5n/cHS3tcmkVcXhzCyBvPUb+IT3qqH5BjNiyMf/8AAAAA==",
+     "key": "per7ection-sweats-v2-black/00",
+     "kind": "packshot",
+     "alt": "PER7ECTION Sweats \"V2\" - Black - packshot photo 1",
+     "duplicate_of": null,
+     "shopify_image_id": 58297950798144,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-black/01-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-black/01-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-black/01-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-black/01-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-black/01.webp",
+     "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAABwBQCdASoSABgAPu1sq1EppaOiqAqpMB2JQBWAMZKMywaEOyahHyKSZ7DnyN4XzKrryRcQAM4CbeHB+3nw4sqGVhPg0Fn+lFiRAjfKQflYNyxnF8j2QtX8G5Ts2T1oYBiahSGa0egORuZ7kNbw862DOrxWqgrTSHWUzE0D/UubqqhELNnWoBmve1lFWRIkAOa6hUSnQdSI1lZ+CS3zg2ED+8GWNErFFOnY2UmGKpJCVTnykC4pTDokB0XvAAAA",
+     "key": "per7ection-sweats-v2-black/01",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Black - lifestyle photo 2",
+     "duplicate_of": null,
+     "shopify_image_id": 58298647183680,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-black/02-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-black/02-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-black/02-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-black/02-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-black/02.webp",
+     "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAQBQCdASoSABgAPu1oqk+ppiOiKA1RMB2JQBOmW0g1CwBPXqt5i2S+0P4oIeHAA3QAAP7ZYXSUH7HPR8IsIHLjEyTjv8X3cc9DmoEnteWfAirnOZgbpW3xTlqk3Q8rgvLvo+DZglL90Nhbe+wOlnm9Ixx1GnRsctsYide1q+ZboUfiAIFz8j+RuVWairaPsxOf3RMMb8H8BFCOSCJhLoAA",
+     "key": "per7ection-sweats-v2-black/02",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Black - lifestyle photo 3",
+     "duplicate_of": null,
+     "shopify_image_id": 58298646364480,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-black/03-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-black/03-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-black/03-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-black/03-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-black/03.webp",
+     "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADQBQCdASoSABgAPu1urlIppiQiqAgBMB2JagC7HX/gAHP/3bcAqPUsHaxfy5wUTYz95so4ToBQAP5epVGXO95eKqNK/mV8kjQeSZmzncxPo82ncXIODbid+IcGuC2v5HdP5M7LUiiJgosWbk3wyX9G8odsq37sAKm87Jcd+vEl33Ki/BVP8za3k15MiewmDw0ToizCavhPoSXeh0E7W+St57Aq+zkyPF6kvUsL2NpZin+WwqAAAA==",
+     "key": "per7ection-sweats-v2-black/03",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Black - lifestyle photo 4",
+     "duplicate_of": null,
+     "shopify_image_id": 58298787529024,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-black/04-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-black/04-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-black/04-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-black/04-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-black/04.webp",
+     "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASoSABgAPu1qrVCppaQiqAqpMB2JZQCo9AqV46kRs4HV/Fs2u8wGyOHTTsULAAD+m7vKBTQyZAgOAOKL2fd80A+NGrolAlEd4d0JI+ehfXvMr7TX4DiuVeoDstsR43tvbmf2eD3TM+aw+coA34IlGjFttZl70o2/aqmrS+dkDzTbGguKoe1Meyr5jqbDsJG7MLsfOiCaKyJcHhUoAAA=",
+     "key": "per7ection-sweats-v2-black/04",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Black - lifestyle photo 5",
+     "duplicate_of": null,
+     "shopify_image_id": 58298644758848,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-black/05-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-black/05-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-black/05-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-black/05-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-black/05.webp",
+     "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBACdASoSABgAPu1qrVCppaQiqAqpMB2JQBYjdeATLgLkwQNnQkh735L+FnwAAP7p/ovWJIMzqMuwZ2r+oZfIl/vDuFvCzriMAlEK1xsWb3bkkJa22ABl0z/jnO3rULcqYMRtlB9vqxLeaZ5vK6HqbpSFeEihy6GDUmqP0zUcXHrgAAA=",
+     "key": "per7ection-sweats-v2-black/05",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Black - lifestyle photo 6",
+     "duplicate_of": null,
+     "shopify_image_id": 58298645020992,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-black/06-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-black/06-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-black/06-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-black/06-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-black/06.webp",
+     "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBQCdASoSABgAPu1qrFEppaQiqAqpMB2JZQDDNBEl8BRP+KG0yeFUjDDw6L+tEIfvQAD+7ogM7YSGhelnOUp2G3A7MBWcnCqH6CWTbsvt+iAzTUtgIh9EYfcPGI+v+5Ijifgf3t6rdp8K+e2SEyUNZwqsYp9XpwObwPg2gBNmeIEHOpjK/fzv2mYqUQfFAAA=",
+     "key": "per7ection-sweats-v2-black/06",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Black - lifestyle photo 7",
+     "duplicate_of": null,
+     "shopify_image_id": 58298646790464,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-black/07-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-black/07-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-black/07-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-black/07-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-black/07.webp",
+     "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBACdASoSABgAPu1oqk+ppiOiKA1RMB2JYwC7AA96QBPrkSAmCCbRtIVtTZ94AAD+3Z1iz+1UDVHbSIom6cJVYr8dX/a1nCd2/eSq6RHaleK4ZxsmLLIb2hpb4EAAZErwAPlmJJWWXMzDI2U0N6IhRydHh8OJl3KYXiINVRwVNefkMvv5nBQlgAA=",
+     "key": "per7ection-sweats-v2-black/07",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Black - lifestyle photo 8",
+     "duplicate_of": null,
+     "shopify_image_id": 58301140500800,
+     "variant_ids": []
+    },
+    {
+     "w": 4284,
+     "h": 5712,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-black/08-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-black/08-960.webp",
+      "1600": "assets/img/per7ection-sweats-v2-black/08-1600.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-black/08-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-black/08-960.avif",
+      "1600": "assets/img/per7ection-sweats-v2-black/08-1600.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-black/08.webp",
+     "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBACdASoSABgAPu1iqlAppSOisBgIATAdiWIAxNgQ7GeuerdHVAvke1r0x0AA/otY9M4YzfzofKgEBvKTJNobN39IxC9ZC6e235mn/7I2YwxumIEajdieEZrm+bPVXPzZyJjJP6QoTMmUy9O0DLL2+tdijwAA",
+     "key": "per7ection-sweats-v2-black/08",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Sweats \"V2\" - Black - lifestyle photo 9",
+     "duplicate_of": null,
+     "shopify_image_id": 58298800701760,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-sweats-v2-black/09-480.webp",
+      "960": "assets/img/per7ection-sweats-v2-black/09-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-sweats-v2-black/09-480.avif",
+      "960": "assets/img/per7ection-sweats-v2-black/09-960.avif"
+     },
+     "texture": "assets/tex/per7ection-sweats-v2-black/09.webp",
+     "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAwCdASoSABgAPu1irE+ppSQiMBgIATAdiWkAAC51pW2iXHsAAP7zadwHEr1zRjbPAAAA",
+     "key": "per7ection-sweats-v2-black/09",
+     "kind": "sizechart",
+     "alt": "PER7ECTION Sweats \"V2\" - Black - sizechart photo 10",
+     "duplicate_of": null,
+     "shopify_image_id": 58297950765376,
+     "variant_ids": []
+    }
+   ],
+   "collections": [
+    "v2-sweatsuits"
+   ]
+  },
+  {
+   "id": 15480393662784,
+   "handle": "per7ection-v2-hoodie-black",
+   "title": "PER7ECTION Hoodie \"V2\" - Black",
+   "short": "Hoodie V2",
+   "colorway": "Black",
+   "description": "This drop is special to us because it brings back the very first sweatsuits PER7ECTION ever released. With V2, we wanted to keep the original idea while making it better with a cleaner design, improved fit, and updated look. This set is more than just clothing. It\u2019s a reminder of where PER7ECTION started and how far we\u2019ve come.",
+   "url": "https://www.per7ection.us/products/per7ection-v2-hoodie-black",
+   "options": [
+    "Size"
+   ],
+   "variants": [
+    {
+     "id": 68122517111104,
+     "title": "S",
+     "price": "80.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122517143872,
+     "title": "M",
+     "price": "80.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122517176640,
+     "title": "L",
+     "price": "80.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122517209408,
+     "title": "XL",
+     "price": "80.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 68122517242176,
+     "title": "2XL",
+     "price": "80.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    }
+   ],
+   "price": 80.0,
+   "palette": [
+    "#0a0a0a",
+    "#030303",
+    "#6f6f6f",
+    "#3e3e3e",
+    "#c6c6c6"
+   ],
+   "images": [
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-v2-hoodie-black/00-480.webp",
+      "960": "assets/img/per7ection-v2-hoodie-black/00-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-v2-hoodie-black/00-480.avif",
+      "960": "assets/img/per7ection-v2-hoodie-black/00-960.avif"
+     },
+     "texture": "assets/tex/per7ection-v2-hoodie-black/00.webp",
+     "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoSABgAPu1osFAppaSiqAqpMB2JaQAD5MkLAF0uu/QwqzLi/zo954AA/vNr/3jda7c9snLoGnI4CvjTuCrBt3ShHJ+dF4btsNWosMukIuiTqgWqEPY8GSXFDWRFbIIxPgv4ITgv2ly7XeHKdPz96+BDhjlPboAAAAA=",
+     "key": "per7ection-v2-hoodie-black/00",
+     "kind": "packshot",
+     "alt": "PER7ECTION Hoodie \"V2\" - Black - packshot photo 1",
+     "duplicate_of": null,
+     "shopify_image_id": 58297944441152,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-v2-hoodie-black/01-480.webp",
+      "960": "assets/img/per7ection-v2-hoodie-black/01-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-v2-hoodie-black/01-480.avif",
+      "960": "assets/img/per7ection-v2-hoodie-black/01-960.avif"
+     },
+     "texture": "assets/tex/per7ection-v2-hoodie-black/01.webp",
+     "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBACdASoSABgAPu1osFAppaUiqAqpMB2JaQAD5FELAG+acUPqcV9W1DRsZswAAP7za/0uGQxSufxfzORIm4ue5s1/hf9yiSSqFTY4LEFBmXkD0ZhK1QvTi8BbjXH37nPfjhvdBAq2G2Qb0CD1wxwmozJSJdptj37xsDDD+HupoAAAAAA=",
+     "key": "per7ection-v2-hoodie-black/01",
+     "kind": "packshot",
+     "alt": "PER7ECTION Hoodie \"V2\" - Black - packshot photo 2",
+     "duplicate_of": null,
+     "shopify_image_id": 58297944473920,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-v2-hoodie-black/02-480.webp",
+      "960": "assets/img/per7ection-v2-hoodie-black/02-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-v2-hoodie-black/02-480.avif",
+      "960": "assets/img/per7ection-v2-hoodie-black/02-960.avif"
+     },
+     "texture": "assets/tex/per7ection-v2-hoodie-black/02.webp",
+     "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JQBdiyAAC7/Yv3EBA6yTDoaJ5iqnDgu9Vc4AA/uX1PgapERb2gBGw/AzUaYrhD9xOcirRvAcBCX0RRWM9i7byDW6/2Lz9GS910JDagY6xYB5ggWJjtnuIqTVvClkwhzByAN6YOIN7zCMOPI/zYyeE+MVI1AomYNkU2CLed5dYZDjnK6C5P5LxUexHsu06Du3yaNnRRqJjuPu3IcNeaAAA",
+     "key": "per7ection-v2-hoodie-black/02",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Black - lifestyle photo 3",
+     "duplicate_of": null,
+     "shopify_image_id": 58298195738944,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-v2-hoodie-black/03-480.webp",
+      "960": "assets/img/per7ection-v2-hoodie-black/03-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-v2-hoodie-black/03-480.avif",
+      "960": "assets/img/per7ection-v2-hoodie-black/03-960.avif"
+     },
+     "texture": "assets/tex/per7ection-v2-hoodie-black/03.webp",
+     "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBQCdASoSABgAPu1ur1IppiQiqAgBMB2JQBYdgi8YzudE746bUwIOyBQD5s9N9iIhAAD+29vOkcRKSA5p5G0m5FeI1ZPakuZe8qDdO02RiSAZ1OIfyKIpTAtrY1qcfOgLblKqdiCiTYeYGzYteoHt0N9Bt2S16cojbHKl6WYm4wMwTqsPP4YRvGljNhyageCVC399ZifO0SaJYKmAAA==",
+     "key": "per7ection-v2-hoodie-black/03",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Black - lifestyle photo 4",
+     "duplicate_of": null,
+     "shopify_image_id": 58298195247424,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-v2-hoodie-black/04-480.webp",
+      "960": "assets/img/per7ection-v2-hoodie-black/04-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-v2-hoodie-black/04-480.avif",
+      "960": "assets/img/per7ection-v2-hoodie-black/04-960.avif"
+     },
+     "texture": "assets/tex/per7ection-v2-hoodie-black/04.webp",
+     "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACQBACdASoSABgAPu1qq1EppaOiqAqpMB2JQBOmaFgggnradBq0KyC0qUXNOQQA4CGdbB8yRYyz/b2B7984W2HjwRRC7vkV2HqiX029sK6+YVA1IQ49whEBi4A0HqRAx2KVdySf1iqzSVATUizyKlGA8FymrcfUNQCoLL0ECFw5x+tQP5TQ3i4BJAZCsNaQs1wAYD4+2Ckv+d79ZDvrsEiDFBZH1+lRS/oIeJTsqHAAAA==",
+     "key": "per7ection-v2-hoodie-black/04",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Black - lifestyle photo 5",
+     "duplicate_of": null,
+     "shopify_image_id": 58298194985280,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-v2-hoodie-black/05-480.webp",
+      "960": "assets/img/per7ection-v2-hoodie-black/05-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-v2-hoodie-black/05-480.avif",
+      "960": "assets/img/per7ection-v2-hoodie-black/05-960.avif"
+     },
+     "texture": "assets/tex/per7ection-v2-hoodie-black/05.webp",
+     "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JQBfnAgrGIAJUNZzaSi8G2n82SLJ8g7qAAP7r/42Ave7eREI4lOXS9C07N7TV3KhbV61lFX/fhvLpvdth4gofPUToLjALe55doCHfC0iEwm91JjK0CfCO+xvHqNaMUlzaxIJIQmZ/ku0jUMwUqHI7a9so8WDVl56DmWaYB+Yzw1T3AhZfLRMSeUAo+YAAAAA=",
+     "key": "per7ection-v2-hoodie-black/05",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Black - lifestyle photo 6",
+     "duplicate_of": null,
+     "shopify_image_id": 58298846904640,
+     "variant_ids": []
+    },
+    {
+     "w": 4284,
+     "h": 5712,
+     "webp": {
+      "480": "assets/img/per7ection-v2-hoodie-black/06-480.webp",
+      "960": "assets/img/per7ection-v2-hoodie-black/06-960.webp",
+      "1600": "assets/img/per7ection-v2-hoodie-black/06-1600.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-v2-hoodie-black/06-480.avif",
+      "960": "assets/img/per7ection-v2-hoodie-black/06-960.avif",
+      "1600": "assets/img/per7ection-v2-hoodie-black/06-1600.avif"
+     },
+     "texture": "assets/tex/per7ection-v2-hoodie-black/06.webp",
+     "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAQBQCdASoSABgAPu1qrFEppaQiqAqpMB2JbACpBf/gG1tVM2X5Nj00e6rpw1TCAKIAAPyB+yl/tsIuCiDX1MW9TN1UsvI4dK2xzbQU3bBDLgf82C9jq25rc9HeIxZy6XmXRoutxyJf/2Tisdkj51wU5/9W8uk6w7Foy97jnPWxXi6DwmaBP7WxodnrOP6GVKC+csgquoizGUmF7QHu/66hSBUt1+BR4pP+XC+yYOOQCT4AAAA=",
+     "key": "per7ection-v2-hoodie-black/06",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Black - lifestyle photo 7",
+     "duplicate_of": "per7ection-sweats-v2-pink/03",
+     "shopify_image_id": 58298866958656,
+     "variant_ids": []
+    },
+    {
+     "w": 4284,
+     "h": 5712,
+     "webp": {
+      "480": "assets/img/per7ection-v2-hoodie-black/07-480.webp",
+      "960": "assets/img/per7ection-v2-hoodie-black/07-960.webp",
+      "1600": "assets/img/per7ection-v2-hoodie-black/07-1600.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-v2-hoodie-black/07-480.avif",
+      "960": "assets/img/per7ection-v2-hoodie-black/07-960.avif",
+      "1600": "assets/img/per7ection-v2-hoodie-black/07-1600.avif"
+     },
+     "texture": "assets/tex/per7ection-v2-hoodie-black/07.webp",
+     "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JYwC3uBDlgNvfhYKEWUFi3M+f9d4CJwqatQAA/ulYfeKFsHnKbT7JmGoK30tH6OJBQbzG6rf+dCfXVHIWl5fnppxtioYOEpYnNP2goA1do6kcsTcWm+WpY/gDJFiYV1YMBNuLs4NLuhw9NMbxErRej6tEPAJdYl378AdOwArWPDbMDyja5NDBo1uUCr3bYGLg6AAA",
+     "key": "per7ection-v2-hoodie-black/07",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Black - lifestyle photo 8",
+     "duplicate_of": null,
+     "shopify_image_id": 58298211139904,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-v2-hoodie-black/08-480.webp",
+      "960": "assets/img/per7ection-v2-hoodie-black/08-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-v2-hoodie-black/08-480.avif",
+      "960": "assets/img/per7ection-v2-hoodie-black/08-960.avif"
+     },
+     "texture": "assets/tex/per7ection-v2-hoodie-black/08.webp",
+     "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACQBACdASoSABgAPu1kq06ppaQiKA1RMB2JaQDMHdwAegzBr+GUuAIP/R//rYAA/tMW75HEY++jsVB7zx/62S2yTFr/mDgsl++SlzwZGVx4yq447Bj4vax5Z8oun+CFuQlxWXN8bI2IlmlxhGBjrx1914SpTSEOSRPxc1p0dwIIlz/sni6/UziizxuZtZ0wSBSEZw8fyrJnlbcXl5xwgAAA",
+     "key": "per7ection-v2-hoodie-black/08",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Hoodie \"V2\" - Black - lifestyle photo 9",
+     "duplicate_of": null,
+     "shopify_image_id": 58298193609024,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-v2-hoodie-black/09-480.webp",
+      "960": "assets/img/per7ection-v2-hoodie-black/09-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-v2-hoodie-black/09-480.avif",
+      "960": "assets/img/per7ection-v2-hoodie-black/09-960.avif"
+     },
+     "texture": "assets/tex/per7ection-v2-hoodie-black/09.webp",
+     "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAABwAwCdASoSABgAPu1qrlCppaQiqAqpMB2JaQAALnWlaCJobAAA/vNp26k/hye1mOAAAA==",
+     "key": "per7ection-v2-hoodie-black/09",
+     "kind": "sizechart",
+     "alt": "PER7ECTION Hoodie \"V2\" - Black - sizechart photo 10",
+     "duplicate_of": null,
+     "shopify_image_id": 58297944408384,
+     "variant_ids": []
+    }
+   ],
+   "collections": [
+    "v2-sweatsuits"
+   ]
+  },
+  {
+   "id": 10222686241088,
+   "handle": "per87ection-signature-nylon-shorts",
+   "title": "PER7ECTION Nylon Shorts",
+   "short": "Nylon Shorts",
+   "colorway": null,
+   "description": "The PER7ECTION Signature Nylon Shorts are built for everyday comfort with a clean, timeless look. Crafted from premium nylon and finished with embroidered branding, they combine lightweight performance with premium construction. Complete with an adjustable waistband and a secure zippered back pocket, they're designed to move with you wherever the day takes you.",
+   "url": "https://www.per7ection.us/products/per87ection-signature-nylon-shorts",
+   "options": [
+    "Size"
+   ],
+   "variants": [
+    {
+     "id": 52901809946944,
+     "title": "S",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 52901809979712,
+     "title": "M",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 52901810012480,
+     "title": "L",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 52901810045248,
+     "title": "XL",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    },
+    {
+     "id": 52901810078016,
+     "title": "2XL",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    }
+   ],
+   "price": 75.0,
+   "palette": [
+    "#181818",
+    "#0f0f0f",
+    "#767676",
+    "#434343",
+    "#cbcbcb"
+   ],
+   "images": [
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/00-480.webp",
+      "960": "assets/img/per87ection-signature-nylon-shorts/00-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/00-480.avif",
+      "960": "assets/img/per87ection-signature-nylon-shorts/00-960.avif"
+     },
+     "texture": "assets/tex/per87ection-signature-nylon-shorts/00.webp",
+     "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoSABgAPu1gp06ppSMiMBgMATAdiWkAAC51zCInUlQiXAbflM5YkAAA/vNr/9ID9ZKjWn+e//ivL35d5CG+UcTJCYj4aEDSNWwQwsy+F5wIqEa2nITGAR14CXnixdmhAjaQZMaTMglKxuPMSAAAAA==",
+     "key": "per87ection-signature-nylon-shorts/00",
+     "kind": "packshot",
+     "alt": "PER7ECTION Nylon Shorts - packshot photo 1",
+     "duplicate_of": null,
+     "shopify_image_id": 58298012729664,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/01-480.webp",
+      "960": "assets/img/per87ection-signature-nylon-shorts/01-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/01-480.avif",
+      "960": "assets/img/per87ection-signature-nylon-shorts/01-960.avif"
+     },
+     "texture": "assets/tex/per87ection-signature-nylon-shorts/01.webp",
+     "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBQCdASoSABgAPu1oq08ppiOiMBgIATAdiWUAuwAQ78COaVRphdI8xtwTYGnL3a9gAP70J6bAXCxPIk4Pn8FO3sZ9PnHh/w4CkMu4TwDdBCeNHkeQb3Nm/iMS/2qseLavHd/JWNo2MACDrQlXGTwZXcX69OChynqhmR+oExfjEgAA",
+     "key": "per87ection-signature-nylon-shorts/01",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon Shorts - lifestyle photo 2",
+     "duplicate_of": null,
+     "shopify_image_id": 58301041967424,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/02-480.webp",
+      "960": "assets/img/per87ection-signature-nylon-shorts/02-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/02-480.avif",
+      "960": "assets/img/per87ection-signature-nylon-shorts/02-960.avif"
+     },
+     "texture": "assets/tex/per87ection-signature-nylon-shorts/02.webp",
+     "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASoSABgAPu1qq1EppaOiqAqpMB2JYgCsIL/Bj+TDpcUZabc1T7KSmAfw2QeZzQAA+gKVha8TM6fvMX9RHJoHyYnEa5GarNSpMsX6bckc4KjHFq6qFfn/C5+E8o1UrHAz8yxwKTrr/jJ+IJoqEdw9EFOFGEzJ8R0ya5yBSRgDCFl027nIa67dVAZ5q3BD1HC433Rzyoi0fAYq4AAA",
+     "key": "per87ection-signature-nylon-shorts/02",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon Shorts - lifestyle photo 3",
+     "duplicate_of": null,
+     "shopify_image_id": 58301042000192,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/03-480.webp",
+      "960": "assets/img/per87ection-signature-nylon-shorts/03-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/03-480.avif",
+      "960": "assets/img/per87ection-signature-nylon-shorts/03-960.avif"
+     },
+     "texture": "assets/tex/per87ection-signature-nylon-shorts/03.webp",
+     "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoSABgAPu1kq06ppaQiKA1RMB2JZQCzgBEiye3K0jHmwDcf9E3L9IAA/vDbjMl0K0c1grgaIih3IgAU1nDvMefXC0YtuWNSgQcbabogOHuCOIehVsgqnZQ5WXtKWgVzfReNBZ3b787FAJSm3THzHWnXYKPcfcRwB7lgO3FFcsJTW/BoaHX2AAAA",
+     "key": "per87ection-signature-nylon-shorts/03",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon Shorts - lifestyle photo 4",
+     "duplicate_of": null,
+     "shopify_image_id": 58301041803584,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/04-480.webp",
+      "960": "assets/img/per87ection-signature-nylon-shorts/04-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/04-480.avif",
+      "960": "assets/img/per87ection-signature-nylon-shorts/04-960.avif"
+     },
+     "texture": "assets/tex/per87ection-signature-nylon-shorts/04.webp",
+     "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JYgCdMoABqgeY079wSKseBcupWcOoL57iSFgA/vKkFnYYS0J7U+vynOXcT+5ySe8Tdt642/lDq6LeTmLF4Kb5XzahlHr0MnHJ5/Q5dvU+QExiIjp0ZFusJg/s6xyZ2H4uc5aOq0qpTUBS6R3Ur8q3hMEFqoD0mECcitrX7L/ntn1PB/2DRjsxsQgGUEwA",
+     "key": "per87ection-signature-nylon-shorts/04",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon Shorts - lifestyle photo 5",
+     "duplicate_of": null,
+     "shopify_image_id": 58301041836352,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/05-480.webp",
+      "960": "assets/img/per87ection-signature-nylon-shorts/05-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/05-480.avif",
+      "960": "assets/img/per87ection-signature-nylon-shorts/05-960.avif"
+     },
+     "texture": "assets/tex/per87ection-signature-nylon-shorts/05.webp",
+     "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoSABgAPu1mpU2ppaMmMBgMATAdiWcAzuwKoUODllDtewgxwADWhECE/Q2lnahqZ6uuR641Y2DhxjuVQRHr96guZlHsN6FB7JuAboxvpC+TzkvWiqtAU1mdWEJ1yPKAAAA=",
+     "key": "per87ection-signature-nylon-shorts/05",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon Shorts - lifestyle photo 6",
+     "duplicate_of": null,
+     "shopify_image_id": 58301041934656,
+     "variant_ids": []
+    },
+    {
+     "w": 2048,
+     "h": 2048,
+     "webp": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/06-480.webp",
+      "960": "assets/img/per87ection-signature-nylon-shorts/06-960.webp",
+      "1600": "assets/img/per87ection-signature-nylon-shorts/06-1600.webp"
+     },
+     "avif": {
+      "480": "assets/img/per87ection-signature-nylon-shorts/06-480.avif",
+      "960": "assets/img/per87ection-signature-nylon-shorts/06-960.avif",
+      "1600": "assets/img/per87ection-signature-nylon-shorts/06-1600.avif"
+     },
+     "texture": "assets/tex/per87ection-signature-nylon-shorts/06.webp",
+     "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAwCdASoYABgAPu1qr1CppaQiqAqpMB2JaQAAPgBGfiH+AAD+8Kk30xrbJxK6BACuRNXGevzg81zur5mDjAAA",
+     "key": "per87ection-signature-nylon-shorts/06",
+     "kind": "sizechart",
+     "alt": "PER7ECTION Nylon Shorts - sizechart photo 7",
+     "duplicate_of": null,
+     "shopify_image_id": 57049644990784,
+     "variant_ids": []
+    }
+   ],
+   "collections": [
+    "signature-nylon-pieces"
+   ]
+  },
+  {
+   "id": 10222684733760,
+   "handle": "per7ection-signature-nylon-hoodie",
+   "title": "PER7ECTION Nylon/Windbreaker Hoodie",
+   "short": "Nylon/Windbreaker Hoodie",
+   "colorway": null,
+   "description": "The PER7ECTION Signature Nylon Hoodie is designed to be an everyday essential. Crafted from premium nylon and finished with embroidered PER7ECTION branding, it delivers a clean look with functional details built for daily wear. Featuring a full-zip design, secure zippered pockets, and a true-to-size fit, it's made for comfort without compromising style.",
+   "url": "https://www.per7ection.us/products/per7ection-signature-nylon-hoodie",
+   "options": [
+    "Size"
+   ],
+   "variants": [
+    {
+     "id": 52901796806976,
+     "title": "S",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 52901796839744,
+     "title": "M",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": true,
+     "sku": null
+    },
+    {
+     "id": 52901796872512,
+     "title": "L",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    },
+    {
+     "id": 52901796905280,
+     "title": "XL",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    },
+    {
+     "id": 52901796938048,
+     "title": "2XL",
+     "price": "75.00",
+     "compare_at_price": null,
+     "available": false,
+     "sku": null
+    }
+   ],
+   "price": 75.0,
+   "palette": [
+    "#181818",
+    "#0b0b0b",
+    "#797979",
+    "#cacaca",
+    "#424242"
+   ],
+   "images": [
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/00-480.webp",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/00-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/00-480.avif",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/00-960.avif"
+     },
+     "texture": "assets/tex/per7ection-signature-nylon-hoodie/00.webp",
+     "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADQBACdASoSABgAPu1qr1CppaSiqAqpMB2JaQAD5AkK/wHfGT/0QWvG1hV6JWRwAAD+82v/eN1mmkqRBd/xLpgj94MtQJXyGdw+47247odZ4NriF0rhuNlJlx2/coz7tu+d866yFAH2OsMfwY30rz/GLOVyg9QAAAA=",
+     "key": "per7ection-signature-nylon-hoodie/00",
+     "kind": "packshot",
+     "alt": "PER7ECTION Nylon/Windbreaker Hoodie - packshot photo 1",
+     "duplicate_of": null,
+     "shopify_image_id": 58297987039552,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/01-480.webp",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/01-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/01-480.avif",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/01-960.avif"
+     },
+     "texture": "assets/tex/per7ection-signature-nylon-hoodie/01.webp",
+     "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASoSABgAPu1epk6ppKMiMBgMATAdiWkAA+QJBvydXtFypA25ZVslS7fh/KAAAP7za/4n4JFFL1pC/ff75fhYOYB/bDDyTlFyYB4X6b03BAAsvRlfyFqPFkDbUKV+kqCjwfex1JB1TblAOw0h3Oa/AJ2sI/keGZOxEvEh99RzfPY1+LXhzFh4WMDk+AAAAA==",
+     "key": "per7ection-signature-nylon-hoodie/01",
+     "kind": "packshot",
+     "alt": "PER7ECTION Nylon/Windbreaker Hoodie - packshot photo 2",
+     "duplicate_of": null,
+     "shopify_image_id": 58297995460928,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/02-480.webp",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/02-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/02-480.avif",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/02-960.avif"
+     },
+     "texture": "assets/tex/per7ection-signature-nylon-hoodie/02.webp",
+     "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBQCdASoSABgAPu1oq08ppiOiMBgIATAdiWUAuwAQ78COaVRphdI8xtwTYGnL3a9gAP70J6bAXCxPIk4Pn8FO3sZ9PnHh/w4CkMu4TwDdBCeNHkeQb3Nm/iMS/2qseLavHd/JWNo2MACDrQlXGTwZXcX69OChynqhmR+oExfjEgAA",
+     "key": "per7ection-signature-nylon-hoodie/02",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon/Windbreaker Hoodie - lifestyle photo 3",
+     "duplicate_of": "per87ection-signature-nylon-shorts/01",
+     "shopify_image_id": 58301041967424,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/03-480.webp",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/03-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/03-480.avif",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/03-960.avif"
+     },
+     "texture": "assets/tex/per7ection-signature-nylon-hoodie/03.webp",
+     "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASoSABgAPu1qq1EppaOiqAqpMB2JYgCsIL/Bj+TDpcUZabc1T7KSmAfw2QeZzQAA+gKVha8TM6fvMX9RHJoHyYnEa5GarNSpMsX6bckc4KjHFq6qFfn/C5+E8o1UrHAz8yxwKTrr/jJ+IJoqEdw9EFOFGEzJ8R0ya5yBSRgDCFl027nIa67dVAZ5q3BD1HC433Rzyoi0fAYq4AAA",
+     "key": "per7ection-signature-nylon-hoodie/03",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon/Windbreaker Hoodie - lifestyle photo 4",
+     "duplicate_of": "per87ection-signature-nylon-shorts/02",
+     "shopify_image_id": 58301042000192,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/04-480.webp",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/04-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/04-480.avif",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/04-960.avif"
+     },
+     "texture": "assets/tex/per7ection-signature-nylon-hoodie/04.webp",
+     "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JYgCdMoABqgeY079wSKseBcupWcOoL57iSFgA/vKkFnYYS0J7U+vynOXcT+5ySe8Tdt642/lDq6LeTmLF4Kb5XzahlHr0MnHJ5/Q5dvU+QExiIjp0ZFusJg/s6xyZ2H4uc5aOq0qpTUBS6R3Ur8q3hMEFqoD0mECcitrX7L/ntn1PB/2DRjsxsQgGUEwA",
+     "key": "per7ection-signature-nylon-hoodie/04",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon/Windbreaker Hoodie - lifestyle photo 5",
+     "duplicate_of": "per87ection-signature-nylon-shorts/04",
+     "shopify_image_id": 58301041836352,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/05-480.webp",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/05-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/05-480.avif",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/05-960.avif"
+     },
+     "texture": "assets/tex/per7ection-signature-nylon-hoodie/05.webp",
+     "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoSABgAPu1kq06ppaQiKA1RMB2JZQCzgBEiye3K0jHmwDcf9E3L9IAA/vDbjMl0K0c1grgaIih3IgAU1nDvMefXC0YtuWNSgQcbabogOHuCOIehVsgqnZQ5WXtKWgVzfReNBZ3b787FAJSm3THzHWnXYKPcfcRwB7lgO3FFcsJTW/BoaHX2AAAA",
+     "key": "per7ection-signature-nylon-hoodie/05",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon/Windbreaker Hoodie - lifestyle photo 6",
+     "duplicate_of": "per87ection-signature-nylon-shorts/03",
+     "shopify_image_id": 58301041803584,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/06-480.webp",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/06-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/06-480.avif",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/06-960.avif"
+     },
+     "texture": "assets/tex/per7ection-signature-nylon-hoodie/06.webp",
+     "lqip": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwBQCdASoSABgAPu1mq06ppaOiKA1RMB2JQBdgZYJ0sLFtFfgy85RCAOV4tbdLZh5OVA8AAP1u5y+L25NAPXpi1qMGv8TF5Y8JI4bUkiEtK4592xB/MocA55pZsXYTQhcX4nHqb/ox95MvRo9NneqOeHkn5YGyYG+CeHly5uvjY8GO2noEo1AZ92IM8zO4/Djf0OxoG0fadpeJR9IVoWsAxar5achaMb03lFcI99wJ+gKzClBdhY80YJNu9aZuWUwtgLjTU58mwuLFAAA=",
+     "key": "per7ection-signature-nylon-hoodie/06",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon/Windbreaker Hoodie - lifestyle photo 7",
+     "duplicate_of": null,
+     "shopify_image_id": 58301041738048,
+     "variant_ids": []
+    },
+    {
+     "w": 1512,
+     "h": 2016,
+     "webp": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/07-480.webp",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/07-960.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/07-480.avif",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/07-960.avif"
+     },
+     "texture": "assets/tex/per7ection-signature-nylon-hoodie/07.webp",
+     "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoSABgAPu1mpU2ppaMmMBgMATAdiWcAzuwKoUODllDtewgxwADWhECE/Q2lnahqZ6uuR641Y2DhxjuVQRHr96guZlHsN6FB7JuAboxvpC+TzkvWiqtAU1mdWEJ1yPKAAAA=",
+     "key": "per7ection-signature-nylon-hoodie/07",
+     "kind": "lifestyle",
+     "alt": "PER7ECTION Nylon/Windbreaker Hoodie - lifestyle photo 8",
+     "duplicate_of": "per87ection-signature-nylon-shorts/05",
+     "shopify_image_id": 58301041934656,
+     "variant_ids": []
+    },
+    {
+     "w": 2048,
+     "h": 2048,
+     "webp": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/08-480.webp",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/08-960.webp",
+      "1600": "assets/img/per7ection-signature-nylon-hoodie/08-1600.webp"
+     },
+     "avif": {
+      "480": "assets/img/per7ection-signature-nylon-hoodie/08-480.avif",
+      "960": "assets/img/per7ection-signature-nylon-hoodie/08-960.avif",
+      "1600": "assets/img/per7ection-signature-nylon-hoodie/08-1600.avif"
+     },
+     "texture": "assets/tex/per7ection-signature-nylon-hoodie/08.webp",
+     "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoYABgAPu1kqE2ppaOiMAgBMB2JaQAAetCMzUgGLpHxVAAA/vCpMEpYhtvTA/0klZ/gFwgPsxfHTrQwrDI348mHB6jQAAAA",
+     "key": "per7ection-signature-nylon-hoodie/08",
+     "kind": "sizechart",
+     "alt": "PER7ECTION Nylon/Windbreaker Hoodie - sizechart photo 9",
+     "duplicate_of": null,
+     "shopify_image_id": 57049645023552,
+     "variant_ids": []
+    }
+   ],
+   "collections": [
+    "signature-nylon-pieces"
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "handle": "v2-sweatsuits",
+   "title": "Our PER7ECT LIFESTYLE Sets \u201cV2\u201d",
+   "products": [
+    "per7ection-v2-hoodie-black",
+    "per7ection-hoodie-v2-pink",
+    "per7ection-sweats-v2-black",
+    "per7ection-sweats-v2-pink"
+   ],
+   "description": ""
+  },
+  {
+   "handle": "signature-nylon-pieces",
+   "title": "Signature Nylon Pieces",
+   "products": [
+    "per7ection-signature-nylon-hoodie",
+    "per87ection-signature-nylon-shorts"
+   ],
+   "description": "Explore the PER7ECTION Nylon Collection. Premium nylon sets designed for everyday wear with functional details and a timeless fit."
+  }
+ ]
+}

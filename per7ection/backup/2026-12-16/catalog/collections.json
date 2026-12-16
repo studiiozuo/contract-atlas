@@ -1,0 +1,84 @@
+{
+  "collections": [
+    {
+      "id": 505799967040,
+      "title": "beanies",
+      "handle": "beanies",
+      "description": "",
+      "published_at": "2025-11-08T09:26:57-08:00",
+      "updated_at": "2026-12-10T12:52:43-08:00",
+      "image": null,
+      "products_count": 1
+    },
+    {
+      "id": 499729891648,
+      "title": "Fall Collection",
+      "handle": "zip-up-hoodies",
+      "description": "<p>Rhinestone Hoodie</p>\n<p>Rhinestone Sweats\u00a0</p>\n<p>Streetwear</p>",
+      "published_at": "2025-06-04T14:05:49-07:00",
+      "updated_at": "2026-12-10T12:52:43-08:00",
+      "image": null,
+      "products_count": 3
+    },
+    {
+      "id": 473529319744,
+      "title": "HOODIES",
+      "handle": "hoooodies",
+      "description": "",
+      "published_at": "2024-03-28T15:08:05-07:00",
+      "updated_at": "2026-12-10T12:52:43-08:00",
+      "image": null,
+      "products_count": 4
+    },
+    {
+      "id": 522442539328,
+      "title": "Our PER7ECT LIFESTYLE Sets \u201cV2\u201d",
+      "handle": "v2-sweatsuits",
+      "description": "<p><br></p>",
+      "published_at": "2026-11-01T00:22:41-07:00",
+      "updated_at": "2026-12-10T12:52:44-08:00",
+      "image": {
+        "id": 1760366723392,
+        "created_at": "2026-11-18T12:23:18-08:00",
+        "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/collections/library-687A5427-5920-411A-962B-8975881DF7EC-L0-001.jpg?v=1795033399",
+        "alt": ""
+      },
+      "products_count": 6
+    },
+    {
+      "id": 517151686976,
+      "title": "Signature Nylon Pieces",
+      "handle": "signature-nylon-pieces",
+      "description": "<p><span>Explore the PER7ECTION Nylon Collection. Premium nylon sets designed for everyday wear with functional details and a timeless fit.</span></p>",
+      "published_at": "2026-08-04T01:44:57-07:00",
+      "updated_at": "2026-12-10T12:52:43-08:00",
+      "image": {
+        "id": 1755305410880,
+        "created_at": "2026-08-04T01:44:56-07:00",
+        "src": "https://cdn.shopify.com/s/files/1/0681/5619/5136/collections/3C6C1821-BB26-4BD5-9108-FC70AC1F3E07.jpg?v=1785833097",
+        "alt": ""
+      },
+      "products_count": 3
+    },
+    {
+      "id": 473529418048,
+      "title": "SWEATS",
+      "handle": "sweats",
+      "description": "",
+      "published_at": "2024-03-28T15:11:03-07:00",
+      "updated_at": "2026-12-10T12:52:43-08:00",
+      "image": null,
+      "products_count": 4
+    },
+    {
+      "id": 473529188672,
+      "title": "SWEATSUITS",
+      "handle": "sweat-uits",
+      "description": "",
+      "published_at": "2024-03-28T15:03:26-07:00",
+      "updated_at": "2026-12-10T12:52:43-08:00",
+      "image": null,
+      "products_count": 4
+    }
+  ]
+}

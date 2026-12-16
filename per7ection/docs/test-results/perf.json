@@ -1,0 +1,357 @@
+{
+ "originals_bytes": 143854607,
+ "optimized_bytes_by_ext": {
+  ".json": 63888,
+  ".webp": 14324974,
+  ".png": 85601,
+  ".avif": 7730602
+ },
+ "optimized_total": 22205065,
+ "reduction_pct": 84.6,
+ "critical_path_bytes": {
+  "html+css": 37509,
+  "app js (all modules)": 88296,
+  "fonts (2 preloaded)": 40892,
+  "hero poster (1600 avif)": 20396,
+  "three.js (deferred, after idle)": 720032,
+  "gsap + ScrollTrigger (deferred)": 118040
+ },
+ "lighthouse": {
+  "lighthouse-static-desktop-collection": {
+   "url": "http://localhost:4173/#/collections/v2-sweatsuits",
+   "preset": "desktop",
+   "fetched": "2026-12-16T02:16:10.897Z",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "LCP_ms": 781.0546999999999,
+    "CLS": 0,
+    "TBT_ms": 0,
+    "FCP_ms": 481.58205000000004,
+    "SI_ms": 481.58205000000004
+   },
+   "lcp_element": "<img src=\"http://localhost:4173/assets/img/per7ection-v2-hoodie-black/02-960.avif\" srcset=\"assets/img/per7ection-v2-hoodie-black/02-480.webp 480w, assets/img/per7ect\u2026\" sizes=\"(min-width: 900px) 50vw, 100vw\" alt=\"\" width=\"1512\" height=\"2016\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-static-desktop-home": {
+   "url": "http://localhost:4173/",
+   "preset": "desktop",
+   "fetched": "2026-12-16T02:15:26.344Z",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "LCP_ms": 625.5953999999999,
+    "CLS": 0.004257584911342294,
+    "TBT_ms": 0,
+    "FCP_ms": 444.19655,
+    "SI_ms": 444.19655
+   },
+   "lcp_element": "<span style=\"--i:1\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-static-desktop-home3d": {
+   "url": "http://localhost:4173/?3d=low#/",
+   "preset": "desktop",
+   "fetched": "2026-12-16T02:15:38.053Z",
+   "scores": {
+    "performance": 66,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "LCP_ms": 1029.14025,
+    "CLS": 0,
+    "TBT_ms": 13132.5,
+    "FCP_ms": 483.2955,
+    "SI_ms": 1787.6258997264924
+   },
+   "lcp_element": "<span style=\"--i:1\">",
+   "a11y_failures": [],
+   "note": "Forces the WebGL storefront on; in this sandbox WebGL is CPU-emulated (SwiftShader), so TBT here is a worst case, not a GPU device. Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-static-desktop-product": {
+   "url": "http://localhost:4173/#/products/per7ection-v2-hoodie-black",
+   "preset": "desktop",
+   "fetched": "2026-12-16T02:16:22.310Z",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "LCP_ms": 643.8534,
+    "CLS": 0.004257584911342294,
+    "TBT_ms": 0,
+    "FCP_ms": 462.89005,
+    "SI_ms": 462.89005
+   },
+   "lcp_element": "<img src=\"http://localhost:4173/assets/img/per7ection-v2-hoodie-black/00-960.avif\" srcset=\"assets/img/per7ection-v2-hoodie-black/00-480.webp 480w, assets/img/per7ect\u2026\" sizes=\"(min-width: 1000px) 55vw, 100vw\" alt=\"PER7ECTION Hoodie &quot;V2&quot; - Black \u2014 product photo 1\" width=\"1512\" height=\"2016\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-static-mobile-collection": {
+   "url": "http://localhost:4173/#/collections/v2-sweatsuits",
+   "preset": "mobile",
+   "fetched": "2026-12-16T02:15:03.303Z",
+   "scores": {
+    "performance": 85,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "LCP_ms": 4128.435775000001,
+    "CLS": 0.0006553014448371429,
+    "TBT_ms": 0,
+    "FCP_ms": 1952.9449499999998,
+    "SI_ms": 1952.9449499999998
+   },
+   "lcp_element": "<img src=\"http://localhost:4173/assets/img/per7ection-v2-hoodie-black/02-960.avif\" srcset=\"assets/img/per7ection-v2-hoodie-black/02-480.webp 480w, assets/img/per7ect\u2026\" sizes=\"(min-width: 900px) 50vw, 100vw\" alt=\"\" width=\"1512\" height=\"2016\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-static-mobile-home": {
+   "url": "http://localhost:4173/",
+   "preset": "mobile",
+   "fetched": "2026-12-16T02:14:21.180Z",
+   "scores": {
+    "performance": 93,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "LCP_ms": 3004.162725000001,
+    "CLS": 0.0006553014448371429,
+    "TBT_ms": 0,
+    "FCP_ms": 1953.5680499999999,
+    "SI_ms": 1953.5680499999999
+   },
+   "lcp_element": "<p class=\"hero__sub\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-static-mobile-home3d": {
+   "url": "http://localhost:4173/?3d=low#/",
+   "preset": "mobile",
+   "fetched": "2026-12-16T02:14:32.928Z",
+   "scores": {
+    "performance": 54,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "LCP_ms": 3228.7248,
+    "CLS": 0.0006553014448371429,
+    "TBT_ms": 29707.1032,
+    "FCP_ms": 2027.7936,
+    "SI_ms": 7569.970508798002
+   },
+   "lcp_element": "<p class=\"hero__sub\">",
+   "a11y_failures": [],
+   "note": "Forces the WebGL storefront on; in this sandbox WebGL is CPU-emulated (SwiftShader), so TBT here is a worst case, not a GPU device. Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-static-mobile-product": {
+   "url": "http://localhost:4173/#/products/per7ection-v2-hoodie-black",
+   "preset": "mobile",
+   "fetched": "2026-12-16T02:15:14.716Z",
+   "scores": {
+    "performance": 85,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "LCP_ms": 4067.6994000000004,
+    "CLS": 0.0006592136922690064,
+    "TBT_ms": 0,
+    "FCP_ms": 1958.8497,
+    "SI_ms": 1958.8497
+   },
+   "lcp_element": "<img src=\"http://localhost:4173/assets/img/per7ection-v2-hoodie-black/00-960.avif\" srcset=\"assets/img/per7ection-v2-hoodie-black/00-480.webp 480w, assets/img/per7ect\u2026\" sizes=\"(min-width: 1000px) 55vw, 100vw\" alt=\"PER7ECTION Hoodie &quot;V2&quot; - Black \u2014 product photo 1\" width=\"1512\" height=\"2016\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-wp-desktop-collection": {
+   "url": "http://localhost:8088/collections/v2-sweatsuits",
+   "preset": "desktop",
+   "fetched": "2026-12-16T02:13:57.239Z",
+   "scores": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66
+   },
+   "metrics": {
+    "LCP_ms": 860.8408999999999,
+    "CLS": 0,
+    "TBT_ms": 0,
+    "FCP_ms": 452.26135,
+    "SI_ms": 452.26135
+   },
+   "lcp_element": "<img src=\"http://localhost:8088/wp-content/themes/per7ection-district/app/assets/img\u2026\" srcset=\"http://localhost:8088/wp-content/themes/per7ection-district/app/assets/img\u2026\" sizes=\"(min-width: 900px) 50vw, 100vw\" alt=\"\" width=\"1512\" height=\"2016\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-wp-desktop-home": {
+   "url": "http://localhost:8088/",
+   "preset": "desktop",
+   "fetched": "2026-12-16T02:13:09.722Z",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66
+   },
+   "metrics": {
+    "LCP_ms": 601.6531500000001,
+    "CLS": 0.0042596854302707,
+    "TBT_ms": 0,
+    "FCP_ms": 451.65315,
+    "SI_ms": 451.65315
+   },
+   "lcp_element": "<h1 class=\"display sm\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-wp-desktop-home3d": {
+   "url": "http://localhost:8088/?3d=low",
+   "preset": "desktop",
+   "fetched": "2026-12-16T02:13:22.010Z",
+   "scores": {
+    "performance": 66,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66
+   },
+   "metrics": {
+    "LCP_ms": 842.1512000000002,
+    "CLS": 0.004257584911342294,
+    "TBT_ms": 14677.999999999998,
+    "FCP_ms": 451.6134,
+    "SI_ms": 1859.7827262558624
+   },
+   "lcp_element": "<span style=\"--i:1\">",
+   "a11y_failures": [],
+   "note": "Forces the WebGL storefront on; in this sandbox WebGL is CPU-emulated (SwiftShader), so TBT here is a worst case, not a GPU device. Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-wp-desktop-product": {
+   "url": "http://localhost:8088/products/per7ection-v2-hoodie-black",
+   "preset": "desktop",
+   "fetched": "2026-12-16T02:14:09.144Z",
+   "scores": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66
+   },
+   "metrics": {
+    "LCP_ms": 775,
+    "CLS": 0.004257584911342294,
+    "TBT_ms": 0,
+    "FCP_ms": 543,
+    "SI_ms": 543
+   },
+   "lcp_element": "<img src=\"http://localhost:8088/wp-content/themes/per7ection-district/app/assets/img\u2026\" srcset=\"http://localhost:8088/wp-content/themes/per7ection-district/app/assets/img\u2026\" sizes=\"(min-width: 1000px) 55vw, 100vw\" alt=\"PER7ECTION Hoodie &quot;V2&quot; - Black \u2014 product photo 1\" width=\"1512\" height=\"2016\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-wp-mobile-collection": {
+   "url": "http://localhost:8088/collections/v2-sweatsuits",
+   "preset": "mobile",
+   "fetched": "2026-12-16T02:12:45.877Z",
+   "scores": {
+    "performance": 81,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66
+   },
+   "metrics": {
+    "LCP_ms": 4650.850704781667,
+    "CLS": 0.005194675779378815,
+    "TBT_ms": 0,
+    "FCP_ms": 2250.8507047816674,
+    "SI_ms": 2250.8507047816674
+   },
+   "lcp_element": "<img src=\"http://localhost:8088/wp-content/themes/per7ection-district/app/assets/img\u2026\" srcset=\"http://localhost:8088/wp-content/themes/per7ection-district/app/assets/img\u2026\" sizes=\"(min-width: 900px) 50vw, 100vw\" alt=\"\" width=\"1512\" height=\"2016\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-wp-mobile-home": {
+   "url": "http://localhost:8088/",
+   "preset": "mobile",
+   "fetched": "2026-12-16T02:12:02.358Z",
+   "scores": {
+    "performance": 94,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66
+   },
+   "metrics": {
+    "LCP_ms": 2850.887675981605,
+    "CLS": 0.005194675779378815,
+    "TBT_ms": 50,
+    "FCP_ms": 1862.6657569862036,
+    "SI_ms": 1862.6657569862036
+   },
+   "lcp_element": "<h1 class=\"display sm\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-wp-mobile-home3d": {
+   "url": "http://localhost:8088/?3d=low",
+   "preset": "mobile",
+   "fetched": "2026-12-16T02:12:14.698Z",
+   "scores": {
+    "performance": 35,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66
+   },
+   "metrics": {
+    "LCP_ms": 7953.463065615558,
+    "CLS": 0.004535462087109809,
+    "TBT_ms": 30095.51055268127,
+    "FCP_ms": 2401.4841709780967,
+    "SI_ms": 7878.561558669552
+   },
+   "lcp_element": "<p class=\"hero__sub\">",
+   "a11y_failures": [],
+   "note": "Forces the WebGL storefront on; in this sandbox WebGL is CPU-emulated (SwiftShader), so TBT here is a worst case, not a GPU device. Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  },
+  "lighthouse-wp-mobile-product": {
+   "url": "http://localhost:8088/products/per7ection-v2-hoodie-black",
+   "preset": "mobile",
+   "fetched": "2026-12-16T02:12:57.859Z",
+   "scores": {
+    "performance": 89,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66
+   },
+   "metrics": {
+    "LCP_ms": 3301.727861831524,
+    "CLS": 0.004535462087109809,
+    "TBT_ms": 0,
+    "FCP_ms": 2401.036717098915,
+    "SI_ms": 2401.036717098915
+   },
+   "lcp_element": "<img src=\"http://localhost:8088/wp-content/themes/per7ection-district/app/assets/img\u2026\" srcset=\"http://localhost:8088/wp-content/themes/per7ection-district/app/assets/img\u2026\" sizes=\"(min-width: 1000px) 55vw, 100vw\" alt=\"PER7ECTION Hoodie &quot;V2&quot; - Black \u2014 product photo 1\" width=\"1512\" height=\"2016\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">",
+   "a11y_failures": [],
+   "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+  }
+ }
+}

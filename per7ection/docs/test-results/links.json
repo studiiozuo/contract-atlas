@@ -1,0 +1,334 @@
+{
+ "checked_utc": "2026-12-16T01:46:57.663676+00:00",
+ "external": [
+  {
+   "url": "https://www.instagram.com/per7ectionn/",
+   "status": "403",
+   "location": "",
+   "ok": null,
+   "note": "not verifiable from this sandbox: host blocked by its network policy (link copied verbatim from the live site)"
+  },
+  {
+   "url": "https://www.per7ection.us/account",
+   "status": "302",
+   "location": "https://account.per7ection.us?locale=en&buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmMDdiZDcubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk3OTkwNDE4LCJuYmYiOjE3OTczODU2MTh9.2iT5HaP7kJn6Je3IcHMuRRUY4QjaIqi59d6ZIGLu9Rg",
+   "ok": true
+  },
+  {
+   "url": "https://www.per7ection.us/apps/track123",
+   "status": "200",
+   "location": "",
+   "ok": true
+  },
+  {
+   "url": "https://www.per7ection.us/collections/all",
+   "status": "200",
+   "location": "",
+   "ok": true
+  },
+  {
+   "url": "https://www.per7ection.us/policies/privacy-policy",
+   "status": "200",
+   "location": "",
+   "ok": true
+  },
+  {
+   "url": "https://www.per7ection.us/policies/terms-of-service",
+   "status": "200",
+   "location": "",
+   "ok": true
+  },
+  {
+   "url": "https://www.per7ection.us/products/per7ection-hoodie-v2-pink",
+   "status": "200",
+   "location": "",
+   "ok": true
+  },
+  {
+   "url": "https://www.per7ection.us/products/per7ection-signature-nylon-hoodie",
+   "status": "200",
+   "location": "",
+   "ok": true
+  },
+  {
+   "url": "https://www.per7ection.us/products/per7ection-sweats-v2-black",
+   "status": "200",
+   "location": "",
+   "ok": true
+  },
+  {
+   "url": "https://www.per7ection.us/products/per7ection-sweats-v2-pink",
+   "status": "200",
+   "location": "",
+   "ok": true
+  },
+  {
+   "url": "https://www.per7ection.us/products/per7ection-v2-hoodie-black",
+   "status": "200",
+   "location": "",
+   "ok": true
+  },
+  {
+   "url": "https://www.per7ection.us/products/per87ection-signature-nylon-shorts",
+   "status": "200",
+   "location": "",
+   "ok": true
+  },
+  {
+   "url": "https://www.tiktok.com/@per7ectionn",
+   "status": "403",
+   "location": "",
+   "ok": null,
+   "note": "not verifiable from this sandbox: host blocked by its network policy (link copied verbatim from the live site)"
+  }
+ ],
+ "assets_missing": [],
+ "variants": [
+  {
+   "product": "per7ection-sweats-v2-pink",
+   "size": "S",
+   "variant_id": 68122523730240,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-sweats-v2-pink",
+   "size": "M",
+   "variant_id": 68122523763008,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-sweats-v2-pink",
+   "size": "L",
+   "variant_id": 68122523795776,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-sweats-v2-pink",
+   "size": "XL",
+   "variant_id": 68122523828544,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-sweats-v2-pink",
+   "size": "2XL",
+   "variant_id": 68122523861312,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-hoodie-v2-pink",
+   "size": "S",
+   "variant_id": 68122520584512,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-hoodie-v2-pink",
+   "size": "M",
+   "variant_id": 68122520617280,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-hoodie-v2-pink",
+   "size": "L",
+   "variant_id": 68122520650048,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-hoodie-v2-pink",
+   "size": "XL",
+   "variant_id": 68122520682816,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-hoodie-v2-pink",
+   "size": "2XL",
+   "variant_id": 68122520715584,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-sweats-v2-black",
+   "size": "S",
+   "variant_id": 68122517438784,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-sweats-v2-black",
+   "size": "M",
+   "variant_id": 68122517471552,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-sweats-v2-black",
+   "size": "L",
+   "variant_id": 68122517504320,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-sweats-v2-black",
+   "size": "XL",
+   "variant_id": 68122517537088,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-sweats-v2-black",
+   "size": "2XL",
+   "variant_id": 68122517569856,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-v2-hoodie-black",
+   "size": "S",
+   "variant_id": 68122517111104,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-v2-hoodie-black",
+   "size": "M",
+   "variant_id": 68122517143872,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-v2-hoodie-black",
+   "size": "L",
+   "variant_id": 68122517176640,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-v2-hoodie-black",
+   "size": "XL",
+   "variant_id": 68122517209408,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-v2-hoodie-black",
+   "size": "2XL",
+   "variant_id": 68122517242176,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per87ection-signature-nylon-shorts",
+   "size": "S",
+   "variant_id": 52901809946944,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per87ection-signature-nylon-shorts",
+   "size": "M",
+   "variant_id": 52901809979712,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per87ection-signature-nylon-shorts",
+   "size": "L",
+   "variant_id": 52901810012480,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per87ection-signature-nylon-shorts",
+   "size": "XL",
+   "variant_id": 52901810045248,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per87ection-signature-nylon-shorts",
+   "size": "2XL",
+   "variant_id": 52901810078016,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-signature-nylon-hoodie",
+   "size": "S",
+   "variant_id": 52901796806976,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-signature-nylon-hoodie",
+   "size": "M",
+   "variant_id": 52901796839744,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-signature-nylon-hoodie",
+   "size": "L",
+   "variant_id": 52901796872512,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-signature-nylon-hoodie",
+   "size": "XL",
+   "variant_id": 52901796905280,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  },
+  {
+   "product": "per7ection-signature-nylon-hoodie",
+   "size": "2XL",
+   "variant_id": 52901796938048,
+   "status": "302",
+   "lands_on_cart": true,
+   "ok": true
+  }
+ ],
+ "summary": {
+  "external_links": 13,
+  "variant_permalinks": 30,
+  "assets_missing": 0,
+  "failures": 0
+ }
+}

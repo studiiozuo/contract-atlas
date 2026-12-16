@@ -1,0 +1,1012 @@
+{
+ "generated_utc": "2026-12-16T01:11:26.704895+00:00",
+ "total_generation_cost_usd": 0,
+ "assets": [
+  {
+   "key": "per7ection-sweats-v2-pink/00",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214717.png",
+   "original_sha256": "e763a74cb195a44616b284156d639b73bc7dc01e021210c2463d5d4725933e27",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "packshot",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-pink/00-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-pink/00-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-pink/00-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-pink/00-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-pink/01",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_4792.jpg",
+   "original_sha256": "64829edcd1e09ad8cf94828f92a68093ababb4a33da342da9360b94b2e9e960b",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-pink/01-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-pink/01-960.webp",
+    "1600": "assets/img/per7ection-sweats-v2-pink/01-1600.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-pink/01-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-pink/01-960.avif",
+    "avif_1600": "assets/img/per7ection-sweats-v2-pink/01-1600.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-pink/02",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_222103.png",
+   "original_sha256": "83a635697060a6fd590e17e3af1005ca96bc34d28b096856efe799f91c0e9894",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-pink/02-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-pink/02-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-pink/02-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-pink/02-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-pink/03",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_222235.png",
+   "original_sha256": "e73d690922b9470aa97abfd5d90a8b48ad8c41781f17aa26bb653a01f625abd9",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-pink/03-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-pink/03-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-pink/03-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-pink/03-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-pink/04",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_222523.png",
+   "original_sha256": "cc49b045a131f2d7dc9e89d205f647b0f1abfa1fa9209370fbdb13ee155309c3",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-pink/04-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-pink/04-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-pink/04-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-pink/04-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-pink/05",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_3877.jpg",
+   "original_sha256": "e74d8197dcbb98bfa0f8048f5cffec7c0183430169f50aac7466bed6ad286294",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-pink/05-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-pink/05-960.webp",
+    "1600": "assets/img/per7ection-sweats-v2-pink/05-1600.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-pink/05-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-pink/05-960.avif",
+    "avif_1600": "assets/img/per7ection-sweats-v2-pink/05-1600.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-pink/06",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214826_6f0e1b12-6d1d-40fa-83a5-35b878d95459.png",
+   "original_sha256": "51aaa0a2c546d1d9c709ded7d985ec06e9a54c38cbb8e2e32beee72e1fcba777",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "sizechart",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-pink/06-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-pink/06-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-pink/06-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-pink/06-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-hoodie-v2-pink/00",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214441.png",
+   "original_sha256": "6e0844cf2a374aa9d2e1d920e5fc4b93df5eea52b6f866123a591f4a1a54402e",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "packshot",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-hoodie-v2-pink/00-480.webp",
+    "960": "assets/img/per7ection-hoodie-v2-pink/00-960.webp",
+    "avif_480": "assets/img/per7ection-hoodie-v2-pink/00-480.avif",
+    "avif_960": "assets/img/per7ection-hoodie-v2-pink/00-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-hoodie-v2-pink/01",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214246.png",
+   "original_sha256": "df9e098a16a4a6cd4800ce5ba957c4b0ed83c9d24597e085dbe80f2c78c545ee",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "packshot",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-hoodie-v2-pink/01-480.webp",
+    "960": "assets/img/per7ection-hoodie-v2-pink/01-960.webp",
+    "avif_480": "assets/img/per7ection-hoodie-v2-pink/01-480.avif",
+    "avif_960": "assets/img/per7ection-hoodie-v2-pink/01-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-hoodie-v2-pink/02",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220111.png",
+   "original_sha256": "a4f1414416652582b170b11f64d9a502fb0ca00d9ce39b4d3bb76359087adbc5",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-hoodie-v2-pink/02-480.webp",
+    "960": "assets/img/per7ection-hoodie-v2-pink/02-960.webp",
+    "avif_480": "assets/img/per7ection-hoodie-v2-pink/02-480.avif",
+    "avif_960": "assets/img/per7ection-hoodie-v2-pink/02-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-hoodie-v2-pink/03",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_4781.jpg",
+   "original_sha256": "161b0e54f1765ea3aa86477b96721629b13015338955d3dc266b62386c21bebd",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-hoodie-v2-pink/03-480.webp",
+    "960": "assets/img/per7ection-hoodie-v2-pink/03-960.webp",
+    "1600": "assets/img/per7ection-hoodie-v2-pink/03-1600.webp",
+    "avif_480": "assets/img/per7ection-hoodie-v2-pink/03-480.avif",
+    "avif_960": "assets/img/per7ection-hoodie-v2-pink/03-960.avif",
+    "avif_1600": "assets/img/per7ection-hoodie-v2-pink/03-1600.avif"
+   }
+  },
+  {
+   "key": "per7ection-hoodie-v2-pink/04",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220009.png",
+   "original_sha256": "f1d629cbba783c624944f9dc5bf42f3237ec9009a4c6f79ad4c34e3aa6b9ff66",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-hoodie-v2-pink/04-480.webp",
+    "960": "assets/img/per7ection-hoodie-v2-pink/04-960.webp",
+    "avif_480": "assets/img/per7ection-hoodie-v2-pink/04-480.avif",
+    "avif_960": "assets/img/per7ection-hoodie-v2-pink/04-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-hoodie-v2-pink/05",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220423.png",
+   "original_sha256": "099d87502c70ace75bf0e58d51239ac1d9a426c21552f146876858800d07d7f1",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-hoodie-v2-pink/05-480.webp",
+    "960": "assets/img/per7ection-hoodie-v2-pink/05-960.webp",
+    "avif_480": "assets/img/per7ection-hoodie-v2-pink/05-480.avif",
+    "avif_960": "assets/img/per7ection-hoodie-v2-pink/05-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-hoodie-v2-pink/06",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_4793.jpg",
+   "original_sha256": "2ef2793eabe6efbe56cd0f5a06e25a9a1e0853d701db2e41da3a8626ea4cdb8e",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-hoodie-v2-pink/06-480.webp",
+    "960": "assets/img/per7ection-hoodie-v2-pink/06-960.webp",
+    "1600": "assets/img/per7ection-hoodie-v2-pink/06-1600.webp",
+    "avif_480": "assets/img/per7ection-hoodie-v2-pink/06-480.avif",
+    "avif_960": "assets/img/per7ection-hoodie-v2-pink/06-960.avif",
+    "avif_1600": "assets/img/per7ection-hoodie-v2-pink/06-1600.avif"
+   }
+  },
+  {
+   "key": "per7ection-hoodie-v2-pink/07",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220528_7fc84496-e300-402e-807d-bf5ce1d9469b.png",
+   "original_sha256": "3fbf87e72545eca90b639c402b78fc6f85039e1eea829a726629c001a1070e1b",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-hoodie-v2-pink/07-480.webp",
+    "960": "assets/img/per7ection-hoodie-v2-pink/07-960.webp",
+    "avif_480": "assets/img/per7ection-hoodie-v2-pink/07-480.avif",
+    "avif_960": "assets/img/per7ection-hoodie-v2-pink/07-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-hoodie-v2-pink/08",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220558.png",
+   "original_sha256": "7630c5d5c96c184fca9e2c1666511e9a5172a799cf8ec77a1c3cff6a94b33eda",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-hoodie-v2-pink/08-480.webp",
+    "960": "assets/img/per7ection-hoodie-v2-pink/08-960.webp",
+    "avif_480": "assets/img/per7ection-hoodie-v2-pink/08-480.avif",
+    "avif_960": "assets/img/per7ection-hoodie-v2-pink/08-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-hoodie-v2-pink/09",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214848_8b196cc9-e348-4ae0-bd18-d27248e4a908.png",
+   "original_sha256": "24ac5793fc30860aa37e1bd8feecb12118d08b2bcaac555f9ad3e283743f3b8f",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "sizechart",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-hoodie-v2-pink/09-480.webp",
+    "960": "assets/img/per7ection-hoodie-v2-pink/09-960.webp",
+    "avif_480": "assets/img/per7ection-hoodie-v2-pink/09-480.avif",
+    "avif_960": "assets/img/per7ection-hoodie-v2-pink/09-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-black/00",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214647.png",
+   "original_sha256": "3410a572e262396e3b8d7a0712816cea84b24a749341ee433280d55b07ca8ca2",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "packshot",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-black/00-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-black/00-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-black/00-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-black/00-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-black/01",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_223416.png",
+   "original_sha256": "f46691866b55d6a819f39029e078b354a86564df107b7ab9b2e1047e4cbae2d8",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-black/01-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-black/01-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-black/01-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-black/01-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-black/02",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_223058.png",
+   "original_sha256": "91f4eaad95b05163016074eef8d84d0f99fc0e8b0fc02cf2ca566b5d54e7f06e",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-black/02-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-black/02-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-black/02-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-black/02-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-black/03",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_224501.png",
+   "original_sha256": "a9dcb59acd66a4c0674c6427ba83b673ba3a1f7523775b1408044bcbe9911b06",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-black/03-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-black/03-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-black/03-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-black/03-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-black/04",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_222749.png",
+   "original_sha256": "52a68b5e9c1a60f8c79ceb2f8ed9a758d06db39df89684d046e6c3cd30eb1b45",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-black/04-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-black/04-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-black/04-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-black/04-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-black/05",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_223612.png",
+   "original_sha256": "9ac3f7530b1c384c6f685800828bbfb3511bff89f63a6a44826d228aad21ddbe",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-black/05-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-black/05-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-black/05-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-black/05-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-black/06",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_222858.png",
+   "original_sha256": "373cff8ff552e80eb2b8531e230ec18f5fb163e5f9a413e355eda6889b382657",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-black/06-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-black/06-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-black/06-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-black/06-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-black/07",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_011505.png",
+   "original_sha256": "d71c594ba6355abc0e42b68c86d848c53b735c5096313244be8a57cc2f178973",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-black/07-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-black/07-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-black/07-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-black/07-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-black/08",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_3876.jpg",
+   "original_sha256": "f8198b90a9ddc746f0e0e49fc310d6b1ae632b30c65a9b62b570270f5ba92116",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-black/08-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-black/08-960.webp",
+    "1600": "assets/img/per7ection-sweats-v2-black/08-1600.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-black/08-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-black/08-960.avif",
+    "avif_1600": "assets/img/per7ection-sweats-v2-black/08-1600.avif"
+   }
+  },
+  {
+   "key": "per7ection-sweats-v2-black/09",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214826.png",
+   "original_sha256": "51aaa0a2c546d1d9c709ded7d985ec06e9a54c38cbb8e2e32beee72e1fcba777",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "sizechart",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-sweats-v2-black/09-480.webp",
+    "960": "assets/img/per7ection-sweats-v2-black/09-960.webp",
+    "avif_480": "assets/img/per7ection-sweats-v2-black/09-480.avif",
+    "avif_960": "assets/img/per7ection-sweats-v2-black/09-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-v2-hoodie-black/00",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214405.png",
+   "original_sha256": "c6cb02de3847c8b3175fa7d8516ccc158698fccaf217b6898b5ce15029f1dfd5",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "packshot",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-v2-hoodie-black/00-480.webp",
+    "960": "assets/img/per7ection-v2-hoodie-black/00-960.webp",
+    "avif_480": "assets/img/per7ection-v2-hoodie-black/00-480.avif",
+    "avif_960": "assets/img/per7ection-v2-hoodie-black/00-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-v2-hoodie-black/01",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214320.png",
+   "original_sha256": "c95c3e1f5fd15782342a2d63a8040e7086cf36d3b1d242cae9b1d1a6970d5900",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "packshot",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-v2-hoodie-black/01-480.webp",
+    "960": "assets/img/per7ection-v2-hoodie-black/01-960.webp",
+    "avif_480": "assets/img/per7ection-v2-hoodie-black/01-480.avif",
+    "avif_960": "assets/img/per7ection-v2-hoodie-black/01-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-v2-hoodie-black/02",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220708.png",
+   "original_sha256": "fa4787ea753aa8b88084e000c004ffac9631e02b59b8aa3294a880dd275a47c5",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-v2-hoodie-black/02-480.webp",
+    "960": "assets/img/per7ection-v2-hoodie-black/02-960.webp",
+    "avif_480": "assets/img/per7ection-v2-hoodie-black/02-480.avif",
+    "avif_960": "assets/img/per7ection-v2-hoodie-black/02-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-v2-hoodie-black/03",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220738.png",
+   "original_sha256": "2d0d3e2b5aa53144d38633212cb8727fead70c4fb7db4919441c7b730bdd76bb",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-v2-hoodie-black/03-480.webp",
+    "960": "assets/img/per7ection-v2-hoodie-black/03-960.webp",
+    "avif_480": "assets/img/per7ection-v2-hoodie-black/03-480.avif",
+    "avif_960": "assets/img/per7ection-v2-hoodie-black/03-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-v2-hoodie-black/04",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220907.png",
+   "original_sha256": "f4347f4f35997311c91f8631159760d9325a91c9623580a8a00d971958da448e",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-v2-hoodie-black/04-480.webp",
+    "960": "assets/img/per7ection-v2-hoodie-black/04-960.webp",
+    "avif_480": "assets/img/per7ection-v2-hoodie-black/04-480.avif",
+    "avif_960": "assets/img/per7ection-v2-hoodie-black/04-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-v2-hoodie-black/05",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_224750.png",
+   "original_sha256": "f5ea3be2e35ee4b4143be14009f6b10e7b74e9445ffda6cb935aef9c24d91b81",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-v2-hoodie-black/05-480.webp",
+    "960": "assets/img/per7ection-v2-hoodie-black/05-960.webp",
+    "avif_480": "assets/img/per7ection-v2-hoodie-black/05-480.avif",
+    "avif_960": "assets/img/per7ection-v2-hoodie-black/05-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-v2-hoodie-black/06",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_6191.jpg",
+   "original_sha256": "63250d8dfa26318a291e7af537465cebccc5c5e7c0d1e7308f21100bff5fea01",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": "per7ection-sweats-v2-pink/03",
+   "derivatives": {
+    "480": "assets/img/per7ection-v2-hoodie-black/06-480.webp",
+    "960": "assets/img/per7ection-v2-hoodie-black/06-960.webp",
+    "1600": "assets/img/per7ection-v2-hoodie-black/06-1600.webp",
+    "avif_480": "assets/img/per7ection-v2-hoodie-black/06-480.avif",
+    "avif_960": "assets/img/per7ection-v2-hoodie-black/06-960.avif",
+    "avif_1600": "assets/img/per7ection-v2-hoodie-black/06-1600.avif"
+   }
+  },
+  {
+   "key": "per7ection-v2-hoodie-black/07",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/IMG_4628.jpg",
+   "original_sha256": "8da8b30ed081a5b09e88438d3896a9752c6711c1c308c5a8272f96a5aee9757b",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-v2-hoodie-black/07-480.webp",
+    "960": "assets/img/per7ection-v2-hoodie-black/07-960.webp",
+    "1600": "assets/img/per7ection-v2-hoodie-black/07-1600.webp",
+    "avif_480": "assets/img/per7ection-v2-hoodie-black/07-480.avif",
+    "avif_960": "assets/img/per7ection-v2-hoodie-black/07-960.avif",
+    "avif_1600": "assets/img/per7ection-v2-hoodie-black/07-1600.avif"
+   }
+  },
+  {
+   "key": "per7ection-v2-hoodie-black/08",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_220958.png",
+   "original_sha256": "5405af1ae50958cbe0beb6201997be1154e323f2a6e54f72629c566c42c5f175",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-v2-hoodie-black/08-480.webp",
+    "960": "assets/img/per7ection-v2-hoodie-black/08-960.webp",
+    "avif_480": "assets/img/per7ection-v2-hoodie-black/08-480.avif",
+    "avif_960": "assets/img/per7ection-v2-hoodie-black/08-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-v2-hoodie-black/09",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214848.png",
+   "original_sha256": "24ac5793fc30860aa37e1bd8feecb12118d08b2bcaac555f9ad3e283743f3b8f",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "sizechart",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-v2-hoodie-black/09-480.webp",
+    "960": "assets/img/per7ection-v2-hoodie-black/09-960.webp",
+    "avif_480": "assets/img/per7ection-v2-hoodie-black/09-480.avif",
+    "avif_960": "assets/img/per7ection-v2-hoodie-black/09-960.avif"
+   }
+  },
+  {
+   "key": "per87ection-signature-nylon-shorts/00",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214542_ae0f587d-de1a-4799-8b29-8c4b5af686ac.png",
+   "original_sha256": "920bdce2e807d572326f28b26e9b3e5d17c08bbea0dcb7d94667dd9168b8c157",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "packshot",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per87ection-signature-nylon-shorts/00-480.webp",
+    "960": "assets/img/per87ection-signature-nylon-shorts/00-960.webp",
+    "avif_480": "assets/img/per87ection-signature-nylon-shorts/00-480.avif",
+    "avif_960": "assets/img/per87ection-signature-nylon-shorts/00-960.avif"
+   }
+  },
+  {
+   "key": "per87ection-signature-nylon-shorts/01",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005737.png",
+   "original_sha256": "1281f9722f9245ee945d2f342890838dfc14cc86dd69f88adb22eacc65792504",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per87ection-signature-nylon-shorts/01-480.webp",
+    "960": "assets/img/per87ection-signature-nylon-shorts/01-960.webp",
+    "avif_480": "assets/img/per87ection-signature-nylon-shorts/01-480.avif",
+    "avif_960": "assets/img/per87ection-signature-nylon-shorts/01-960.avif"
+   }
+  },
+  {
+   "key": "per87ection-signature-nylon-shorts/02",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005600.png",
+   "original_sha256": "bf9ce2c50db0ebd185ebb677878559f7277ab002f1c24fa339a9d54e36588511",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per87ection-signature-nylon-shorts/02-480.webp",
+    "960": "assets/img/per87ection-signature-nylon-shorts/02-960.webp",
+    "avif_480": "assets/img/per87ection-signature-nylon-shorts/02-480.avif",
+    "avif_960": "assets/img/per87ection-signature-nylon-shorts/02-960.avif"
+   }
+  },
+  {
+   "key": "per87ection-signature-nylon-shorts/03",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005945.png",
+   "original_sha256": "ec7f9a77a57b6f51747a92cc69bef9666710c514a9f16386031b3eb0a55e4996",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per87ection-signature-nylon-shorts/03-480.webp",
+    "960": "assets/img/per87ection-signature-nylon-shorts/03-960.webp",
+    "avif_480": "assets/img/per87ection-signature-nylon-shorts/03-480.avif",
+    "avif_960": "assets/img/per87ection-signature-nylon-shorts/03-960.avif"
+   }
+  },
+  {
+   "key": "per87ection-signature-nylon-shorts/04",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005857.png",
+   "original_sha256": "73042b2e8aed5324f9f2a2bd9dd7c350dee9077059ba49c6f883dfcd7bbed769",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per87ection-signature-nylon-shorts/04-480.webp",
+    "960": "assets/img/per87ection-signature-nylon-shorts/04-960.webp",
+    "avif_480": "assets/img/per87ection-signature-nylon-shorts/04-480.avif",
+    "avif_960": "assets/img/per87ection-signature-nylon-shorts/04-960.avif"
+   }
+  },
+  {
+   "key": "per87ection-signature-nylon-shorts/05",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005816.png",
+   "original_sha256": "34d8e12a49992b544b02c5bb653873016741621a55c634c6bda9fd319623609f",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per87ection-signature-nylon-shorts/05-480.webp",
+    "960": "assets/img/per87ection-signature-nylon-shorts/05-960.webp",
+    "avif_480": "assets/img/per87ection-signature-nylon-shorts/05-480.avif",
+    "avif_960": "assets/img/per87ection-signature-nylon-shorts/05-960.avif"
+   }
+  },
+  {
+   "key": "per87ection-signature-nylon-shorts/06",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/BF04F21E-E8C2-4DB9-A444-C16029385E9E.png",
+   "original_sha256": "e180f84ce4ec58aada7d1589f578419cdd219c57a9d0caf2fc9dee5ad9e6555a",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "sizechart",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per87ection-signature-nylon-shorts/06-480.webp",
+    "960": "assets/img/per87ection-signature-nylon-shorts/06-960.webp",
+    "1600": "assets/img/per87ection-signature-nylon-shorts/06-1600.webp",
+    "avif_480": "assets/img/per87ection-signature-nylon-shorts/06-480.avif",
+    "avif_960": "assets/img/per87ection-signature-nylon-shorts/06-960.avif",
+    "avif_1600": "assets/img/per87ection-signature-nylon-shorts/06-1600.avif"
+   }
+  },
+  {
+   "key": "per7ection-signature-nylon-hoodie/00",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_214519.png",
+   "original_sha256": "21c7a8e250d2c1d004028f50d70b278f7c17114168bee3f3187dd9d1cb7c4c6c",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "packshot",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-signature-nylon-hoodie/00-480.webp",
+    "960": "assets/img/per7ection-signature-nylon-hoodie/00-960.webp",
+    "avif_480": "assets/img/per7ection-signature-nylon-hoodie/00-480.avif",
+    "avif_960": "assets/img/per7ection-signature-nylon-hoodie/00-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-signature-nylon-hoodie/01",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261119_215331.jpg",
+   "original_sha256": "b605de61c28d60a8152f3d8a32e0138549e6509ce4d04ddd11eea51dd4b028f4",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "packshot",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-signature-nylon-hoodie/01-480.webp",
+    "960": "assets/img/per7ection-signature-nylon-hoodie/01-960.webp",
+    "avif_480": "assets/img/per7ection-signature-nylon-hoodie/01-480.avif",
+    "avif_960": "assets/img/per7ection-signature-nylon-hoodie/01-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-signature-nylon-hoodie/02",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005737.png",
+   "original_sha256": "1281f9722f9245ee945d2f342890838dfc14cc86dd69f88adb22eacc65792504",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": "per87ection-signature-nylon-shorts/01",
+   "derivatives": {
+    "480": "assets/img/per7ection-signature-nylon-hoodie/02-480.webp",
+    "960": "assets/img/per7ection-signature-nylon-hoodie/02-960.webp",
+    "avif_480": "assets/img/per7ection-signature-nylon-hoodie/02-480.avif",
+    "avif_960": "assets/img/per7ection-signature-nylon-hoodie/02-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-signature-nylon-hoodie/03",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005600.png",
+   "original_sha256": "bf9ce2c50db0ebd185ebb677878559f7277ab002f1c24fa339a9d54e36588511",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": "per87ection-signature-nylon-shorts/02",
+   "derivatives": {
+    "480": "assets/img/per7ection-signature-nylon-hoodie/03-480.webp",
+    "960": "assets/img/per7ection-signature-nylon-hoodie/03-960.webp",
+    "avif_480": "assets/img/per7ection-signature-nylon-hoodie/03-480.avif",
+    "avif_960": "assets/img/per7ection-signature-nylon-hoodie/03-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-signature-nylon-hoodie/04",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005857.png",
+   "original_sha256": "73042b2e8aed5324f9f2a2bd9dd7c350dee9077059ba49c6f883dfcd7bbed769",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": "per87ection-signature-nylon-shorts/04",
+   "derivatives": {
+    "480": "assets/img/per7ection-signature-nylon-hoodie/04-480.webp",
+    "960": "assets/img/per7ection-signature-nylon-hoodie/04-960.webp",
+    "avif_480": "assets/img/per7ection-signature-nylon-hoodie/04-480.avif",
+    "avif_960": "assets/img/per7ection-signature-nylon-hoodie/04-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-signature-nylon-hoodie/05",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005945.png",
+   "original_sha256": "ec7f9a77a57b6f51747a92cc69bef9666710c514a9f16386031b3eb0a55e4996",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": "per87ection-signature-nylon-shorts/03",
+   "derivatives": {
+    "480": "assets/img/per7ection-signature-nylon-hoodie/05-480.webp",
+    "960": "assets/img/per7ection-signature-nylon-hoodie/05-960.webp",
+    "avif_480": "assets/img/per7ection-signature-nylon-hoodie/05-480.avif",
+    "avif_960": "assets/img/per7ection-signature-nylon-hoodie/05-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-signature-nylon-hoodie/06",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_010131.jpg",
+   "original_sha256": "3ccb09c8b1d53aba5050fd7dc8646db4b9997f008bd6f909e8c979224b20ba09",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-signature-nylon-hoodie/06-480.webp",
+    "960": "assets/img/per7ection-signature-nylon-hoodie/06-960.webp",
+    "avif_480": "assets/img/per7ection-signature-nylon-hoodie/06-480.avif",
+    "avif_960": "assets/img/per7ection-signature-nylon-hoodie/06-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-signature-nylon-hoodie/07",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/Photoroom_20261120_005816.png",
+   "original_sha256": "34d8e12a49992b544b02c5bb653873016741621a55c634c6bda9fd319623609f",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "lifestyle",
+   "duplicate_of": "per87ection-signature-nylon-shorts/05",
+   "derivatives": {
+    "480": "assets/img/per7ection-signature-nylon-hoodie/07-480.webp",
+    "960": "assets/img/per7ection-signature-nylon-hoodie/07-960.webp",
+    "avif_480": "assets/img/per7ection-signature-nylon-hoodie/07-480.avif",
+    "avif_960": "assets/img/per7ection-signature-nylon-hoodie/07-960.avif"
+   }
+  },
+  {
+   "key": "per7ection-signature-nylon-hoodie/08",
+   "origin": "brand-owned product photography (Shopify CDN)",
+   "source_url": "https://cdn.shopify.com/s/files/1/0681/5619/5136/files/54647CCE-28ED-4B05-BC8A-6E680DCB4023.png",
+   "original_sha256": "397ecf3a10564bd789538ad490572b8b16b0b1aee6c0e16cd0329e7b885203a5",
+   "license": "Owned by PER7ECTION - used on PER7ECTION's own storefront",
+   "cost_usd": 0,
+   "kind": "sizechart",
+   "duplicate_of": null,
+   "derivatives": {
+    "480": "assets/img/per7ection-signature-nylon-hoodie/08-480.webp",
+    "960": "assets/img/per7ection-signature-nylon-hoodie/08-960.webp",
+    "1600": "assets/img/per7ection-signature-nylon-hoodie/08-1600.webp",
+    "avif_480": "assets/img/per7ection-signature-nylon-hoodie/08-480.avif",
+    "avif_960": "assets/img/per7ection-signature-nylon-hoodie/08-960.avif",
+    "avif_1600": "assets/img/per7ection-signature-nylon-hoodie/08-1600.avif"
+   }
+  },
+  {
+   "key": "material/concrete",
+   "path": "assets/materials/concrete.webp",
+   "origin": "procedural (pipeline/process_assets.py, numpy)",
+   "license": "CC0-1.0 (generated in-house)",
+   "cost_usd": 0
+  },
+  {
+   "key": "material/brushed_aluminium",
+   "path": "assets/materials/brushed_aluminium.webp",
+   "origin": "procedural (pipeline/process_assets.py, numpy)",
+   "license": "CC0-1.0 (generated in-house)",
+   "cost_usd": 0
+  },
+  {
+   "key": "material/black_steel",
+   "path": "assets/materials/black_steel.webp",
+   "origin": "procedural (pipeline/process_assets.py, numpy)",
+   "license": "CC0-1.0 (generated in-house)",
+   "cost_usd": 0
+  },
+  {
+   "key": "material/smoked_glass",
+   "path": "assets/materials/smoked_glass.webp",
+   "origin": "procedural (pipeline/process_assets.py, numpy)",
+   "license": "CC0-1.0 (generated in-house)",
+   "cost_usd": 0
+  },
+  {
+   "key": "render/interior",
+   "kind": "environment-render",
+   "origin": "real-time render of the procedural Three.js scene (pipeline/render_scenes.mjs)",
+   "license": "CC0-1.0 (original work; product imagery inside the scene is PER7ECTION-owned photography)",
+   "cost_usd": 0,
+   "original_sha256": "5060811bf27c8b5f2fab248add4023a24500b05876f8d8897e8dca03cabdab26",
+   "derivatives": {
+    "webp_960": "assets/renders/interior-960.webp",
+    "avif_960": "assets/renders/interior-960.avif",
+    "webp_1600": "assets/renders/interior-1600.webp",
+    "avif_1600": "assets/renders/interior-1600.avif"
+   }
+  },
+  {
+   "key": "render/mobile-interior",
+   "kind": "environment-render",
+   "origin": "real-time render of the procedural Three.js scene (pipeline/render_scenes.mjs)",
+   "license": "CC0-1.0 (original work; product imagery inside the scene is PER7ECTION-owned photography)",
+   "cost_usd": 0,
+   "original_sha256": "4fba69485152bc9e4cf506524f22ee6a07890e330256d5f307277fe726f20c4a",
+   "derivatives": {
+    "webp_480": "assets/renders/mobile-interior-480.webp",
+    "avif_480": "assets/renders/mobile-interior-480.avif",
+    "webp_720": "assets/renders/mobile-interior-720.webp",
+    "avif_720": "assets/renders/mobile-interior-720.avif"
+   }
+  },
+  {
+   "key": "render/mobile-pink",
+   "kind": "environment-render",
+   "origin": "real-time render of the procedural Three.js scene (pipeline/render_scenes.mjs)",
+   "license": "CC0-1.0 (original work; product imagery inside the scene is PER7ECTION-owned photography)",
+   "cost_usd": 0,
+   "original_sha256": "33e3586e371260c2089c8482db77ce068b147930b3e8db826e2c69f5a8fdaf1c",
+   "derivatives": {
+    "webp_480": "assets/renders/mobile-pink-480.webp",
+    "avif_480": "assets/renders/mobile-pink-480.avif",
+    "webp_720": "assets/renders/mobile-pink-720.webp",
+    "avif_720": "assets/renders/mobile-pink-720.avif"
+   }
+  },
+  {
+   "key": "render/mobile-storefront",
+   "kind": "environment-render",
+   "origin": "real-time render of the procedural Three.js scene (pipeline/render_scenes.mjs)",
+   "license": "CC0-1.0 (original work; product imagery inside the scene is PER7ECTION-owned photography)",
+   "cost_usd": 0,
+   "original_sha256": "9ac61447558a431efddf6b3208489bf1959aa0638d2114a73c4610535472b5a0",
+   "derivatives": {
+    "webp_480": "assets/renders/mobile-storefront-480.webp",
+    "avif_480": "assets/renders/mobile-storefront-480.avif",
+    "webp_720": "assets/renders/mobile-storefront-720.webp",
+    "avif_720": "assets/renders/mobile-storefront-720.avif"
+   }
+  },
+  {
+   "key": "render/storefront-approach",
+   "kind": "environment-render",
+   "origin": "real-time render of the procedural Three.js scene (pipeline/render_scenes.mjs)",
+   "license": "CC0-1.0 (original work; product imagery inside the scene is PER7ECTION-owned photography)",
+   "cost_usd": 0,
+   "original_sha256": "d6cacec522769cb3ecf35e64e3c4991a84f49d87978ee24778eb6871a4af8bfa",
+   "derivatives": {
+    "webp_960": "assets/renders/storefront-approach-960.webp",
+    "avif_960": "assets/renders/storefront-approach-960.avif",
+    "webp_1600": "assets/renders/storefront-approach-1600.webp",
+    "avif_1600": "assets/renders/storefront-approach-1600.avif"
+   }
+  },
+  {
+   "key": "render/storefront-doors",
+   "kind": "environment-render",
+   "origin": "real-time render of the procedural Three.js scene (pipeline/render_scenes.mjs)",
+   "license": "CC0-1.0 (original work; product imagery inside the scene is PER7ECTION-owned photography)",
+   "cost_usd": 0,
+   "original_sha256": "aa213e27558203e89d9448abc3fbd230118a23900852c2926cbcf69cf839e1f3",
+   "derivatives": {
+    "webp_960": "assets/renders/storefront-doors-960.webp",
+    "avif_960": "assets/renders/storefront-doors-960.avif",
+    "webp_1600": "assets/renders/storefront-doors-1600.webp",
+    "avif_1600": "assets/renders/storefront-doors-1600.avif"
+   }
+  },
+  {
+   "key": "render/storefront-pink",
+   "kind": "environment-render",
+   "origin": "real-time render of the procedural Three.js scene (pipeline/render_scenes.mjs)",
+   "license": "CC0-1.0 (original work; product imagery inside the scene is PER7ECTION-owned photography)",
+   "cost_usd": 0,
+   "original_sha256": "f3960e8fe4980ef2750348556fc874dc56ef9b1dc1b3393796436ae9cd609de0",
+   "derivatives": {
+    "webp_960": "assets/renders/storefront-pink-960.webp",
+    "avif_960": "assets/renders/storefront-pink-960.avif",
+    "webp_1600": "assets/renders/storefront-pink-1600.webp",
+    "avif_1600": "assets/renders/storefront-pink-1600.avif"
+   }
+  },
+  {
+   "key": "render/storefront",
+   "kind": "environment-render",
+   "origin": "real-time render of the procedural Three.js scene (pipeline/render_scenes.mjs)",
+   "license": "CC0-1.0 (original work; product imagery inside the scene is PER7ECTION-owned photography)",
+   "cost_usd": 0,
+   "original_sha256": "da9571f594a3199b866b1caa7b8035ed1f13d6c308251af0cd6496081f788ad3",
+   "derivatives": {
+    "webp_960": "assets/renders/storefront-960.webp",
+    "avif_960": "assets/renders/storefront-960.avif",
+    "webp_1600": "assets/renders/storefront-1600.webp",
+    "avif_1600": "assets/renders/storefront-1600.avif"
+   }
+  }
+ ]
+}

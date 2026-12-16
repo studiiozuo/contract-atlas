@@ -1,0 +1,21 @@
+{
+ "url": "http://localhost:8088/collections/v2-sweatsuits",
+ "preset": "mobile",
+ "fetched": "2026-12-16T02:12:45.877Z",
+ "scores": {
+  "performance": 81,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66
+ },
+ "metrics": {
+  "LCP_ms": 4650.850704781667,
+  "CLS": 0.005194675779378815,
+  "TBT_ms": 0,
+  "FCP_ms": 2250.8507047816674,
+  "SI_ms": 2250.8507047816674
+ },
+ "lcp_element": "<img src=\"http://localhost:8088/wp-content/themes/per7ection-district/app/assets/img…\" srcset=\"http://localhost:8088/wp-content/themes/per7ection-district/app/assets/img…\" sizes=\"(min-width: 900px) 50vw, 100vw\" alt=\"\" width=\"1512\" height=\"2016\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">",
+ "a11y_failures": [],
+ "note": "Lab data (Lighthouse simulated throttling) - INP is a field metric; TBT is its lab proxy."
+}
