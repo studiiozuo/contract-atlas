@@ -11,8 +11,10 @@ Output  preview/assets/img/hero-ceo-<w>.{avif,webp} and prints the phone's posit
 
 Magnific is NOT run by this script (no Magnific connection was available). For a Magnific pass,
 see docs/hero-magnific.md and drop the enhanced PNG in as higgsfield/raw/office-bathtub.png.
+Free alternative used on the site: scripts/enhance-hero-free.py (Real-ESRGAN + GFPGAN), then
+    HERO_SRC=higgsfield/raw/office-bathtub.enhanced.png python3 scripts/build-hero-ceo.py
 """
-import io, pathlib
+import io, os, pathlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from scipy.ndimage import binary_fill_holes
@@ -20,7 +22,7 @@ from rembg import remove, new_session
 from fontTools.ttLib import TTFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT / "higgsfield/raw/office-bathtub.png"
+SRC = ROOT / os.environ.get("HERO_SRC", "higgsfield/raw/office-bathtub.png")
 OUT = ROOT / "preview/assets/img"
 PHONE = (960, 655)            # phone centre in the source render (px)
 BADGE = (1262, 712, -8, 30)   # lapel embroidery: centre x, y, angle, size
