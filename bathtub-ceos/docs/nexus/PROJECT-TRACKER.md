@@ -39,4 +39,5 @@ Founder approved ("Publish site update live"). Theme bathtub-ceos 0.4.0 installe
 - Canonical link on the shop and collection archives; BreadcrumbList JSON-LD on shop, collections, published products and pages.
 - /about/ (still WordPress's sample page) 302-redirects to /#about until a real About page is written.
 - Verified with rendered-page-get on /, /shop/, /tools/, /about/. Core Web Vitals (real visitors, 28 days): LCP 1.32 s, INP 64 ms, CLS 0.004 — all good.
-- Open for the founder: Google Search Console / Bing verification codes; write the real About page; Jetpack sitemap lists only / and /about/ until it regenerates.
+- About page written and published (page 1, 2026-12-18), so the /about/ redirect no longer fires. Copy uses only existing site claims; contact details still to come.
+- Open for the founder: Google Search Console / Bing verification codes; Jetpack sitemap lists only / and /about/ until it regenerates.
