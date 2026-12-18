@@ -199,3 +199,11 @@ It keeps the render's form shading but flattens glossy highlights (matte), fills
 from the site palette (`--color-sun` family), and draws turbulence-warped fbm marble veins in deeper blue plus
 thin white quartz veins. The gold claw feet are masked out (saturated warm pixels, closed and hole-filled) and
 only the main wall component is recoloured, so floor shadows under the feet stay clear. numpy + scipy only.
+
+## Live on bathtubceos.com (WordPress.com Personal, monthly)
+
+Installed by MCP: theme `bathtub-ceos` (active), WooCommerce, `bathtub-ceos-core` 0.3.1 (active).
+WP-CLI is not reachable from the build sandbox, so 0.3.1 adds one-click **Store setup** buttons on
+wp-admin → BATHTUB CEOs (same code as `wp bathtub setup` / `wp bathtub import`, via `BC_Setup`).
+All launch switches stay off until the founder turns them on there (audit-logged): public visitors see the
+coming-soon page; products import as drafts, never "in stock"; payments off.

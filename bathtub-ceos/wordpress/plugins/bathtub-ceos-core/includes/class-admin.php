@@ -16,7 +16,7 @@ final class BC_Admin {
 	public static function init(): void {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'notices' ) );
-		foreach ( array( 'approve', 'unpublish', 'price', 'setting', 'link_create', 'link_revoke', 'export', 'audit_csv' ) as $a ) {
+		foreach ( array( 'approve', 'unpublish', 'price', 'setting', 'link_create', 'link_revoke', 'export', 'audit_csv', 'setup', 'import' ) as $a ) {
 			add_action( 'admin_post_bc_' . $a, array( __CLASS__, 'handle_' . $a ) );
 		}
 	}
@@ -67,6 +67,30 @@ final class BC_Admin {
 		}
 		$r = BC_Approvals::approve_and_publish( $id, $checks, sanitize_text_field( wp_unslash( $_POST['note'] ?? '' ) ) );
 		self::back( 'approvals', is_wp_error( $r ) ? $r->get_error_message() : __( 'Approved and published. Logged in the audit log.', 'bathtub-ceos-core' ), ! is_wp_error( $r ) );
+	}
+
+	public static function handle_setup(): void {
+		self::guard( 'setup' );
+		if ( ! current_user_can( BC_CAP_APPROVE ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'bathtub-ceos-core' ), 403 );
+		}
+		self::back( 'approvals', BC_Setup::pages() );
+	}
+
+	public static function handle_import(): void {
+		self::guard( 'import' );
+		if ( ! current_user_can( BC_CAP_APPROVE ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'bathtub-ceos-core' ), 403 );
+		}
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		}
+		$r   = BC_Catalog::import( true );
+		$msg = sprintf( __( 'Created %1$d, updated %2$d, skipped %3$d. All new products are drafts; supplier status unconfirmed.', 'bathtub-ceos-core' ), $r['created'], $r['updated'], $r['skipped'] );
+		if ( $r['messages'] ) {
+			$msg .= ' ' . implode( ' ', array_slice( $r['messages'], 0, 5 ) );
+		}
+		self::back( 'approvals', $msg );
 	}
 
 	public static function handle_unpublish(): void {
@@ -172,6 +196,17 @@ final class BC_Admin {
 		$can = current_user_can( BC_CAP_APPROVE );
 		if ( ! $can ) {
 			echo '<div class="notice notice-info inline"><p>' . esc_html__( 'You can view this page. Only the founder (bc_approve) can approve.', 'bathtub-ceos-core' ) . '</p></div>';
+		}
+
+		// Store setup (one-click equivalents of `wp bathtub setup` / `wp bathtub import`).
+		if ( $can ) {
+			$n_products = count( get_posts( array( 'post_type' => 'product', 'post_status' => 'any', 'fields' => 'ids', 'numberposts' => 1 ) ) );
+			echo '<div class="bc-card"><h2>' . esc_html__( 'Store setup', 'bathtub-ceos-core' ) . '</h2><p>' . esc_html__( 'Run once after installing. Safe to repeat: pages and products are matched, not duplicated. Imported products are drafts and are never shown as in stock.', 'bathtub-ceos-core' ) . '</p>';
+			self::form_open( 'setup' );
+			printf( '<button class="button%s">%s</button></form> ', BC_Setup::is_done() ? '' : ' button-primary', BC_Setup::is_done() ? esc_html__( 'Pages ready (run again)', 'bathtub-ceos-core' ) : esc_html__( 'Set up storefront pages', 'bathtub-ceos-core' ) );
+			self::form_open( 'import' );
+			printf( '<button class="button%s">%s</button></form>', $n_products ? '' : ' button-primary', $n_products ? esc_html__( 'Re-sync Drop 001 drafts', 'bathtub-ceos-core' ) : esc_html__( 'Import Drop 001 as drafts', 'bathtub-ceos-core' ) );
+			echo '</div>';
 		}
 
 		// Launch switches.

@@ -44,21 +44,7 @@ final class BC_CLI {
 	 *     wp bathtub setup
 	 */
 	public function setup(): void {
-		$home = self::page( 'home', 'Home' );
-		self::page( 'tools', 'CEO Tools' );
-		update_option( 'show_on_front', 'page' );
-		update_option( 'page_on_front', $home );
-		if ( ! get_option( 'permalink_structure' ) ) {
-			update_option( 'permalink_structure', '/%postname%/' );
-		}
-		// Pre-launch visibility is handled by this plugin (coming-soon page +
-		// preview links), so WooCommerce's own coming-soon mode is turned off.
-		update_option( 'woocommerce_coming_soon', 'no' );
-		// Minimal personal data: no visitor source/attribution tracking cookies.
-		update_option( 'woocommerce_feature_order_attribution_enabled', 'no' );
-		flush_rewrite_rules();
-		BC_Audit_Log::record( 'site.setup', 'site', 0 );
-		WP_CLI::success( 'Pages ready: Home (front page), CEO Tools (/tools/). Shop uses the WooCommerce shop page.' );
+		WP_CLI::success( BC_Setup::pages() );
 	}
 
 	/**
@@ -103,14 +89,6 @@ final class BC_CLI {
 			$items[] = array( 'switch' => $k, 'on' => BC_Settings::get( $k ) ? 'yes' : 'no', 'missing' => implode( ' ', BC_Settings::preconditions( $k ) ) );
 		}
 		WP_CLI\Utils\format_items( 'table', $items, array( 'switch', 'on', 'missing' ) );
-	}
-
-	private static function page( string $slug, string $title ): int {
-		$p = get_page_by_path( $slug );
-		if ( $p ) {
-			return (int) $p->ID;
-		}
-		return (int) wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => $title, 'post_content' => '' ) );
 	}
 }
 
