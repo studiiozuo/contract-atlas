@@ -6,8 +6,9 @@ Higgsfield / vidIQ credits: none spent. Any generation is quoted and approved fi
 | Phase | Status | Output |
 |---|---|---|
 | 1 Audit, backup, reference analysis | done | `docs/nexus/reference-board.jpg`, `asset_manifest.json`, `ROLLBACK.md`, web loops in `higgsfield/nexus-refs/web/nexus-*` |
-| 2 Fonts + dark tokens + typography | in progress | |
-| 3 Cinematic intro + Z/J hero + render tiers | todo | |
+| 2 Fonts + dark tokens + typography | done | `src/nexus.css`, `scripts/nexus-hooks.py`, OFL fonts in `assets/fonts/licenses` |
+| 3 Cinematic intro + Z/J hero + render tiers | done | `nexus.js`, hero chambers, footer Visual quality control |
+| 3b VFX engine (TS + GLSL) | partial: 4 of 12 components | `src/nexus-fx` — EnergyField (crimson/blue), QuantumBubbles, EnergyNetwork, CinematicLighting; ULTRA only |
 | 4 Season 1 theater, showroom, Nexus network, CEO Mode, assistant | todo | |
 | 5 Blender procedural assets (GLB) | blocked: Blender/bpy not installed in this environment (bpy wheel needs Python 3.11; env has 3.13) | Three.js procedural geometry used meanwhile |
 | 6 QA, perf report, staging review, deploy after approval | todo | |
@@ -18,3 +19,12 @@ Higgsfield / vidIQ credits: none spent. Any generation is quoted and approved fi
 
 ## Not available here
 - GitHub MCP, WP-CLI (no SSH from this sandbox), Blender. Alternatives: gh CLI, admin buttons in the core plugin, Three.js.
+
+## Staging checkpoint — 2026-12-18
+Private artifact "BATHTUB CEOs — Drop 001 preview" updated to version 1797565448-2d1d. bathtubceos.com is unchanged.
+
+## Not built yet
+- Season 1 theater + holographic locked-episode door (§11), showroom (§12), cyan assistant (§14)
+- VFX: ParticleMaterialization, HologramMaterial, NexusPortal, DigitalDissolve, ReflectiveArchitecture,
+  SpatialInterface, TitaniumLogo (the existing 3D emblem in logo3d.js stands in)
+- Higgsfield prompts A–H: no paid generation until each is quoted and approved
