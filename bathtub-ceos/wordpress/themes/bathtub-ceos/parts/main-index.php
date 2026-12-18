@@ -24,6 +24,7 @@ defined( 'ABSPATH' ) || exit;
     <div class="cx-light" aria-hidden="true"><b class="l1"></b><b class="l2"></b><b class="l3"></b></div>
     <div class="nx-skyline" aria-hidden="true"><i></i><i></i></div>
     <div class="nx-platform" aria-hidden="true"></div>
+    <canvas class="nx-fx" data-nx-fx="hero" aria-hidden="true"></canvas>
     <div class="wrap cx-grid">
       <div class="cx-copy" data-cx-copy>
         <p class="kicker cx-kicker mb-5" data-hero-in>Drop 001 · The Office Is Everywhere</p>
@@ -374,6 +375,7 @@ defined( 'ABSPATH' ) || exit;
 
   <!-- ===== F · AI ENTREPRENEUR CULTURE ===== -->
   <section class="section-ink py-16 sm:py-28 relative overflow-hidden" aria-labelledby="agents-title" id="culture">
+    <canvas class="nx-fx nx-fx-net" data-nx-fx="network" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-start">
         <div class="lg:sticky lg:top-28" data-reveal>

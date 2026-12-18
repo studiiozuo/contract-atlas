@@ -56,5 +56,7 @@ add_action(
 
 		wp_register_script_module( 'three', $uri . 'vendor/three/three.module.min.js', array(), '0.170.0' );
 		wp_enqueue_script_module( 'bc-logo3d', $uri . 'js/logo3d.js', array( 'three' ), $v );
+		// Nexus VFX: mounts only on the ULTRA tier (see src/nexus-fx).
+		wp_enqueue_script_module( 'bc-nexus-fx', $uri . 'js/nexus-fx.js', array( 'three' ), $v );
 	}
 );
