@@ -30,6 +30,7 @@ function toPHP(html) {
     .replace(/<a ([^>]*)href="radar\.html"([^>]*)>([\s\S]*?)<\/a>/g, (_, a, b, inner) => `<?php if ( current_user_can( 'manage_options' ) ) : ?><a ${a}href="<?php echo esc_url( admin_url( 'admin.php?page=bathtub-ceos-radar' ) ); ?>"${b}>${inner}</a><?php endif; ?>`)
     // page links → bc_url()
     .replace(/href="#info-(\w+)" data-policy="\w+"/g, (_, k) => `<?php $bc_pu = bc_policy_url( '${k}' ); ?>href="<?php echo esc_url( $bc_pu ? $bc_pu : '#info-${k}' ); ?>"<?php if ( ! $bc_pu ) : ?> data-policy="${k}"<?php endif; ?>`)
+    .replace(/href="index\.html#about"/g, `href="<?php echo esc_url( bc_url( 'about' ) ); ?>"`)
     .replace(/href="(index|shop|tools)\.html(#[^"]*)?"/g, (_, p, h = "") => `href="<?php echo esc_url( bc_url( '${PAGES[p]}', '${h}' ) ); ?>"`)
     // static assets → theme URI
     .replace(/(href|src)="assets\//g, `$1="<?php echo esc_url( BC_THEME_URI ); ?>/assets/`)

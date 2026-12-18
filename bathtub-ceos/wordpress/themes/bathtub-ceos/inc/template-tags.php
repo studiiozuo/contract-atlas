@@ -34,6 +34,7 @@ function bc_url( string $key, string $fragment = '' ): string {
 			$url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
 			break;
 		case 'tools':
+		case 'about':
 			$page = get_page_by_path( $key );
 			$url  = $page ? get_permalink( $page ) : home_url( '/' . $key . '/' );
 			break;

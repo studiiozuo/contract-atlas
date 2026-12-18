@@ -203,21 +203,3 @@ add_action(
 	},
 	3
 );
-
-/**
- * /about/ still holds WordPress's sample page; the real About section is on
- * the home page. Send visitors and crawlers there until a real page is written.
- */
-add_action(
-	'template_redirect',
-	static function () {
-		if ( ! is_page( 'about' ) ) {
-			return;
-		}
-		$post = get_queried_object();
-		if ( $post && false !== strpos( $post->post_content, 'This is an example of a page' ) ) {
-			wp_safe_redirect( home_url( '/#about' ), 302 );
-			exit;
-		}
-	}
-);

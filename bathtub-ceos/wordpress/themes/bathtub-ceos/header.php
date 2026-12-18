@@ -65,7 +65,7 @@ defined( 'ABSPATH' ) || exit;
       <a class="nav-link" href="<?php echo esc_url( bc_url( 'shop', '#collections' ) ); ?>" data-nav="collections">Collections</a>
       <a class="nav-link" href="<?php echo esc_url( bc_url( 'home', '#culture' ) ); ?>" data-nav="culture">CEO Culture</a>
       <a class="nav-link" href="<?php echo esc_url( bc_url( 'home', '#tools' ) ); ?>" data-nav="tools">CEO Tools</a>
-      <a class="nav-link" href="<?php echo esc_url( bc_url( 'home', '#about' ) ); ?>" data-nav="about">About</a>
+      <a class="nav-link" href="<?php echo esc_url( bc_url( 'about' ) ); ?>" data-nav="about">About</a>
     </nav>
     <div class="ml-auto flex items-center gap-1 sm:gap-2">
       <button class="ceo-switch hidden sm:inline-flex" role="switch" aria-checked="false" data-ceo-toggle>
@@ -89,7 +89,7 @@ defined( 'ABSPATH' ) || exit;
     <a href="<?php echo esc_url( bc_url( 'shop', '#collections' ) ); ?>" class="menu-link" style="--i:1"><span class="menu-n mono" aria-hidden="true">02</span><span class="menu-t">Collections</span><svg class="menu-arw" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a href="<?php echo esc_url( bc_url( 'home', '#culture' ) ); ?>" class="menu-link" style="--i:2"><span class="menu-n mono" aria-hidden="true">03</span><span class="menu-t">CEO Culture</span><svg class="menu-arw" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a href="<?php echo esc_url( bc_url( 'home', '#tools' ) ); ?>" class="menu-link" style="--i:3"><span class="menu-n mono" aria-hidden="true">04</span><span class="menu-t">CEO Tools</span><svg class="menu-arw" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a href="<?php echo esc_url( bc_url( 'home', '#about' ) ); ?>" class="menu-link" style="--i:4"><span class="menu-n mono" aria-hidden="true">05</span><span class="menu-t">About</span><svg class="menu-arw" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="<?php echo esc_url( bc_url( 'about' ) ); ?>" class="menu-link" style="--i:4"><span class="menu-n mono" aria-hidden="true">05</span><span class="menu-t">About</span><svg class="menu-arw" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </nav>
   <div class="wrap pb-[calc(110px+env(safe-area-inset-bottom))] flex items-center justify-between gap-4">
     <button class="ceo-switch" role="switch" aria-checked="false" data-ceo-toggle>CEO Mode <span class="track" aria-hidden="true"></span></button>

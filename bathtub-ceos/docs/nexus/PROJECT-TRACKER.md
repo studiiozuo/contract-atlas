@@ -40,4 +40,5 @@ Founder approved ("Publish site update live"). Theme bathtub-ceos 0.4.0 installe
 - /about/ (still WordPress's sample page) 302-redirects to /#about until a real About page is written.
 - Verified with rendered-page-get on /, /shop/, /tools/, /about/. Core Web Vitals (real visitors, 28 days): LCP 1.32 s, INP 64 ms, CLS 0.004 — all good.
 - About page written and published (page 1, 2026-12-18), so the /about/ redirect no longer fires. Copy uses only existing site claims; contact details still to come.
-- Open for the founder: Google Search Console / Bing verification codes; Jetpack sitemap lists only / and /about/ until it regenerates.
+- Theme 0.4.3: header and menu About links now open /about/ (aria-current set there); the temporary sample-page redirect is removed.
+- Open for the founder: a contact email and a short founder line for the About page; Google Search Console / Bing verification codes; Jetpack sitemap lists only / and /about/ until it regenerates.
