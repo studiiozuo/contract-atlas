@@ -160,9 +160,9 @@
         "obsidian / black ceramic"
       ],
       "web": {
-        "mp4": "assets/video/nexus-arena.mp4",
-        "webm": "assets/video/nexus-arena.webm",
-        "jpg": "assets/video/nexus-arena.jpg"
+        "mp4": "higgsfield/nexus-refs/web/nexus-arena.mp4",
+        "webm": "higgsfield/nexus-refs/web/nexus-arena.webm",
+        "jpg": "higgsfield/nexus-refs/web/nexus-arena.jpg"
       },
       "keyframes": [
         "higgsfield/nexus-refs/keyframes/arena-00.0s.jpg",
@@ -320,9 +320,9 @@
         "obsidian / black ceramic"
       ],
       "web": {
-        "mp4": "assets/video/nexus-presentation.mp4",
-        "webm": "assets/video/nexus-presentation.webm",
-        "jpg": "assets/video/nexus-presentation.jpg"
+        "mp4": "higgsfield/nexus-refs/web/nexus-presentation.mp4",
+        "webm": "higgsfield/nexus-refs/web/nexus-presentation.webm",
+        "jpg": "higgsfield/nexus-refs/web/nexus-presentation.jpg"
       },
       "keyframes": [
         "higgsfield/nexus-refs/keyframes/presentation-00.0s.jpg",
@@ -481,9 +481,9 @@
         "silver highlight / glass reflection"
       ],
       "web": {
-        "mp4": "assets/video/nexus-contract.mp4",
-        "webm": "assets/video/nexus-contract.webm",
-        "jpg": "assets/video/nexus-contract.jpg"
+        "mp4": "higgsfield/nexus-refs/web/nexus-contract.mp4",
+        "webm": "higgsfield/nexus-refs/web/nexus-contract.webm",
+        "jpg": "higgsfield/nexus-refs/web/nexus-contract.jpg"
       },
       "keyframes": [
         "higgsfield/nexus-refs/keyframes/contract-00.0s.jpg",
@@ -497,6 +497,28 @@
         "higgsfield/nexus-refs/keyframes/contract-04.0s.jpg",
         "higgsfield/nexus-refs/keyframes/contract-04.5s.jpg"
       ]
+    }
+  },
+  "site_layers": {
+    "hero_chambers": {
+      "source": "ref-presentation.mp4, 2.0\u20133.6 s, slowed 1.35\u00d7, boomerang loop",
+      "z": {
+        "crop": "x 40\u2013600 of 1280",
+        "files": [
+          "preview/assets/video/nx-chamber-z.webm",
+          "preview/assets/video/nx-chamber-z.mp4",
+          "preview/assets/video/nx-chamber-z.jpg"
+        ]
+      },
+      "j": {
+        "crop": "x 680\u20131240 of 1280",
+        "files": [
+          "preview/assets/video/nx-chamber-j.webm",
+          "preview/assets/video/nx-chamber-j.mp4",
+          "preview/assets/video/nx-chamber-j.jpg"
+        ]
+      },
+      "note": "Frames are cropped and re-timed only; faces, hair, proportions and costumes are untouched."
     }
   }
 }

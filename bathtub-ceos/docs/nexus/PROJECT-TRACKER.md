@@ -5,7 +5,7 @@ Higgsfield / vidIQ credits: none spent. Any generation is quoted and approved fi
 
 | Phase | Status | Output |
 |---|---|---|
-| 1 Audit, backup, reference analysis | done | `docs/nexus/reference-board.jpg`, `asset_manifest.json`, `ROLLBACK.md`, web loops in `preview/assets/video/nexus-*` |
+| 1 Audit, backup, reference analysis | done | `docs/nexus/reference-board.jpg`, `asset_manifest.json`, `ROLLBACK.md`, web loops in `higgsfield/nexus-refs/web/nexus-*` |
 | 2 Fonts + dark tokens + typography | in progress | |
 | 3 Cinematic intro + Z/J hero + render tiers | todo | |
 | 4 Season 1 theater, showroom, Nexus network, CEO Mode, assistant | todo | |

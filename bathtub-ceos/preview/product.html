@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/nx-exo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/app.css">
-<script>try{if(localStorage.getItem('bc.ceo')==='1')document.documentElement.classList.add('ceo-mode')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
+<script>var d=document.documentElement,t;try{t=localStorage.getItem('bc.tier')}catch(e){}if(!t||t==='auto'){var n=navigator,m=n.deviceMemory||4,c=n.hardwareConcurrency||4,s=n.connection&&n.connection.saveData;t=(matchMedia('(prefers-reduced-motion: reduce)').matches||s||m<=2||c<=2)?'lite':(m>=8&&c>=8&&matchMedia('(min-width:1024px) and (pointer:fine)').matches)?'ultra':'balanced'}d.dataset.tier=t;try{if(sessionStorage.getItem('bc.intro')==='1')d.classList.add('nx-seen')}catch(e){}try{if(localStorage.getItem('bc.ceo')==='1')document.documentElement.classList.add('ceo-mode')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
 </head>
 <body data-page="product">
 <div class="bath-bg" data-bath-bg aria-hidden="true"><i class="bath-caustic"></i><i class="bath-caustic is-b"></i></div>
@@ -197,7 +197,14 @@
       </ul>
     </div>
   </div>
-  <div class="wrap mt-16 pt-6 border-t hairline flex flex-col sm:flex-row gap-3 justify-between mono text-muted">
+  <div class="wrap mt-12 nx-tier" role="group" aria-labelledby="nx-tier-l">
+    <span id="nx-tier-l" class="mono text-muted">Visual quality <span class="nx-tier-now" data-nx-tier-now></span></span>
+    <button type="button" data-nx-tier="auto" aria-pressed="true">Auto</button>
+    <button type="button" data-nx-tier="ultra" aria-pressed="false">Ultra</button>
+    <button type="button" data-nx-tier="balanced" aria-pressed="false">Balanced</button>
+    <button type="button" data-nx-tier="lite" aria-pressed="false">Lite</button>
+  </div>
+  <div class="wrap mt-6 pt-6 border-t hairline flex flex-col sm:flex-row gap-3 justify-between mono text-muted">
     <span>© 2026 BATHTUB CEOs · Preview build — not a live store</span>
     <span>Products are drafts · Activity is simulated · No payments processed</span>
   </div>
@@ -287,6 +294,7 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/nexus.js" defer></script>
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/motion.js" defer></script>
 <script src="assets/js/slogan.js" defer></script>

@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/fonts/nx-exo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/app.css">
-<script>try{if(localStorage.getItem('bc.ceo')==='1')document.documentElement.classList.add('ceo-mode')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
+<script>var d=document.documentElement,t;try{t=localStorage.getItem('bc.tier')}catch(e){}if(!t||t==='auto'){var n=navigator,m=n.deviceMemory||4,c=n.hardwareConcurrency||4,s=n.connection&&n.connection.saveData;t=(matchMedia('(prefers-reduced-motion: reduce)').matches||s||m<=2||c<=2)?'lite':(m>=8&&c>=8&&matchMedia('(min-width:1024px) and (pointer:fine)').matches)?'ultra':'balanced'}d.dataset.tier=t;try{if(sessionStorage.getItem('bc.intro')==='1')d.classList.add('nx-seen')}catch(e){}try{if(localStorage.getItem('bc.ceo')==='1')document.documentElement.classList.add('ceo-mode')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
 </head>
 <body data-page="home">
 <div class="bath-bg" data-bath-bg aria-hidden="true"><i class="bath-caustic"></i><i class="bath-caustic is-b"></i></div>
@@ -94,18 +94,23 @@
 <div class="page-curtain" data-curtain aria-hidden="true"><svg class="mark-anim curtain-mark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path class="mk-tub" d="M59 36 L58.94 39.11 L58.74 41.28 L58.42 43.18 L57.98 44.91 L57.4 46.51 L56.71 47.98 L55.88 49.35 L54.94 50.62 L53.87 51.78 L52.68 52.85 L51.37 53.82 L49.94 54.69 L48.39 55.46 L46.71 56.13 L44.9 56.7 L42.94 57.17 L40.82 57.53 L38.48 57.79 L35.81 57.95 L32 58 L28.19 57.95 L25.52 57.79 L23.18 57.53 L21.06 57.17 L19.1 56.7 L17.29 56.13 L15.61 55.46 L14.06 54.69 L12.63 53.82 L11.32 52.85 L10.13 51.78 L9.06 50.62 L8.12 49.35 L7.29 47.98 L6.6 46.51 L6.02 44.91 L5.58 43.18 L5.26 41.28 L5.06 39.11 L5 36Z"/><g class="mk-bg"><circle class="mk-bubble" cx="40.5" cy="19" r="9.5"/></g><g class="mk-dg"><circle class="mk-bead" cx="23" cy="25.5" r="3.4"/></g></svg></div>
 <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
 
-<div class="intro" data-intro aria-hidden="true">
-  <div class="intro-logo" data-logo3d data-zoom="0.95" data-interactive="0"></div>
-  <p class="intro-word wordmark">Bathtub<em>CEOs</em></p>
-  <p class="intro-meta mono"><span>Loading HQ</span><span data-intro-num>000</span></p>
-  <p class="intro-skip mono">Tap to skip</p>
+<div class="intro nx-intro" data-intro role="region" aria-label="Intro animation">
+  <canvas class="nx-intro-fx" data-nx-intro-fx aria-hidden="true"></canvas>
+  <i class="nx-intro-light is-l" aria-hidden="true"></i><i class="nx-intro-light is-r" aria-hidden="true"></i>
+  <div class="intro-logo" data-logo3d data-zoom="0.95" data-interactive="0" aria-hidden="true"></div>
+  <i class="nx-intro-floor" aria-hidden="true"></i>
+  <p class="intro-word wordmark" aria-hidden="true">Bathtub<em>CEOs</em></p>
+  <p class="intro-meta mono" aria-hidden="true"><span data-intro-num>Executive Nexus</span></p>
+  <button type="button" class="intro-skip mono" data-intro-skip>Skip intro</button>
 </div>
 
 <main id="main">
 
   <!-- ===== C · HERO — cinematic: the empire runs from one phone in the tub ===== -->
-  <section class="cx-hero" aria-labelledby="hero-title" data-cx>
+  <section class="cx-hero nx-hero" aria-labelledby="hero-title" data-cx>
     <div class="cx-light" aria-hidden="true"><b class="l1"></b><b class="l2"></b><b class="l3"></b></div>
+    <div class="nx-skyline" aria-hidden="true"><i></i><i></i></div>
+    <div class="nx-platform" aria-hidden="true"></div>
     <div class="wrap cx-grid">
       <div class="cx-copy" data-cx-copy>
         <p class="kicker cx-kicker mb-5" data-hero-in>Drop 001 · The Office Is Everywhere</p>
@@ -115,7 +120,33 @@
           <span class="block cx-t3"><span class="accent-ceo ul-draw">the bathtub.</span></span>
         </h1>
         <p class="cx-sub" data-hero-in><span>One phone.</span> <em>Unlimited possibilities.</em></p>
+        <div class="cx-ctas nx-ctas" data-hero-in>
+          <a href="#culture" class="btn btn-lime nx-cta-main" data-nexus-enter aria-describedby="nx-enter-note">Enter the Nexus</a>
+          <a href="#episodes" class="btn nx-cta-alt">Watch the series</a>
+          <a href="shop.html" class="btn nx-cta-alt">Shop the uniform</a>
+          <span id="nx-enter-note" class="sr-only">Turns on CEO Mode, the immersive view. Switch it off any time from the header.</span>
+        </div>
       </div>
+
+      <!-- Z (crimson chamber) and J (electric-blue chamber): approved anime layers from the founder's Higgsfield clips -->
+      <figure class="nx-chamber nx-z" data-nx-chamber>
+        <div class="nx-chamber-frame">
+          <video class="nx-chamber-v" muted loop playsinline preload="none" poster="assets/video/nx-chamber-z.jpg" aria-hidden="true" data-nx-loop>
+            <source src="assets/video/nx-chamber-z.webm" type="video/webm"><source src="assets/video/nx-chamber-z.mp4" type="video/mp4">
+          </video>
+          <img class="nx-chamber-p" src="assets/video/nx-chamber-z.jpg" width="420" height="540" alt="Z, in a black executive coat with crimson lining, lit by a crimson chamber" decoding="async">
+        </div>
+        <figcaption class="nx-chamber-cap mono"><b>Z</b> · Crimson protocol</figcaption>
+      </figure>
+      <figure class="nx-chamber nx-j" data-nx-chamber>
+        <div class="nx-chamber-frame">
+          <video class="nx-chamber-v" muted loop playsinline preload="none" poster="assets/video/nx-chamber-j.jpg" aria-hidden="true" data-nx-loop>
+            <source src="assets/video/nx-chamber-j.webm" type="video/webm"><source src="assets/video/nx-chamber-j.mp4" type="video/mp4">
+          </video>
+          <img class="nx-chamber-p" src="assets/video/nx-chamber-j.jpg" width="420" height="540" alt="J, in black technical streetwear with electric-blue trim, checking a holographic calendar on his wrist" decoding="async">
+        </div>
+        <figcaption class="nx-chamber-cap mono"><b>J</b> · Electric protocol</figcaption>
+      </figure>
 
       <div class="cx-stage" data-cx-stage>
         <!-- far layer: out of focus -->
@@ -567,7 +598,14 @@
       </ul>
     </div>
   </div>
-  <div class="wrap mt-16 pt-6 border-t hairline flex flex-col sm:flex-row gap-3 justify-between mono text-muted">
+  <div class="wrap mt-12 nx-tier" role="group" aria-labelledby="nx-tier-l">
+    <span id="nx-tier-l" class="mono text-muted">Visual quality <span class="nx-tier-now" data-nx-tier-now></span></span>
+    <button type="button" data-nx-tier="auto" aria-pressed="true">Auto</button>
+    <button type="button" data-nx-tier="ultra" aria-pressed="false">Ultra</button>
+    <button type="button" data-nx-tier="balanced" aria-pressed="false">Balanced</button>
+    <button type="button" data-nx-tier="lite" aria-pressed="false">Lite</button>
+  </div>
+  <div class="wrap mt-6 pt-6 border-t hairline flex flex-col sm:flex-row gap-3 justify-between mono text-muted">
     <span>© 2026 BATHTUB CEOs · Preview build — not a live store</span>
     <span>Products are drafts · Activity is simulated · No payments processed</span>
   </div>
@@ -657,6 +695,7 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/nexus.js" defer></script>
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/motion.js" defer></script>
 <script src="assets/js/slogan.js" defer></script>

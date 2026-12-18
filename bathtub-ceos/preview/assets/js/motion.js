@@ -38,14 +38,27 @@
   /* ---------------- one-time 3D intro (home, once per session) ---------------- */
   const intro = $("[data-intro]");
   if (intro) {
-    if (reduced || ss.get("bc.intro") === "1") intro.remove();
+    // Executive Nexus intro (brief §06): ~3.2 s, once per session, skippable, never shown with
+    // reduced motion or on the LITE render tier. The page is already rendered underneath.
+    const lite = root.dataset.tier === "lite";
+    if (reduced || lite || ss.get("bc.intro") === "1") intro.remove();
     else {
       ss.set("bc.intro", "1"); root.classList.add("is-intro");
-      const num = $("[data-intro-num]", intro); let n = 0;
-      const tick = setInterval(() => { n = Math.min(100, n + 3 + Math.round(Math.random() * 9)); num.textContent = String(n).padStart(3, "0"); if (n >= 100) clearInterval(tick); }, 45);
-      const done = () => { clearInterval(tick); num.textContent = "100"; intro.classList.add("is-done"); root.classList.remove("is-intro"); setTimeout(() => intro.remove(), 900); document.dispatchEvent(new Event("bc:intro-done")); };
-      const timer = setTimeout(done, 1700);
-      intro.addEventListener("click", () => { clearTimeout(timer); done(); });
+      const label = $("[data-intro-num]", intro);
+      const beats = ["Crimson protocol", "Electric protocol", "Executive Nexus"]; let b = 0;
+      const tick = setInterval(() => { if (label && b < beats.length) label.textContent = beats[b++]; }, 900);
+      let gone = false;
+      const done = () => {
+        if (gone) return; gone = true; clearInterval(tick); clearTimeout(timer);
+        intro.classList.add("is-done"); root.classList.remove("is-intro");
+        document.removeEventListener("keydown", onKey);
+        setTimeout(() => intro.remove(), 900); document.dispatchEvent(new Event("bc:intro-done"));
+      };
+      const onKey = (e) => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") done(); };
+      const timer = setTimeout(done, 3200);
+      intro.addEventListener("click", done);
+      document.addEventListener("keydown", onKey);
+      requestAnimationFrame(() => intro.classList.add("is-live"));
     }
   }
 

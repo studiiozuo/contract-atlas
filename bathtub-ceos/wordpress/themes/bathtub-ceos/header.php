@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 <meta name="theme-color" content="#FFF8F1">
 <link rel="preload" href="<?php echo esc_url( BC_THEME_URI ); ?>/assets/fonts/nx-orbitron-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="<?php echo esc_url( BC_THEME_URI ); ?>/favicon.svg" type="image/svg+xml">
-<script>try{if(localStorage.getItem('bc.ceo')==='1')document.documentElement.classList.add('ceo-mode')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
+<script>var d=document.documentElement,t;try{t=localStorage.getItem('bc.tier')}catch(e){}if(!t||t==='auto'){var n=navigator,m=n.deviceMemory||4,c=n.hardwareConcurrency||4,s=n.connection&&n.connection.saveData;t=(matchMedia('(prefers-reduced-motion: reduce)').matches||s||m<=2||c<=2)?'lite':(m>=8&&c>=8&&matchMedia('(min-width:1024px) and (pointer:fine)').matches)?'ultra':'balanced'}d.dataset.tier=t;try{if(sessionStorage.getItem('bc.intro')==='1')d.classList.add('nx-seen')}catch(e){}try{if(localStorage.getItem('bc.ceo')==='1')document.documentElement.classList.add('ceo-mode')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?> data-page="<?php echo esc_attr( bc_page_id() ); ?>">

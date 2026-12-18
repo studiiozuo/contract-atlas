@@ -42,7 +42,14 @@ defined( 'ABSPATH' ) || exit;
       </ul>
     </div>
   </div>
-  <div class="wrap mt-16 pt-6 border-t hairline flex flex-col sm:flex-row gap-3 justify-between mono text-muted">
+  <div class="wrap mt-12 nx-tier" role="group" aria-labelledby="nx-tier-l">
+    <span id="nx-tier-l" class="mono text-muted">Visual quality <span class="nx-tier-now" data-nx-tier-now></span></span>
+    <button type="button" data-nx-tier="auto" aria-pressed="true">Auto</button>
+    <button type="button" data-nx-tier="ultra" aria-pressed="false">Ultra</button>
+    <button type="button" data-nx-tier="balanced" aria-pressed="false">Balanced</button>
+    <button type="button" data-nx-tier="lite" aria-pressed="false">Lite</button>
+  </div>
+  <div class="wrap mt-6 pt-6 border-t hairline flex flex-col sm:flex-row gap-3 justify-between mono text-muted">
     <span>© 2026 BATHTUB CEOs · Preview build — not a live store</span>
     <span>Products are drafts · Activity is simulated · No payments processed</span>
   </div>

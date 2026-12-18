@@ -4,7 +4,7 @@ Inputs : higgsfield/nexus-refs/ref-*.mp4 (downloaded from the founder's own Higg
 Outputs: higgsfield/nexus-refs/keyframes/*.jpg     reference keyframes (every 0.5 s)
          docs/nexus/reference-board.jpg             visual reference board (frames + palette + notes)
          docs/nexus/asset_manifest.json             per-clip colours, lighting, particles, silhouettes, assets
-         preview/assets/video/nexus-*.{mp4,webm,jpg} web loops + posters (muted, 960 px)
+         higgsfield/nexus-refs/web/nexus-*.{mp4,webm,jpg} web loops + posters (muted, 960 px)
 
 Measurements are heuristics on pixels, not a model's judgement: they say what the frames contain
 (colour clusters, brightness gradients, bright-speck counts), and are labelled as such in the manifest.
@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REFS = ROOT / "higgsfield/nexus-refs"
 KEY = REFS / "keyframes"; KEY.mkdir(parents=True, exist_ok=True)
 DOCS = ROOT / "docs/nexus"; DOCS.mkdir(parents=True, exist_ok=True)
-VID = ROOT / "preview/assets/video"; VID.mkdir(parents=True, exist_ok=True)
+VID = ROOT / "higgsfield/nexus-refs/web"; VID.mkdir(parents=True, exist_ok=True)
 
 CLIPS = {
     "arena": ("0960b02a-3053-41b1-922a-e83eb93dc2ee", "Simulation arena: Z (crimson, left) and J (cobalt, right) run tactical analysis overlays"),
@@ -150,7 +150,7 @@ def web_loop(src, name):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-an", "-vf", "scale=960:-2,fps=24", "-c:v", "libvpx-vp9", "-b:v", "0",
                     "-crf", "40", "-row-mt", "1", f"{base}.webm"], check=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "2.5", "-i", str(src), "-frames:v", "1", "-vf", "scale=960:-2", "-q:v", "4", f"{base}.jpg"], check=True)
-    return {k: f"assets/video/nexus-{name}.{k}" for k in ("mp4", "webm", "jpg")}
+    return {k: f"higgsfield/nexus-refs/web/nexus-{name}.{k}" for k in ("mp4", "webm", "jpg")}
 
 
 manifest = {"generated_by": "scripts/analyze-nexus-refs.py", "note": "Pixel measurements (heuristics), not semantic labels. Character continuity notes come from the founder's own Higgsfield prompts.",
