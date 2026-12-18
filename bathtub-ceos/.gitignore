@@ -9,3 +9,4 @@ dist/
 scripts/radar/history/
 __pycache__/
 *.pyc
+higgsfield/nexus-refs/*.mp4

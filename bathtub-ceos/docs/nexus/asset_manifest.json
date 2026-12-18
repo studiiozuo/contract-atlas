@@ -1,0 +1,502 @@
+{
+  "generated_by": "scripts/analyze-nexus-refs.py",
+  "note": "Pixel measurements (heuristics), not semantic labels. Character continuity notes come from the founder's own Higgsfield prompts.",
+  "characters": {
+    "Z": "38, East Asian, swept-back black micro-braids in a ponytail with crimson threads, mole on his left cheek; charcoal asymmetric wrap long coat, oxblood-crimson lining and piping, white P insignia; crimson aura.",
+    "J": "22, Black, ~200 ear-length two-strand micro twists, low taper, clear cheeks; cropped charcoal moto jacket, cobalt lining and piping, graphite shoulder panels, white P insignia; electric-blue aura.",
+    "AI assistant": "Faceless translucent cyan holographic humanoid; no facial features.",
+    "rule": "Equal executives: same height, same eye level, equal framing. Never alter faces, hair, proportions or costume; use the approved video/image layers, never substitute models."
+  },
+  "tokens": {
+    "crimson": "#FF174D",
+    "electric-blue": "#247BFF",
+    "holographic-cyan": "#64E5FF",
+    "obsidian": "#080B12",
+    "graphite": "#121722",
+    "titanium": "#252B36",
+    "platinum": "#E9F1FF"
+  },
+  "clips": {
+    "arena": {
+      "higgsfield_job": "0960b02a-3053-41b1-922a-e83eb93dc2ee",
+      "description": "Simulation arena: Z (crimson, left) and J (cobalt, right) run tactical analysis overlays",
+      "fps": 24.0,
+      "seconds": 5.0,
+      "size": "1280x720",
+      "dominant_palette": [
+        {
+          "hex": "#161126",
+          "share": 0.254
+        },
+        {
+          "hex": "#272649",
+          "share": 0.241
+        },
+        {
+          "hex": "#353F81",
+          "share": 0.143
+        },
+        {
+          "hex": "#5D2345",
+          "share": 0.116
+        },
+        {
+          "hex": "#4765BC",
+          "share": 0.103
+        },
+        {
+          "hex": "#9B3E6B",
+          "share": 0.077
+        },
+        {
+          "hex": "#8BA9E3",
+          "share": 0.035
+        },
+        {
+          "hex": "#D691A1",
+          "share": 0.031
+        }
+      ],
+      "highlight_palette": [
+        {
+          "hex": "#315CC2",
+          "share": 0.383,
+          "nearest_token": "electric-blue"
+        },
+        {
+          "hex": "#6067BE",
+          "share": 0.192,
+          "nearest_token": "electric-blue"
+        },
+        {
+          "hex": "#6193E3",
+          "share": 0.174,
+          "nearest_token": "electric-blue"
+        },
+        {
+          "hex": "#BD3D6A",
+          "share": 0.163,
+          "nearest_token": "crimson"
+        },
+        {
+          "hex": "#CD64A3",
+          "share": 0.088,
+          "nearest_token": "crimson"
+        }
+      ],
+      "hue_energy": {
+        "crimson": {
+          "share": 0.0341,
+          "left_vs_right": "left"
+        },
+        "blue": {
+          "share": 0.1639,
+          "left_vs_right": "right"
+        },
+        "cyan": {
+          "share": 0.0018,
+          "left_vs_right": "left"
+        },
+        "violet": {
+          "share": 0.0619,
+          "left_vs_right": "left"
+        }
+      },
+      "lighting": {
+        "key_light_from": "middle-centre",
+        "centroid": [
+          0.004,
+          0.032
+        ],
+        "method": "top-5% luminance centroid"
+      },
+      "particles": {
+        "specks_per_frame_mean": 393.2,
+        "specks_per_frame_max": 491,
+        "mean_frame_difference": 9.69,
+        "method": "tophat bright-speck count at 320x180"
+      },
+      "silhouettes_mid_frame": [
+        {
+          "bbox_pct": [
+            0.0,
+            0.0,
+            100.0,
+            46.7
+          ],
+          "aspect_h_over_w": 0.26
+        },
+        {
+          "bbox_pct": [
+            22.8,
+            57.2,
+            9.1,
+            42.8
+          ],
+          "aspect_h_over_w": 2.66
+        },
+        {
+          "bbox_pct": [
+            0.0,
+            23.9,
+            10.9,
+            25.6
+          ],
+          "aspect_h_over_w": 1.31
+        },
+        {
+          "bbox_pct": [
+            12.2,
+            63.3,
+            9.4,
+            26.7
+          ],
+          "aspect_h_over_w": 1.6
+        }
+      ],
+      "materials_inferred": [
+        "cobalt or cyan emissive",
+        "crimson emissive",
+        "obsidian / black ceramic"
+      ],
+      "web": {
+        "mp4": "assets/video/nexus-arena.mp4",
+        "webm": "assets/video/nexus-arena.webm",
+        "jpg": "assets/video/nexus-arena.jpg"
+      },
+      "keyframes": [
+        "higgsfield/nexus-refs/keyframes/arena-00.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/arena-00.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/arena-01.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/arena-01.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/arena-02.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/arena-02.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/arena-03.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/arena-03.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/arena-04.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/arena-04.5s.jpg"
+      ]
+    },
+    "presentation": {
+      "higgsfield_job": "ab9a7fc2-d21e-4f4d-8e51-a190470a22a5",
+      "description": "Dark glass and titanium presentation space: Z and J side by side, rotating hologram",
+      "fps": 24.0,
+      "seconds": 5.0,
+      "size": "1280x720",
+      "dominant_palette": [
+        {
+          "hex": "#12101D",
+          "share": 0.324
+        },
+        {
+          "hex": "#262639",
+          "share": 0.3
+        },
+        {
+          "hex": "#2C4174",
+          "share": 0.115
+        },
+        {
+          "hex": "#5C2431",
+          "share": 0.076
+        },
+        {
+          "hex": "#8B5257",
+          "share": 0.066
+        },
+        {
+          "hex": "#3E74BF",
+          "share": 0.061
+        },
+        {
+          "hex": "#BE8A85",
+          "share": 0.036
+        },
+        {
+          "hex": "#A8C3E1",
+          "share": 0.024
+        }
+      ],
+      "highlight_palette": [
+        {
+          "hex": "#4483CF",
+          "share": 0.302,
+          "nearest_token": "electric-blue"
+        },
+        {
+          "hex": "#245EBF",
+          "share": 0.29,
+          "nearest_token": "electric-blue"
+        },
+        {
+          "hex": "#65B1E7",
+          "share": 0.167,
+          "nearest_token": "holographic-cyan"
+        },
+        {
+          "hex": "#C13649",
+          "share": 0.122,
+          "nearest_token": "crimson"
+        },
+        {
+          "hex": "#CC7372",
+          "share": 0.119,
+          "nearest_token": "crimson"
+        }
+      ],
+      "hue_energy": {
+        "crimson": {
+          "share": 0.0289,
+          "left_vs_right": "left"
+        },
+        "blue": {
+          "share": 0.094,
+          "left_vs_right": "right"
+        },
+        "cyan": {
+          "share": 0.0032,
+          "left_vs_right": "both"
+        },
+        "violet": {
+          "share": 0.0024,
+          "left_vs_right": "left"
+        }
+      },
+      "lighting": {
+        "key_light_from": "middle-centre",
+        "centroid": [
+          -0.014,
+          -0.008
+        ],
+        "method": "top-5% luminance centroid"
+      },
+      "particles": {
+        "specks_per_frame_mean": 227.7,
+        "specks_per_frame_max": 271,
+        "mean_frame_difference": 9.64,
+        "method": "tophat bright-speck count at 320x180"
+      },
+      "silhouettes_mid_frame": [
+        {
+          "bbox_pct": [
+            0.0,
+            46.1,
+            42.2,
+            53.9
+          ],
+          "aspect_h_over_w": 0.72
+        },
+        {
+          "bbox_pct": [
+            63.4,
+            0.0,
+            36.6,
+            41.1
+          ],
+          "aspect_h_over_w": 0.63
+        },
+        {
+          "bbox_pct": [
+            28.4,
+            0.0,
+            31.2,
+            28.3
+          ],
+          "aspect_h_over_w": 0.51
+        },
+        {
+          "bbox_pct": [
+            70.0,
+            70.0,
+            28.1,
+            30.0
+          ],
+          "aspect_h_over_w": 0.6
+        }
+      ],
+      "materials_inferred": [
+        "cobalt or cyan emissive",
+        "crimson emissive",
+        "obsidian / black ceramic"
+      ],
+      "web": {
+        "mp4": "assets/video/nexus-presentation.mp4",
+        "webm": "assets/video/nexus-presentation.webm",
+        "jpg": "assets/video/nexus-presentation.jpg"
+      },
+      "keyframes": [
+        "higgsfield/nexus-refs/keyframes/presentation-00.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/presentation-00.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/presentation-01.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/presentation-01.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/presentation-02.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/presentation-02.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/presentation-03.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/presentation-03.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/presentation-04.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/presentation-04.5s.jpg"
+      ]
+    },
+    "contract": {
+      "higgsfield_job": "c5cb02a7-cb32-4a37-92a8-5e6ba3eb04c1",
+      "description": "Arena dissolves into the executive chamber; cyan holographic client seals a contract",
+      "fps": 24.0,
+      "seconds": 5.0,
+      "size": "1280x720",
+      "dominant_palette": [
+        {
+          "hex": "#302A3B",
+          "share": 0.269
+        },
+        {
+          "hex": "#171521",
+          "share": 0.262
+        },
+        {
+          "hex": "#4E7AA5",
+          "share": 0.131
+        },
+        {
+          "hex": "#334C76",
+          "share": 0.093
+        },
+        {
+          "hex": "#6EA8CF",
+          "share": 0.078
+        },
+        {
+          "hex": "#6B4C59",
+          "share": 0.074
+        },
+        {
+          "hex": "#B6E0F1",
+          "share": 0.06
+        },
+        {
+          "hex": "#AE9290",
+          "share": 0.033
+        }
+      ],
+      "highlight_palette": [
+        {
+          "hex": "#5489B5",
+          "share": 0.462,
+          "nearest_token": "electric-blue"
+        },
+        {
+          "hex": "#63A1CD",
+          "share": 0.303,
+          "nearest_token": "holographic-cyan"
+        },
+        {
+          "hex": "#77C1E7",
+          "share": 0.163,
+          "nearest_token": "holographic-cyan"
+        },
+        {
+          "hex": "#415EBC",
+          "share": 0.068,
+          "nearest_token": "electric-blue"
+        },
+        {
+          "hex": "#BD5D7D",
+          "share": 0.004,
+          "nearest_token": "crimson"
+        }
+      ],
+      "hue_energy": {
+        "crimson": {
+          "share": 0.005,
+          "left_vs_right": "left"
+        },
+        "blue": {
+          "share": 0.1862,
+          "left_vs_right": "right"
+        },
+        "cyan": {
+          "share": 0.004,
+          "left_vs_right": "right"
+        },
+        "violet": {
+          "share": 0.0027,
+          "left_vs_right": "left"
+        }
+      },
+      "lighting": {
+        "key_light_from": "middle-right",
+        "centroid": [
+          0.145,
+          0.064
+        ],
+        "method": "top-5% luminance centroid"
+      },
+      "particles": {
+        "specks_per_frame_mean": 316.2,
+        "specks_per_frame_max": 827,
+        "mean_frame_difference": 6.46,
+        "method": "tophat bright-speck count at 320x180"
+      },
+      "silhouettes_mid_frame": [
+        {
+          "bbox_pct": [
+            3.4,
+            41.7,
+            24.1,
+            58.3
+          ],
+          "aspect_h_over_w": 1.36
+        },
+        {
+          "bbox_pct": [
+            0.0,
+            0.0,
+            29.7,
+            44.4
+          ],
+          "aspect_h_over_w": 0.84
+        },
+        {
+          "bbox_pct": [
+            31.9,
+            45.0,
+            15.6,
+            55.0
+          ],
+          "aspect_h_over_w": 1.98
+        },
+        {
+          "bbox_pct": [
+            30.0,
+            0.0,
+            26.2,
+            36.7
+          ],
+          "aspect_h_over_w": 0.79
+        }
+      ],
+      "materials_inferred": [
+        "cobalt or cyan emissive",
+        "crimson emissive",
+        "obsidian / black ceramic",
+        "silver highlight / glass reflection"
+      ],
+      "web": {
+        "mp4": "assets/video/nexus-contract.mp4",
+        "webm": "assets/video/nexus-contract.webm",
+        "jpg": "assets/video/nexus-contract.jpg"
+      },
+      "keyframes": [
+        "higgsfield/nexus-refs/keyframes/contract-00.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/contract-00.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/contract-01.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/contract-01.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/contract-02.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/contract-02.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/contract-03.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/contract-03.5s.jpg",
+        "higgsfield/nexus-refs/keyframes/contract-04.0s.jpg",
+        "higgsfield/nexus-refs/keyframes/contract-04.5s.jpg"
+      ]
+    }
+  }
+}
