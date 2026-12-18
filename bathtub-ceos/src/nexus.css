@@ -1,0 +1,264 @@
+/* =====================================================================
+   BATHTUB CEOs — EXECUTIVE NEXUS design layer
+   Unlayered on purpose: it sits above @layer components in styles.css,
+   so removing the @import in styles.css restores the previous look
+   (every hooked value in styles.css falls back to its original).
+   Colour ratio target: obsidian/graphite 65 · titanium 15 · electric
+   blue 10 · crimson 7 · holographic cyan 3. Neon is used as light, not fill.
+   Fonts: Orbitron / Exo / Share Tech Mono — SIL OFL 1.1, self-hosted,
+   licences in assets/fonts/licenses/.
+   ===================================================================== */
+
+@font-face { font-family: "Nexus Display"; src: url("fonts/nx-orbitron-900.woff2") format("woff2"); font-weight: 800 900; font-display: swap; }
+@font-face { font-family: "Nexus Display"; src: url("fonts/nx-orbitron-700.woff2") format("woff2"); font-weight: 600 799; font-display: swap; }
+@font-face { font-family: "Nexus Display"; src: url("fonts/nx-orbitron-500.woff2") format("woff2"); font-weight: 400 599; font-display: swap; }
+@font-face { font-family: "Nexus Sans"; src: url("fonts/nx-exo-400.woff2") format("woff2"); font-weight: 300 499; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nexus Sans"; src: url("fonts/nx-exo-600.woff2") format("woff2"); font-weight: 500 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nexus Sans"; src: url("fonts/nx-exo-500i.woff2") format("woff2"); font-weight: 300 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Nexus Mono"; src: url("fonts/nx-sharetechmono.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  /* ---- Nexus tokens (brief §04) ---- */
+  --obsidian: #080B12;
+  --graphite: #121722;
+  --titanium: #252B36;
+  --crimson: #FF174D;
+  --electric-blue: #247BFF;
+  --holographic-cyan: #64E5FF;
+  --platinum: #E9F1FF;
+  --muted-text: #A1AABB;
+  --graphite-2: #171D2A;
+  --titanium-hi: #3A4250;
+
+  /* ---- Existing roles remapped onto the Nexus palette ---- */
+  --color-canvas: var(--obsidian);
+  --color-fg: var(--platinum);
+  --color-muted: var(--muted-text);
+  --color-soft: #C8D1E0;
+  --color-pop: var(--electric-blue);
+  --color-pop-dim: #1A62D6;
+  --color-pop-light: #7FB2FF;
+  --color-pop-tint: rgb(36 123 255 / .14);
+  --color-pop-soft: rgb(36 123 255 / .32);
+  --color-bubble: var(--crimson);
+  --color-bubble-tint: rgb(255 23 77 / .13);
+  --color-bubble-soft: rgb(255 23 77 / .32);
+  --color-bubble-ink: #FF7D9A;
+  --color-signal-red: var(--crimson);
+  --color-sun: var(--holographic-cyan);
+  --color-sun-tint: rgb(100 229 255 / .1);
+  --color-sun-ink: var(--holographic-cyan);
+  --color-aqua: var(--holographic-cyan);
+  --color-aqua-tint: rgb(100 229 255 / .1);
+  --color-aqua-ink: var(--holographic-cyan);
+  --color-surf-900: var(--graphite);
+  --color-surf-800: var(--graphite-2);
+  --color-surf-700: #1B2230;
+  --color-surf-600: var(--titanium);
+  --color-paper: var(--graphite);
+  --color-line: rgb(233 241 255 / .1);
+  --color-on-dark-muted: var(--muted-text);
+  --color-ok: #5BE39A;   --color-ok-tint: rgb(91 227 154 / .12);  --color-ok-dot: #3CCB7F;
+  --color-warn: #FFC65C; --color-warn-tint: rgb(255 198 92 / .12); --color-warn-dot: #E8A93A;
+
+  --font-display: "Nexus Display", "Orbitron", "Arial Black", system-ui, sans-serif;
+  --font-brand: "Nexus Display", "Arial Black", system-ui, sans-serif;
+  --font-sans: "Nexus Sans", "Exo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-grotesk: var(--font-sans);
+  --font-editorial: "Nexus Sans", "Exo", system-ui, sans-serif;
+  --font-mono: "Nexus Mono", "Share Tech Mono", ui-monospace, Menlo, monospace;
+
+  /* hooks consumed by styles.css (see scripts/nexus-hooks.py) */
+  --nx-card: var(--graphite);
+  --nx-glass: rgb(18 23 34 / .78);
+  --nx-hair: rgb(233 241 255 / .09);
+  --nx-ink: 233 241 255;
+  --nx-edge: linear-gradient(180deg, rgb(233 241 255 / .16), rgb(233 241 255 / .03));
+}
+
+/* ---------- Page ---------- */
+body {
+  background:
+    radial-gradient(70rem 40rem at 0% -10%, rgb(255 23 77 / .07), transparent 60%),
+    radial-gradient(70rem 40rem at 100% -10%, rgb(36 123 255 / .09), transparent 60%),
+    var(--obsidian);
+  background-attachment: fixed;
+}
+::selection { background: var(--electric-blue); color: var(--platinum); }
+:focus-visible { outline: 2px solid var(--holographic-cyan); outline-offset: 3px; }
+
+/* ---------- Typography (real HTML text; effects are decoration only) ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -.005em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--platinum);
+  /* titanium edge: lit top lip + cut shadow */
+  text-shadow: 0 -1px 0 rgb(255 255 255 / .18), 0 1px 0 rgb(0 0 0 / .65), 0 18px 40px rgb(0 0 0 / .45);
+}
+.display em, .editorial, .display .ed {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -.01em;
+  text-shadow: none;
+  background: linear-gradient(95deg, #FF5A80 0%, var(--platinum) 48%, #6FA8FF 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.wordmark { font-family: var(--font-brand); letter-spacing: .02em; }
+.mono, .kicker { font-family: var(--font-mono); letter-spacing: .1em; }
+.kicker { color: var(--muted-text); }
+.kicker::before { background: var(--crimson) !important; box-shadow: 0 0 10px rgb(255 23 77 / .7); }
+.outline-text { -webkit-text-stroke-color: rgb(233 241 255 / .7); }
+
+/* Opt-in text effects (brief §05) */
+.nx-ti {               /* brushed titanium fill */
+  background: linear-gradient(180deg, #FFFFFF 0%, #DCE4F2 38%, #8E99AD 52%, #E9F1FF 70%, #AEB8C9 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / .7)) drop-shadow(0 14px 30px rgb(0 0 0 / .5));
+  text-shadow: none;
+}
+.nx-split {            /* crimson / blue chromatic separation */
+  text-shadow: -1.5px 0 rgb(255 23 77 / .75), 1.5px 0 rgb(36 123 255 / .8), 0 18px 40px rgb(0 0 0 / .45);
+}
+.nx-extrude { text-shadow: 0 1px 0 #3A4250, 0 2px 0 #2B3240, 0 3px 0 #1E2430, 0 4px 0 #141924, 0 18px 30px rgb(0 0 0 / .6); }
+.nx-scan { position: relative; }
+@supports (animation-timeline: view()) {
+  .nx-scan { animation: nx-scan linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@keyframes nx-scan { from { clip-path: inset(0 0 100% 0); opacity: .2; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+
+/* ---------- Materials ---------- */
+.nx-glass, .surface {
+  background: linear-gradient(180deg, rgb(37 43 54 / .55), rgb(18 23 34 / .72));
+  border: 1px solid var(--nx-hair);
+  backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%);
+}
+.nx-titanium-plate {
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .018) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #2C333F, #1A1F29);
+  border: 1px solid rgb(233 241 255 / .12);
+}
+.hairline, .border-t.hairline { border-color: var(--nx-hair) !important; }
+
+/* ---------- Header / nav / sheets ---------- */
+.site-header { background: rgb(8 11 18 / .72); border-bottom-color: var(--nx-hair); }
+.menu-sheet, .drawer { background: var(--obsidian); }
+.tabbar { background: rgb(18 23 34 / .82); border: 1px solid var(--nx-hair); }
+.menu-link .menu-n { color: var(--crimson); }
+
+/* ---------- Buttons & chips ---------- */
+.btn-lime, .bg-pop {
+  background: linear-gradient(180deg, #3B8BFF, var(--electric-blue) 55%, #1A62D6);
+  color: var(--platinum);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 10px 30px -12px rgb(36 123 255 / .8);
+}
+.btn-light { background: var(--platinum); color: var(--obsidian); }
+.btn-ghost, .btn-outline { border-color: rgb(233 241 255 / .22); color: var(--platinum); }
+.chip, .size, .tag { border-color: rgb(233 241 255 / .14); }
+.chip[aria-pressed="true"], .chip[aria-selected="true"], .size[aria-pressed="true"], .seg button[aria-pressed="true"] {
+  background: var(--platinum); color: var(--obsidian); border-color: var(--platinum);
+}
+.text-canvas { color: var(--platinum); }
+.bg-fg { background: var(--graphite); }
+.bg-canvas\/85 { background: rgb(8 11 18 / .85); }
+
+/* ---------- Sections ---------- */
+.section-ink {
+  background:
+    radial-gradient(50rem 30rem at 15% 0%, rgb(255 23 77 / .08), transparent 60%),
+    radial-gradient(50rem 30rem at 90% 100%, rgb(36 123 255 / .1), transparent 60%),
+    #05070C;
+  border-block: 1px solid var(--nx-hair);
+}
+.pcard-media, .pcard[data-tone="light"] .pcard-media {
+  background:
+    radial-gradient(70% 55% at 50% 42%, rgb(233 241 255 / .14), transparent 70%),
+    linear-gradient(180deg, #1F2532, #11151E);
+}
+
+/* ---------- Disclosure / honesty labels stay high-contrast ---------- */
+.demo-tag, [data-demo], .badge-demo { color: var(--holographic-cyan); }
+
+/* ---------- CEO Mode OFF (default): restrained — no glow on surfaces ---------- */
+html:not(.ceo-mode) .scanlines { opacity: 0 !important; }
+
+/* ---------- CEO Mode ON: immersive Nexus ---------- */
+.ceo-mode body {
+  background:
+    radial-gradient(60rem 36rem at -5% 10%, rgb(255 23 77 / .16), transparent 60%),
+    radial-gradient(60rem 36rem at 105% 10%, rgb(36 123 255 / .18), transparent 60%),
+    radial-gradient(40rem 24rem at 50% 110%, rgb(100 229 255 / .07), transparent 70%),
+    var(--obsidian);
+  background-attachment: fixed;
+}
+.ceo-mode .display:not(.nx-ti) { text-shadow: -1.5px 0 rgb(255 23 77 / .6), 1.5px 0 rgb(36 123 255 / .7), 0 18px 40px rgb(0 0 0 / .45); }
+.ceo-mode .site-header { border-bottom-color: rgb(36 123 255 / .35); box-shadow: 0 1px 30px -8px rgb(36 123 255 / .45), 0 1px 0 rgb(255 23 77 / .15); }
+.ceo-mode .kicker { color: var(--holographic-cyan); }
+.ceo-mode .pcard-media, .ceo-mode .surface, .ceo-mode .agent-node { box-shadow: inset 0 0 0 1px rgb(100 229 255 / .2), 0 0 40px -20px rgb(36 123 255 / .7); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-scan { animation: none !important; clip-path: none !important; opacity: 1 !important; }
+}
+@media (prefers-contrast: more) {
+  :root { --color-muted: #C6CEDB; --nx-hair: rgb(233 241 255 / .25); }
+  .display, .ceo-mode .display:not(.nx-ti) { text-shadow: none; }
+}
+
+/* ---------- Fix-ups for components that set their own light-theme vars ---------- */
+.section-ink .surface { --color-fg: var(--platinum); --color-canvas: var(--obsidian); --color-soft: #C8D1E0; --color-muted: var(--muted-text); }
+.radar-filter button[aria-pressed="true"] { background: var(--platinum); color: var(--obsidian); }
+.menu-link::before { background: linear-gradient(90deg, rgb(36 123 255 / .22), rgb(255 23 77 / .12)); }
+.pcard[data-tone="light"] .pcard-media::before { opacity: .25; }
+.hero-art::after { background: linear-gradient(180deg, transparent 55%, rgb(8 11 18 / .7)); }
+
+/* Community + culture bands: blue is light, not fill (ratio §04) */
+#community .bg-pop {
+  background:
+    radial-gradient(40rem 24rem at 100% 0%, rgb(36 123 255 / .35), transparent 65%),
+    radial-gradient(30rem 20rem at 0% 100%, rgb(255 23 77 / .18), transparent 65%),
+    linear-gradient(180deg, #161C29, #0D1119);
+  border: 1px solid rgb(233 241 255 / .12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08);
+}
+.feed-bar-sum {
+  background:
+    linear-gradient(90deg, rgb(255 23 77 / .16), transparent 30%, transparent 70%, rgb(36 123 255 / .28)),
+    linear-gradient(180deg, #121826, #0B0F17);
+  color: var(--platinum);
+  border-block: 1px solid rgb(233 241 255 / .1);
+}
+
+/* Orbitron runs ~18% wider than the previous display face: rescale the long words */
+footer p.display { font-size: clamp(1.9rem, 9.4vw, 6rem); }
+@media (max-width: 380px) { .site-header .wordmark { font-size: 13px; letter-spacing: 0; } .site-header .icon-btn { width: 38px; } }
+
+/* Ticker: titanium strip, cyan type (cyan stays ≈3% of the page) */
+.ticker { background: linear-gradient(180deg, #10151F, #0B0F17); color: var(--holographic-cyan); border-bottom: 1px solid var(--nx-hair); }
+
+/* Ambient bath layer: barely-there in OFF mode, fuller in CEO Mode */
+.bath-caustic { opacity: .035 !important; filter: hue-rotate(10deg); }
+.bath-bubbles { opacity: .45; }
+.ceo-mode .bath-caustic { opacity: .09 !important; }
+.ceo-mode .bath-bubbles { opacity: .8; }
+
+/* ---------- Contrast fix-ups (WCAG AA, checked by the QA contrast pass) ---------- */
+.menu-link { color: var(--platinum); }
+.st-c { background: linear-gradient(180deg, #232A37, #161B26); color: var(--platinum); box-shadow: inset 0 0 0 1px rgb(233 241 255 / .1); }
+.st-c > span:last-child em { color: var(--platinum); }
+.st-a { background: linear-gradient(180deg, #2A7FFF, #1557C8); }
+.new-pill, .count-badge, .tag-lime { background: #1A62D6; color: #fff; }
+.eps-watch { background: var(--titanium); color: var(--platinum); box-shadow: inset 0 0 0 1px rgb(233 241 255 / .12); }
+.eps-watch:hover { background: #1A62D6; }
+.fit-note { background: rgb(8 11 18 / .8); color: var(--platinum); }
+.eps-card-art { background: var(--graphite); }
+.eg-r.is-open { background: linear-gradient(180deg, #2A7FFF, #1557C8); }
+.eg-r.is-open > span:last-child { color: #fff; }
+.ht-badge { background: color-mix(in srgb, var(--acc) 22%, transparent); color: color-mix(in srgb, var(--acc) 45%, white); }
+.milestone-value .ms-na { color: var(--muted-text); }
