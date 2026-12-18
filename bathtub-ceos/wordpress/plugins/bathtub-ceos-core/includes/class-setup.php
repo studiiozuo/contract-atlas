@@ -31,6 +31,23 @@ final class BC_Setup {
 		return 'Pages ready: Home (front page), CEO Tools (/tools/). Shop uses the WooCommerce shop page.';
 	}
 
+	/**
+	 * Point WordPress/WooCommerce at the policy pages (by slug) when not set yet,
+	 * so the launch checklist and the footer find them. Publishing stays manual.
+	 */
+	public static function link_policies(): void {
+		foreach ( array( 'wp_page_for_privacy_policy' => 'privacy-policy', 'woocommerce_terms_page_id' => 'terms-and-conditions', 'woocommerce_refund_returns_page_id' => 'refund_returns' ) as $opt => $slug ) {
+			$cur = (int) get_option( $opt );
+			if ( $cur && get_post( $cur ) && 'trash' !== get_post_status( $cur ) ) {
+				continue;
+			}
+			$page = get_page_by_path( $slug );
+			if ( $page ) {
+				update_option( $opt, (int) $page->ID );
+			}
+		}
+	}
+
 	public static function is_done(): bool {
 		$front = (int) get_option( 'page_on_front' );
 		return 'page' === get_option( 'show_on_front' ) && $front && 'home' === get_post_field( 'post_name', $front );

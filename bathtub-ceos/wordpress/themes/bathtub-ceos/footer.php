@@ -28,17 +28,17 @@ defined( 'ABSPATH' ) || exit;
     <div>
       <p class="mono text-muted mb-4">Help</p>
       <ul class="grid gap-2.5 grotesk">
-        <li><a class="hover:text-pop" href="#" data-policy="size">Size guide</a></li>
-        <li><a class="hover:text-pop" href="#" data-policy="shipping">Shipping policy</a></li>
-        <li><a class="hover:text-pop" href="#" data-policy="returns">Returns</a></li>
-        <li><a class="hover:text-pop" href="#" data-policy="tracking">Order tracking</a></li>
+        <li><a class="hover:text-pop" <?php $bc_pu = bc_policy_url( 'size' ); ?>href="<?php echo esc_url( $bc_pu ? $bc_pu : '#info-size' ); ?>"<?php if ( ! $bc_pu ) : ?> data-policy="size"<?php endif; ?>>Size guide</a></li>
+        <li><a class="hover:text-pop" <?php $bc_pu = bc_policy_url( 'shipping' ); ?>href="<?php echo esc_url( $bc_pu ? $bc_pu : '#info-shipping' ); ?>"<?php if ( ! $bc_pu ) : ?> data-policy="shipping"<?php endif; ?>>Shipping policy</a></li>
+        <li><a class="hover:text-pop" <?php $bc_pu = bc_policy_url( 'returns' ); ?>href="<?php echo esc_url( $bc_pu ? $bc_pu : '#info-returns' ); ?>"<?php if ( ! $bc_pu ) : ?> data-policy="returns"<?php endif; ?>>Returns</a></li>
+        <li><a class="hover:text-pop" <?php $bc_pu = bc_policy_url( 'tracking' ); ?>href="<?php echo esc_url( $bc_pu ? $bc_pu : '#info-tracking' ); ?>"<?php if ( ! $bc_pu ) : ?> data-policy="tracking"<?php endif; ?>>Order tracking</a></li>
       </ul>
     </div>
     <div>
       <p class="mono text-muted mb-4">Legal</p>
       <ul class="grid gap-2.5 grotesk">
-        <li><a class="hover:text-pop" href="#" data-policy="privacy">Privacy policy</a></li>
-        <li><a class="hover:text-pop" href="#" data-policy="terms">Terms &amp; conditions</a></li>
+        <li><a class="hover:text-pop" <?php $bc_pu = bc_policy_url( 'privacy' ); ?>href="<?php echo esc_url( $bc_pu ? $bc_pu : '#info-privacy' ); ?>"<?php if ( ! $bc_pu ) : ?> data-policy="privacy"<?php endif; ?>>Privacy policy</a></li>
+        <li><a class="hover:text-pop" <?php $bc_pu = bc_policy_url( 'terms' ); ?>href="<?php echo esc_url( $bc_pu ? $bc_pu : '#info-terms' ); ?>"<?php if ( ! $bc_pu ) : ?> data-policy="terms"<?php endif; ?>>Terms &amp; conditions</a></li>
       </ul>
     </div>
   </div>
@@ -113,8 +113,8 @@ defined( 'ABSPATH' ) || exit;
       <div class="af-empty" data-floor-empty>
         <p>Nothing has happened yet. Use a tool and the agent that does the work lights up.</p>
         <div class="af-try">
-          <a class="btn btn-light btn-sm" href="#" data-floor-try="[data-spin-slogan]" data-tab="briefing">Spin a slogan</a>
-          <a class="btn btn-light btn-sm" href="#" data-floor-try="[data-fit-shuffle]" data-tab="outfit">Shuffle a fit</a>
+          <a class="btn btn-light btn-sm" href="<?php echo esc_url( bc_url( 'tools', '#briefing' ) ); ?>" data-floor-try="[data-spin-slogan]" data-tab="briefing">Spin a slogan</a>
+          <a class="btn btn-light btn-sm" href="<?php echo esc_url( bc_url( 'tools', '#outfit' ) ); ?>" data-floor-try="[data-fit-shuffle]" data-tab="outfit">Shuffle a fit</a>
         </div>
       </div>
       <ol class="af-log" data-floor-log aria-live="polite"></ol>

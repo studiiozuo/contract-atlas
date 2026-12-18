@@ -13,6 +13,21 @@ defined( 'ABSPATH' ) || exit;
  * @param string $key      home|shop|tools.
  * @param string $fragment Optional "#anchor".
  */
+/**
+ * URL of a published policy/help page, or '' while it is still a draft
+ * (the footer then opens the short in-page summary instead).
+ */
+function bc_policy_url( string $key ): string {
+	$opts  = array( 'privacy' => 'wp_page_for_privacy_policy', 'terms' => 'woocommerce_terms_page_id', 'returns' => 'woocommerce_refund_returns_page_id' );
+	$slugs = array( 'size' => 'size-guide', 'shipping' => 'shipping-policy', 'returns' => 'refund_returns', 'tracking' => 'order-tracking', 'privacy' => 'privacy-policy', 'terms' => 'terms-and-conditions' );
+	$id    = isset( $opts[ $key ] ) ? (int) get_option( $opts[ $key ] ) : 0;
+	if ( ! $id && isset( $slugs[ $key ] ) ) {
+		$page = get_page_by_path( $slugs[ $key ] );
+		$id   = $page ? (int) $page->ID : 0;
+	}
+	return $id && 'publish' === get_post_status( $id ) ? (string) get_permalink( $id ) : '';
+}
+
 function bc_url( string $key, string $fragment = '' ): string {
 	switch ( $key ) {
 		case 'shop':

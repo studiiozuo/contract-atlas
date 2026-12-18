@@ -242,6 +242,10 @@
     terms: ["Terms", `${DRAFT}<p>Terms and conditions will be finalised before launch. Products shown are draft concepts and are not offered for sale.</p>`],
     account: ["Account", `<p>Customer accounts arrive with the WooCommerce build (Phase Three). Guest checkout will always be available.</p><p class="text-muted">Founder? The secure CEO Command Center is Phase Four — administrator-only.</p>`],
   };
+  // Deep links such as #info-shipping open the matching summary.
+  const hashInfo = () => { const m = /^#info-(\w+)$/.exec(location.hash); if (m && INFO[m[1]]) showInfo(m[1]); };
+  window.addEventListener("hashchange", hashInfo);
+  setTimeout(hashInfo, 0);
   function showInfo(key) {
     const [t, b] = INFO[key]; $("[data-info-title]").textContent = t; $("[data-info-body]").innerHTML = b;
     openLayer($('[data-drawer="info"]'));
