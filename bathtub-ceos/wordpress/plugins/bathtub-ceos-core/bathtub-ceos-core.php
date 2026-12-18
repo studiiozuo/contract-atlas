@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BATHTUB CEOs Core
  * Description: Business rules for the BATHTUB CEOs store: products stay drafts until the founder approves them, price changes on live products need approval, revocable preview links, an append-only audit log, commerce and payment guards, a draft catalogue importer and a manual supplier export.
- * Version: 0.3.1
+ * Version: 0.3.2
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BC_CORE_VERSION', '0.3.1' );
+define( 'BC_CORE_VERSION', '0.3.2' );
 define( 'BC_CORE_FILE', __FILE__ );
 define( 'BC_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BC_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -32,6 +32,7 @@ require BC_CORE_DIR . 'includes/class-approvals.php';
 require BC_CORE_DIR . 'includes/class-commerce-guard.php';
 require BC_CORE_DIR . 'includes/class-catalog.php';
 require BC_CORE_DIR . 'includes/class-setup.php';
+require BC_CORE_DIR . 'includes/class-bootstrap.php';
 require BC_CORE_DIR . 'includes/adapters/interface-supplier-adapter.php';
 require BC_CORE_DIR . 'includes/adapters/class-manual-supplier-adapter.php';
 require BC_CORE_DIR . 'includes/class-admin.php';
@@ -77,5 +78,6 @@ add_action(
 		BC_Radar::init();
 		BC_Episodes::init();
 		BC_Episode_Goals::init();
+		BC_Bootstrap::init();
 	}
 );

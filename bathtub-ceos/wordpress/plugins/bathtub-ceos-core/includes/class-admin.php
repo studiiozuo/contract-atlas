@@ -213,6 +213,7 @@ final class BC_Admin {
 		echo '<div class="bc-card"><h2>' . esc_html__( 'Launch switches', 'bathtub-ceos-core' ) . '</h2><p>' . esc_html__( 'All off by default. Each change is recorded in the audit log.', 'bathtub-ceos-core' ) . '</p><table class="widefat striped"><tbody>';
 		$labels = array(
 			'site_launched'    => array( __( 'Site public', 'bathtub-ceos-core' ), __( 'Off: visitors see a coming-soon page. You and preview-link holders see the full store.', 'bathtub-ceos-core' ) ),
+			'showcase_prerelease' => array( __( 'Pre-release showcase', 'bathtub-ceos-core' ), __( 'On: the public can browse draft products, labelled Pre-release. Nothing can be added to a cart and nothing is shown as in stock.', 'bathtub-ceos-core' ) ),
 			'ordering_enabled' => array( __( 'Ordering', 'bathtub-ceos-core' ), __( 'Off: approved products show "Coming soon" and cannot be added to a cart.', 'bathtub-ceos-core' ) ),
 			'payments_enabled' => array( __( 'Payments', 'bathtub-ceos-core' ), __( 'Off: no payment method is offered at checkout. Gateways and credentials are configured in WooCommerce → Settings → Payments.', 'bathtub-ceos-core' ) ),
 		);

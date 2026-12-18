@@ -19,7 +19,7 @@ final class BC_Catalog {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function rows(): array {
-		$statuses = bc_core_viewer_can_preview() ? array( 'publish', 'draft', 'pending' ) : array( 'publish' );
+		$statuses = bc_core_viewer_can_see_drafts() ? array( 'publish', 'draft', 'pending' ) : array( 'publish' );
 		$ids      = get_posts(
 			array(
 				'post_type'   => 'product',

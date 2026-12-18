@@ -13,6 +13,11 @@ function bc_core_viewer_can_preview(): bool {
 	return current_user_can( BC_CAP_PREVIEW ) || (bool) BC_Preview_Links::current();
 }
 
+/** Draft (pre-release) products are visible: previewers always, everyone while the showcase switch is on. */
+function bc_core_viewer_can_see_drafts(): bool {
+	return bc_core_viewer_can_preview() || BC_Settings::get( 'showcase_prerelease' );
+}
+
 function bc_core_site_launched(): bool {
 	return BC_Settings::get( 'site_launched' );
 }

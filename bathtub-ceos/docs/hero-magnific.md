@@ -207,3 +207,11 @@ WP-CLI is not reachable from the build sandbox, so 0.3.1 adds one-click **Store 
 wp-admin → BATHTUB CEOs (same code as `wp bathtub setup` / `wp bathtub import`, via `BC_Setup`).
 All launch switches stay off until the founder turns them on there (audit-logged): public visitors see the
 coming-soon page; products import as drafts, never "in stock"; payments off.
+
+### 2026-12-18 launch (core 0.3.2)
+
+The founder asked in chat for the setup to be done for them. `BC_Bootstrap` ran once via WP-Cron as the
+founder account: pages created, 18 products imported as drafts, **Pre-release showcase** on (new switch: the
+public can browse drafts labelled Pre-release, nothing purchasable or shown in stock), **Site public** on. It is
+logged as `bootstrap.completed` in the audit log. Product approval was deliberately NOT automated: its checklist
+attests supplier confirmation and marks stock, which is not true yet. Ordering and payments stay off.

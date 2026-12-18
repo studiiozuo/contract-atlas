@@ -45,7 +45,7 @@ final class BC_Commerce_Guard {
 	}
 
 	public static function show_drafts_to_previewers( WP_Query $q ): void {
-		if ( is_admin() || ! $q->is_main_query() || ! bc_core_viewer_can_preview() ) {
+		if ( is_admin() || ! $q->is_main_query() || ! bc_core_viewer_can_see_drafts() ) {
 			return;
 		}
 		$type = $q->get( 'post_type' );

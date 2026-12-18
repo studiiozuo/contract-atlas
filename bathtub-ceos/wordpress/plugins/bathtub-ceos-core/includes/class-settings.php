@@ -14,6 +14,7 @@ final class BC_Settings {
 
 	const DEFAULTS = array(
 		'site_launched'    => false, // Public can see the storefront (otherwise: coming-soon page).
+		'showcase_prerelease' => false, // Public can browse draft products, labelled Pre-release; nothing can be bought.
 		'ordering_enabled' => false, // Approved products can be added to a real WooCommerce cart.
 		'payments_enabled' => false, // Payment gateways are offered at checkout.
 	);
