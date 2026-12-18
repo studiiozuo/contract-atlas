@@ -28,3 +28,6 @@ Private artifact "BATHTUB CEOs — Drop 001 preview" updated to version 17975654
 - VFX: ParticleMaterialization, HologramMaterial, NexusPortal, DigitalDissolve, ReflectiveArchitecture,
   SpatialInterface, TitaniumLogo (the existing 3D emblem in logo3d.js stands in)
 - Higgsfield prompts A–H: no paid generation until each is quoted and approved
+
+## Production deploy — 2026-12-18
+Founder approved ("Publish site update live"). Theme bathtub-ceos 0.4.0 installed over 0.3.1 on bathtubceos.com, edge cache purged. Plugin unchanged (0.3.3). Verified: / and /shop/ return 200, 0 images without alt. Rollback: docs/nexus/ROLLBACK.md (rebuild 0.3.1 from the pre-nexus commit).
