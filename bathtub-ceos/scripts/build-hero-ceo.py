@@ -44,7 +44,7 @@ a[holes] = 255
 im = rgb.copy(); im.putalpha(Image.fromarray(a)); im = im.convert("RGBA")
 
 # lapel embroidery
-f = TTFont(ROOT / "preview/assets/fonts/nx-orbitron-900.woff2"); f.flavor = None
+f = TTFont(ROOT / "preview/assets/fonts/tub-display.woff2"); f.flavor = None
 buf = io.BytesIO(); f.save(buf); buf.seek(0)
 font = ImageFont.truetype(buf, BADGE[3])
 try: font.set_variation_by_axes([800])
