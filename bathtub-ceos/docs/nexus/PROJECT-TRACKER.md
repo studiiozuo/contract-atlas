@@ -31,3 +31,12 @@ Private artifact "BATHTUB CEOs — Drop 001 preview" updated to version 17975654
 
 ## Production deploy — 2026-12-18
 Founder approved ("Publish site update live"). Theme bathtub-ceos 0.4.0 installed over 0.3.1 on bathtubceos.com, edge cache purged. Plugin unchanged (0.3.3). Verified: / and /shop/ return 200, 0 images without alt. Rollback: docs/nexus/ROLLBACK.md (rebuild 0.3.1 from the pre-nexus commit).
+
+## SEO pass — 2026-12-18 (theme 0.4.2, live)
+- One meta description per page (home, shop, tools, collections, products from their short description, other pages from excerpt/content); Jetpack's duplicate description suppressed.
+- Shorter titles: home "BATHTUB CEOs – Streetwear for AI Entrepreneurs", shop "Shop Drop 001 – BATHTUB CEOs".
+- Branded 1200×630 share image (`assets/img/share/og-default.jpg`, live hero design) fed to Jetpack Open Graph; X card is summary_large_image.
+- Canonical link on the shop and collection archives; BreadcrumbList JSON-LD on shop, collections, published products and pages.
+- /about/ (still WordPress's sample page) 302-redirects to /#about until a real About page is written.
+- Verified with rendered-page-get on /, /shop/, /tools/, /about/. Core Web Vitals (real visitors, 28 days): LCP 1.32 s, INP 64 ms, CLS 0.004 — all good.
+- Open for the founder: Google Search Console / Bing verification codes; write the real About page; Jetpack sitemap lists only / and /about/ until it regenerates.

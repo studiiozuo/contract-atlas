@@ -34,20 +34,6 @@ add_action(
 	100
 );
 
-// A theme-level meta description (an SEO plugin can replace it).
-add_action(
-	'wp_head',
-	static function () {
-		if ( function_exists( 'is_product' ) && is_product() ) {
-			$desc = wp_strip_all_tags( get_the_excerpt() );
-		} else {
-			$desc = __( 'Premium streetwear for AI-powered entrepreneurs. Run empires from anywhere.', 'bathtub-ceos' );
-		}
-		printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $desc ) );
-	},
-	1
-);
-
 /**
  * Drafts and preview sessions must never be indexed.
  */

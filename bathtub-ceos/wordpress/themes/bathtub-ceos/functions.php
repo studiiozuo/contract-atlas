@@ -12,11 +12,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BC_THEME_VERSION', '0.4.0' );
+define( 'BC_THEME_VERSION', '0.4.2' );
 define( 'BC_THEME_DIR', get_template_directory() );
 define( 'BC_THEME_URI', get_template_directory_uri() );
 
 require BC_THEME_DIR . '/inc/setup.php';
+require BC_THEME_DIR . '/inc/seo.php';
 require BC_THEME_DIR . '/inc/template-tags.php';
 require BC_THEME_DIR . '/inc/bridge.php';
 require BC_THEME_DIR . '/inc/assets.php';
