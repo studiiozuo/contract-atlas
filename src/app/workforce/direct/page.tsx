@@ -50,7 +50,7 @@ export default async function DirectPage({ searchParams }: { searchParams: Promi
 
       <Panel title="Storefront orders" action={<span className="text-[11px] text-pw-muted">{orders.length} total</span>} pad={false}>
         {orders.length === 0 ? <div className="p-4"><Empty title="No storefront orders yet">They appear here when a customer orders on /store.</Empty></div> : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
             <table className="w-full min-w-[720px] text-[12.5px]">
               <thead><tr><th className={th}>Customer</th><th className={th}>Service</th><th className={th}>Quote</th><th className={th}>Status</th><th className={th}>Project</th><th className={th}>Messages</th><th className={th}>Revisions</th><th className={th}>Placed</th></tr></thead>
               <tbody>

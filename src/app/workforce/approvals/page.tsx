@@ -32,7 +32,7 @@ function PayloadView({ a }: { a: Approval }) {
   return (
     <div className="mt-2 space-y-2">
       <pre className="whitespace-pre-wrap rounded-lg bg-pw-panel2/70 p-2.5 text-[12px] text-pw-fg/90">{a.summary}</pre>
-      {cover && <details open className="rounded-lg border border-pw-line p-2"><summary className="cursor-pointer text-[11.5px] uppercase tracking-wider text-pw-muted">Proposal draft{p.simulated ? " · SIMULATED" : ""}</summary><pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap text-[12px]">{cover}</pre></details>}
+      {cover && <details open className="rounded-lg border border-pw-line p-2"><summary className="cursor-pointer text-[11.5px] uppercase tracking-wider text-pw-muted">Proposal draft{p.simulated ? " · SIMULATED" : ""}</summary><pre tabIndex={0} className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap text-[12px]">{cover}</pre></details>}
       {body && <div className="rounded-lg border border-pw-line p-2 text-[12px]"><div className="text-[11px] uppercase tracking-wider text-pw-muted">Message</div>{body}</div>}
       {p.patch !== undefined && <pre className="rounded-lg border border-pw-line p-2 text-[11.5px]">{JSON.stringify(p.patch, null, 2)}</pre>}
       {rest.length > 0 && <div className="flex flex-wrap gap-3 text-[11.5px] text-pw-muted">{rest.map(([k, v]) => <span key={k}>{k}: <span className="text-pw-fg">{String(v)}</span></span>)}</div>}

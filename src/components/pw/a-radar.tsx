@@ -160,10 +160,10 @@ function ImportForm({ categories }: { categories: Record<string, string> }) {
         if (r) { setMsg(`Imported — score ${r.score.total}/100${r.score.gate ? ` (${r.score.gate})` : ""}`); setF((x) => ({ ...x, title: "", description: "", reqs: "", listingUrl: "", budgetUsd: "", estHours: "" })); }
       }}
     >
-      <select className={input} value={f.marketplace} onChange={(e) => set("marketplace", e.target.value)}>
+      <select aria-label="Marketplace" className={input} value={f.marketplace} onChange={(e) => set("marketplace", e.target.value)}>
         {Object.entries(MKT).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
       </select>
-      <select className={input} value={f.category} onChange={(e) => set("category", e.target.value)}>
+      <select aria-label="Category" className={input} value={f.category} onChange={(e) => set("category", e.target.value)}>
         {Object.entries(categories).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
       </select>
       <input required className={cx(input, "sm:col-span-2")} placeholder="Listing title" value={f.title} onChange={(e) => set("title", e.target.value)} />
@@ -224,14 +224,14 @@ export function RadarClient({ opps, agents, categories, initialId }: { opps: Opp
           <Panel title={`Opportunities (${list.length})`} pad={false}>
             <div className="grid gap-2 border-b border-pw-line p-3 sm:grid-cols-3 lg:grid-cols-6">
               <input className={cx(input, "sm:col-span-3 lg:col-span-2")} placeholder="Search title, skills, requirements…" value={q} onChange={(e) => setQ(e.target.value)} />
-              <select className={input} value={mkt} onChange={(e) => setMkt(e.target.value)}><option value="">All marketplaces</option>{Object.entries(MKT).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-              <select className={input} value={cat} onChange={(e) => setCat(e.target.value)}><option value="">All categories</option>{cats.map((c) => <option key={c} value={c}>{categories[c]}</option>)}</select>
-              <select className={input} value={comp} onChange={(e) => setComp(e.target.value)}><option value="">Any compliance</option><option value="cleared">Cleared</option><option value="needs_review">Needs review</option><option value="blocked">Blocked</option></select>
+              <select aria-label="Filter by marketplace" className={input} value={mkt} onChange={(e) => setMkt(e.target.value)}><option value="">All marketplaces</option>{Object.entries(MKT).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+              <select aria-label="Filter by category" className={input} value={cat} onChange={(e) => setCat(e.target.value)}><option value="">All categories</option>{cats.map((c) => <option key={c} value={c}>{categories[c]}</option>)}</select>
+              <select aria-label="Filter by compliance" className={input} value={comp} onChange={(e) => setComp(e.target.value)}><option value="">Any compliance</option><option value="cleared">Cleared</option><option value="needs_review">Needs review</option><option value="blocked">Blocked</option></select>
               <label className="flex items-center gap-2 whitespace-nowrap text-[12px] text-pw-muted">Min score <span className="w-16 shrink-0"><input type="number" min={0} max={100} value={min} onChange={(e) => setMin(Number(e.target.value))} className={input} /></span></label>
               <label className="flex items-center gap-2 text-[12px]"><input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} />Saved only</label>
               <label className="flex items-center gap-2 text-[12px]"><input type="checkbox" checked={showDismissed} onChange={(e) => setShowDismissed(e.target.checked)} />Show dismissed</label>
             </div>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
               <table className="w-full min-w-[640px] text-[12.5px]">
                 <thead><tr className="border-b border-pw-line"><th className={th}>Score</th><th className={th}>Opportunity</th><th className={th}>Market</th><th className={th}>Budget</th><th className={th}>Est. profit</th><th className={th}>Compliance</th></tr></thead>
                 <tbody>

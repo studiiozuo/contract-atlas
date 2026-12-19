@@ -71,40 +71,131 @@ body { font-size: 14px; -webkit-font-smoothing: antialiased; }
 .prose-atlas th, .prose-atlas td { border: 1px solid var(--border); padding: 4px 6px; text-align: left; }
 .prose-atlas code { font-family: var(--font-mono); font-size: .9em; }
 
-/* ───────────── PixelSpun Workforce design tokens (scoped to .pw) ─────────────
-   Obsidian black, electric violet, neon cyan, emerald revenue. Space Grotesk + Inter. */
+/* ═════════════════════════ PixelSpun OS — design system ═════════════════════════
+   Luxury executive OS: dark glass, titanium hairlines, industrial minimalism.
+   Source of truth: src/components/os/tokens.ts · Docs: docs/PIXELSPUN_OS.md
+   The legacy `pw-*` utilities are remapped onto OS tokens so every workforce page inherits the system. */
 @theme inline {
-  --color-pw-bg: #07070b;
-  --color-pw-panel: #0e0e16;
-  --color-pw-panel2: #151522;
-  --color-pw-line: #24243a;
-  --color-pw-fg: #ececf5;
-  --color-pw-muted: #8d8da8;
-  --color-pw-violet: #8b5cf6;
-  --color-pw-violet-hi: #a78bfa;
-  --color-pw-cyan: #22d3ee;
-  --color-pw-emerald: #10b981;
-  --color-pw-amber: #f59e0b;
-  --color-pw-red: #f43f5e;
-  --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-pw: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --color-os-bg: #0b0d10;
+  --color-os-bg2: #14171c;
+  --color-os-glass: #1c2028;
+  --color-os-border: #414650;
+  --color-os-text: #f5f5f7;
+  --color-os-text2: #989ba5;
+  --color-os-accent: #a5b4fc;
+  --color-os-accent-hi: #c7d2fe;
+  --color-os-success: #68d5a0;
+  --color-os-warning: #e5b567;
+  --color-os-danger: #f28b82;
+  --color-os-info: #9db8d9;
+  --color-os-ink: #0b0d10;
+
+  /* legacy aliases (do not use in new code — use os-*) */
+  --color-pw-bg: #0b0d10;
+  --color-pw-panel: #14171c;
+  --color-pw-panel2: #1c2028;
+  --color-pw-line: rgb(65 70 80 / 0.55);
+  --color-pw-fg: #f5f5f7;
+  --color-pw-muted: #989ba5;
+  --color-pw-violet: #a5b4fc;
+  --color-pw-violet-hi: #c7d2fe;
+  --color-pw-cyan: #9db8d9;
+  --color-pw-emerald: #68d5a0;
+  --color-pw-amber: #e5b567;
+  --color-pw-red: #f28b82;
+  --color-pw-ink: #0b0d10;
+
+  --font-display: "Geist Variable", Geist, "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-pw: "Geist Variable", Geist, "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 24px;
+  --radius-panel: 20px;
+  --radius-control: 12px;
+  --ease-os: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.pw { background: #07070b; color: #ececf5; font-family: var(--font-pw); font-size: 14px; }
-.pw ::selection { background: rgb(139 92 246 / 0.4); }
-.pw-grid-bg {
-  background-image: linear-gradient(rgb(139 92 246 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(34 211 238 / 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
+
+.pw {
+  --os-hair: rgb(65 70 80 / 0.55);
+  --os-hair-hi: rgb(255 255 255 / 0.07);
+  --os-shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.55), 0 24px 48px -24px rgb(0 0 0 / 0.6);
+  --os-shadow-lift: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 40px -12px rgb(0 0 0 / 0.7), 0 32px 64px -32px rgb(0 0 0 / 0.7);
+  --os-shadow-float: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 12px 40px -8px rgb(0 0 0 / 0.75);
+  background: #0b0d10;
+  color: #f5f5f7;
+  font-family: var(--font-pw);
+  font-size: 14px;
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.003em;
 }
-.pw-glow { box-shadow: 0 0 0 1px rgb(139 92 246 / 0.25), 0 0 24px -6px rgb(139 92 246 / 0.45); }
-.pw-scan { position: relative; overflow: hidden; }
-.pw-scan::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgb(34 211 238 / 0.06), transparent); animation: pw-scan 4s linear infinite; pointer-events: none; }
-@keyframes pw-scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+/* Portalled layers (menus, dialogs, palette) live outside .pw: same type and colour, no page background. */
+.os-portal { color: #f5f5f7; font-family: var(--font-pw); font-size: 14px; letter-spacing: -0.003em; --os-hair: rgb(65 70 80 / 0.55); --os-shadow-float: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 12px 40px -8px rgb(0 0 0 / 0.75); }
+.pw ::selection { background: rgb(165 180 252 / 0.32); }
+.os-portal :focus-visible, .pw :focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; border-radius: 10px; }
+
+/* Ambient illumination: two soft light pools + fine grain-free vignette. Fixed, behind content. */
+.os-ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.os-ambient::before, .os-ambient::after { content: ""; position: absolute; border-radius: 50%; filter: blur(80px); }
+.os-ambient::before { width: 60vw; height: 60vw; left: -18vw; top: -28vw; background: radial-gradient(closest-side, rgb(165 180 252 / 0.10), transparent); }
+.os-ambient::after { width: 50vw; height: 50vw; right: -16vw; bottom: -26vw; background: radial-gradient(closest-side, rgb(157 184 217 / 0.07), transparent); }
+.pw-grid-bg { background-image: radial-gradient(rgb(255 255 255 / 0.028) 1px, transparent 1px); background-size: 24px 24px; }
+
+/* Glass surfaces */
+.os-glass {
+  position: relative;
+  background: linear-gradient(180deg, rgb(28 32 40 / 0.72), rgb(20 23 28 / 0.66));
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--os-hair);
+  box-shadow: var(--os-shadow-card);
+}
+/* Metallic top edge: a thin brushed-titanium highlight */
+.os-glass::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0.015) 30%, transparent 60%, rgb(255 255 255 / 0.03));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.os-glass-strong { background: linear-gradient(180deg, rgb(32 36 45 / 0.9), rgb(22 25 31 / 0.88)); backdrop-filter: blur(28px) saturate(150%); -webkit-backdrop-filter: blur(28px) saturate(150%); border: 1px solid var(--os-hair); box-shadow: var(--os-shadow-float); }
+.os-lift { transition: transform 260ms var(--ease-os), box-shadow 260ms var(--ease-os), border-color 260ms var(--ease-os); }
+@media (hover: hover) {
+  .os-lift:hover { transform: translateY(-2px); box-shadow: var(--os-shadow-lift); border-color: rgb(65 70 80 / 0.85); }
+}
+.os-metric { font-feature-settings: "tnum", "ss01"; letter-spacing: -0.035em; font-weight: 500; }
+.os-label { font-size: 11.5px; font-weight: 500; letter-spacing: 0.04em; color: #989ba5; }
+.os-hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--os-hair), transparent); }
+
+/* Bento grid: 1 col (phone) → 6 col (tablet) → 12 col (desktop). Spans set per widget via CSS vars. */
+.os-bento { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
+.os-bento > [data-widget] { grid-column: 1 / -1; min-width: 0; }
+.os-bento > [data-widget][data-compact] { grid-column: span 1 / span 1; } /* small tiles pair up on phones */
+@media (min-width: 768px) {
+  .os-bento { gap: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(112px, auto); }
+  .os-bento > [data-widget], .os-bento > [data-widget][data-compact] { grid-column: span var(--span-md) / span var(--span-md); grid-row: span var(--rows) / span var(--rows); }
+}
+@media (min-width: 1200px) {
+  .os-bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .os-bento > [data-widget], .os-bento > [data-widget][data-compact] { grid-column: span var(--span) / span var(--span); }
+}
+
+/* Skeletons */
+.os-skel { position: relative; overflow: hidden; background: rgb(28 32 40 / 0.7); border-radius: 10px; }
+.os-skel::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.05), transparent); animation: os-shimmer 1.4s ease-in-out infinite; }
+@keyframes os-shimmer { to { transform: translateX(100%); } }
+@keyframes os-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.os-live-dot { animation: os-pulse 2s ease-in-out infinite; }
+
+/* Mobile safe areas for the floating bottom navigation */
+.os-safe-bottom { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.os-scroll-none { scrollbar-width: none; }
+.os-scroll-none::-webkit-scrollbar { display: none; }
+
+/* Legacy agent / HQ animations (kept: used by the avatar and HQ floor) */
 @keyframes pw-sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes pw-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 @keyframes pw-type { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-1px); } 75% { transform: translateY(1px); } }
 @keyframes pw-jump { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-9px); } }
 @keyframes pw-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-@keyframes pw-pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
-@keyframes pw-rise { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes pw-pop { 0% { transform: scale(.94); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes pw-rise { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes pw-confetti { 0% { transform: translateY(-10vh) rotate(0); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .pw *, .pw *::after { animation: none !important; transition: none !important; } }
+.pw-glow { box-shadow: var(--os-shadow-float); }
+.pw-scan { position: relative; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .pw *, .pw *::before, .pw *::after { animation: none !important; transition: none !important; } }

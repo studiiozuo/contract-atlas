@@ -50,13 +50,13 @@ export function PaymentForm({ projectId, contractId, orderId, marketplace = "dir
       }}
     >
       <div><label className={label}>Marketplace</label>
-        <select value={f.marketplace} onChange={(e) => setF({ ...f, marketplace: e.target.value })} className={input}>
+        <select aria-label="Marketplace" value={f.marketplace} onChange={(e) => setF({ ...f, marketplace: e.target.value })} className={input}>
           {["fiverr", "upwork", "pixelspun", "direct"].map((m) => <option key={m}>{m}</option>)}
         </select></div>
-      <div><label className={label}>Gross amount (USD)</label><input required type="number" min="0.01" step="0.01" value={f.grossUsd} onChange={(e) => setF({ ...f, grossUsd: e.target.value })} className={input} /></div>
-      <div className="sm:col-span-2"><label className={label}>Payment reference (required — Stripe/marketplace transaction id)</label><input required minLength={3} value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} placeholder="e.g. pi_3Q… or Upwork txn #" className={input} /></div>
-      <div><label className={label}>Marketplace fee (blank = default %)</label><input type="number" min="0" step="0.01" value={f.marketplaceFeeUsd} onChange={(e) => setF({ ...f, marketplaceFeeUsd: e.target.value })} className={input} /></div>
-      <div><label className={label}>Processing fee (blank = default)</label><input type="number" min="0" step="0.01" value={f.processingFeeUsd} onChange={(e) => setF({ ...f, processingFeeUsd: e.target.value })} className={input} /></div>
+      <label className="block"><span className={label}>Gross amount (USD)</span><input required type="number" min="0.01" step="0.01" value={f.grossUsd} onChange={(e) => setF({ ...f, grossUsd: e.target.value })} className={input} /></label>
+      <label className="block sm:col-span-2"><span className={label}>Payment reference (required — Stripe/marketplace transaction id)</span><input required minLength={3} value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} placeholder="e.g. pi_3Q… or Upwork txn #" className={input} /></label>
+      <label className="block"><span className={label}>Marketplace fee (blank = default %)</span><input type="number" min="0" step="0.01" value={f.marketplaceFeeUsd} onChange={(e) => setF({ ...f, marketplaceFeeUsd: e.target.value })} className={input} /></label>
+      <label className="block"><span className={label}>Processing fee (blank = default)</span><input type="number" min="0" step="0.01" value={f.processingFeeUsd} onChange={(e) => setF({ ...f, processingFeeUsd: e.target.value })} className={input} /></label>
       <label className="flex items-center gap-2 text-[12.5px] sm:col-span-2"><input type="checkbox" checked={f.payoutConfirmed} onChange={(e) => setF({ ...f, payoutConfirmed: e.target.checked })} /> Payout received in bank (counts toward available cash)</label>
       <div className="sm:col-span-2"><button disabled={busy} className={cx(btn.base, btn.success)}>Record verified payment</button><Err e={error} /><Ok msg={ok} /></div>
     </form>
@@ -70,9 +70,9 @@ export function RefundForm({ payments }: { payments: { id: string; label: string
   if (!payments.length) return <div className="text-[12px] text-pw-muted">No confirmed payments to refund.</div>;
   return (
     <form className="grid gap-2" onSubmit={async (e) => { e.preventDefault(); setOk(null); if (await run("record_refund", { ...f, amountUsd: Number(f.amountUsd) })) setOk("Refund recorded."); }}>
-      <div><label className={label}>Payment</label><select value={f.paymentId} onChange={(e) => setF({ ...f, paymentId: e.target.value })} className={input}>{payments.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</select></div>
-      <div><label className={label}>Amount (USD)</label><input required type="number" min="0.01" step="0.01" value={f.amountUsd} onChange={(e) => setF({ ...f, amountUsd: e.target.value })} className={input} /></div>
-      <div><label className={label}>Reason</label><input required minLength={3} value={f.reason} onChange={(e) => setF({ ...f, reason: e.target.value })} className={input} /></div>
+      <label className="block"><span className={label}>Payment</span><select value={f.paymentId} onChange={(e) => setF({ ...f, paymentId: e.target.value })} className={input}>{payments.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
+      <label className="block"><span className={label}>Amount (USD)</span><input required type="number" min="0.01" step="0.01" value={f.amountUsd} onChange={(e) => setF({ ...f, amountUsd: e.target.value })} className={input} /></label>
+      <label className="block"><span className={label}>Reason</span><input required minLength={3} value={f.reason} onChange={(e) => setF({ ...f, reason: e.target.value })} className={input} /></label>
       <div><button disabled={busy} className={cx(btn.base, btn.danger)}>Record refund</button><Err e={error} /><Ok msg={ok} /></div>
     </form>
   );
@@ -84,9 +84,9 @@ export function ExpenseForm() {
   const [ok, setOk] = useState<string | null>(null);
   return (
     <form className="grid gap-2" onSubmit={async (e) => { e.preventDefault(); setOk(null); if (await run("record_expense", { ...f, amountUsd: Number(f.amountUsd) })) { setOk("Expense recorded."); setF({ ...f, amountUsd: "", description: "" }); } }}>
-      <div><label className={label}>Category</label><select value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })} className={input}>{["api", "hosting", "software", "human_labor", "marketplace_connects", "other"].map((c) => <option key={c}>{c}</option>)}</select></div>
-      <div><label className={label}>Amount (USD)</label><input required type="number" min="0.01" step="0.01" value={f.amountUsd} onChange={(e) => setF({ ...f, amountUsd: e.target.value })} className={input} /></div>
-      <div><label className={label}>Description</label><input required minLength={2} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className={input} /></div>
+      <label className="block"><span className={label}>Category</span><select value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })} className={input}>{["api", "hosting", "software", "human_labor", "marketplace_connects", "other"].map((c) => <option key={c}>{c}</option>)}</select></label>
+      <label className="block"><span className={label}>Amount (USD)</span><input required type="number" min="0.01" step="0.01" value={f.amountUsd} onChange={(e) => setF({ ...f, amountUsd: e.target.value })} className={input} /></label>
+      <label className="block"><span className={label}>Description</span><input required minLength={2} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className={input} /></label>
       <div><button disabled={busy} className={cx(btn.base, btn.primary)}>Record expense</button><Err e={error} /><Ok msg={ok} /></div>
     </form>
   );
@@ -98,8 +98,8 @@ export function ReviewForm({ projectId }: { projectId: string }) {
   const [ok, setOk] = useState<string | null>(null);
   return (
     <form className="grid gap-2 sm:grid-cols-[100px_1fr_auto] sm:items-end" onSubmit={async (e) => { e.preventDefault(); setOk(null); if ((await run("record_review", { projectId, rating: Number(f.rating), evidenceUrl: f.evidenceUrl })) !== undefined) setOk("Verified review recorded."); }}>
-      <div><label className={label}>Rating</label><select value={f.rating} onChange={(e) => setF({ ...f, rating: e.target.value })} className={input}>{[5, 4, 3, 2, 1].map((r) => <option key={r}>{r}</option>)}</select></div>
-      <div><label className={label}>Evidence link (published review)</label><input required type="url" value={f.evidenceUrl} onChange={(e) => setF({ ...f, evidenceUrl: e.target.value })} placeholder="https://…" className={input} /></div>
+      <label className="block"><span className={label}>Rating</span><select value={f.rating} onChange={(e) => setF({ ...f, rating: e.target.value })} className={input}>{[5, 4, 3, 2, 1].map((r) => <option key={r}>{r}</option>)}</select></label>
+      <label className="block"><span className={label}>Evidence link (published review)</span><input required type="url" value={f.evidenceUrl} onChange={(e) => setF({ ...f, evidenceUrl: e.target.value })} placeholder="https://…" className={input} /></label>
       <button disabled={busy} className={cx(btn.base, btn.primary)}>Record</button>
       <div className="sm:col-span-3"><Err e={error} /><Ok msg={ok} /></div>
     </form>
@@ -114,6 +114,7 @@ export function ParamSelect({ name, options, value, label: lab }: { name: string
     <label className="flex items-center gap-1.5 text-[12px] text-pw-muted">
       {lab}
       <select
+        aria-label={lab || name}
         value={value}
         onChange={(e) => {
           const u = new URLSearchParams(sp.toString());
@@ -154,8 +155,8 @@ export function SecretForm({ integrations }: { integrations: string[] }) {
   const [ok, setOk] = useState<string | null>(null);
   return (
     <form className="grid gap-2 sm:grid-cols-[160px_1fr_auto] sm:items-end" onSubmit={async (e) => { e.preventDefault(); setOk(null); const r = await run<{ note: string }>("save_secret", f); if (r) { setOk(r.note); setF({ ...f, secret: "" }); } }}>
-      <div><label className={label}>Integration</label><select value={f.integration} onChange={(e) => setF({ ...f, integration: e.target.value })} className={input}>{integrations.map((i) => <option key={i}>{i}</option>)}</select></div>
-      <div><label className={label}>Secret (write-only, stored AES-256-GCM)</label><input required type="password" autoComplete="off" minLength={8} value={f.secret} onChange={(e) => setF({ ...f, secret: e.target.value })} className={input} /></div>
+      <label className="block"><span className={label}>Integration</span><select value={f.integration} onChange={(e) => setF({ ...f, integration: e.target.value })} className={input}>{integrations.map((i) => <option key={i}>{i}</option>)}</select></label>
+      <label className="block"><span className={label}>Secret (write-only, stored AES-256-GCM)</span><input required type="password" autoComplete="off" minLength={8} value={f.secret} onChange={(e) => setF({ ...f, secret: e.target.value })} className={input} /></label>
       <button disabled={busy} className={cx(btn.base, btn.primary)}>Store encrypted</button>
       <div className="sm:col-span-3"><Err e={error} /><Ok msg={ok} /></div>
     </form>
@@ -171,8 +172,8 @@ export function SettingsNumbers({ fields }: { fields: { key: string; label: stri
     <form className="grid gap-3 sm:grid-cols-2" onSubmit={async (e) => { e.preventDefault(); setOk(null); if (await run("save_settings", Object.fromEntries(fields.map((f) => [f.key, Number(v[f.key])])))) setOk("Saved."); }}>
       {fields.map((f) => (
         <div key={f.key}>
-          <label className={label}>{f.label}</label>
-          <input type="number" min={f.min} max={f.max} step={f.step ?? 1} value={v[f.key]} onChange={(e) => setV({ ...v, [f.key]: e.target.value })} className={input} />
+          <label className={label} htmlFor={`lim-${f.key}`}>{f.label}</label>
+          <input id={`lim-${f.key}`} type="number" min={f.min} max={f.max} step={f.step ?? 1} value={v[f.key]} onChange={(e) => setV({ ...v, [f.key]: e.target.value })} className={input} />
           {f.hint && <div className="mt-0.5 text-[11px] text-pw-muted">{f.hint}</div>}
         </div>
       ))}
@@ -186,7 +187,7 @@ export function FeesForm({ fees }: { fees: { fiverrPct: number; upworkPct: numbe
   const [v, setV] = useState({ fiverrPct: +(fees.fiverrPct * 100).toFixed(4), upworkPct: +(fees.upworkPct * 100).toFixed(4), upworkConnectUsd: fees.upworkConnectUsd, stripePct: +(fees.stripePct * 100).toFixed(4), stripeFixedUsd: fees.stripeFixedUsd });
   const [ok, setOk] = useState<string | null>(null);
   const F = (k: keyof typeof v, l: string, step = 0.1) => (
-    <div><label className={label}>{l}</label><input type="number" min={0} step={step} value={v[k]} onChange={(e) => setV({ ...v, [k]: Number(e.target.value) })} className={input} /></div>
+    <label className="block"><span className={label}>{l}</span><input type="number" min={0} step={step} value={v[k]} onChange={(e) => setV({ ...v, [k]: Number(e.target.value) })} className={input} /></label>
   );
   return (
     <form className="grid gap-3 sm:grid-cols-3" onSubmit={async (e) => { e.preventDefault(); setOk(null); if (await run("save_settings", { fees: { fiverrPct: v.fiverrPct / 100, upworkPct: v.upworkPct / 100, upworkConnectUsd: v.upworkConnectUsd, stripePct: v.stripePct / 100, stripeFixedUsd: v.stripeFixedUsd } })) setOk("Fee assumptions saved."); }}>
@@ -204,8 +205,8 @@ export function PortfolioEditor({ portfolio, qualifications }: { portfolio: { ti
   return (
     <div className="space-y-3">
       <div>
-        <label className={label}>Verified qualifications (one per line — proposals use only these)</label>
-        <textarea rows={4} value={quals} onChange={(e) => setQuals(e.target.value)} className={input} />
+        <label className={label} htmlFor="pw-quals">Verified qualifications (one per line — proposals use only these)</label>
+        <textarea id="pw-quals" rows={4} value={quals} onChange={(e) => setQuals(e.target.value)} className={input} />
       </div>
       <div>
         <div className={label}>Real portfolio items</div>

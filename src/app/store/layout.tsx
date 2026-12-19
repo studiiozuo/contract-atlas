@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/geist";
 import "@fontsource-variable/inter";
 
 export const metadata: Metadata = {
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function StoreLayout({ children }: { children: React.ReactNode }) {
-  return <div className="pw pw-grid-bg min-h-screen">{children}</div>;
+  return <main className="pw pw-grid-bg min-h-screen">{children}</main>;
 }

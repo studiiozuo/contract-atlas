@@ -91,13 +91,13 @@ export default async function TrainingPage() {
             <li>Evaluation reruns the draft on the agent&apos;s three most recent tasks and scores it with the automated QA checks, then queues a deployment approval.</li>
           </ul>
           <div className="mt-3 text-[11px] uppercase tracking-wider text-pw-muted">Guardrail block</div>
-          <pre className="mt-1 max-h-60 overflow-auto whitespace-pre-wrap rounded-lg border border-pw-line bg-pw-bg/60 p-3 font-mono text-[11px] text-pw-fg/80">{GUARDRAILS.trim()}</pre>
+          <pre tabIndex={0} className="mt-1 max-h-60 overflow-auto whitespace-pre-wrap rounded-lg border border-pw-line bg-pw-bg/60 p-3 font-mono text-[11px] text-pw-fg/80">{GUARDRAILS.trim()}</pre>
         </Panel>
       </div>
 
       <Panel title="Prompt revisions" pad={false}>
         {revisions.length === 0 ? <div className="p-4"><Empty title="No prompt revisions yet">Draft one above.</Empty></div> : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
             <table className="w-full min-w-[640px] text-[12.5px]">
               <thead className="border-b border-pw-line"><tr><th className={th}>Revision</th><th className={th}>Agent</th><th className={th}>Status</th><th className={th}>Eval</th><th className={th}>When</th><th className={th} /></tr></thead>
               <tbody>
@@ -143,7 +143,7 @@ export default async function TrainingPage() {
         </Panel>
         <Panel title="Evaluation dataset" pad={false}>
           {dataset.length === 0 ? <div className="p-4"><Empty title="No reviewed tasks yet" /></div> : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
               <table className="w-full min-w-[520px] text-[12px]">
                 <thead className="border-b border-pw-line"><tr><th className={th}>Task</th><th className={th}>Requirements</th><th className={th}>QA</th></tr></thead>
                 <tbody>

@@ -45,7 +45,7 @@ function ProposalDetail({ c, drafter }: { c: BoardCard; drafter: { id: string; l
       )}
       <div>
         <div className="text-[10.5px] font-semibold uppercase tracking-wider text-pw-muted">Cover letter</div>
-        <pre className="mt-1 max-h-72 overflow-auto whitespace-pre-wrap rounded-lg border border-pw-line bg-pw-panel2/60 p-3 font-pw text-[12.5px] leading-relaxed">
+        <pre tabIndex={0} className="mt-1 max-h-72 overflow-auto whitespace-pre-wrap rounded-lg border border-pw-line bg-pw-panel2/60 p-3 font-pw text-[12.5px] leading-relaxed">
           {p.coverLetter.split(/(\[NEEDS INPUT[^\]]*\])/).map((part, i) => (part.startsWith("[NEEDS INPUT") ? <mark key={i} className="rounded bg-pw-amber/25 px-0.5 text-pw-amber">{part}</mark> : part))}
         </pre>
       </div>

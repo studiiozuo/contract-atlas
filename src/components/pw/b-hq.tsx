@@ -97,7 +97,7 @@ export function HqClient({ env, agents: serverAgents, hq, levels }: { env: strin
           <div className="flex flex-wrap items-center gap-2 border-b border-pw-line px-3 py-2">
             <div className="flex rounded-lg border border-pw-line p-0.5">
               {(["2d", "3d"] as const).map((m) => (
-                <button key={m} onClick={() => setMode(m)} className={cx("rounded-md px-2.5 py-1 text-[11.5px] font-semibold uppercase", mode === m ? "bg-pw-violet text-white" : "text-pw-muted")}>{m === "2d" ? "2D floor" : "3D (beta)"}</button>
+                <button key={m} onClick={() => setMode(m)} className={cx("rounded-md px-2.5 py-1 text-[11.5px] font-semibold uppercase", mode === m ? "bg-pw-violet text-pw-ink" : "text-pw-muted")}>{m === "2d" ? "2D floor" : "3D (beta)"}</button>
               ))}
             </div>
             {mode === "2d" && (
@@ -112,7 +112,7 @@ export function HqClient({ env, agents: serverAgents, hq, levels }: { env: strin
           {mode === "3d" ? (
             <Hq3D agents={agents.map((a) => ({ id: a.id, name: a.name, color: a.color, dept: a.dept, enabled: a.enabled, state: a.state, slot: slots.get(a.id)! }))} level={L} selected={selected} onSelect={setSelected} />
           ) : (
-            <div className="overflow-auto" style={{ maxHeight: "72vh" }}>
+            <div className="overflow-auto" style={{ maxHeight: "72vh" }} tabIndex={0} role="region" aria-label="Headquarters floor">
               <svg viewBox={L >= 5 ? "-500 -110 1140 800" : "-490 -60 1120 600"} style={{ width: `${zoom * 100}%`, minWidth: 720 * zoom }} className="block select-none" role="img" aria-label={`Isometric headquarters, level ${L} ${hq.name}`}>
                 <defs>
                   <radialGradient id="pw-light" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#a78bfa" stopOpacity="0.22" /><stop offset="100%" stopColor="#a78bfa" stopOpacity="0" /></radialGradient>

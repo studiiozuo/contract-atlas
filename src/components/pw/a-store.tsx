@@ -86,7 +86,7 @@ export function StoreClient({ services, initialService, paymentsEnabled }: { ser
               <ul className="mt-3 flex-1 space-y-1 text-[12.5px] text-pw-muted">
                 {s.includes.map((i) => <li key={i} className="flex gap-2"><span className="text-pw-violet-hi">▸</span>{i}</li>)}
               </ul>
-              <span className={cx("mt-4 rounded-lg px-3 py-1.5 text-center text-[12.5px] font-semibold", on ? "bg-pw-violet text-white" : "border border-pw-line text-pw-fg group-hover:border-pw-violet/60")}>{on ? "Selected" : "Select package"}</span>
+              <span className={cx("mt-4 rounded-lg px-3 py-1.5 text-center text-[12.5px] font-semibold", on ? "bg-pw-violet text-pw-ink" : "border border-pw-line text-pw-fg group-hover:border-pw-violet/60")}>{on ? "Selected" : "Select package"}</span>
             </button>
           );
         })}

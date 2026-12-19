@@ -90,7 +90,7 @@ export default async function FiverrPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Panel title="Fiverr projects & revisions" pad={false}>
           {projects.length === 0 ? <div className="p-4"><Empty title="No Fiverr projects yet">Record an order above; it becomes a project once acceptance is approved.</Empty></div> : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
               <table className="w-full min-w-[480px] text-[12.5px]">
                 <thead><tr className="border-b border-pw-line"><th className={th}>Project</th><th className={th}>Stage</th><th className={th}>Revisions</th><th className={th}>Price</th></tr></thead>
                 <tbody>
@@ -109,7 +109,7 @@ export default async function FiverrPage() {
         </Panel>
         <Panel title="Gig performance" action={<span className="text-[11px] text-pw-muted">From recorded orders only</span>} pad={false}>
           {perf.length === 0 ? <div className="p-4"><Empty title="No performance data">Performance appears once Fiverr orders are recorded. Impressions and clicks require an authorized data source and are not estimated.</Empty></div> : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
               <table className="w-full min-w-[480px] text-[12.5px]">
                 <thead><tr className="border-b border-pw-line"><th className={th}>Gig category</th><th className={th}>Orders</th><th className={th}>Delivered</th><th className={th}>Revisions</th><th className={th}>Collected</th><th className={th}>QA</th></tr></thead>
                 <tbody>

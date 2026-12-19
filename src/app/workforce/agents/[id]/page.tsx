@@ -119,7 +119,7 @@ export default async function AgentProfile({ params }: { params: Promise<{ id: s
             {tasks.length === 0 ? (
               <div className="p-4"><Empty title="No tasks assigned yet" /></div>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
                 <table className="w-full min-w-[620px] text-[12.5px]">
                   <thead className="border-b border-pw-line"><tr><th className={th}>Task</th><th className={th}>Project</th><th className={th}>Status</th><th className={th}>QA</th><th className={th}>Attempts</th><th className={th}>When</th></tr></thead>
                   <tbody>
@@ -161,7 +161,7 @@ export default async function AgentProfile({ params }: { params: Promise<{ id: s
 
           <Panel title={`System prompt · v${a.promptVersion}`} action={<Link href="/workforce/training" className="text-[12px] text-pw-violet-hi hover:underline">Propose revision →</Link>}>
             <p className="mb-2 text-[11.5px] text-pw-muted">Read-only. Revisions go through supervised evaluation and approval in Agent Training; the guardrail block can never be removed.</p>
-            <pre className="max-h-72 overflow-auto whitespace-pre-wrap rounded-lg border border-pw-line bg-pw-bg/60 p-3 text-[11.5px] leading-relaxed text-pw-fg/85">{a.systemPrompt}</pre>
+            <pre tabIndex={0} className="max-h-72 overflow-auto whitespace-pre-wrap rounded-lg border border-pw-line bg-pw-bg/60 p-3 text-[11.5px] leading-relaxed text-pw-fg/85">{a.systemPrompt}</pre>
             {prompts.length > 0 && (
               <ul className="mt-3 space-y-1 text-[12px]">
                 {prompts.map((p) => <li key={p.id} className="flex justify-between gap-2"><span>{p.title}</span><span className="text-pw-muted">{p.status}{p.evalScore !== undefined && ` · eval ${p.evalScore}`} · {ago(p.at)}</span></li>)}

@@ -77,7 +77,7 @@ export default async function UpworkPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Panel title="Milestones" pad={false}>
           {contracts.length === 0 ? <div className="p-4"><Empty title="No Upwork contracts yet" /></div> : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
               <table className="w-full min-w-[480px] text-[12.5px]">
                 <thead><tr className="border-b border-pw-line"><th className={th}>Contract</th><th className={th}>Milestone</th><th className={th}>Amount</th><th className={th}>Status</th></tr></thead>
                 <tbody>

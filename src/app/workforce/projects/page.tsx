@@ -92,7 +92,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
                       const current = s.step === reached + 1 && !["paid", "cancelled"].includes(sel.stage);
                       return (
                         <li key={s.step} className="flex items-center gap-2 text-[12.5px]">
-                          <span className={cx("grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-bold", done ? "bg-pw-emerald text-black" : current ? "bg-pw-violet text-white" : "border border-pw-line text-pw-muted")}>{done ? "✓" : s.step}</span>
+                          <span className={cx("grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-bold", done ? "bg-pw-emerald text-black" : current ? "bg-pw-violet text-pw-ink" : "border border-pw-line text-pw-muted")}>{done ? "✓" : s.step}</span>
                           <span className={done ? "" : "text-pw-muted"}>{s.label}</span>
                         </li>
                       );
@@ -113,7 +113,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
               </div>
 
               <Panel title={`Tasks (${tasks.length})`} pad={false}>
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
                   <table className="w-full min-w-[720px] text-[12.5px]">
                     <thead><tr className="border-b border-pw-line"><th className={th}>Task</th><th className={th}>Agent</th><th className={th}>Status</th><th className={th}>Depends on</th><th className={th}>Attempts</th><th className={th}>Cost</th></tr></thead>
                     <tbody className="divide-y divide-pw-line">
@@ -142,7 +142,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
                             <Tag tone={d.kind === "final" ? "emerald" : d.kind === "documentation" ? "cyan" : "muted"}>{d.kind}</Tag>
                             <span className="font-medium">{d.title}</span><span className="text-pw-muted">v{d.version}</span>{d.simulated && <SimTag />}
                           </summary>
-                          <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap text-[11.5px] text-pw-fg/90">{d.content}</pre>
+                          <pre tabIndex={0} className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap text-[11.5px] text-pw-fg/90">{d.content}</pre>
                         </details>
                       ))}
                     </div>

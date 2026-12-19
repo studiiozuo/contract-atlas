@@ -113,7 +113,7 @@ export default async function SettingsPage() {
       </Panel>
 
       <Panel title={`Audit log (${w.audit.length})`} pad={false}>
-        <div className="max-h-[480px] overflow-y-auto">
+        <div className="max-h-[480px] overflow-y-auto" tabIndex={0} role="region" aria-label="Audit log">
           <ul className="divide-y divide-pw-line">
             {audit.map((a) => (
               <li key={a.id} className="grid gap-1 px-4 py-1.5 text-[12px] sm:grid-cols-[140px_110px_200px_1fr]">

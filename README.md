@@ -20,7 +20,7 @@ npm test && npm run test:e2e      # unit + flow + migration tests; Playwright en
   deployments, confidential access, permission changes and agent activation all go through the Approval Center.
   $5/day API cap, emergency stop, department and agent pause.
 
-Docs: [architecture](docs/PIXELSPUN.md) · [deployment](docs/DEPLOYMENT.md) · [build progress](BUILD_PROGRESS.md)
+Docs: [architecture](docs/PIXELSPUN.md) · [deployment](docs/DEPLOYMENT.md) · [build progress](BUILD_PROGRESS.md) · [PixelSpun OS design system](docs/PIXELSPUN_OS.md) · [UI QA report](docs/PIXELSPUN_OS_QA.md)
 
 ---
 

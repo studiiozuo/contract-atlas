@@ -1,0 +1,21 @@
+// PixelSpun OS — universal component library. Import from "@/components/os".
+export * from "./tokens";
+export { GlassCard, CardHeader } from "./glass-card";
+export { MetricCard, type Tone } from "./metric-card";
+export { AnimatedNumber, formatNumber, type NumberFormat } from "./animated-number";
+export { ExecutiveBriefing, type BriefingLine } from "./executive-briefing";
+export { AgentStatusCard } from "./agent-status-card";
+export { TimelineChart, type TimelineEvent } from "./timeline-chart";
+export { RevenueChart, HBars } from "./revenue-chart";
+export { ProgressTracker, StageTracker } from "./progress-tracker";
+export { ActivityFeed, type ActivityItem } from "./activity-feed";
+export { CommandPalette, useCommandHotkey } from "./command-palette";
+export { FloatingNavigation, SideRail, BottomBar, BrandMark } from "./floating-navigation";
+export { ExpandablePanel } from "./expandable-panel";
+export { BentoGrid, type BentoWidget } from "./bento-grid";
+export { NotificationCenter } from "./notification-center";
+export { ContextMenu, useContextMenu, type MenuEntry } from "./context-menu";
+export { Skeleton, BentoSkeleton } from "./skeleton";
+export { Toaster, toast } from "./toaster";
+export { haptic } from "./haptics";
+export { NAV, isActive } from "./nav";

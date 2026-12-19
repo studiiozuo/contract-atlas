@@ -14,7 +14,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
     <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
       <header className="flex items-center justify-between gap-3 py-5">
         <Link href="/store" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-pw-violet to-pw-cyan font-display text-[13px] font-bold text-white">PS</span>
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-pw-violet to-pw-cyan font-display text-[13px] font-bold text-pw-ink">PS</span>
           <span className="leading-tight">
             <span className="block font-display text-[15px] font-bold tracking-[0.14em]">PIXELSPUN</span>
             <span className="block text-[10px] font-semibold tracking-[0.18em] text-pw-cyan">DIGITAL LABOR. REAL RESULTS.</span>

@@ -74,7 +74,7 @@ export default async function ProductionPage() {
       </Panel>
 
       <Panel title="Durable queue" pad={false} id="queue">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
           <table className="w-full min-w-[760px] text-[12px]">
             <thead><tr className="border-b border-pw-line"><th className={th}>Job</th><th className={th}>Status</th><th className={th}>Attempts</th><th className={th}>Idempotency key</th><th className={th}>Lease / next run</th><th className={th}>Last error</th></tr></thead>
             <tbody className="divide-y divide-pw-line">
@@ -113,7 +113,7 @@ export default async function ProductionPage() {
           </ul>
         </Panel>
         <Panel title="Execution logs">
-          <ul className="max-h-[480px] divide-y divide-pw-line overflow-y-auto">
+          <ul className="max-h-[480px] divide-y divide-pw-line overflow-y-auto" tabIndex={0} aria-label="Production steps">
             {[...logs].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 60).map((l) => (
               <li key={l.id} className="py-1.5 text-[11.5px]">
                 <div className="flex items-center gap-2"><Tag tone={l.level === "error" ? "red" : l.level === "warn" ? "amber" : "muted"}>{l.level}</Tag><span className="font-mono text-pw-violet-hi">{l.agentId}</span><span className="text-pw-muted">attempt {l.attempt} · {ago(l.at)}</span></div>

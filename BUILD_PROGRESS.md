@@ -3,6 +3,13 @@
 _Last updated: 2026-12-11. "Done" means implemented **and** covered by an automated test or verified in a running
 browser session; anything else is listed as partial or remaining._
 
+## PixelSpun OS redesign (2026-12-19)
+
+The workforce console now runs on the PixelSpun OS design system: a component library in `src/components/os`, tokens
+in `globals.css`/`tokens.ts`, a new shell (collapsible rail, floating command bar, ⌘K palette, notification center,
+phone bottom bar) and a Bento-grid Command Center (drag, resize, persist, expand). No engine, API or schema changes.
+See [docs/PIXELSPUN_OS.md](docs/PIXELSPUN_OS.md) and [docs/PIXELSPUN_OS_QA.md](docs/PIXELSPUN_OS_QA.md).
+
 ## Current phase
 
 Phases 1–5 implemented as a functional MVP, and all 16 sections plus the storefront and portal are integrated.

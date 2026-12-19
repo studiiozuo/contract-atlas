@@ -229,14 +229,14 @@ export default async function AgentsPage() {
             {templates.length === 0 ? (
               <p className="text-[12px] text-pw-muted">Every agent is active.</p>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
                 <table className="w-full min-w-[560px] text-[12.5px]">
                   <thead>
                     <tr className="border-b border-pw-line text-left text-[10.5px] uppercase tracking-wider text-pw-muted">
                       <th className="px-2 py-2">Template</th>
                       <th className="px-2 py-2">Department</th>
                       <th className="px-2 py-2">Projected cost</th>
-                      <th className="px-2 py-2" />
+                      <th className="px-2 py-2"><span className="sr-only">Actions</span></th>
                     </tr>
                   </thead>
                   <tbody>

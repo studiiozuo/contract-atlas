@@ -29,7 +29,7 @@ export function RevenueSimulator({ initial }: { initial: SimulatorInput }) {
         {FIELDS.map((f) => (
           <label key={f.key} className="block text-[12px]">
             <span className="flex justify-between text-pw-muted"><span>{f.label}</span><span className="tabular-nums text-pw-fg">{f.fmt ? f.fmt(v[f.key]) : v[f.key]}</span></span>
-            <input type="range" min={f.min} max={f.max} step={f.step} value={v[f.key]} onChange={(e) => setV({ ...v, [f.key]: Number(e.target.value) })} className="mt-1 w-full accent-[#22d3ee]" />
+            <input type="range" min={f.min} max={f.max} step={f.step} value={v[f.key]} onChange={(e) => setV({ ...v, [f.key]: Number(e.target.value) })} className="mt-1 w-full accent-[#A5B4FC]" />
           </label>
         ))}
       </div>

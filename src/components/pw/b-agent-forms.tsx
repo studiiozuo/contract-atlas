@@ -73,7 +73,7 @@ export function CustomAgentForm({ tools }: { tools: ToolOpt[] }) {
       </div>
       <label className="block space-y-1 text-[12px] text-pw-muted">
         Department
-        <select className={input} value={department} onChange={(e) => setDept(e.target.value)}>
+        <select aria-label="Department" className={input} value={department} onChange={(e) => setDept(e.target.value)}>
           {DEPTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       </label>
@@ -142,7 +142,7 @@ export function PermissionChangeForm({ agents, tools, initialId }: { agents: Per
       {!initialId && (
         <label className="block space-y-1 text-[12px] text-pw-muted">
           Agent
-          <select className={input} value={id} onChange={(e) => pick(e.target.value)}>
+          <select aria-label="Agent" className={input} value={id} onChange={(e) => pick(e.target.value)}>
             {agents.map((a) => <option key={a.id} value={a.id}>{a.id} · {a.name}</option>)}
           </select>
         </label>

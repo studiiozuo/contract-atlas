@@ -1,4 +1,5 @@
-// PixelSpun UI kit (shadcn/ui-style primitives built on Tailwind tokens; no runtime dependency).
+// PixelSpun UI kit (shadcn/ui-style primitives built on PixelSpun OS tokens; no runtime dependency).
+// New code should prefer the OS components in src/components/os (GlassCard, MetricCard, …).
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { clsx } from "clsx";
@@ -19,11 +20,11 @@ export const ago = (iso?: string) => {
 
 export function PageTitle({ title, sub, kicker, actions }: { title: string; sub?: ReactNode; kicker?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        {kicker && <div className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-pw-cyan">{kicker}</div>}
-        <h1 className="font-display text-[24px] font-semibold leading-tight tracking-tight sm:text-[28px]">{title}</h1>
-        {sub && <p className="mt-1 max-w-3xl text-[13px] text-pw-muted">{sub}</p>}
+        {kicker && <div className="os-label">{kicker}</div>}
+        <h1 className="mt-1 text-[26px] font-semibold leading-tight tracking-[-0.025em] sm:text-[30px]">{title}</h1>
+        {sub && <p className="mt-1.5 max-w-3xl text-[13.5px] leading-relaxed text-pw-muted">{sub}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -32,14 +33,14 @@ export function PageTitle({ title, sub, kicker, actions }: { title: string; sub?
 
 export function Panel({ title, action, children, className, pad = true, id }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; pad?: boolean; id?: string }) {
   return (
-    <section id={id} className={cx("rounded-xl border border-pw-line bg-pw-panel/80 backdrop-blur", className)}>
+    <section id={id} className={cx("os-glass rounded-[24px]", className)}>
       {(title || action) && (
-        <header className="flex items-center justify-between gap-2 border-b border-pw-line px-4 py-2.5">
-          <h2 className="font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-pw-fg/90">{title}</h2>
+        <header className="flex min-h-12 items-center justify-between gap-2 px-5 pt-4 pb-1">
+          <h2 className="text-[14px] font-medium tracking-[-0.01em] text-pw-fg">{title}</h2>
           {action}
         </header>
       )}
-      <div className={pad ? "p-4" : ""}>{children}</div>
+      <div className={pad ? "p-5 pt-3" : "pb-2"}>{children}</div>
     </section>
   );
 }
@@ -47,9 +48,9 @@ export function Panel({ title, action, children, className, pad = true, id }: { 
 export function Kpi({ label, value, sub, tone = "fg", hint }: { label: string; value: ReactNode; sub?: ReactNode; tone?: "fg" | "emerald" | "violet" | "cyan" | "amber" | "red"; hint?: string }) {
   const c = { fg: "text-pw-fg", emerald: "text-pw-emerald", violet: "text-pw-violet-hi", cyan: "text-pw-cyan", amber: "text-pw-amber", red: "text-pw-red" }[tone];
   return (
-    <div className="min-w-0 rounded-xl border border-pw-line bg-pw-panel px-3.5 py-3" title={hint}>
-      <div className="truncate text-[11px] font-medium uppercase tracking-wider text-pw-muted">{label}</div>
-      <div className={cx("mt-1 font-display text-[22px] font-semibold tabular-nums leading-tight", c)}>{value}</div>
+    <div className="os-glass os-lift min-w-0 rounded-[20px] px-4 py-3.5" title={hint}>
+      <div className="os-label truncate">{label}</div>
+      <div className={cx("os-metric mt-1.5 text-[26px] leading-none", c)}>{value}</div>
       {sub && <div className="mt-0.5 truncate text-[11.5px] text-pw-muted">{sub}</div>}
     </div>
   );
@@ -65,7 +66,7 @@ const tones = {
 };
 export type PwTone = keyof typeof tones;
 export function Tag({ children, tone = "muted", title }: { children: ReactNode; tone?: PwTone; title?: string }) {
-  return <span title={title} className={cx("inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-px text-[10.5px] font-semibold uppercase tracking-wide", tones[tone])}>{children}</span>;
+  return <span title={title} className={cx("inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-px text-[10.5px] font-medium uppercase tracking-[0.06em]", tones[tone])}>{children}</span>;
 }
 export const SimTag = () => <Tag tone="amber" title="Generated in the demonstration environment without Grok — not real work">Simulated</Tag>;
 export const ForecastTag = () => <Tag tone="cyan" title="Projection, not actual revenue">Forecast</Tag>;
@@ -82,8 +83,8 @@ export function Bar({ value, tone = "violet", className }: { value: number; tone
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-pw-line px-4 py-8 text-center">
-      <div className="font-display text-[14px] font-semibold">{title}</div>
+    <div className="rounded-[20px] border border-dashed border-pw-line px-4 py-10 text-center">
+      <div className="text-[15px] font-medium">{title}</div>
       {children && <div className="mx-auto mt-1 max-w-md text-[12.5px] text-pw-muted">{children}</div>}
     </div>
   );
@@ -94,12 +95,12 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
 }
 
 export const btn = {
-  base: "inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-50",
-  primary: "bg-pw-violet text-white hover:bg-pw-violet-hi",
-  ghost: "border border-pw-line text-pw-fg hover:border-pw-violet/60 hover:bg-pw-panel2",
-  danger: "bg-pw-red text-white hover:brightness-110",
+  base: "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[13px] font-medium transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-h-11",
+  primary: "bg-gradient-to-b from-pw-violet-hi to-pw-violet text-pw-ink shadow-[0_1px_0_rgb(255_255_255/0.35)_inset,0_6px_16px_-6px_rgb(165_180_252/0.5)] hover:brightness-105",
+  ghost: "border border-pw-line bg-white/[0.02] text-pw-fg hover:border-pw-violet/50 hover:bg-white/[0.05]",
+  danger: "bg-pw-red text-pw-ink hover:brightness-110",
   success: "bg-pw-emerald text-black hover:brightness-110",
 };
-export const input = "w-full rounded-lg border border-pw-line bg-pw-panel2 px-2.5 py-1.5 text-[13px] text-pw-fg outline-none placeholder:text-pw-muted/70 focus:border-pw-violet";
-export const th = "px-3 py-2 text-left text-[10.5px] font-semibold uppercase tracking-wider text-pw-muted";
+export const input = "w-full rounded-xl border border-pw-line bg-pw-bg/60 px-3 py-2 text-[13.5px] text-pw-fg outline-none transition placeholder:text-pw-muted/70 focus:border-pw-violet/70 focus:ring-2 focus:ring-pw-violet/20 pointer-coarse:text-[16px]";
+export const th = "px-3 py-2.5 text-left text-[11px] font-medium uppercase tracking-[0.06em] text-pw-muted";
 export const td = "px-3 py-2 align-top";

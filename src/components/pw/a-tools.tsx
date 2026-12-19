@@ -48,7 +48,7 @@ export function DraftTool({ agentId, agentLabel, agentActive, presets, fallbackN
             <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-pw-muted">Draft {out.simulated ? <SimTag /> : <span>· cost ${out.costUsd.toFixed(4)}</span>}</div>
             <button type="button" className="text-[12px] text-pw-cyan" onClick={() => { navigator.clipboard?.writeText(out.text); setCopied(true); }}>{copied ? "Copied" : "Copy"}</button>
           </div>
-          <pre className="max-h-80 overflow-auto whitespace-pre-wrap px-3 py-2 font-pw text-[12.5px] leading-relaxed">{out.text}</pre>
+          <pre tabIndex={0} className="max-h-80 overflow-auto whitespace-pre-wrap px-3 py-2 font-pw text-[12.5px] leading-relaxed">{out.text}</pre>
         </div>
       )}
     </div>
@@ -83,8 +83,8 @@ export function ContractIntake({ marketplace, proposalId, opportunityId, default
       <input type="email" className={input} placeholder="Client email (optional)" value={f.clientEmail} onChange={(e) => set("clientEmail", e.target.value)} />
       <input required className={cx(input, "sm:col-span-2")} placeholder="Order / contract title" value={f.title} onChange={(e) => set("title", e.target.value)} />
       <input required type="number" min="0.01" step="any" className={input} placeholder="Value (USD)" value={f.valueUsd} onChange={(e) => set("valueUsd", e.target.value)} />
-      <input type="date" className={input} value={f.dueAt} onChange={(e) => set("dueAt", e.target.value)} title="Due date" />
-      <select className={cx(input, "sm:col-span-2")} value={f.category} onChange={(e) => set("category", e.target.value)}>
+      <input type="date" aria-label="Due date" className={input} value={f.dueAt} onChange={(e) => set("dueAt", e.target.value)} title="Due date" />
+      <select aria-label="Category" className={cx(input, "sm:col-span-2")} value={f.category} onChange={(e) => set("category", e.target.value)}>
         {CATS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
       </select>
       <textarea required rows={3} className={cx(input, "sm:col-span-2")} placeholder="Client requirements — one per line (copied from the order)" value={f.reqs} onChange={(e) => set("reqs", e.target.value)} />

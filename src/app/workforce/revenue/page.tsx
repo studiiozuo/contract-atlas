@@ -88,7 +88,7 @@ export default async function RevenuePage({ searchParams }: { searchParams: Prom
       </div>
 
       <Panel title="Financial reports" action={<div className="flex items-center gap-2"><ParamSelect name="report" label="" value={report} options={[["daily", "Daily"], ["weekly", "Weekly"], ["monthly", "Monthly"], ["annual", "Annual"]]} /><CsvButton rows={csv} filename={`pixelspun-${w.env}-${report}-report.csv`} /></div>} pad={false}>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
           <table className="w-full min-w-[820px] text-[12px]">
             <thead><tr className="border-b border-pw-line">{csv[0].map((h) => <th key={String(h)} className={th}>{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-pw-line">
