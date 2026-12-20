@@ -1022,8 +1022,8 @@
    "art": "kai01",
    "colors": [
     {
-     "id": "bone",
-     "name": "Bone"
+     "id": "porcelain",
+     "name": "Porcelain"
     }
    ],
    "sizes": [
@@ -1038,8 +1038,8 @@
    "tagline": "Kai, Episode 01. Running it from the tub.",
    "featured": true,
    "images": [
-    "assets/img/p/kai-episode-01-tee-bone-front.webp",
-    "assets/img/p/kai-episode-01-tee-bone-back.webp"
+    "assets/img/p/kai-episode-01-tee-porcelain-front.webp",
+    "assets/img/p/kai-episode-01-tee-porcelain-back.webp"
    ],
    "artwork": []
   },

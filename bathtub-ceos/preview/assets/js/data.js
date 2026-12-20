@@ -62,7 +62,7 @@
     p(18, "ship-sleep-repeat-tee","Ship Sleep Repeat Tee",    "tee",    35, "q03",        ["chrome"],    "Ship. Sleep. Repeat.", { quote: true }),
     // KAI × BATHTUB CEOs, Episode 01 collab: added and featured by the founder on 2026-12-20 (see approvals/approval-log.jsonl).
     // Images are AI-rendered mockups supplied by the founder; separate print files are still to come.
-    p(19, "kai-episode-01-tee",   "KAI × BATHTUB CEOs Episode 01 Tee",    "tee",    35, "kai01", ["bone"],     "Kai, Episode 01. Running it from the tub.", { featured: true }),
+    p(19, "kai-episode-01-tee",   "KAI × BATHTUB CEOs Episode 01 Tee",    "tee",    35, "kai01", ["porcelain"],     "Kai, Episode 01. Running it from the tub.", { featured: true }),
     p(20, "kai-episode-01-hoodie","KAI × BATHTUB CEOs Episode 01 Hoodie", "hoodie", 65, "kai01", ["obsidian"], "Kai, Episode 01. The city at sunset, the office in the bath.", { featured: true }),
   ];
   // Print artwork for quote tees = Slogan Machine line + Drop Designer layout (rendered by mockups.js)
