@@ -109,3 +109,8 @@ html[data-tier="lite"] .nx-hero::before { background-image: linear-gradient(180d
 .eps-card.is-teaser .eps-card-art img { filter: brightness(.82); transform: none; }
 .eps-card.is-teaser .eps-card-lock { top: 7px; left: auto; right: 7px; translate: none; width: 28px; height: 28px; }
 :is(.eps, .eps-dock).is-locked.is-teaser .eps-poster { filter: brightness(.55) saturate(1.05); transform: none; }
+
+/* Featured KAI × BATHTUB CEOs pieces: two big cards instead of a four-up rail */
+@media (min-width: 640px) { .rail.rail-feature { grid-auto-columns: calc((100% - 18px) / 2); gap: 18px; } }
+@media (min-width: 1024px) { .rail.rail-feature { grid-auto-columns: calc((100% - 24px) / 2); gap: 24px; max-width: 1040px; } }
+@media (max-width: 639px) { .rail.rail-feature { grid-auto-columns: 86%; } }

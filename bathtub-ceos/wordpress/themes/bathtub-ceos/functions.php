@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BC_THEME_VERSION', '0.4.4' );
+define( 'BC_THEME_VERSION', '0.4.5' );
 define( 'BC_THEME_DIR', get_template_directory() );
 define( 'BC_THEME_URI', get_template_directory_uri() );
 

@@ -35,7 +35,7 @@
     "3XL"
    ],
    "tagline": "The uniform for running it from anywhere.",
-   "featured": true,
+   "featured": false,
    "images": [
     "assets/img/p/executive-tee-obsidian-front.webp",
     "assets/img/p/executive-tee-obsidian-back.webp"
@@ -102,7 +102,7 @@
     "3XL"
    ],
    "tagline": "1 human. 100 agents. One org chart.",
-   "featured": true,
+   "featured": false,
    "images": [
     "assets/img/p/ai-workforce-tee-obsidian-front.webp",
     "assets/img/p/ai-workforce-tee-obsidian-back.webp"
@@ -159,7 +159,7 @@
     "3XL"
    ],
    "tagline": "My phone is my HQ.",
-   "featured": true,
+   "featured": false,
    "images": [
     "assets/img/p/mobile-mogul-tee-porcelain-front.webp",
     "assets/img/p/mobile-mogul-tee-porcelain-back.webp"
@@ -273,7 +273,7 @@
     "3XL"
    ],
    "tagline": "Runs on caffeine and context windows.",
-   "featured": true,
+   "featured": false,
    "images": [
     "assets/img/p/powered-by-prompts-tee-obsidian-front.webp",
     "assets/img/p/powered-by-prompts-tee-obsidian-back.webp"
@@ -515,7 +515,7 @@
     "3XL"
    ],
    "tagline": "Same CEO. Different water pressure.",
-   "featured": true,
+   "featured": false,
    "images": [
     "assets/img/p/bathtub-to-boardroom-tee-obsidian-front.webp",
     "assets/img/p/bathtub-to-boardroom-tee-obsidian-back.webp"
@@ -628,7 +628,7 @@
     "3XL"
    ],
    "tagline": "Heavyweight org chart. Zero HR meetings.",
-   "featured": true,
+   "featured": false,
    "images": [
     "assets/img/p/ai-workforce-hoodie-obsidian-front.webp",
     "assets/img/p/ai-workforce-hoodie-obsidian-back.webp"
@@ -684,7 +684,7 @@
     "3XL"
    ],
    "tagline": "The flagship. Switch it on.",
-   "featured": true,
+   "featured": false,
    "images": [
     "assets/img/p/ceo-mode-hoodie-obsidian-front.webp",
     "assets/img/p/ceo-mode-hoodie-obsidian-back.webp"
@@ -792,7 +792,7 @@
     "L/XL"
    ],
    "tagline": "Where the empire actually gets run.",
-   "featured": true,
+   "featured": false,
    "images": [
     "assets/img/p/signature-ceo-robe-porcelain-front.webp",
     "assets/img/p/signature-ceo-robe-porcelain-back.webp"
@@ -847,7 +847,7 @@
     "One size"
    ],
    "tagline": "Status: activated.",
-   "featured": true,
+   "featured": false,
    "images": [
     "assets/img/p/ceo-mode-cap-obsidian-front.webp",
     "assets/img/p/ceo-mode-cap-obsidian-back.webp"
@@ -1010,6 +1010,69 @@
      "file": "drop-001/BC-D001-18-ship-sleep-repeat-tee/chrome-back.svg"
     }
    ]
+  },
+  {
+   "n": 19,
+   "id": "kai-episode-01-tee",
+   "sku": "BC-D001-19",
+   "name": "KAI × BATHTUB CEOs Episode 01 Tee",
+   "type": "tee",
+   "category": "Tees",
+   "price": 35,
+   "art": "kai01",
+   "colors": [
+    {
+     "id": "bone",
+     "name": "Bone"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Kai, Episode 01. Running it from the tub.",
+   "featured": true,
+   "images": [
+    "assets/img/p/kai-episode-01-tee-bone-front.webp",
+    "assets/img/p/kai-episode-01-tee-bone-back.webp"
+   ],
+   "artwork": []
+  },
+  {
+   "n": 20,
+   "id": "kai-episode-01-hoodie",
+   "sku": "BC-D001-20",
+   "name": "KAI × BATHTUB CEOs Episode 01 Hoodie",
+   "type": "hoodie",
+   "category": "Hoodies",
+   "price": 65,
+   "art": "kai01",
+   "colors": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian"
+    }
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "tagline": "Kai, Episode 01. The city at sunset, the office in the bath.",
+   "featured": true,
+   "images": [
+    "assets/img/p/kai-episode-01-hoodie-obsidian-front.webp",
+    "assets/img/p/kai-episode-01-hoodie-obsidian-back.webp"
+   ],
+   "artwork": []
   }
  ]
 }

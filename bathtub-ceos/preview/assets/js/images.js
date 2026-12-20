@@ -29,6 +29,10 @@ window.BC_IMG = {
   "7": "assets/img/feed-7.webp"
  },
  "product": {
+  "kai-episode-01-tee:bone:front": "assets/img/p/kai-episode-01-tee-bone-front.webp",
+  "kai-episode-01-tee:bone:back": "assets/img/p/kai-episode-01-tee-bone-back.webp",
+  "kai-episode-01-hoodie:obsidian:front": "assets/img/p/kai-episode-01-hoodie-obsidian-front.webp",
+  "kai-episode-01-hoodie:obsidian:back": "assets/img/p/kai-episode-01-hoodie-obsidian-back.webp",
   "ai-workforce-hoodie:bone:front": "assets/img/p/ai-workforce-hoodie-bone-front.webp",
   "ai-workforce-hoodie:obsidian:back": "assets/img/p/ai-workforce-hoodie-obsidian-back.webp",
   "ai-workforce-hoodie:obsidian:front": "assets/img/p/ai-workforce-hoodie-obsidian-front.webp",

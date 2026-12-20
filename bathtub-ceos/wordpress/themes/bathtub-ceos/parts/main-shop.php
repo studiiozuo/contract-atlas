@@ -17,9 +17,9 @@ defined( 'ABSPATH' ) || exit;
         <h1 id="collection-title" class="display display-xl" data-kinetic>The office is <span class="text-pop accent-ceo">everywhere.</span></h1>
       </div>
       <div class="grid gap-4">
-        <p class="text-lg text-soft">Eighteen pieces for founders who left the cubicle behind. Heavyweight tees, hoodies built for long sessions, a robe for the real headquarters and a cap that says it for you.</p>
+        <p class="text-lg text-soft">Twenty pieces for founders who left the cubicle behind. Heavyweight tees, hoodies built for long sessions, a robe for the real headquarters and a cap that says it for you.</p>
         <div class="flex flex-wrap gap-2">
-          <span class="tag">13 tees · $35</span><span class="tag">3 hoodies · $65</span><span class="tag">1 robe · $95</span><span class="tag">1 cap · $30</span>
+          <span class="tag">14 tees · $35</span><span class="tag">4 hoodies · $65</span><span class="tag">1 robe · $95</span><span class="tag">1 cap · $30</span>
         </div>
         <p class="fine text-muted">Status: drafts awaiting founder + supplier approval</p>
       </div>

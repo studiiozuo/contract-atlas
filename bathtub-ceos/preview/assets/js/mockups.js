@@ -49,6 +49,11 @@
   };
 
   const ART = {
+    // KAI × BATHTUB CEOs Episode 01: vector stand-in only; the founder's mockup photos are what the store shows.
+    kai01: {
+      chest: (c) => fit("KAI × BATHTUB CEOs", 20, 62, 200, 22, c.ink) + fit("EPISODE 01", 70, 84, 100, 11, c.accent, MONO),
+      back: (c) => fit("KAI", 10, 150, 220, 110, c.ink) + fit("KAI / 01", 70, 286, 100, 12, c.ink, MONO),
+    },
     executive: {
       chest: (c) => fit("THE EXECUTIVE", 20, 62, 200, 46, c.ink) + fit("EST. ANYWHERE · DROP 001", 52, 88, 136, 11, c.accent, MONO),
       back: (c) => [

@@ -41,25 +41,29 @@
   });
 
   let PRODUCTS = [
-    p(1,  "executive-tee",        "The Executive Tee",        "tee",    35, "executive",  ["obsidian", "porcelain", "chrome"], "The uniform for running it from anywhere.", { featured: true }),
-    p(2,  "ai-workforce-tee",     "AI Workforce Tee",         "tee",    35, "workforce",  ["obsidian", "porcelain"], "1 human. 100 agents. One org chart.", { featured: true }),
-    p(3,  "mobile-mogul-tee",     "Mobile Mogul Tee",         "tee",    35, "mogul",      ["porcelain", "obsidian"], "My phone is my HQ.", { featured: true }),
+    p(1,  "executive-tee",        "The Executive Tee",        "tee",    35, "executive",  ["obsidian", "porcelain", "chrome"], "The uniform for running it from anywhere."),
+    p(2,  "ai-workforce-tee",     "AI Workforce Tee",         "tee",    35, "workforce",  ["obsidian", "porcelain"], "1 human. 100 agents. One org chart."),
+    p(3,  "mobile-mogul-tee",     "Mobile Mogul Tee",         "tee",    35, "mogul",      ["porcelain", "obsidian"], "My phone is my HQ."),
     p(4,  "zero-cubicles-tee",    "Zero Cubicles Tee",        "tee",    35, "cubicles",   ["obsidian", "chrome"], "The cubicle has been decommissioned."),
-    p(5,  "powered-by-prompts-tee","Powered by Prompts Tee",  "tee",    35, "prompts",    ["obsidian", "porcelain"], "Runs on caffeine and context windows.", { featured: true }),
+    p(5,  "powered-by-prompts-tee","Powered by Prompts Tee",  "tee",    35, "prompts",    ["obsidian", "porcelain"], "Runs on caffeine and context windows."),
     p(6,  "ceo-mode-tee",         "CEO Mode Tee",             "tee",    35, "ceomode",    ["obsidian", "porcelain", "lime"], "Toggle on. Stay on."),
     p(7,  "automate-the-hustle-tee","Automate the Hustle Tee","tee",    35, "automate",   ["obsidian", "bone"], "Work the system. Let the system work."),
     p(8,  "maximum-leverage-tee", "Maximum Leverage Tee",     "tee",    35, "leverage",   ["porcelain", "obsidian"], "Maximum leverage. Minimum overhead."),
-    p(9,  "bathtub-to-boardroom-tee","Bathtub to Boardroom Tee","tee",  35, "boardroom",  ["obsidian", "porcelain"], "Same CEO. Different water pressure.", { featured: true }),
+    p(9,  "bathtub-to-boardroom-tee","Bathtub to Boardroom Tee","tee",  35, "boardroom",  ["obsidian", "porcelain"], "Same CEO. Different water pressure."),
     p(10, "digital-founder-tee",  "The Digital Founder Tee",  "tee",    35, "founder",    ["obsidian", "chrome"], "Founder ID #0001. Verified by nobody."),
-    p(11, "ai-workforce-hoodie",  "AI Workforce Hoodie",      "hoodie", 65, "workforce",  ["obsidian", "bone"], "Heavyweight org chart. Zero HR meetings.", { featured: true }),
-    p(12, "ceo-mode-hoodie",      "CEO Mode Hoodie",          "hoodie", 65, "ceomode",    ["obsidian", "chrome"], "The flagship. Switch it on.", { featured: true }),
+    p(11, "ai-workforce-hoodie",  "AI Workforce Hoodie",      "hoodie", 65, "workforce",  ["obsidian", "bone"], "Heavyweight org chart. Zero HR meetings."),
+    p(12, "ceo-mode-hoodie",      "CEO Mode Hoodie",          "hoodie", 65, "ceomode",    ["obsidian", "chrome"], "The flagship. Switch it on."),
     p(13, "executive-hoodie",     "The Executive Hoodie",     "hoodie", 65, "executive",  ["bone", "obsidian"], "Board meeting? Wear this to it."),
-    p(14, "signature-ceo-robe",   "Signature CEO Bathrobe",   "robe",   95, "robe",       ["porcelain", "obsidian"], "Where the empire actually gets run.", { featured: true }),
-    p(15, "ceo-mode-cap",         "CEO Mode Cap",             "cap",    30, "capceo",     ["obsidian", "porcelain", "lime"], "Status: activated.", { featured: true }),
+    p(14, "signature-ceo-robe",   "Signature CEO Bathrobe",   "robe",   95, "robe",       ["porcelain", "obsidian"], "Where the empire actually gets run."),
+    p(15, "ceo-mode-cap",         "CEO Mode Cap",             "cap",    30, "capceo",     ["obsidian", "porcelain", "lime"], "Status: activated."),
     // Quote tees: lines from the Slogan Machine, set in its print layouts (see QUOTES below)
     p(16, "fired-my-boss-tee",    "Fired My Boss Tee",        "tee",    35, "q01",        ["obsidian"],  "Fired my boss. Hired 100 agents.", { quote: true }),
     p(17, "soft-life-tee",        "Soft Life Tee",            "tee",    35, "q02",        ["porcelain"], "Soft life. Hard KPIs.", { quote: true }),
     p(18, "ship-sleep-repeat-tee","Ship Sleep Repeat Tee",    "tee",    35, "q03",        ["chrome"],    "Ship. Sleep. Repeat.", { quote: true }),
+    // KAI × BATHTUB CEOs, Episode 01 collab: added and featured by the founder on 2026-12-20 (see approvals/approval-log.jsonl).
+    // Images are AI-rendered mockups supplied by the founder; separate print files are still to come.
+    p(19, "kai-episode-01-tee",   "KAI × BATHTUB CEOs Episode 01 Tee",    "tee",    35, "kai01", ["bone"],     "Kai, Episode 01. Running it from the tub.", { featured: true }),
+    p(20, "kai-episode-01-hoodie","KAI × BATHTUB CEOs Episode 01 Hoodie", "hoodie", 65, "kai01", ["obsidian"], "Kai, Episode 01. The city at sunset, the office in the bath.", { featured: true }),
   ];
   // Print artwork for quote tees = Slogan Machine line + Drop Designer layout (rendered by mockups.js)
   const QUOTES = {

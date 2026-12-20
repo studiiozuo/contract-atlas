@@ -49,9 +49,9 @@ defined( 'ABSPATH' ) || exit;
           <video class="nx-chamber-v" muted loop playsinline preload="none" poster="assets/video/nx-cast-e1.jpg" aria-hidden="true" data-nx-loop>
             <source src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/video/nx-cast-e1.webm" type="video/webm"><source src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/video/nx-cast-e1.mp4" type="video/mp4">
           </video>
-          <img class="nx-chamber-p" src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/video/nx-cast-e1.jpg" width="420" height="540" alt="The bathtub CEO from Episode 1, smiling in a foam-filled marble tub" decoding="async">
+          <img class="nx-chamber-p" src="<?php echo esc_url( BC_THEME_URI ); ?>/assets/video/nx-cast-e1.jpg" width="420" height="540" alt="Kai, the bathtub CEO from Episode 1, smiling in a foam-filled marble tub" decoding="async">
         </span>
-        <span class="nx-chamber-cap mono"><b>E01</b> <span class="sr-only">·</span> The CEO</span>
+        <span class="nx-chamber-cap mono"><b>E01</b> <span class="sr-only">·</span> Kai</span>
       </a>
       <a class="nx-chamber nx-e2" href="#episodes" data-nx-chamber>
         <span class="nx-chamber-frame">
@@ -370,17 +370,17 @@ defined( 'ABSPATH' ) || exit;
     <div class="wrap">
       <div class="flex flex-wrap items-end justify-between gap-6 mb-8 sm:mb-10" data-reveal>
         <div>
-          <p class="kicker mb-3">Featured · Drop 001</p>
-          <h2 id="uniform-title" class="display display-lg">The CEO <span class="text-pop accent-ceo">uniform</span></h2>
+          <p class="kicker mb-3">Featured · KAI × BATHTUB CEOs</p>
+          <h2 id="uniform-title" class="display display-lg">Episode 01 <span class="text-pop accent-ceo">merch</span></h2>
         </div>
         <div class="flex items-center gap-2">
-          <a href="<?php echo esc_url( bc_url( 'shop', '' ) ); ?>" class="btn btn-ghost btn-sm mr-2">View all 15</a>
+          <a href="<?php echo esc_url( bc_url( 'shop', '' ) ); ?>" class="btn btn-ghost btn-sm mr-2">View all 20</a>
           <button class="icon-btn border hairline !rounded-full" data-rail-prev="uniform" aria-label="Previous products"><svg width="20" height="20"><use href="#i-arrow-l"/></svg></button>
           <button class="icon-btn border hairline !rounded-full" data-rail-next="uniform" aria-label="Next products"><svg width="20" height="20"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
-      <div class="rail" data-rail="uniform" data-products="featured" tabindex="0" aria-label="Featured products, scroll horizontally"></div>
-      <p class="mt-6 fine text-muted">Draft products · artwork & mockups are pre-production concepts · availability confirmed only after supplier validation</p>
+      <div class="rail rail-feature" data-rail="uniform" data-products="featured" tabindex="0" aria-label="Featured products, scroll horizontally"></div>
+      <p class="mt-6 fine text-muted">Kai is the lead of Episode 01. Draft products · AI-rendered mockups, print files still to come · availability confirmed only after supplier validation</p>
     </div>
   </section>
 

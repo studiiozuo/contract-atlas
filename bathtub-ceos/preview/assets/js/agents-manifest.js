@@ -2,9 +2,9 @@
 window.BC_AGENT_MANIFEST = {
  "schema": 1,
  "built": {
-  "at": "2026-12-20T02:40:34+00:00",
+  "at": "2026-12-20T03:41:11+00:00",
   "by": "local build",
-  "commit": "f2b647d",
+  "commit": "a720ef2",
   "branch": "claude/nifty-allen-7oxacz",
   "run": null
  },
@@ -60,11 +60,11 @@ window.BC_AGENT_MANIFEST = {
     },
     {
      "path": "preview/assets/js/mockups.js",
-     "lines": 327,
-     "kb": 35.5
+     "lines": 332,
+     "kb": 35.8
     }
    ],
-   "lines": 576,
+   "lines": 581,
    "code": {
     "sha": "632119d",
     "at": "2026-12-16T04:13:25+00:00",
