@@ -26,7 +26,7 @@
   const saveData = navigator.connection && navigator.connection.saveData;
   const WP = window.BC_WP;
   const A = (p) => (WP && WP.assets && p.startsWith("assets/") ? WP.assets + p.slice(7) : p);
-  const POSTERS = ["office-bathtub", "office-car", "office-beach", "office-coffee", "office-bedroom", "office-hotel", "office-airport", "office-rooftop", "look-01", "look-02", "look-03"].map((n) => A(`assets/img/${n}.webp`));
+  const POSTERS = ["office-bathtub", "office-car", "office-beach", "office-coffee", "office-bedroom", "office-hotel", "office-airport", "office-rooftop", "look-01", "look-02", "look-03"].map((n) => A(`assets/img/eps/${n}.webp`)); // 480px thumbnails: locked previews are blurred and the cards are small
   // The site palette only: cobalt, signal orange, bath-water aqua, volt. Second value = readable ink on it.
   const PALETTE = [["#E7B65E", "#1A1208"]]; // Golden Hour: the gold "Accept" accent, dark ink on it
   // Locked episodes show a blurred preview; a teaser keeps its picture sharp (still locked to play).

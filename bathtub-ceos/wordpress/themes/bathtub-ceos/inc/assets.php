@@ -55,8 +55,20 @@ add_action(
 		);
 
 		wp_register_script_module( 'three', $uri . 'vendor/three/three.module.min.js', array(), '0.170.0' );
-		wp_enqueue_script_module( 'bc-logo3d', $uri . 'js/logo3d.js', array( 'three' ), $v );
+		wp_register_script_module( 'bc-logo3d', $uri . 'js/logo3d.js', array( 'three' ), $v );
 		// Nexus VFX: mounts only on the ULTRA tier (see src/nexus-fx).
-		wp_enqueue_script_module( 'bc-nexus-fx', $uri . 'js/nexus-fx.js', array( 'three' ), $v );
+		wp_register_script_module( 'bc-nexus-fx', $uri . 'js/nexus-fx.js', array( 'three' ), $v );
+		// Only the small loader is fetched with the page. It imports the 3D
+		// modules (and three.js) after load, when they are needed: dynamic
+		// dependencies go in the import map but are not preloaded.
+		wp_enqueue_script_module(
+			'bc-fx-boot',
+			$uri . 'js/fx-boot.js',
+			array(
+				array( 'id' => 'bc-logo3d', 'import' => 'dynamic' ),
+				array( 'id' => 'bc-nexus-fx', 'import' => 'dynamic' ),
+			),
+			$v
+		);
 	}
 );

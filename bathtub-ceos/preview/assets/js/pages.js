@@ -172,7 +172,7 @@
     const pos = (sid, hasLayer) => (typeof POS[sid] === "function" ? POS[sid](hasLayer) : POS[sid]);
     const piece = (sid, x) => {
       if (!x) return "";
-      return `<a href="${esc(BC_URL.productIn(x.p.id, x.c.id))}" class="fit-piece ${changed === sid || changed === "all" ? "is-in" : ""}" data-piece="${sid}" style="${pos(sid, !!L)}" aria-label="View ${esc(x.p.name)} in ${esc(x.c.name)}">${visual(x.p, x.c, "front", { eager: true })}</a>`;
+      return `<a href="${esc(BC_URL.productIn(x.p.id, x.c.id))}" class="fit-piece ${changed === sid || changed === "all" ? "is-in" : ""}" data-piece="${sid}" style="${pos(sid, !!L)}" aria-label="View ${esc(x.p.name)} in ${esc(x.c.name)}">${visual(x.p, x.c, "front")}</a>`;
     };
     stage.innerHTML = `${piece("layer", L)}${piece("top", T)}${piece("head", Hd)}
       <span class="fit-note mono">Product renders · pre-release</span>`;
