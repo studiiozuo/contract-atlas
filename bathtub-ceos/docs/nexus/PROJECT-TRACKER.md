@@ -55,4 +55,4 @@ Founder approved ("Publish site update live"). Theme bathtub-ceos 0.4.0 installe
 - Hero Z/J chamber cards replaced by a three-card Season 1 cast (E01 The CEO, E02 The operator, E03 The founder), cut from the founder's episode files; mobile cast row sits above the tub with captions below each card.
 - Player: "Night shift" filler clip removed; the player opens on Episode 1 (free). Live site streams E1 via signed links; the static preview uses a local copy under preview/media (gitignored, not in the theme).
 - Episode rail: E3 teaser with a sharp thumbnail, other locked episodes blurred.
-- Still to do on live: swap the Episode 3 poster (media 308) to the founder close-up.
+- Episode 3 poster on live replaced: media 308 -> 311 (founder close-up), via the import plugin's new poster-only mode; plugin removed afterwards.
