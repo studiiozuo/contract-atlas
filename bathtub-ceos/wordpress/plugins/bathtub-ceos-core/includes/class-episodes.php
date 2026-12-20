@@ -322,7 +322,8 @@ final class BC_Episodes {
 				$ext  = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
 				$type = wp_check_filetype_and_ext( $_FILES[ $key ]['tmp_name'], $name, self::TYPES ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 				if ( isset( self::TYPES[ $ext ] ) && $type['ext'] ) {
-					$target = sprintf( 's%d-e%02d-%s', self::SEASON, $n, $name );
+					// An unguessable name: the folder may be reachable on hosts that ignore .htaccess (nginx).
+					$target = sprintf( 's%d-e%02d-%s.%s', self::SEASON, $n, bin2hex( random_bytes( 16 ) ), $ext );
 					if ( move_uploaded_file( $_FILES[ $key ]['tmp_name'], $dir . '/' . $target ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 						$file = $target;
 						BC_Audit_Log::record( 'episodes.file_uploaded', 'episode', $n, array( 'file' => $target ) );

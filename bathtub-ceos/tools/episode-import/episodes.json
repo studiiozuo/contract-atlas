@@ -1,0 +1,11 @@
+[
+  { "n": 1, "src": "ep1", "minutes": 1, "free": true,
+    "title": "The Boardroom Call",
+    "summary": "Sunrise over the skyline. The board is waiting on a video call, and the CEO is taking it from the bathtub." },
+  { "n": 2, "src": "ep2", "minutes": 2, "free": false,
+    "title": "Poolside Operations",
+    "summary": "One phone on a sun lounger runs the orders, the warehouse and the crew, without leaving the pool." },
+  { "n": 3, "src": "ep3", "minutes": 2, "free": false,
+    "title": "The Invitation",
+    "summary": "A rooftop pool, a phone full of signals and an invitation to join the BATHTUB CEOs private founders network." }
+]

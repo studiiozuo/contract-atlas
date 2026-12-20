@@ -42,3 +42,10 @@ Founder approved ("Publish site update live"). Theme bathtub-ceos 0.4.0 installe
 - About page written and published (page 1, 2026-12-18), so the /about/ redirect no longer fires. Copy uses only existing site claims; contact details still to come.
 - Theme 0.4.3: header and menu About links now open /about/ (aria-current set there); the temporary sample-page redirect is removed.
 - Open for the founder: a contact email and a short founder line for the About page; Google Search Console / Bing verification codes; Jetpack sitemap lists only / and /about/ until it regenerates.
+
+## Season 1 episodes 1–3 — 2026-12-20 (live)
+- Source: three OpenArt renders from the founder, re-encoded to 720p H.264 with fast start (E1 0:30, E2 1:30, E3 1:30).
+- Delivered with a one-time import plugin (`tools/episode-import/`): videos moved into the private episodes folder under random 128-bit names, posters added to the media library (IDs 305, 306, 308), titles and summaries set. The plugin was then deactivated and deleted. Every step is in the audit log.
+- Access (founder's choice): E1 free for everyone; E2–E3 locked behind the Season pass or a fan goal. Admins can watch all three. Episodes 4–11 unchanged.
+- Titles: E1 "The Boardroom Call", E2 "Poolside Operations", E3 "The Invitation" (editable in wp-admin → BATHTUB CEOs → Episodes).
+- Core plugin 0.3.4: admin uploads also get unguessable file names, because nginx on WordPress.com ignores the folder's .htaccess.
