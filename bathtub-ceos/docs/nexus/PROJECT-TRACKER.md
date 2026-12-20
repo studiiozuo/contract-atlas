@@ -56,3 +56,14 @@ Founder approved ("Publish site update live"). Theme bathtub-ceos 0.4.0 installe
 - Player: "Night shift" filler clip removed; the player opens on Episode 1 (free). Live site streams E1 via signed links; the static preview uses a local copy under preview/media (gitignored, not in the theme).
 - Episode rail: E3 teaser with a sharp thumbnail, other locked episodes blurred.
 - Episode 3 poster on live replaced: media 308 -> 311 (founder close-up), via the import plugin's new poster-only mode; plugin removed afterwards.
+
+## Theme 0.4.5–0.4.6 + core 0.3.5–0.3.6: KAI × BATHTUB CEOs Episode 01 merch (deployed 2026-12-20)
+- Two new pre-release drafts from the founder's mockups: BC-D001-19 Episode 01 Tee (white/Porcelain, $35 planned) and BC-D001-20 Episode 01 Hoodie (Obsidian, $65 planned). Live products 315 and 325, both drafts, out of stock. They are the only featured items on the home page ("Episode 01 merch" rail).
+- The tee was first added in Bone, then switched to the founder's white mockup: the one-time catalogue sync v1.1.0 refreshed its images (new media 344, old 316/317 kept in media) and removed 7 Bone variations. Plugin removed after the run. Approval log has the entries.
+- Mockups are AI-rendered; separate print artwork files are still to come from the founder.
+
+## Theme 0.4.7: faster first load (deployed 2026-12-20)
+- Real-visitor data (28 days, before this change): LCP p75 1.9 s, INP 64 ms, CLS 0.03, all "good". Lab tests need the Business plan, so measured locally (390 px, Chromium).
+- three.js (675 KB) and the 3D modules are no longer part of page load: a small loader (`fx-boot.js`) imports them right after the load event; on WordPress they are dynamic import-map dependencies (not preloaded). The lite tier and Save-Data keep the SVG logo and skip three.js entirely.
+- Episode cards use 480 px thumbnails (`assets/img/eps/`, ~30 KB each) instead of the full-size 150 KB posters; outfit builder images are lazy instead of high priority.
+- Local home page (mobile): load event 3.1 s -> 1.0 s, images 1.39 MB -> 0.55 MB, total 3.0 MB -> 2.2 MB (three.js now after load). 3D logo still appears during the intro (1.5 s mobile, 2.0 s desktop).
