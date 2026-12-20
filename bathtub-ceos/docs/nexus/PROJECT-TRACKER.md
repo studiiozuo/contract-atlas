@@ -49,3 +49,10 @@ Founder approved ("Publish site update live"). Theme bathtub-ceos 0.4.0 installe
 - Access (founder's choice): E1 free for everyone; E2–E3 locked behind the Season pass or a fan goal. Admins can watch all three. Episodes 4–11 unchanged.
 - Titles: E1 "The Boardroom Call", E2 "Poolside Operations", E3 "The Invitation" (editable in wp-admin → BATHTUB CEOs → Episodes).
 - Core plugin 0.3.4: admin uploads also get unguessable file names, because nginx on WordPress.com ignores the folder's .htaccess.
+
+## Theme 0.4.4: Golden Hour + Season 1 cast (deployed 2026-12-20)
+- Warm Golden Hour palette and imagery taken from the new episode; leftover cobalt accents moved to gold.
+- Hero Z/J chamber cards replaced by a three-card Season 1 cast (E01 The CEO, E02 The operator, E03 The founder), cut from the founder's episode files; mobile cast row sits above the tub with captions below each card.
+- Player: "Night shift" filler clip removed; the player opens on Episode 1 (free). Live site streams E1 via signed links; the static preview uses a local copy under preview/media (gitignored, not in the theme).
+- Episode rail: E3 teaser with a sharp thumbnail, other locked episodes blurred.
+- Still to do on live: swap the Episode 3 poster (media 308) to the founder close-up.
