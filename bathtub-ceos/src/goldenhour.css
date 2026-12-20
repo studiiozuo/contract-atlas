@@ -1,0 +1,111 @@
+/* =====================================================================
+   GOLDEN HOUR — theme makeover from Season 1 (Episode 1, full cut).
+   The episode's look: a penthouse bathroom at dusk, warm skyline light,
+   white marble, steam, the teal glow of the phone screen and the gold
+   "Accept" button. Colours come from scripts/golden-hour-palette.py
+   (applied to nexus.css); this layer adds the episode imagery, gold
+   buttons with dark ink, marble detail and the locked-episode previews.
+   Loaded after nexus.css, unlayered.
+   ===================================================================== */
+
+:root {
+  --gh-ink: #1A1208;            /* text on gold */
+  --gh-gold: #E7B65E;
+  --gh-gold-hi: #F6DDA4;
+  --gh-gold-lo: #B98632;
+  --gh-teal: #4FE0BD;
+  --gh-coral: #FF7A45;
+  --gh-marble: url("img/gh/marble.webp");
+}
+
+/* ---------- Gold "Accept" buttons: dark ink, metallic face ---------- */
+.btn-lime, .bg-pop {
+  background-color: var(--gh-gold);
+  background-image: linear-gradient(180deg, var(--gh-gold-hi) 0%, var(--gh-gold) 48%, var(--gh-gold-lo) 100%);
+  color: var(--gh-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), inset 0 -1px 0 rgb(90 60 10 / .35), 0 12px 30px -12px rgb(231 182 94 / .65);
+}
+.btn-lime:hover { filter: brightness(1.06); }
+.btn-lime svg, .bg-pop svg { color: currentColor; }
+
+/* Community panel stays a dark lit panel (gold is light, not fill) */
+#community .bg-pop {
+  background-color: #120D0A;
+  background-image:
+    radial-gradient(40rem 24rem at 100% 0%, rgb(231 182 94 / .35), transparent 65%),
+    radial-gradient(30rem 20rem at 0% 100%, rgb(255 122 69 / .18), transparent 65%),
+    linear-gradient(180deg, #1D1713, #0D0A08);
+  color: var(--platinum, #F7EEE4);
+}
+.st-a, .new-pill, .count-badge, .tag-lime { background: var(--gh-gold); color: var(--gh-ink); }
+.eg-r.is-open { background-color: #C4953F; }
+.eg-r.is-open, .eg-r.is-open b, .eg-r.is-open > span:last-child { color: var(--gh-ink); }
+.eg-r.is-open .eg-ic { background: rgb(26 18 8 / .12); color: var(--gh-ink); }
+.hub-tabs [role=tab][aria-selected=true] .ht-badge { background: rgb(26 18 8 / .16); color: var(--gh-ink); }
+
+/* ---------- Hero: the penthouse bathroom at dusk ---------- */
+.nx-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(15 11 9 / .78) 0%, rgb(15 11 9 / .55) 38%, rgb(15 11 9 / .82) 78%, var(--obsidian) 100%),
+    radial-gradient(60% 50% at 50% 38%, rgb(255 170 90 / .16), transparent 70%),
+    image-set(url("img/gh/penthouse-720.webp") 1x, url("img/gh/penthouse-1280.webp") 2x) center 40% / cover no-repeat;
+}
+@media (min-width: 900px) {
+  .nx-hero::before {
+    background:
+      linear-gradient(180deg, rgb(15 11 9 / .72) 0%, rgb(15 11 9 / .45) 40%, rgb(15 11 9 / .8) 80%, var(--obsidian) 100%),
+      radial-gradient(50% 45% at 50% 40%, rgb(255 170 90 / .18), transparent 70%),
+      url("img/gh/penthouse-1280.webp") center 45% / cover no-repeat;
+  }
+}
+.nx-hero { isolation: isolate; }
+.nx-skyline { opacity: .16; }        /* the CSS skyline now sits over a real one */
+html[data-tier="lite"] .nx-hero::before { background-image: linear-gradient(180deg, rgb(15 11 9 / .7), var(--obsidian)), url("img/gh/penthouse-720.webp"); }
+
+/* Steam drifting up from the tub (CSS only, off for reduced motion) */
+.nx-hero::after {
+  content: ""; position: absolute; left: 20%; right: 20%; bottom: 8%; height: 45%; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 60% at 35% 100%, rgb(255 244 230 / .09), transparent 70%), radial-gradient(35% 55% at 65% 100%, rgb(255 244 230 / .07), transparent 70%);
+  filter: blur(18px); animation: gh-steam 9s ease-in-out infinite alternate;
+}
+@keyframes gh-steam { from { transform: translateY(6%) scaleY(.9); opacity: .7; } to { transform: translateY(-6%) scaleY(1.1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nx-hero::after { animation: none; } }
+
+/* ---------- Title: champagne metal instead of titanium ---------- */
+.cx-title .cx-t1 .wi { background: linear-gradient(180deg, #FFF8EE 0%, #FBF3E6 40%, #D4B98E 56%, #FFF6E6 72%, #E6D2B5 100%); -webkit-background-clip: text; background-clip: text; }
+.cx-title .ul-draw::after { background: linear-gradient(90deg, var(--gh-coral), var(--gh-gold)); }
+
+/* ---------- Season 1 section: the skyline from the opening shot ---------- */
+.eps { position: relative; isolation: isolate; }
+.eps::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--obsidian) 0%, rgb(15 11 9 / .7) 25%, rgb(15 11 9 / .82) 70%, var(--obsidian) 100%),
+    image-set(url("img/gh/skyline-720.webp") 1x, url("img/gh/skyline-1280.webp") 2x) center 30% / cover no-repeat;
+  opacity: .9;
+}
+
+/* ---------- Marble detail: hairline veins on dark glass ---------- */
+.section-ink, footer.hairline {
+  background-image:
+    linear-gradient(180deg, rgb(10 7 5 / .9), rgb(10 7 5 / .94)),
+    var(--gh-marble);
+  background-size: auto, 480px auto;
+}
+.section-ink { background-color: #0A0705; }
+.eps-card, .pcard { border-color: rgb(247 238 228 / .1); }
+.eps-card.is-on { box-shadow: 0 0 0 2px var(--gh-gold), 0 22px 34px -20px rgb(231 182 94 / .8); }
+
+/* Phone-screen teal for live / unlocked signals */
+.eps-live { background: var(--gh-teal); box-shadow: 0 0 0 4px rgb(79 224 189 / .2); }
+
+/* ---------- Locked episodes: blurred previews ---------- */
+.eps-card.is-locked .eps-card-art img { filter: blur(9px) brightness(.62) saturate(1.2); transform: scale(1.18); }
+.eps-card.is-locked:hover .eps-card-art img { transform: scale(1.22); }
+.eps-card.is-locked .eps-card-lock { width: 34px; height: 34px; top: 50%; left: 50%; right: auto; translate: -50% -50%; background: rgb(15 11 9 / .55); box-shadow: inset 0 0 0 1px rgb(231 182 94 / .55), 0 0 18px rgb(231 182 94 / .35); color: var(--gh-gold-hi); }
+.eps-card.is-locked .eps-card-lock svg { width: 15px; height: 15px; }
+/* A teaser episode keeps its picture sharp; it is still locked to play. */
+.eps-card.is-teaser .eps-card-art img { filter: brightness(.82); transform: none; }
+.eps-card.is-teaser .eps-card-lock { top: 7px; left: auto; right: 7px; translate: none; width: 28px; height: 28px; }
+:is(.eps, .eps-dock).is-locked.is-teaser .eps-poster { filter: brightness(.55) saturate(1.05); transform: none; }

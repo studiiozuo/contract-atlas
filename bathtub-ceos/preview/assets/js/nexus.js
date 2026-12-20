@@ -100,9 +100,9 @@
         const x = sx + (ex - sx) * k, y = sy + (ey - sy) * k;
         const fade = t > 2.3 ? Math.max(0, 1 - (t - 2.3) / .7) : 1;            // dissolve into the emblem
         const al = (.25 + .6 * Math.abs(Math.sin(t * 2 + p.tw))) * fade;
-        ctx.fillStyle = p.left ? `rgba(255,23,77,${al})` : `rgba(36,123,255,${al})`;
+        ctx.fillStyle = p.left ? `rgba(255, 122, 69,${al})` : `rgba(231, 182, 94,${al})`;
         ctx.fillRect(x, y, p.s, p.s);
-        if (p.s > 2) { ctx.fillStyle = `rgba(100,229,255,${al * .35})`; ctx.fillRect(x + .5, y + .5, 1, 1); }
+        if (p.s > 2) { ctx.fillStyle = `rgba(79, 224, 189,${al * .35})`; ctx.fillRect(x + .5, y + .5, 1, 1); }
       }
       ctx.globalCompositeOperation = "source-over";
       if (t < 3.4) raf = requestAnimationFrame(frame);

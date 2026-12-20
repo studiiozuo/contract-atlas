@@ -13,11 +13,11 @@ const engines = new Map<HTMLCanvasElement, NexusEngine>();
 
 const WORKFORCE = {
   nodes: [
-    { id: "founder", x: 0, y: 0, color: "#E9F1FF" },
-    { id: "design", x: -3.4, y: 1.7, color: "#FF174D" }, { id: "marketing", x: -1.2, y: 2.4, color: "#247BFF" },
-    { id: "sales", x: 1.2, y: 2.4, color: "#247BFF" }, { id: "media", x: 3.4, y: 1.7, color: "#FF174D" },
-    { id: "finance", x: -3.4, y: -1.7, color: "#247BFF" }, { id: "fulfillment", x: -1.2, y: -2.4, color: "#FF174D" },
-    { id: "operations", x: 1.2, y: -2.4, color: "#247BFF" },
+    { id: "founder", x: 0, y: 0, color: "#F7EEE4" },
+    { id: "design", x: -3.4, y: 1.7, color: "#FF7A45" }, { id: "marketing", x: -1.2, y: 2.4, color: "#E7B65E" },
+    { id: "sales", x: 1.2, y: 2.4, color: "#E7B65E" }, { id: "media", x: 3.4, y: 1.7, color: "#FF7A45" },
+    { id: "finance", x: -3.4, y: -1.7, color: "#E7B65E" }, { id: "fulfillment", x: -1.2, y: -2.4, color: "#FF7A45" },
+    { id: "operations", x: 1.2, y: -2.4, color: "#E7B65E" },
   ],
   links: ["design", "marketing", "sales", "media", "finance", "fulfillment", "operations"].map((id) => ["founder", id] as [string, string]),
 };

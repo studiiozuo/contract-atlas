@@ -28,7 +28,9 @@
   const A = (p) => (WP && WP.assets && p.startsWith("assets/") ? WP.assets + p.slice(7) : p);
   const POSTERS = ["office-bathtub", "office-car", "office-beach", "office-coffee", "office-bedroom", "office-hotel", "office-airport", "office-rooftop", "look-01", "look-02", "look-03"].map((n) => A(`assets/img/${n}.webp`));
   // The site palette only: cobalt, signal orange, bath-water aqua, volt. Second value = readable ink on it.
-  const PALETTE = [["#3154FF", "#FFFFFF"]]; // brand v2: one accent for every episode
+  const PALETTE = [["#E7B65E", "#1A1208"]]; // Golden Hour: the gold "Accept" accent, dark ink on it
+  // Locked episodes show a blurred preview; a teaser keeps its picture sharp (still locked to play).
+  const TEASERS = new Set([3]);
 
   const CLIP = {
     key: "clip", label: "Free clip", title: "Night shift", minutes: 0, ready: true, locked: false, free: true,
@@ -58,17 +60,24 @@
         key: e.n, n: e.n, label: `Episode ${e.n}`, title: e.title || `Episode ${e.n}`,
         summary: e.summary || "Title and summary to come.",
         minutes: e.minutes || 0, ready: !!e.ready, locked: !!e.locked, free: !!e.free,
-        poster: e.poster || POSTERS[i % POSTERS.length], color, ink,
+        poster: e.poster || (PREVIEW_ART[e.n] || POSTERS[i % POSTERS.length]), color, ink, teaser: TEASERS.has(e.n),
         goal: e.goal || null,
       };
     })];
   }
+  // Thumbnails for the static preview (the live site sends its own from the media library).
+  const PREVIEW_ART = WP ? {} : { 1: A("assets/img/eps/s1-e01.webp"), 2: A("assets/img/eps/s1-e02.webp"), 3: A("assets/img/eps/s1-e03.webp") };
+  const PREVIEW_EPS = {
+    1: { title: "The Boardroom Call", summary: "Sunrise over the skyline. The board is waiting on a video call, and the CEO is taking it from the bathtub.", minutes: 1, free: true },
+    2: { title: "Poolside Operations", summary: "One phone on a sun lounger runs the orders, the warehouse and the crew, without leaving the pool.", minutes: 2 },
+    3: { title: "The Invitation", summary: "A rooftop pool, a phone full of signals and an invitation to join the BATHTUB CEOs private founders network.", minutes: 2 },
+  };
   // Static preview: the season exists, nothing is uploaded or on sale, everything is locked.
   const PREVIEW = {
     season: 1, total: 11, owned: false, loggedIn: false, login: "", preview: true,
     pass: { on_sale: false, price: "", url: "" },
     // Real counts only: merch is approved but not on sale (no confirmed supplier), so nothing has sold.
-    episodes: Array.from({ length: 11 }, (_, i) => ({ n: i + 1, title: "", summary: "", minutes: 0, poster: "", ready: false, free: false, locked: true,
+    episodes: Array.from({ length: 11 }, (_, i) => ({ n: i + 1, title: "", summary: "", minutes: 0, poster: "", ready: false, free: false, locked: true, ...(PREVIEW_EPS[i + 1] ? { ...PREVIEW_EPS[i + 1], locked: !PREVIEW_EPS[i + 1].free } : {}),
       goal: { units: 0, unit_goal: 240, chipped: 0, chip_goal: 0, currency: "$", merch_linked: false, merch_url: "", chip_url: "", unlocked: false, unlocked_by: "" } })),
   };
   async function load() {
@@ -181,7 +190,7 @@
   const LOCK_SVG = `<svg viewBox="0 0 24 24" width="13" height="13"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor"/></svg>`;
   function renderList() {
     list.innerHTML = items.map((it, i) => `
-      <li style="--d:${i * 45}ms"><button type="button" class="eps-card" data-eps-i="${i}" style="--c:${it.color};--ci:${it.ink}" aria-label="${esc(it.label)}: ${esc(it.title)} (${stateOf(it)})">
+      <li style="--d:${i * 45}ms"><button type="button" class="eps-card${it.locked ? " is-locked" : ""}${it.teaser ? " is-teaser" : ""}" data-eps-i="${i}" style="--c:${it.color};--ci:${it.ink}" aria-label="${esc(it.label)}: ${esc(it.title)} (${stateOf(it)})">
         <span class="eps-card-art"><img src="${esc(it.poster)}" alt="" loading="lazy" draggable="false">
           <b class="eps-card-n">${it.key === "clip" ? "▶" : String(it.n).padStart(2, "0")}</b>
           ${it.locked ? `<span class="eps-card-lock" aria-hidden="true">${LOCK_SVG}</span>` : ""}
@@ -285,6 +294,7 @@
     $("[data-eps-cur]").textContent = "0:00";
     $("[data-eps-dur]").textContent = it.minutes ? fmt(it.minutes * 60) : "0:00";
     setLock(it);
+    cl.toggle("is-teaser", !!it.teaser);
     markActive();
     if (!reduced) { screen.style.setProperty("--dir", d || 1); replay(screen, "is-swap"); }
     cl.remove("has-video");

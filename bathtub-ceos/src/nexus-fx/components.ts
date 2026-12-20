@@ -9,9 +9,9 @@
 import * as THREE from "three";
 import { GLSL_NOISE, type NexusComponent } from "./engine";
 
-const CRIMSON = new THREE.Color("#FF174D");
-const BLUE = new THREE.Color("#247BFF");
-const CYAN = new THREE.Color("#64E5FF");
+const CRIMSON = new THREE.Color("#FF7A45");
+const BLUE = new THREE.Color("#E7B65E");
+const CYAN = new THREE.Color("#4FE0BD");
 
 /* ------------------------------------------------------------------ EnergyField */
 export interface EnergyFieldOptions { count?: number; color?: THREE.Color; center?: THREE.Vector3; spread?: THREE.Vector3; speed?: number; size?: number; }
@@ -124,7 +124,7 @@ export class EnergyNetwork implements NexusComponent {
     const byId = new Map(nodes.map((n) => [n.id, n]));
     for (const [a, b] of links) {
       const A = byId.get(a), B = byId.get(b); if (!A || !B) continue;
-      const c = new THREE.Color(B.color ?? "#247BFF");
+      const c = new THREE.Color(B.color ?? "#E7B65E");
       for (let s = 0; s < 32; s++) {
         for (const k of [s / 32, (s + 1) / 32]) {
           pos.push(A.x + (B.x - A.x) * k, A.y + (B.y - A.y) * k + Math.sin(k * Math.PI) * .25, 0); prog.push(k); col.push(c.r, c.g, c.b);
@@ -146,7 +146,7 @@ export class EnergyNetwork implements NexusComponent {
     this.object.add(new THREE.LineSegments(g, this.mat));
     const dotGeo = new THREE.CircleGeometry(.09, 24);
     for (const n of nodes) {
-      const m = new THREE.Mesh(dotGeo, new THREE.MeshBasicMaterial({ color: n.color ?? "#E9F1FF", transparent: true, opacity: .9 }));
+      const m = new THREE.Mesh(dotGeo, new THREE.MeshBasicMaterial({ color: n.color ?? "#F7EEE4", transparent: true, opacity: .9 }));
       m.position.set(n.x, n.y, 0); this.object.add(m);
     }
   }
@@ -161,7 +161,7 @@ export class CinematicLighting implements NexusComponent {
   constructor() {
     const l = new THREE.PointLight(CRIMSON, 24, 30, 1.6); l.position.set(-6, 2, 4);
     const r = new THREE.PointLight(BLUE, 28, 30, 1.6); r.position.set(6, 2, 4);
-    const fill = new THREE.HemisphereLight(0xe9f1ff, 0x080b12, .35);
+    const fill = new THREE.HemisphereLight(0xf7eee4, 0x0f0b09, .35);
     this.object.add(l, r, fill);
   }
   update() { /* static: lighting never flickers */ }
