@@ -4,7 +4,7 @@
    and the video links come from the server (bc/v1/episodes): a video address
    is only ever given to a viewer allowed to watch, as a short-lived signed
    link. The static preview has no payments, so every episode stays locked
-   and only the free campaign clip plays. */
+   and only Episode 1 (free) plays. The player always opens on Episode 1. */
 (() => {
   "use strict";
   const root = document.querySelector("[data-eps]");
@@ -32,17 +32,12 @@
   // Locked episodes show a blurred preview; a teaser keeps its picture sharp (still locked to play).
   const TEASERS = new Set([3]);
 
-  const CLIP = {
-    key: "clip", label: "Free clip", title: "Night shift", minutes: 0, ready: true, locked: false, free: true,
-    summary: "A clip from the Drop 001 campaign shoot. Not an episode. Free to watch.",
-    src: A("assets/video/campaign-night.mp4"), poster: A("assets/video/campaign-night.webp"), color: PALETTE[0][0], ink: PALETTE[0][1],
-  };
 
   const video = $("[data-eps-video]"), poster = $("[data-eps-poster]"), lock = $("[data-eps-lock]");
   const phone = $("[data-eps-phone]"), screen = $("[data-eps-screen]"), island = $("[data-eps-island]");
   const playBtn = $("[data-eps-play]"), big = $("[data-eps-big]"), seek = $("[data-eps-seek]"), muteBtn = $("[data-eps-mute]");
   const list = $("[data-eps-list]");
-  let items = [CLIP], season = null, idx = 0, wantPlay = false, userPaused = false, resume = false;
+  let items = [], season = null, idx = 0, wantPlay = false, userPaused = false, resume = false;
 
   const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
   const words = (el, text) => {
@@ -54,18 +49,21 @@
   /* ---------------- data ---------------- */
   function fromSeason(d) {
     season = d;
-    items = [CLIP, ...d.episodes.map((e, i) => {
-      const [color, ink] = PALETTE[(i + 1) % PALETTE.length];
+    items = [...d.episodes.map((e, i) => {
+      const [color, ink] = PALETTE[i % PALETTE.length];
       return {
         key: e.n, n: e.n, label: `Episode ${e.n}`, title: e.title || `Episode ${e.n}`,
         summary: e.summary || "Title and summary to come.",
         minutes: e.minutes || 0, ready: !!e.ready, locked: !!e.locked, free: !!e.free,
         poster: e.poster || (PREVIEW_ART[e.n] || POSTERS[i % POSTERS.length]), color, ink, teaser: TEASERS.has(e.n),
         goal: e.goal || null,
+        ...(PREVIEW_SRC[e.n] && !e.locked ? { src: PREVIEW_SRC[e.n], ready: true } : {}),
       };
     })];
   }
   // Thumbnails for the static preview (the live site sends its own from the media library).
+  // Static preview only: Episode 1 plays from a local copy (the live site streams it via signed links).
+  const PREVIEW_SRC = WP ? {} : { 1: "media/s1-e01.mp4" };
   const PREVIEW_ART = WP ? {} : { 1: A("assets/img/eps/s1-e01.webp"), 2: A("assets/img/eps/s1-e02.webp"), 3: A("assets/img/eps/s1-e03.webp") };
   const PREVIEW_EPS = {
     1: { title: "The Boardroom Call", summary: "Sunrise over the skyline. The board is waiting on a video call, and the CEO is taking it from the bathtub.", minutes: 1, free: true },
@@ -100,7 +98,7 @@
         <p class="eps-pass-note">One payment unlocks all ${season.total} episodes on this site.${season.loggedIn ? "" : ` Already have the pass? <a href="${esc(season.login)}">Log in</a>.`}</p>`;
     } else {
       el.innerHTML = `<button type="button" class="btn btn-ghost eps-unlock" disabled aria-disabled="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor"/></svg> Season pass · not on sale yet</button>
-        <p class="eps-pass-note">${season.preview ? "Preview: payments aren't switched on, so every episode stays locked here. Only the free campaign clip plays." : "Payments aren't switched on yet. Episodes unlock here as soon as the Season pass goes on sale."}</p>`;
+        <p class="eps-pass-note">${season.preview ? "Preview: payments aren't switched on, so every episode stays locked here. Episode 1 is free to watch." : "Payments aren't switched on yet. Episodes unlock here as soon as the Season pass goes on sale."}</p>`;
     }
     const open = items.filter((x) => x.key !== "clip" && !x.locked).length;
     $("[data-eps-count]").textContent = `Season ${season.season} · ${season.total} episodes · ${open ? `${open} unlocked` : "all locked"}`;
@@ -339,7 +337,7 @@
     prop("--p", `${(p * 100).toFixed(2)}%`);
     $("[data-eps-cur]").textContent = fmt(video.currentTime);
   });
-  video.addEventListener("ended", () => { if (items[idx].key === "clip") { video.currentTime = 0; start(); } else select(idx + 1, { play: true }); });
+  video.addEventListener("ended", () => { select(idx + 1, { play: true }); });
   seek.addEventListener("input", () => {
     seeking = true; cl.add("is-seeking");
     prop("--p", `${seek.value / 10}%`);
@@ -390,12 +388,12 @@
   const tick = () => { $("[data-eps-clock]").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, ""); };
   tick(); setInterval(tick, 30000);
 
-  // The free clip plays muted while the player is on screen (not with reduced motion or data saver,
+  // Episode 1 (free) plays muted while the player is on screen (not with reduced motion or data saver,
   // and never again after you pause it yourself). Off screen it pauses, and resumes on return.
   const ratio = () => { const r = phone.getBoundingClientRect(); return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / r.height; };
   function autoplay() {
     if (!video.src || !video.paused || ratio() < 0.3) return;
-    if (resume || (items[idx].key === "clip" && !userPaused && !reduced && !saveData)) { resume = false; start(); }
+    if (resume || (items[idx].n === 1 && !items[idx].locked && !userPaused && !reduced && !saveData)) { resume = false; start(); }
   }
   new IntersectionObserver((es) => root.classList.toggle("is-inview", es[0].isIntersecting), { rootMargin: "100px" }).observe(root);
   new IntersectionObserver((es) => host.classList.toggle("is-inview", es[0].isIntersecting), { rootMargin: "100px" }).observe(host);

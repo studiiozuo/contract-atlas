@@ -24,6 +24,9 @@ HEX = {
     "232A37": "2D241F", "2B3240": "362B25", "2C333F": "372C26", "6FA8FF": "F0C470",
     "8E99AD": "A89786", "AEB8C9": "C9B8A4", "C6CEDB": "DDCDB8", "DCE4F2": "EFE3D2",
     "1E2430": "261D18", "0E121B": "140F0C", "283040": "3A2C24",
+    # second pass: the original cobalt brand accent and its tints
+    "3154FF": "E7B65E", "7C93FF": "F0CF8A", "A9B9FF": "F3DDA8", "EEF1FF": "F6EEE0",
+    "141E50": "3A2A14", "101840": "2E2110",
 }
 
 

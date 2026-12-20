@@ -10,3 +10,4 @@ scripts/radar/history/
 __pycache__/
 *.pyc
 higgsfield/nexus-refs/*.mp4
+preview/media/
